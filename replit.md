@@ -6,17 +6,17 @@ Build ABA is a business education platform designed to help Board Certified Beha
 
 ## Recent Changes
 
-**November 11, 2025** - Initial implementation of design and core components:
-- Created React + Vite application with Tailwind CSS 4
-- Implemented all core layout components (Header, Footer, Navigation)
-- Built homepage with hero section and six revenue track preview cards
-- Created track database page with filtering (all/clinical/non-clinical) and sorting capabilities
-- Implemented individual track dashboard pages with scoring widgets and business fit cards
-- Built interactive quiz interface with progress tracking and personalized results
-- Created pricing page with three-tier comparison (Free, Starter, Pro)
-- Set up routing for all main pages
-- Configured dev server workflow on port 5000
-- **Status**: Design and core UI components completed. Functionality not yet implemented (authentication, database, payment processing, etc.)
+**November 11, 2025** - Complete redesign to match Skool.com's minimal aesthetic:
+- **Fixed Tailwind CSS**: Downgraded from v4 to v3 for stability and proper styling
+- **Redesigned entire UI** to match Skool's clean, minimal aesthetic:
+  - Single orange accent color (#FF8C42) replacing multi-color scheme
+  - Clean white backgrounds (removed all gradients)
+  - Simple card layouts with subtle borders instead of heavy shadows
+  - Minimal, distraction-free interface
+  - Subtle badges for clinical/non-clinical tracks (green/amber)
+- Redesigned all pages: HomePage, TracksPage, TrackDashboard, QuizPage, PricingPage
+- Updated all components to match minimal style (Header, Footer, ScoreWidget, BusinessFitCard)
+- **Status**: Design and core UI components completed with Skool-style aesthetic. Functionality not yet implemented (authentication, database, payment processing, etc.)
 
 ## User Preferences
 
@@ -33,8 +33,10 @@ Preferred communication style: Simple, everyday language.
 - Entry point: `src/main.jsx` rendering into `index.html`
 
 **Styling Approach**
-- **Tailwind CSS 4** for utility-first styling
-- Custom color palette defined in `tailwind.config.js` with branded primary (purple), secondary (blue), nonclinical (green), and clinical (yellow) color schemes
+- **Tailwind CSS v3** for utility-first styling
+- **Skool-inspired minimal design** with single accent color (#FF8C42 orange)
+- Clean white backgrounds with subtle gray borders (no gradients or heavy shadows)
+- Minimal color palette defined in `tailwind.config.js`
 - PostCSS with Autoprefixer for CSS processing
 - Google Fonts (Inter) for typography
 
@@ -93,8 +95,7 @@ Preferred communication style: Simple, everyday language.
 - `@vitejs/plugin-react` (v5.1.0) - React support for Vite
 
 **Styling**
-- `tailwindcss` (v4.1.17) - Utility-first CSS framework
-- `@tailwindcss/postcss` (v4.1.17) - PostCSS integration for Tailwind
+- `tailwindcss` (v3.3.0) - Utility-first CSS framework
 - `postcss` (v8.5.6) - CSS transformation tool
 - `autoprefixer` (v10.4.22) - Automatic vendor prefix addition
 
