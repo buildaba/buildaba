@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, cloneElement } from 'react'
 import { ChevronDown } from 'lucide-react'
 
 export default function NavItem({ label, dropdown, children }) {
@@ -55,7 +55,7 @@ export default function NavItem({ label, dropdown, children }) {
         />
       </button>
       
-      {dropdown && React.cloneElement(dropdown, { 
+      {dropdown && cloneElement(dropdown, { 
         isOpen, 
         onClose: () => setIsOpen(false), 
         triggerRef 

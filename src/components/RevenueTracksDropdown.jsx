@@ -52,18 +52,30 @@ export default function RevenueTracksDropdown({ isOpen, onClose, triggerRef }) {
   ]
 
   const handleItemClick = (item) => {
-    if (!user && item.requiresAuth) {
-      setSelectedFeature(item.title)
-      setPendingRoute(item.link)
-      setSignupModalOpen(true)
+    if (item.requiresPaid) {
+      if (!user) {
+        setSelectedFeature(item.title)
+        setPendingRoute(item.link)
+        setSignupModalOpen(true)
+        onClose()
+        return
+      }
+      if (user.tier !== 'pro' && user.tier !== 'starter') {
+        setSelectedFeature(item.title)
+        setPendingRoute(item.link)
+        setUpgradeModalOpen(true)
+        onClose()
+        return
+      }
+      navigate(item.link)
       onClose()
       return
     }
 
-    if (user && item.requiresPaid && user.tier === 'free') {
+    if (item.requiresAuth && !user) {
       setSelectedFeature(item.title)
       setPendingRoute(item.link)
-      setUpgradeModalOpen(true)
+      setSignupModalOpen(true)
       onClose()
       return
     }

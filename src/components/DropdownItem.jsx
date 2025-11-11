@@ -1,8 +1,9 @@
 export default function DropdownItem({ icon: Icon, title, badge, description, onClick }) {
   return (
-    <div
+    <button
       onClick={onClick}
-      className="flex gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer group"
+      className="w-full flex gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group text-left"
+      type="button"
     >
       <div className="flex-shrink-0 mt-0.5">
         <Icon className="w-5 h-5 text-gray-600" />
@@ -28,6 +29,6 @@ export default function DropdownItem({ icon: Icon, title, badge, description, on
           {description}
         </p>
       </div>
-    </div>
+    </button>
   )
 }

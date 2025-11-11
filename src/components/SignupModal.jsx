@@ -3,6 +3,10 @@ import { X } from 'lucide-react'
 export default function SignupModal({ isOpen, onClose, featureName }) {
   if (!isOpen) return null
 
+  const handleSubmit = (e) => {
+    e.preventDefault()
+  }
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div 
@@ -27,7 +31,7 @@ export default function SignupModal({ isOpen, onClose, featureName }) {
           </p>
         </div>
 
-        <form className="space-y-4">
+        <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
             <input
               type="email"
