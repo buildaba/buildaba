@@ -1,5 +1,9 @@
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import NavItem from './NavItem'
+import RevenueTracksDropdown from './RevenueTracksDropdown'
+import BusinessIdeasDropdown from './BusinessIdeasDropdown'
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -11,49 +15,78 @@ export default function Header() {
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-2">
               <div className="w-10 h-10 bg-accent rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">BA</span>
+                <span className="text-gray-900 font-bold text-xl">BA</span>
               </div>
               <span className="font-bold text-xl text-gray-900">Build ABA</span>
             </Link>
           </div>
 
-          <div className="hidden md:flex items-center space-x-8">
-            <Link to="/tracks" className="text-gray-700 hover:text-accent transition">
-              Revenue Tracks
-            </Link>
-            <Link to="/quiz" className="text-gray-700 hover:text-accent transition">
+          <div className="hidden md:flex items-center space-x-2">
+            <NavItem 
+              label="Revenue Tracks" 
+              dropdown={<RevenueTracksDropdown />}
+            />
+            
+            <NavItem 
+              label="Business Ideas" 
+              dropdown={<BusinessIdeasDropdown />}
+            />
+
+            <Link 
+              to="/quiz" 
+              className="px-3.5 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-all"
+            >
               Track Finder
             </Link>
-            <Link to="/pricing" className="text-gray-700 hover:text-accent transition">
+
+            <Link 
+              to="/pricing" 
+              className="px-3.5 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-all"
+            >
               Pricing
             </Link>
-            <button className="bg-accent text-white px-6 py-2 rounded-lg hover:bg-accent-dark transition">
+
+            <button className="ml-4 bg-accent text-gray-900 px-5 py-2 rounded-lg font-semibold hover:bg-accent-dark transition shadow-sm hover:shadow-md hover:-translate-y-0.5">
               Sign In
             </button>
           </div>
 
           <button 
-            className="md:hidden"
+            className="md:hidden text-gray-700"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
+            {mobileMenuOpen ? (
+              <X className="w-6 h-6" />
+            ) : (
+              <Menu className="w-6 h-6" />
+            )}
           </button>
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 space-y-2">
-            <Link to="/tracks" className="block px-4 py-2 text-gray-700 hover:bg-gray-50">
+          <div className="md:hidden py-4 space-y-2 border-t border-gray-100">
+            <Link 
+              to="/tracks" 
+              className="block px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg"
+              onClick={() => setMobileMenuOpen(false)}
+            >
               Revenue Tracks
             </Link>
-            <Link to="/quiz" className="block px-4 py-2 text-gray-700 hover:bg-gray-50">
+            <Link 
+              to="/quiz" 
+              className="block px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg"
+              onClick={() => setMobileMenuOpen(false)}
+            >
               Track Finder
             </Link>
-            <Link to="/pricing" className="block px-4 py-2 text-gray-700 hover:bg-gray-50">
+            <Link 
+              to="/pricing" 
+              className="block px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg"
+              onClick={() => setMobileMenuOpen(false)}
+            >
               Pricing
             </Link>
-            <button className="w-full bg-accent text-white px-4 py-2 rounded-lg hover:bg-accent-dark transition">
+            <button className="w-full bg-accent text-gray-900 px-4 py-2.5 rounded-lg font-semibold hover:bg-accent-dark transition">
               Sign In
             </button>
           </div>
