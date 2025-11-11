@@ -79,7 +79,7 @@ export default function PricingPage() {
             <div
               key={tier.name}
               className={`bg-white rounded-lg overflow-hidden ${
-                tier.highlighted ? 'ring-2 ring-accent shadow-lg' : 'border border-gray-200'
+                tier.highlighted ? 'ring-2 ring-accent' : 'border border-gray-200'
               }`}
             >
               {tier.highlighted && (
