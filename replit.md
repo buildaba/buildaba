@@ -6,17 +6,14 @@ Build ABA is a business education platform designed to help Board Certified Beha
 
 ## Recent Changes
 
-**November 11, 2025** - Complete redesign to match Skool.com's minimal aesthetic:
-- **Fixed Tailwind CSS**: Downgraded from v4 to v3 for stability and proper styling
-- **Redesigned entire UI** to match Skool's clean, minimal aesthetic:
-  - Single orange accent color (#FF8C42) replacing multi-color scheme
-  - Clean white backgrounds (removed all gradients)
-  - Simple card layouts with subtle borders instead of heavy shadows
-  - Minimal, distraction-free interface
-  - Subtle badges for clinical/non-clinical tracks (green/amber)
-- Redesigned all pages: HomePage, TracksPage, TrackDashboard, QuizPage, PricingPage
-- Updated all components to match minimal style (Header, Footer, ScoreWidget, BusinessFitCard)
-- **Status**: Design and core UI components completed with Skool-style aesthetic. Functionality not yet implemented (authentication, database, payment processing, etc.)
+**November 11, 2025** - Navigation dropdown system with feature gating:
+- **Implemented navigation dropdowns** with hover/click interactions for "Revenue Tracks" and "Business Ideas"
+- **Feature gating system**: Signup and upgrade modals for protected features
+- **Updated accent color** to yellow (#f8d481) throughout the platform
+- **Created 8 new components**: Dropdown, DropdownSection, DropdownItem, NavItem, SignupModal, UpgradeModal, RevenueTracksDropdown, BusinessIdeasDropdown
+- **Accessibility improvements**: All dropdown items use semantic button elements with keyboard support
+- **Gating logic**: Premium items show signup modal for unauthenticated users, upgrade modal for free-tier users
+- **Status**: Navigation dropdowns fully functional with proper gating. Authentication and payment processing still need implementation.
 
 ## User Preferences
 
@@ -34,9 +31,10 @@ Preferred communication style: Simple, everyday language.
 
 **Styling Approach**
 - **Tailwind CSS v3** for utility-first styling
-- **Skool-inspired minimal design** with single accent color (#FF8C42 orange)
+- **Skool-inspired minimal design** with single accent color (#f8d481 yellow)
 - Clean white backgrounds with subtle gray borders (no gradients or heavy shadows)
 - Minimal color palette defined in `tailwind.config.js`
+- Custom fadeIn animation for dropdown transitions
 - PostCSS with Autoprefixer for CSS processing
 - Google Fonts (Inter) for typography
 
@@ -45,6 +43,9 @@ Preferred communication style: Simple, everyday language.
 - Interactive scoring widgets with modal/pop-up interactions
 - Separation between "preview cards" (click for full pages) and "sidebar widgets" (modals only)
 - Full analysis pages for deep-dive content (8 pages per track)
+- **Navigation dropdown system**: Reusable Dropdown, NavItem, and DropdownItem components
+- **Feature gating modals**: SignupModal and UpgradeModal for protected features
+- **Dropdown menus**: RevenueTracksDropdown (4 items) and BusinessIdeasDropdown (4 items)
 
 **Data Management**
 - Track data stored in `src/data/tracks.js` as JavaScript objects
