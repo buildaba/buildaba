@@ -7,9 +7,9 @@ export default {
     extend: {
       colors: {
         accent: {
-          DEFAULT: '#FF8C42',
-          light: '#FFB380',
-          dark: '#E67A30',
+          DEFAULT: '#f8d481',
+          light: '#fef6e8',
+          dark: '#f5c963',
         },
       },
       fontFamily: {
