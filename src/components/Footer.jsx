@@ -1,0 +1,54 @@
+import { Link } from 'react-router-dom'
+
+export default function Footer() {
+  return (
+    <footer className="bg-gray-900 text-white mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <div className="flex items-center space-x-2 mb-4">
+              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold">BA</span>
+              </div>
+              <span className="font-bold text-lg">Build ABA</span>
+            </div>
+            <p className="text-gray-400 text-sm">
+              Helping BCBAs transition from employment to independent practice with BACB ethics-aligned guidance.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-semibold mb-4">Platform</h3>
+            <ul className="space-y-2 text-sm">
+              <li><Link to="/tracks" className="text-gray-400 hover:text-white transition">Revenue Tracks</Link></li>
+              <li><Link to="/quiz" className="text-gray-400 hover:text-white transition">Track Finder Quiz</Link></li>
+              <li><Link to="/pricing" className="text-gray-400 hover:text-white transition">Pricing</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-semibold mb-4">Resources</h3>
+            <ul className="space-y-2 text-sm">
+              <li><a href="#" className="text-gray-400 hover:text-white transition">Templates</a></li>
+              <li><a href="#" className="text-gray-400 hover:text-white transition">Case Studies</a></li>
+              <li><a href="#" className="text-gray-400 hover:text-white transition">Community</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-semibold mb-4">Legal</h3>
+            <ul className="space-y-2 text-sm">
+              <li><a href="#" className="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+              <li><a href="#" className="text-gray-400 hover:text-white transition">Terms of Service</a></li>
+              <li><a href="#" className="text-gray-400 hover:text-white transition">BACB Ethics Compliance</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-gray-800 mt-8 pt-8 text-sm text-gray-400 text-center">
+          <p>&copy; 2025 Build ABA. All rights reserved. Not affiliated with the BACB.</p>
+        </div>
+      </div>
+    </footer>
+  )
+}
