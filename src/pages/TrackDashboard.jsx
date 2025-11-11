@@ -12,7 +12,7 @@ export default function TrackDashboard() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-900 mb-4">Track not found</h1>
-          <Link to="/tracks" className="text-primary hover:underline">
+          <Link to="/tracks" className="text-accent hover:underline">
             Back to all tracks
           </Link>
         </div>
@@ -33,72 +33,69 @@ export default function TrackDashboard() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className={`py-16 ${track.isClinical ? 'bg-gradient-to-br from-clinical-light to-yellow-100' : 'bg-gradient-to-br from-primary-50 to-secondary-50'}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-4 mb-4">
-            <Link to="/tracks" className="text-gray-600 hover:text-gray-900">
-              ← Back to all tracks
-            </Link>
-          </div>
+      <div className="bg-white border-b border-gray-200 py-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Link to="/tracks" className="text-accent hover:text-accent-dark mb-4 inline-block">
+            ← Back to all tracks
+          </Link>
 
           <div className="flex items-start justify-between">
             <div>
-              <div className="flex items-center gap-4 mb-4">
-                <span className="text-4xl font-bold text-gray-900">{track.code}</span>
-                <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
+              <div className="flex items-center gap-3 mb-3">
+                <h1 className="text-3xl font-bold text-gray-900">{track.name}</h1>
+                <span className={`px-3 py-1 rounded text-sm font-medium ${
                   track.isClinical 
-                    ? 'bg-clinical text-white' 
-                    : 'bg-nonclinical text-white'
+                    ? 'bg-amber-100 text-amber-800' 
+                    : 'bg-green-100 text-green-800'
                 }`}>
-                  {track.isClinical ? '⚠️ Clinical Track' : '✅ Non-Clinical Track'}
+                  {track.isClinical ? 'Clinical Track' : 'Non-Clinical Track'}
                 </span>
               </div>
-              <h1 className="text-5xl font-bold text-gray-900 mb-4">{track.name}</h1>
-              <p className="text-xl text-gray-700 max-w-3xl">{track.description}</p>
+              <p className="text-lg text-gray-600">{track.description}</p>
             </div>
           </div>
 
           {track.isClinical && (
-            <div className="mt-6 bg-clinical-dark text-white p-4 rounded-lg">
-              <h3 className="font-bold mb-2">⚠️ Compliance Warning</h3>
+            <div className="mt-6 bg-amber-50 border border-amber-200 text-amber-900 p-4 rounded-lg">
+              <h3 className="font-semibold mb-1">⚠️ Compliance Warning</h3>
               <p className="text-sm">
                 This track involves clinical services and requires strict adherence to BACB Ethics Code, 
-                HIPAA regulations, and state licensing requirements. Review all compliance requirements before proceeding.
+                HIPAA regulations, and state licensing requirements.
               </p>
             </div>
           )}
-
-          <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-white rounded-lg p-4">
-              <div className="text-sm text-gray-600 mb-1">Market Demand</div>
-              <div className="text-3xl font-bold text-primary">{track.marketDemandScore}/10</div>
-            </div>
-            <div className="bg-white rounded-lg p-4">
-              <div className="text-sm text-gray-600 mb-1">Revenue Range</div>
-              <div className="text-2xl font-bold text-gray-900">
-                ${(track.revenueMin/1000).toFixed(0)}K-${(track.revenueMax/1000).toFixed(0)}K
-              </div>
-            </div>
-            <div className="bg-white rounded-lg p-4">
-              <div className="text-sm text-gray-600 mb-1">Launch Timeline</div>
-              <div className="text-3xl font-bold text-nonclinical">90 days</div>
-            </div>
-            <div className="bg-white rounded-lg p-4">
-              <div className="text-sm text-gray-600 mb-1">Complexity</div>
-              <div className="text-3xl font-bold text-gray-900">{track.setupComplexity}/10</div>
-            </div>
-          </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <section className="mb-12">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Core Intelligence Scores</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <div className="bg-white border border-gray-200 rounded-lg p-4">
+            <div className="text-sm text-gray-500 mb-1">Market Demand</div>
+            <div className="text-2xl font-bold text-gray-900">{track.marketDemandScore}/10</div>
+          </div>
+          <div className="bg-white border border-gray-200 rounded-lg p-4">
+            <div className="text-sm text-gray-500 mb-1">Revenue Range</div>
+            <div className="text-xl font-bold text-gray-900">
+              ${(track.revenueMin/1000).toFixed(0)}K-${(track.revenueMax/1000).toFixed(0)}K
+            </div>
+          </div>
+          <div className="bg-white border border-gray-200 rounded-lg p-4">
+            <div className="text-sm text-gray-500 mb-1">Launch Timeline</div>
+            <div className="text-2xl font-bold text-gray-900">90 days</div>
+          </div>
+          <div className="bg-white border border-gray-200 rounded-lg p-4">
+            <div className="text-sm text-gray-500 mb-1">Complexity</div>
+            <div className="text-2xl font-bold text-gray-900">{track.setupComplexity}/10</div>
+          </div>
+        </div>
+
+        <section className="mb-8">
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">Core Intelligence Scores</h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             <ScoreWidget
               title="Market Demand"
               score={track.marketDemandScore}
-              description="Industry size, growth rate, and search volume"
+              description="Industry size and growth rate"
             />
             <ScoreWidget
               title="Pain Point Intensity"
@@ -108,36 +105,36 @@ export default function TrackDashboard() {
             <ScoreWidget
               title="Launch Readiness"
               score={track.launchReadinessScore}
-              description="Setup time and technical complexity"
+              description="Setup time and complexity"
             />
             <ScoreWidget
               title="Market Timing"
               score={track.marketTimingScore}
-              description="Industry trends and market shifts"
+              description="Industry trends and shifts"
             />
           </div>
         </section>
 
         <div className="grid lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
-            <section className="mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Deep-Dive Analysis</h2>
-              <div className="grid md:grid-cols-2 gap-4">
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">Deep-Dive Analysis</h2>
+              <div className="grid md:grid-cols-2 gap-3">
                 {deepDivePages.map(page => (
                   <div
                     key={page.slug}
-                    className="bg-white rounded-lg shadow-md hover:shadow-xl transition p-6 cursor-pointer"
+                    className="bg-white border border-gray-200 rounded-lg p-4 hover:border-accent hover:shadow-sm transition cursor-pointer"
                   >
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="text-3xl">{page.icon}</span>
-                      <h3 className="text-xl font-bold text-gray-900">{page.name}</h3>
+                    <div className="flex items-center gap-3 mb-2">
+                      <span className="text-2xl">{page.icon}</span>
+                      <h3 className="text-base font-semibold text-gray-900">{page.name}</h3>
                     </div>
-                    <p className="text-gray-600 text-sm mb-4">
-                      Click to explore detailed insights and strategies
+                    <p className="text-sm text-gray-600 mb-3">
+                      Detailed insights and strategies
                     </p>
                     <div className="flex items-center justify-between">
-                      <span className="text-primary font-semibold text-sm">View Analysis →</span>
-                      <span className="text-xs bg-clinical-light text-clinical-dark px-2 py-1 rounded">
+                      <span className="text-accent text-sm font-medium">View Analysis →</span>
+                      <span className="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded">
                         Premium
                       </span>
                     </div>
@@ -149,8 +146,8 @@ export default function TrackDashboard() {
 
           <div className="lg:col-span-1">
             <section className="sticky top-20">
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">Business Fit</h2>
-              <div className="space-y-4">
+              <h2 className="text-xl font-bold text-gray-900 mb-4">Business Fit</h2>
+              <div className="space-y-3 mb-6">
                 <BusinessFitCard
                   title="Revenue Potential"
                   value={`$${(track.revenueMin/1000).toFixed(0)}K-$${(track.revenueMax/1000).toFixed(0)}K`}
@@ -173,16 +170,16 @@ export default function TrackDashboard() {
                 />
               </div>
 
-              <div className="mt-8 bg-gradient-to-br from-primary to-secondary text-white rounded-lg p-6">
-                <h3 className="text-xl font-bold mb-2">Ready to Launch?</h3>
+              <div className="bg-accent text-white rounded-lg p-5">
+                <h3 className="text-lg font-bold mb-2">Ready to Launch?</h3>
                 <p className="text-sm mb-4 opacity-90">
-                  Get full access to all deep-dive analyses, templates, and 90-day roadmap
+                  Get full access to all analyses and 90-day roadmap
                 </p>
                 <Link
                   to="/pricing"
-                  className="block w-full bg-white text-primary text-center font-bold py-3 rounded-lg hover:bg-gray-100 transition"
+                  className="block w-full bg-white text-accent text-center font-semibold py-2 rounded-md hover:bg-gray-100 transition"
                 >
-                  View Pricing Plans
+                  View Pricing
                 </Link>
               </div>
             </section>

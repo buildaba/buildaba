@@ -20,45 +20,47 @@ export default function TracksPage() {
   })
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Revenue Track Database</h1>
-          <p className="text-xl text-gray-600">Explore all 6 BCBA business models</p>
+    <div className="min-h-screen bg-gray-50">
+      <div className="bg-white border-b border-gray-200 py-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Revenue Tracks</h1>
+          <p className="text-gray-600">Explore all 6 BCBA business models</p>
         </div>
+      </div>
 
-        <div className="bg-white rounded-lg shadow-md p-6 mb-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="bg-white border border-gray-200 rounded-lg p-4 mb-6">
           <div className="flex flex-col md:flex-row gap-4 justify-between">
             <div className="flex gap-2">
               <button
                 onClick={() => setFilter('all')}
-                className={`px-4 py-2 rounded-lg font-medium transition ${
+                className={`px-4 py-2 rounded-md text-sm font-medium transition ${
                   filter === 'all' 
-                    ? 'bg-primary text-white' 
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    ? 'bg-accent text-white' 
+                    : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
                 }`}
               >
                 All Tracks
               </button>
               <button
                 onClick={() => setFilter('nonclinical')}
-                className={`px-4 py-2 rounded-lg font-medium transition ${
+                className={`px-4 py-2 rounded-md text-sm font-medium transition ${
                   filter === 'nonclinical' 
-                    ? 'bg-nonclinical text-white' 
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    ? 'bg-accent text-white' 
+                    : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
                 }`}
               >
-                Non-Clinical Only
+                Non-Clinical
               </button>
               <button
                 onClick={() => setFilter('clinical')}
-                className={`px-4 py-2 rounded-lg font-medium transition ${
+                className={`px-4 py-2 rounded-md text-sm font-medium transition ${
                   filter === 'clinical' 
-                    ? 'bg-clinical text-white' 
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    ? 'bg-accent text-white' 
+                    : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
                 }`}
               >
-                Clinical Only
+                Clinical
               </button>
             </div>
 
@@ -67,7 +69,7 @@ export default function TracksPage() {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                className="px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-accent"
               >
                 <option value="demand">Market Demand</option>
                 <option value="revenue">Revenue Potential</option>
@@ -77,50 +79,43 @@ export default function TracksPage() {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
           {sortedTracks.map(track => (
             <Link 
               key={track.id}
               to={`/tracks/${track.slug}`}
-              className="bg-white rounded-xl shadow-md hover:shadow-xl transition p-6"
+              className="bg-white border border-gray-200 rounded-lg hover:border-accent hover:shadow-sm transition p-5"
             >
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-2xl font-bold text-gray-900">{track.code}</span>
-                <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                  track.isClinical 
-                    ? 'bg-clinical-light text-clinical-dark' 
-                    : 'bg-nonclinical-light text-nonclinical-dark'
-                }`}>
-                  {track.isClinical ? '⚠️ Clinical' : '✅ Non-Clinical'}
-                </span>
+              <div className="flex items-start justify-between mb-3">
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-1">{track.name}</h3>
+                  <span className={`inline-block px-2 py-0.5 rounded text-xs font-medium ${
+                    track.isClinical 
+                      ? 'bg-amber-100 text-amber-800' 
+                      : 'bg-green-100 text-green-800'
+                  }`}>
+                    {track.isClinical ? 'Clinical' : 'Non-Clinical'}
+                  </span>
+                </div>
               </div>
+              
+              <p className="text-sm text-gray-600 mb-4">{track.description}</p>
 
-              <h3 className="text-xl font-bold mb-2 text-gray-900">{track.name}</h3>
-              <p className="text-gray-600 text-sm mb-4">{track.description}</p>
-
-              <div className="space-y-2">
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Market Demand</span>
-                  <span className="font-semibold text-primary">{track.marketDemandScore}/10</span>
+              <div className="space-y-2 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-gray-500">Market Demand</span>
+                  <span className="font-medium text-gray-900">{track.marketDemandScore}/10</span>
                 </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Pain Intensity</span>
-                  <span className="font-semibold text-primary">{track.painIntensityScore}/10</span>
+                <div className="flex justify-between">
+                  <span className="text-gray-500">Pain Intensity</span>
+                  <span className="font-medium text-gray-900">{track.painIntensityScore}/10</span>
                 </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Revenue Range</span>
-                  <span className="font-semibold text-gray-900">
+                <div className="flex justify-between">
+                  <span className="text-gray-500">Revenue Range</span>
+                  <span className="font-medium text-gray-900">
                     ${(track.revenueMin/1000).toFixed(0)}K-${(track.revenueMax/1000).toFixed(0)}K
                   </span>
                 </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Launch Readiness</span>
-                  <span className="font-semibold text-nonclinical">{track.launchReadinessScore}/10</span>
-                </div>
-              </div>
-
-              <div className="mt-4 pt-4 border-t border-gray-200">
-                <span className="text-primary font-semibold text-sm">View Full Dashboard →</span>
               </div>
             </Link>
           ))}

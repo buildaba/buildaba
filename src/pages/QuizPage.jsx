@@ -80,35 +80,34 @@ export default function QuizPage() {
     const topTracks = calculateResults()
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-primary-50 to-secondary-50 py-12">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-2xl shadow-xl p-8">
+      <div className="min-h-screen bg-gray-50 py-12">
+        <div className="max-w-2xl mx-auto px-4">
+          <div className="bg-white border border-gray-200 rounded-lg p-8">
             <div className="text-center mb-8">
-              <div className="w-20 h-20 bg-nonclinical rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">Your Personalized Results</h1>
-              <p className="text-gray-600">Based on your responses, here are your top 3 recommended tracks</p>
+              <h1 className="text-2xl font-bold text-gray-900 mb-2">Your Recommended Tracks</h1>
+              <p className="text-gray-600">Based on your responses, here are your top 3 matches</p>
             </div>
 
-            <div className="space-y-4 mb-8">
+            <div className="space-y-3 mb-8">
               {topTracks.map((track, index) => (
-                <div key={track.code} className="border-2 border-primary rounded-lg p-6">
-                  <div className="flex items-center gap-4 mb-2">
-                    <span className="text-2xl font-bold text-primary">#{index + 1}</span>
-                    <div>
-                      <h3 className="text-xl font-bold text-gray-900">{track.name}</h3>
+                <div key={track.code} className="border border-gray-200 rounded-lg p-5">
+                  <div className="flex items-center gap-3 mb-2">
+                    <span className="text-xl font-bold text-accent">#{index + 1}</span>
+                    <div className="flex-1">
+                      <h3 className="text-lg font-semibold text-gray-900">{track.name}</h3>
                       <div className="flex items-center gap-2 mt-1">
-                        <span className="text-sm text-gray-600">Match Score:</span>
-                        <div className="flex-1 bg-gray-200 rounded-full h-2 w-32">
+                        <div className="flex-1 bg-gray-200 rounded-full h-2">
                           <div 
-                            className="bg-primary h-2 rounded-full" 
+                            className="bg-accent h-2 rounded-full" 
                             style={{ width: `${(track.score / 9) * 100}%` }}
                           />
                         </div>
-                        <span className="text-sm font-semibold text-primary">{Math.round((track.score / 9) * 100)}%</span>
+                        <span className="text-sm font-medium text-accent">{Math.round((track.score / 9) * 100)}%</span>
                       </div>
                     </div>
                   </div>
@@ -119,9 +118,9 @@ export default function QuizPage() {
             <div className="space-y-3">
               <Link
                 to="/tracks"
-                className="block w-full bg-primary text-white text-center font-bold py-4 rounded-lg hover:bg-primary-600 transition"
+                className="block w-full bg-accent text-white text-center font-semibold py-3 rounded-md hover:bg-accent-dark transition"
               >
-                Explore All Track Dashboards
+                Explore All Tracks
               </Link>
               <button
                 onClick={() => {
@@ -129,7 +128,7 @@ export default function QuizPage() {
                   setAnswers([])
                   setShowResults(false)
                 }}
-                className="block w-full bg-gray-100 text-gray-700 text-center font-bold py-4 rounded-lg hover:bg-gray-200 transition"
+                className="block w-full bg-white text-gray-700 border border-gray-300 text-center font-medium py-3 rounded-md hover:bg-gray-50 transition"
               >
                 Retake Quiz
               </button>
@@ -143,9 +142,9 @@ export default function QuizPage() {
   const progress = ((currentQuestion + 1) / questions.length) * 100
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 to-secondary-50 py-12">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-2xl shadow-xl p-8">
+    <div className="min-h-screen bg-gray-50 py-12">
+      <div className="max-w-2xl mx-auto px-4">
+        <div className="bg-white border border-gray-200 rounded-lg p-8">
           <div className="mb-8">
             <div className="flex justify-between text-sm text-gray-600 mb-2">
               <span>Question {currentQuestion + 1} of {questions.length}</span>
@@ -153,14 +152,14 @@ export default function QuizPage() {
             </div>
             <div className="w-full bg-gray-200 rounded-full h-2">
               <div 
-                className="bg-primary h-2 rounded-full transition-all duration-300" 
+                className="bg-accent h-2 rounded-full transition-all duration-300" 
                 style={{ width: `${progress}%` }}
               />
             </div>
           </div>
 
-          <div className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">
+          <div>
+            <h2 className="text-xl font-bold text-gray-900 mb-6">
               {questions[currentQuestion].question}
             </h2>
 
@@ -169,14 +168,9 @@ export default function QuizPage() {
                 <button
                   key={index}
                   onClick={() => handleAnswer(option)}
-                  className="w-full text-left p-4 border-2 border-gray-200 rounded-lg hover:border-primary hover:bg-primary-50 transition"
+                  className="w-full text-left p-4 border border-gray-200 rounded-lg hover:border-accent hover:bg-gray-50 transition"
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="w-6 h-6 border-2 border-gray-300 rounded-full flex items-center justify-center">
-                      <div className="w-3 h-3 bg-primary rounded-full opacity-0 group-hover:opacity-100" />
-                    </div>
-                    <span className="text-gray-900 font-medium">{option.text}</span>
-                  </div>
+                  <span className="text-gray-900">{option.text}</span>
                 </button>
               ))}
             </div>

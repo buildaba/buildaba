@@ -10,7 +10,7 @@ export default function Header() {
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-2">
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 bg-accent rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-xl">BA</span>
               </div>
               <span className="font-bold text-xl text-gray-900">Build ABA</span>
@@ -18,16 +18,16 @@ export default function Header() {
           </div>
 
           <div className="hidden md:flex items-center space-x-8">
-            <Link to="/tracks" className="text-gray-700 hover:text-primary transition">
+            <Link to="/tracks" className="text-gray-700 hover:text-accent transition">
               Revenue Tracks
             </Link>
-            <Link to="/quiz" className="text-gray-700 hover:text-primary transition">
+            <Link to="/quiz" className="text-gray-700 hover:text-accent transition">
               Track Finder
             </Link>
-            <Link to="/pricing" className="text-gray-700 hover:text-primary transition">
+            <Link to="/pricing" className="text-gray-700 hover:text-accent transition">
               Pricing
             </Link>
-            <button className="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-600 transition">
+            <button className="bg-accent text-white px-6 py-2 rounded-lg hover:bg-accent-dark transition">
               Sign In
             </button>
           </div>
@@ -53,7 +53,7 @@ export default function Header() {
             <Link to="/pricing" className="block px-4 py-2 text-gray-700 hover:bg-gray-50">
               Pricing
             </Link>
-            <button className="w-full bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-600 transition">
+            <button className="w-full bg-accent text-white px-4 py-2 rounded-lg hover:bg-accent-dark transition">
               Sign In
             </button>
           </div>
