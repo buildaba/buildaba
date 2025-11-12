@@ -13,37 +13,42 @@ export default function AuthCallback() {
     const handleCallback = async () => {
       try {
         console.log('[AuthCallback] Starting callback handling...')
+        console.log('[AuthCallback] Current URL:', window.location.href)
         
-        // Create a promise that resolves when auth state changes to signed in
-        const waitForSession = () => new Promise((resolve, reject) => {
-          // Set timeout after 10 seconds
-          timeoutId = setTimeout(() => {
-            reject(new Error('Session timeout'))
-          }, 10000)
-
-          // Listen for auth state change
-          const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
-            console.log('[AuthCallback] Auth state changed:', event)
-            if (session && mounted) {
-              clearTimeout(timeoutId)
-              subscription.unsubscribe()
-              resolve(session)
-            }
-          })
-
-          // Also check immediately in case session already exists
-          supabase.auth.getSession().then(({ data: { session } }) => {
-            if (session && mounted) {
-              clearTimeout(timeoutId)
-              subscription.unsubscribe()
-              resolve(session)
-            }
-          })
+        // Wait a moment for Supabase to process the URL hash/tokens
+        await new Promise(resolve => setTimeout(resolve, 1000))
+        
+        // Check if we have a session after Supabase processes the tokens
+        let { data: { session }, error: sessionError } = await supabase.auth.getSession()
+        
+        console.log('[AuthCallback] Session check:', {
+          hasSession: !!session,
+          error: sessionError?.message,
+          userId: session?.user?.id
         })
-
-        const session = await waitForSession()
         
-        if (!mounted) return
+        if (!session) {
+          console.error('[AuthCallback] No session found after magic link, waiting for auth state change...')
+          
+          // Try to listen for auth state change as fallback
+          session = await new Promise((resolve, reject) => {
+            timeoutId = setTimeout(() => {
+              console.error('[AuthCallback] Session timeout after 15 seconds')
+              reject(new Error('Session timeout'))
+            }, 15000)
+
+            const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, newSession) => {
+              console.log('[AuthCallback] Auth state changed:', event, !!newSession)
+              if (newSession && mounted) {
+                clearTimeout(timeoutId)
+                subscription.unsubscribe()
+                resolve(newSession)
+              }
+            })
+          })
+        }
+        
+        if (!mounted || !session) return
 
         console.log('[AuthCallback] Session established for user:', session.user.email)
 
