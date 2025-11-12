@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useAuth, intentManager } from '../contexts/AuthContext'
+import SignupModal from '../components/SignupModal'
 
 const questions = [
   {
@@ -35,9 +37,12 @@ const questions = [
 ]
 
 export default function QuizPage() {
+  const { user } = useAuth()
+  const navigate = useNavigate()
   const [currentQuestion, setCurrentQuestion] = useState(0)
   const [answers, setAnswers] = useState([])
   const [showResults, setShowResults] = useState(false)
+  const [showSignupModal, setShowSignupModal] = useState(false)
 
   const handleAnswer = (option) => {
     const newAnswers = [...answers, option]
@@ -46,8 +51,23 @@ export default function QuizPage() {
     if (currentQuestion < questions.length - 1) {
       setCurrentQuestion(currentQuestion + 1)
     } else {
-      setShowResults(true)
+      // Store quiz answers before prompting signup or showing results
+      localStorage.setItem('quizAnswers', JSON.stringify(newAnswers))
+      
+      // If user is authenticated, go to results page immediately
+      if (user) {
+        navigate('/quiz/results')
+      } else {
+        // Set intent for post-signup redirect, then prompt signup
+        intentManager.setIntent('quiz_results')
+        setShowSignupModal(true)
+      }
     }
+  }
+
+  const handleSignupComplete = () => {
+    setShowSignupModal(false)
+    // User will be redirected via AuthCallback → ProfileOnboarding → QuizResults
   }
 
   const calculateResults = () => {
@@ -142,41 +162,49 @@ export default function QuizPage() {
   const progress = ((currentQuestion + 1) / questions.length) * 100
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
-      <div className="max-w-2xl mx-auto px-4">
-        <div className="bg-white border border-gray-200 rounded-lg p-8">
-          <div className="mb-8">
-            <div className="flex justify-between text-sm text-gray-600 mb-2">
-              <span>Question {currentQuestion + 1} of {questions.length}</span>
-              <span>{Math.round(progress)}% Complete</span>
+    <>
+      <div className="min-h-screen bg-gray-50 py-12">
+        <div className="max-w-2xl mx-auto px-4">
+          <div className="bg-white border border-gray-200 rounded-lg p-8">
+            <div className="mb-8">
+              <div className="flex justify-between text-sm text-gray-600 mb-2">
+                <span>Question {currentQuestion + 1} of {questions.length}</span>
+                <span>{Math.round(progress)}% Complete</span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-2">
+                <div 
+                  className="bg-accent h-2 rounded-full transition-all duration-300" 
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
             </div>
-            <div className="w-full bg-gray-200 rounded-full h-2">
-              <div 
-                className="bg-accent h-2 rounded-full transition-all duration-300" 
-                style={{ width: `${progress}%` }}
-              />
-            </div>
-          </div>
 
-          <div>
-            <h2 className="text-xl font-bold text-gray-900 mb-6">
-              {questions[currentQuestion].question}
-            </h2>
+            <div>
+              <h2 className="text-xl font-bold text-gray-900 mb-6">
+                {questions[currentQuestion].question}
+              </h2>
 
-            <div className="space-y-3">
-              {questions[currentQuestion].options.map((option, index) => (
-                <button
-                  key={index}
-                  onClick={() => handleAnswer(option)}
-                  className="w-full text-left p-4 border border-gray-200 rounded-lg hover:border-accent hover:bg-gray-50 transition"
-                >
-                  <span className="text-gray-900">{option.text}</span>
-                </button>
-              ))}
+              <div className="space-y-3">
+                {questions[currentQuestion].options.map((option, index) => (
+                  <button
+                    key={index}
+                    onClick={() => handleAnswer(option)}
+                    className="w-full text-left p-4 border border-gray-200 rounded-lg hover:border-accent hover:bg-gray-50 transition"
+                  >
+                    <span className="text-gray-900">{option.text}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+
+      <SignupModal 
+        isOpen={showSignupModal}
+        onClose={handleSignupComplete}
+        featureName="your personalized track recommendations"
+      />
+    </>
   )
 }

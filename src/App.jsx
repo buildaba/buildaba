@@ -6,6 +6,7 @@ import TrackDashboard from './pages/TrackDashboard'
 import TemplatesPage from './pages/TemplatesPage'
 import ToolsPage from './pages/ToolsPage'
 import QuizPage from './pages/QuizPage'
+import QuizResults from './pages/QuizResults'
 import PricingPage from './pages/PricingPage'
 import AuthCallback from './pages/AuthCallback'
 import ProfileOnboarding from './pages/ProfileOnboarding'
@@ -24,6 +25,7 @@ function App() {
         <Route path="templates" element={<TemplatesPage />} />
         <Route path="tools" element={<ToolsPage />} />
         <Route path="quiz" element={<QuizPage />} />
+        <Route path="quiz/results" element={<QuizResults />} />
         <Route path="pricing" element={<PricingPage />} />
       </Route>
     </Routes>
