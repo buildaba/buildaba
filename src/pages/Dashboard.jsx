@@ -35,37 +35,42 @@ export default function Dashboard() {
     }
 
     try {
-      const quizAnswers = JSON.parse(localStorage.getItem('quizAnswers') || '{}')
+      const storedScores = await getTrackScores(user.id)
+      const storedResponses = await getQuizResponses(user.id)
       
-      if (Object.keys(quizAnswers).length > 0) {
-        const calculatedScores = calculateTrackScores(quizAnswers)
-        const summary = getQuizSummary(quizAnswers)
-        setTrackScores(calculatedScores)
-        setQuizSummary(summary)
+      if (storedScores) {
+        setTrackScores({
+          topTrack: storedScores.top_track,
+          secondTrack: storedScores.second_track,
+          thirdTrack: storedScores.third_track,
+          allTracks: storedScores.scores?.allTracks || [],
+          scores: storedScores.scores?.scores || {}
+        })
       } else {
-        const storedScores = await getTrackScores(user.id)
-        const storedResponses = await getQuizResponses(user.id)
+        const quizAnswers = JSON.parse(localStorage.getItem('quizAnswers') || '{}')
         
-        if (storedScores) {
-          setTrackScores({
-            topTrack: storedScores.top_track,
-            secondTrack: storedScores.second_track,
-            thirdTrack: storedScores.third_track,
-            allTracks: storedScores.scores?.allTracks || [],
-            scores: storedScores.scores?.scores || {}
-          })
+        if (Object.keys(quizAnswers).length > 0) {
+          const calculatedScores = calculateTrackScores(quizAnswers)
+          setTrackScores(calculatedScores)
         }
+      }
+      
+      if (storedResponses) {
+        setQuizSummary({
+          businessStage: storedResponses.business_stage,
+          hoursPerWeek: storedResponses.hours_per_week,
+          budget: storedResponses.budget,
+          incomeGoal: storedResponses.income_goal,
+          experienceLevel: storedResponses.experience_level,
+          constraints: storedResponses.constraints || [],
+          challenges: storedResponses.challenges || []
+        })
+      } else {
+        const quizAnswers = JSON.parse(localStorage.getItem('quizAnswers') || '{}')
         
-        if (storedResponses) {
-          setQuizSummary({
-            businessStage: storedResponses.business_stage,
-            hoursPerWeek: storedResponses.hours_per_week,
-            budget: storedResponses.budget,
-            incomeGoal: storedResponses.income_goal,
-            experienceLevel: storedResponses.experience_level,
-            constraints: storedResponses.constraints || [],
-            challenges: storedResponses.challenges || []
-          })
+        if (Object.keys(quizAnswers).length > 0) {
+          const summary = getQuizSummary(quizAnswers)
+          setQuizSummary(summary)
         }
       }
 
