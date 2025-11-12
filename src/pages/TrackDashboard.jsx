@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router-dom'
 import { useState, useMemo } from 'react'
+import { useAuth } from '../contexts/AuthContext'
 import { tracks } from '../data/tracks'
 import { getWidgetsByTrackCode, getCoreWidgets, getBusinessFitWidgets, getDeepDiveWidgets } from '../data/widgetsData'
 import ScoreWidget from '../components/ScoreWidget'
@@ -9,6 +10,7 @@ import UpgradeModal from '../components/UpgradeModal'
 
 export default function TrackDashboard() {
   const { trackSlug } = useParams()
+  const { user, userTier } = useAuth()
   const track = tracks.find(t => t.slug === trackSlug)
   const [showSignupModal, setShowSignupModal] = useState(false)
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
@@ -32,9 +34,20 @@ export default function TrackDashboard() {
   const deepDiveWidgets = useMemo(() => getDeepDiveWidgets(track.code), [track.code])
 
   const handleWidgetClick = (widget) => {
-    if (widget.accessLevel === 'premium' || widget.accessLevel === 'preview') {
+    if (widget.accessLevel === 'free') {
+      return
+    }
+
+    if (!user) {
       setSelectedWidget(widget)
       setShowSignupModal(true)
+      return
+    }
+
+    if ((widget.accessLevel === 'premium' || widget.accessLevel === 'preview') && userTier === 'free') {
+      setSelectedWidget(widget)
+      setShowUpgradeModal(true)
+      return
     }
   }
 
