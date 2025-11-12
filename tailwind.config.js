@@ -11,6 +11,7 @@ export default {
           light: '#fef6e8',
           dark: '#f5c963',
         },
+        'skool-bg': '#f8f7f5',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
