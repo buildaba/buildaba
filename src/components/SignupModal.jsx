@@ -84,7 +84,8 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
         console.error('Error creating membership:', membershipError)
       }
 
-      // Close modal and navigate to onboarding
+      // Success! Clear loading state, close modal, and navigate to onboarding
+      setLoading(false)
       onClose()
       navigate('/profile/onboarding')
     } catch (err) {
