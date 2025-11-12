@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { getQuizResponses, getTrackScores, getProgress } from '../lib/db/quiz'
-import { calculateTrackScores, getQuizSummary, getHoursPerWeekLabel, getBudgetLabel, getIncomeGoalLabel } from '../utils/trackScoring'
+import { calculateTrackScores, getQuizSummary, getHoursPerWeekLabel, getBudgetLabel, getIncomeGoalLabel, convertHoursToNumber } from '../utils/trackScoring'
 import { 
   Target, 
   Clock, 
@@ -244,7 +244,7 @@ export default function Dashboard() {
               {/* MRR Calculator */}
               <MRRCalculator 
                 defaultTrackSlug={trackScores?.topTrack?.slug}
-                defaultHours={quizSummary?.hoursPerWeek === 'full-time' ? 30 : quizSummary?.hoursPerWeek === 'part-time' ? 15 : 20}
+                defaultHours={convertHoursToNumber(quizSummary?.hoursPerWeek)}
                 onUpgradeClick={() => setShowUpgradeModal(true)}
                 userTier={userTier}
               />

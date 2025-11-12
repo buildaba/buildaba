@@ -161,3 +161,19 @@ export function getExperienceLevelLabel(value) {
   }
   return labels[value] || value
 }
+
+export function convertHoursToNumber(hoursValue) {
+  if (!hoursValue) return 15
+  
+  if (typeof hoursValue === 'number') return hoursValue
+  
+  const hoursMap = {
+    '<5': 3,
+    '5-10': 7.5,
+    '10-20': 15,
+    '20-30': 25,
+    '30+': 35
+  }
+  
+  return hoursMap[hoursValue] || 15
+}
