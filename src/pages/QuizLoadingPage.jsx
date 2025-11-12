@@ -64,6 +64,8 @@ export default function QuizLoadingPage() {
               progressPercentage: 10,
               completedMilestones: ['quiz_completed']
             })
+
+            localStorage.removeItem('quizAnswers')
           }
           
           setDataSaved(true)
