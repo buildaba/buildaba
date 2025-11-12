@@ -12,6 +12,7 @@ import PricingPage from './pages/PricingPage'
 import AuthCallback from './pages/AuthCallback'
 import ProfileOnboarding from './pages/ProfileOnboarding'
 import Dashboard from './pages/Dashboard'
+import ProfilePage from './pages/ProfilePage'
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
       <Route path="/" element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="dashboard" element={<Dashboard />} />
+        <Route path="dashboard/profile" element={<ProfilePage />} />
         <Route path="tracks" element={<TracksPage />} />
         <Route path="track/:trackSlug" element={<TrackDashboard />} />
         <Route path="templates" element={<TemplatesPage />} />

@@ -44,7 +44,11 @@ export default function QuizLoadingPage() {
       if (currentStep === steps.length - 1 && !dataSaved) {
         try {
           const quizDataJson = localStorage.getItem('quizAnswers')
-          if (!quizDataJson) return
+          if (!quizDataJson) {
+            console.error('No quiz data found in localStorage')
+            navigate('/quiz', { replace: true })
+            return
+          }
           
           const quizData = JSON.parse(quizDataJson)
           const quizAnswers = quizData.answers || quizData
@@ -77,12 +81,15 @@ export default function QuizLoadingPage() {
               completedMilestones: ['quiz_completed']
             })
 
+            // Only clear localStorage after all saves complete successfully
             localStorage.removeItem('quizAnswers')
+            setDataSaved(true)
           }
-          
-          setDataSaved(true)
         } catch (error) {
           console.error('Error saving quiz data:', error)
+          // Don't clear localStorage on error - user can retry
+          // Navigate to dashboard anyway to show cached data
+          navigate('/dashboard', { replace: true })
         }
       }
     }

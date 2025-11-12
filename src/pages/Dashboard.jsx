@@ -141,13 +141,23 @@ export default function Dashboard() {
                 </p>
               )}
             </div>
-            <Link
-              to="/quiz"
-              className="flex items-center gap-2 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50 transition"
-            >
-              <Edit2 className="w-4 h-4" />
-              {hasQuizData ? 'Retake Quiz' : 'Take Quiz'}
-            </Link>
+            {hasQuizData ? (
+              <Link
+                to="/dashboard/profile"
+                className="flex items-center gap-2 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50 transition"
+              >
+                <Edit2 className="w-4 h-4" />
+                Update Preferences
+              </Link>
+            ) : (
+              <Link
+                to="/quiz"
+                className="flex items-center gap-2 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50 transition"
+              >
+                <Edit2 className="w-4 h-4" />
+                Take Quiz
+              </Link>
+            )}
           </div>
 
           {/* Progress Bar */}
@@ -294,7 +304,7 @@ export default function Dashboard() {
                     )}
                   </div>
                   <Link
-                    to="/quiz"
+                    to="/dashboard/profile"
                     className="mt-4 w-full flex items-center justify-center gap-2 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50 transition"
                   >
                     <Edit2 className="w-4 h-4" />
