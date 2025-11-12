@@ -50,7 +50,15 @@ export default function QuizLoadingPage() {
             await saveQuizResponses(user.id, summary)
             
             const trackScores = calculateTrackScores(quizAnswers)
-            await saveTrackScores(user.id, trackScores)
+            await saveTrackScores(user.id, {
+              topTrack: trackScores.topTrack,
+              secondTrack: trackScores.secondTrack,
+              thirdTrack: trackScores.thirdTrack,
+              allScores: {
+                allTracks: trackScores.allTracks,
+                scores: trackScores.scores
+              }
+            })
             
             await saveProgress(user.id, {
               progressPercentage: 10,

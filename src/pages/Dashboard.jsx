@@ -39,11 +39,39 @@ export default function Dashboard() {
         const summary = getQuizSummary(quizAnswers)
         setTrackScores(calculatedScores)
         setQuizSummary(summary)
+      } else {
+        const storedScores = await getTrackScores(user.id)
+        const storedResponses = await getQuizResponses(user.id)
+        
+        if (storedScores) {
+          setTrackScores({
+            topTrack: storedScores.top_track,
+            secondTrack: storedScores.second_track,
+            thirdTrack: storedScores.third_track,
+            allTracks: storedScores.scores?.allTracks || [],
+            scores: storedScores.scores?.scores || {}
+          })
+        }
+        
+        if (storedResponses) {
+          setQuizSummary({
+            businessStage: storedResponses.business_stage,
+            hoursPerWeek: storedResponses.hours_per_week,
+            budget: storedResponses.budget,
+            incomeGoal: storedResponses.income_goal,
+            experienceLevel: storedResponses.experience_level,
+            constraints: storedResponses.constraints || [],
+            challenges: storedResponses.challenges || []
+          })
+        }
       }
 
       const storedProgress = await getProgress(user.id)
       if (storedProgress) {
-        setProgress(storedProgress)
+        setProgress({
+          progressPercentage: storedProgress.progress_percentage || 0,
+          completedMilestones: storedProgress.completed_milestones || []
+        })
       }
     } catch (error) {
       console.error('Error loading dashboard data:', error)
