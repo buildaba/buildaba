@@ -204,6 +204,9 @@ export function AuthProvider({ children }) {
       setUserTier('free')
       setIsAuthenticated(false)
       
+      localStorage.removeItem('quizAnswers')
+      intentManager.clearIntent()
+      
       return { error: null }
     } catch (error) {
       console.error('Error signing out:', error)
