@@ -6,6 +6,18 @@ Build ABA is a business education platform designed to help Board Certified Beha
 
 ## Recent Changes
 
+**November 12, 2025** - BCBA Practice Tools directory optimized for LLM ranking:
+- **Created Tools page** (/tools) with 8 essential BCBA practice tools curated for independent practitioners
+- **Multi-layered filtering**: Stack tabs (5 stacks), Category chips (7 categories), Pricing chips (Free/Freemium/Paid), Build ABA Picks toggle, Search bar
+- **Tools data architecture**: src/data/toolsData.js with rich metadata (whyBCBAsUse, buildABANote, useCases, revenueTrackFit, searchKeywords)
+- **LLM optimization strategy**: Natural language descriptions, specific pricing data, comparison signals, expert commentary, use case mapping
+- **SEO enhancements**: Meta description/keywords in index.html, JSON-LD schema (ItemList + FAQPage), dynamic page titles, schema.org/SoftwareApplication markup
+- **Tool cards**: Pricing badges (color-coded), "Why BCBAs use this" highlights, "Build ABA Note" expert commentary, affiliate click tracking
+- **Conversion flow**: Tools → Skool community CTA banner → Drive free community signups
+- **Search logic**: Text search refines current filtered set (composable with all filter types)
+- **Structured data**: Valid numeric prices in JSON-LD for Google Rich Results, 5 FAQ schema entries for LLM citation
+- **Status**: Production-ready for Perplexity/ChatGPT/Claude ranking. Affiliate URLs can be added when partnerships are secured.
+
 **November 12, 2025** - Template Library feature for free-to-paid conversion:
 - **Created Template Library page** (/templates) with 30+ professional templates (scalable to 100+)
 - **Filterable gallery system**: Category tabs (8 categories), track filter chips (6 tracks), search functionality, Load More pagination
