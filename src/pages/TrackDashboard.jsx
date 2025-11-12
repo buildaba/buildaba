@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom'
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { tracks } from '../data/tracks'
 import { getWidgetsByTrackCode, getCoreWidgets, getBusinessFitWidgets, getDeepDiveWidgets } from '../data/widgetsData'
 import ScoreWidget from '../components/ScoreWidget'
@@ -27,9 +27,9 @@ export default function TrackDashboard() {
     )
   }
 
-  const coreWidgets = getCoreWidgets(track.code)
-  const businessFitWidgets = getBusinessFitWidgets(track.code)
-  const deepDiveWidgets = getDeepDiveWidgets(track.code)
+  const coreWidgets = useMemo(() => getCoreWidgets(track.code), [track.code])
+  const businessFitWidgets = useMemo(() => getBusinessFitWidgets(track.code), [track.code])
+  const deepDiveWidgets = useMemo(() => getDeepDiveWidgets(track.code), [track.code])
 
   const handleWidgetClick = (widget) => {
     if (widget.accessLevel === 'premium' || widget.accessLevel === 'preview') {

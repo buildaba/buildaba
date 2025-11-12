@@ -56,7 +56,7 @@ export default function ToolsPage() {
       )
     }
 
-    return tools.sort((a, b) => b.popularityScore - a.popularityScore)
+    return [...tools].sort((a, b) => b.popularityScore - a.popularityScore)
   }, [selectedStack, selectedCategory, selectedPricing, showRecommendedOnly, searchQuery])
 
   const extractNumericPrice = (priceString) => {

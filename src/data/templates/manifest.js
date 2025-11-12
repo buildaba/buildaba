@@ -562,7 +562,7 @@ export const templatesManifest = [
 ]
 
 export function getTemplatesByCategory(categorySlug) {
-  if (categorySlug === 'all') return templatesManifest
+  if (categorySlug === 'all') return [...templatesManifest]
   return templatesManifest.filter(t => t.category === categorySlug)
 }
 

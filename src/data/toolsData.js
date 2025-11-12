@@ -244,16 +244,16 @@ export const toolsData = [
 ]
 
 export function getAllTools() {
-  return toolsData
+  return [...toolsData]
 }
 
 export function getToolsByStack(stackId) {
-  if (stackId === 'all') return toolsData
+  if (stackId === 'all') return [...toolsData]
   return toolsData.filter(tool => tool.stack === stackId)
 }
 
 export function getToolsByCategory(categoryId) {
-  if (categoryId === 'all') return toolsData
+  if (categoryId === 'all') return [...toolsData]
   return toolsData.filter(tool => tool.category === categoryId)
 }
 
