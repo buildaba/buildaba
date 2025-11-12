@@ -56,28 +56,55 @@ export default function AuthCallback() {
       let profile = null
       let profileError = null
       
+      console.log('[AuthCallback] 🔄 Starting profile retry loop for user:', session.user.id)
+      
       for (let attempt = 0; attempt < 5; attempt++) {
+        console.log(`[AuthCallback] 🔍 Attempt ${attempt + 1}/5: Fetching profile from database...`)
+        
         const { data, error } = await supabase
           .from('profiles')
           .select('bcba_cert_number, employment_status')
           .eq('id', session.user.id)
           .maybeSingle()
         
+        console.log(`[AuthCallback] 📦 Attempt ${attempt + 1}/5 - Supabase response:`, {
+          data: data,
+          error: error,
+          errorCode: error?.code,
+          errorMessage: error?.message
+        })
+        
         profileError = error
         profile = data
         
-        if (profile || (error && error.code !== 'PGRST116')) {
-          // Profile found or real error occurred (not "not found")
+        if (profile) {
+          console.log(`[AuthCallback] ✅ Attempt ${attempt + 1}/5 - Profile FOUND! Breaking loop.`, profile)
           break
         }
+        
+        if (error && error.code !== 'PGRST116') {
+          console.log(`[AuthCallback] ❌ Attempt ${attempt + 1}/5 - Real error occurred (code: ${error.code}). Breaking loop.`)
+          break
+        }
+        
+        console.log(`[AuthCallback] ⚠️  Attempt ${attempt + 1}/5 - Profile NOT found (error code: ${error?.code || 'none'})`)
         
         // Wait with exponential backoff: 100ms, 200ms, 400ms, 800ms, 1000ms
         if (attempt < 4) {
           const delay = Math.min(100 * Math.pow(2, attempt), 1000)
-          console.log(`[AuthCallback] Profile not found, retrying in ${delay}ms (attempt ${attempt + 1}/5)`)
+          console.log(`[AuthCallback] ⏳ Attempt ${attempt + 1}/5 - Waiting ${delay}ms before retry...`)
           await new Promise(resolve => setTimeout(resolve, delay))
+        } else {
+          console.log(`[AuthCallback] 🛑 Attempt ${attempt + 1}/5 - Final attempt completed. Exiting loop.`)
         }
       }
+      
+      console.log('[AuthCallback] 🏁 Profile retry loop COMPLETED. Final state:', {
+        profileFound: !!profile,
+        profileData: profile,
+        finalError: profileError,
+        finalErrorCode: profileError?.code
+      })
 
       // FIX #2: Add explicit error handling for profile query failures
       if (profileError && profileError.code !== 'PGRST116') {
