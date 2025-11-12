@@ -10,7 +10,7 @@ import UpgradeModal from '../components/UpgradeModal'
 
 export default function TrackDashboard() {
   const { trackSlug } = useParams()
-  const { user, userTier } = useAuth()
+  const { user, userTier, authLoading } = useAuth()
   const track = tracks.find(t => t.slug === trackSlug)
   const [showSignupModal, setShowSignupModal] = useState(false)
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
@@ -26,6 +26,58 @@ export default function TrackDashboard() {
           </Link>
         </div>
       </div>
+    )
+  }
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-gray-600">Loading...</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (!user) {
+    return (
+      <>
+        <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+          <div className="max-w-md mx-auto px-4 text-center">
+            <div className="bg-white border border-gray-200 rounded-lg p-8">
+              <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg className="w-8 h-8 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <h2 className="text-2xl font-bold text-gray-900 mb-3">
+                Sign in Required
+              </h2>
+              <p className="text-gray-600 mb-6">
+                Please sign in to access track intelligence and detailed analysis
+              </p>
+              <button
+                onClick={() => setShowSignupModal(true)}
+                className="w-full bg-accent text-gray-900 font-semibold py-3 rounded-lg hover:bg-accent-dark transition shadow-sm hover:shadow-md mb-3"
+              >
+                Sign In / Sign Up
+              </button>
+              <Link
+                to="/quiz"
+                className="text-sm text-gray-600 hover:text-gray-900 hover:underline"
+              >
+                Or start with the Track Finder Quiz →
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        <SignupModal 
+          isOpen={showSignupModal}
+          onClose={() => setShowSignupModal(false)}
+        />
+      </>
     )
   }
 
