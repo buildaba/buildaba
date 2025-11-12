@@ -49,26 +49,11 @@ export default function AuthCallback() {
       for (let attempt = 0; attempt < 5; attempt++) {
         console.log(`[AuthCallback] 🔍 Attempt ${attempt + 1}/5: Fetching profile from database...`)
         
-        // Add 5-second timeout to prevent infinite hanging
-        const queryPromise = supabase
+        const { data, error } = await supabase
           .from('profiles')
           .select('bcba_cert_number, employment_status')
           .eq('id', session.user.id)
           .maybeSingle()
-        
-        const timeoutPromise = new Promise((_, reject) => 
-          setTimeout(() => reject(new Error('Query timeout after 5 seconds')), 5000)
-        )
-        
-        let data, error
-        try {
-          const result = await Promise.race([queryPromise, timeoutPromise])
-          data = result.data
-          error = result.error
-        } catch (timeoutError) {
-          console.error(`[AuthCallback] ⏱️ Attempt ${attempt + 1}/5 - Query TIMEOUT:`, timeoutError.message)
-          error = { code: 'TIMEOUT', message: timeoutError.message }
-        }
         
         console.log(`[AuthCallback] 📦 Attempt ${attempt + 1}/5 - Supabase response:`, {
           data: data,
@@ -85,15 +70,53 @@ export default function AuthCallback() {
           break
         }
         
-        if (error && error.code !== 'PGRST116' && error.code !== 'TIMEOUT') {
+        if (error && error.code !== 'PGRST116') {
           console.log(`[AuthCallback] ❌ Attempt ${attempt + 1}/5 - Real error occurred (code: ${error.code}). Breaking loop.`)
           break
         }
         
-        if (error?.code === 'TIMEOUT') {
-          console.log(`[AuthCallback] ⏱️ Attempt ${attempt + 1}/5 - Query timed out. RLS policy might be blocking access.`)
-        } else {
-          console.log(`[AuthCallback] ⚠️  Attempt ${attempt + 1}/5 - Profile NOT found (error code: ${error?.code || 'none'})`)
+        console.log(`[AuthCallback] ⚠️  Attempt ${attempt + 1}/5 - Profile NOT found (error code: ${error?.code || 'none'})`)
+        
+        // On first attempt, if profile not found, try to create it
+        if (attempt === 0 && error?.code === 'PGRST116') {
+          console.log('[AuthCallback] 🔨 Profile not found - attempting to create profile and membership...')
+          
+          try {
+            // Create profile
+            const { error: createProfileError } = await supabase
+              .from('profiles')
+              .insert({
+                id: session.user.id,
+                email: session.user.email,
+                full_name: session.user.user_metadata?.full_name || session.user.user_metadata?.name || ''
+              })
+            
+            if (createProfileError) {
+              console.error('[AuthCallback] Failed to create profile:', createProfileError)
+            } else {
+              console.log('[AuthCallback] ✅ Profile created successfully')
+            }
+            
+            // Create membership
+            const { error: createMembershipError } = await supabase
+              .from('memberships')
+              .insert({
+                user_id: session.user.id,
+                tier: 'free',
+                status: 'active'
+              })
+            
+            if (createMembershipError) {
+              console.error('[AuthCallback] Failed to create membership:', createMembershipError)
+            } else {
+              console.log('[AuthCallback] ✅ Membership created successfully')
+            }
+            
+            // Continue to next retry attempt to fetch the newly created profile
+            console.log('[AuthCallback] Retrying profile fetch after creation...')
+          } catch (createError) {
+            console.error('[AuthCallback] Error during profile/membership creation:', createError)
+          }
         }
         
         // Wait with exponential backoff: 100ms, 200ms, 400ms, 800ms, 1000ms
@@ -117,15 +140,8 @@ export default function AuthCallback() {
       if (profileError && profileError.code !== 'PGRST116') {
         // Real network/database error occurred (not just "profile not found")
         console.error('[AuthCallback] Profile fetch failed with error:', profileError)
-        
-        if (profileError.code === 'TIMEOUT') {
-          console.error('[AuthCallback] Query timeout detected - likely RLS policy blocking access')
-          console.error('[AuthCallback] Sending to onboarding to create profile')
-          navigate('/profile/onboarding', { replace: true })
-        } else {
-          console.error('[AuthCallback] Defaulting to dashboard to prevent onboarding loop')
-          navigate('/dashboard', { replace: true })
-        }
+        console.error('[AuthCallback] Defaulting to onboarding to collect user data')
+        navigate('/profile/onboarding', { replace: true })
         return
       }
 
