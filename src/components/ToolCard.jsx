@@ -26,7 +26,7 @@ export default function ToolCard({ tool, onVisitClick }) {
     <article
       itemScope
       itemType="https://schema.org/SoftwareApplication"
-      className="bg-white border border-gray-200 rounded-xl p-6 hover:border-accent transition-colors group"
+      className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition"
     >
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3">
@@ -91,7 +91,7 @@ export default function ToolCard({ tool, onVisitClick }) {
 
       <button
         onClick={handleVisit}
-        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-900 text-white rounded-lg font-medium hover:bg-gray-800 transition group-hover:bg-accent group-hover:text-gray-900"
+        className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-accent hover:bg-accent-dark text-gray-900 text-sm font-medium rounded transition"
       >
         Visit Site
         <ExternalLink className="w-4 h-4" />

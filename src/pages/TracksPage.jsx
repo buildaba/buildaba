@@ -86,7 +86,7 @@ export default function TracksPage() {
             <Link 
               key={track.id}
               to={`/tracks/${track.slug}`}
-              className="bg-white border border-gray-200 rounded-lg hover:border-accent hover:shadow-md transition p-5"
+              className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition"
             >
               <div className="flex items-start gap-3 mb-3">
                 <span className="text-3xl">{track.iconEmoji}</span>
