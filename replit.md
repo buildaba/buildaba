@@ -39,11 +39,12 @@ Preferred communication style: Simple, everyday language.
   - Google OAuth explicitly requests `flowType: 'pkce'` in AuthContext
   - AuthCallback handles both PKCE (code exchange) and legacy implicit flows
   - Automatic session hydration via Supabase's `detectSessionInUrl`
+  - **Race Condition Fix (Nov 2024):** onAuthStateChange listener now registered BEFORE setSession() call to prevent missing SIGNED_IN events during implicit OAuth flow
 - Database schema includes tables for profiles, specializations, preferences, constraints, memberships, and user activity with Row-Level Security (RLS).
 - **Row-Level Security:** All user data tables protected with RLS policies including WITH CHECK clauses to prevent data tampering
 - Authentication guards prevent access to gated content for unauthenticated users.
 - Persistent sessions and `onAuthStateChange` listener for session management.
-- **Profile Creation:** Automated via database trigger (`handle_new_user`) on signup
+- **Profile Creation:** Application-level creation in AuthCallback when database trigger is unavailable (standard Supabase pattern for Replit environments)
 - **Post-Auth Routing:** Centralized logic in AuthCallback for onboarding/dashboard navigation
 
 ### Application State
