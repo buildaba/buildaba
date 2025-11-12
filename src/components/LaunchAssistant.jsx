@@ -1,38 +1,56 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCircle2, Circle, ChevronRight, Rocket } from 'lucide-react'
-import { getPracticeSetupProfile } from '../lib/db/launchAssistant'
+import { getPracticeSetupProfile, getComplianceContent } from '../lib/db/launchAssistant'
 import { useAuth } from '../contexts/AuthContext'
 
 export default function LaunchAssistant() {
   const { user, profile } = useAuth()
   const [setupProfile, setSetupProfile] = useState(null)
+  const [totalSteps, setTotalSteps] = useState(0)
   const [loading, setLoading] = useState(true)
 
-  useEffect(() => {
-    async function loadSetupProfile() {
-      if (!user) {
-        setLoading(false)
-        return
-      }
+  const userState = profile?.quiz_responses?.state || profile?.state || 'FL'
 
+  useEffect(() => {
+    async function loadData() {
+      setLoading(true)
       try {
-        const data = await getPracticeSetupProfile(user.id)
-        setSetupProfile(data)
+        if (user) {
+          const data = await getPracticeSetupProfile(user.id)
+          setSetupProfile(data)
+        }
+
+        const categories = ['llc_formation', 'banking', 'insurance', 'licensing', 'telehealth']
+        const contentPromises = categories.map(cat => getComplianceContent(userState, cat))
+        const results = await Promise.allSettled(contentPromises)
+        
+        let stepCount = 0
+        let failedCount = 0
+        results.forEach((result, idx) => {
+          if (result.status === 'fulfilled' && result.value?.content_json?.steps) {
+            stepCount += result.value.content_json.steps.length
+          } else {
+            failedCount++
+            if (result.status === 'rejected') {
+              console.warn(`Could not load ${categories[idx]} content for ${userState}:`, result.reason?.message || result.reason)
+            }
+          }
+        })
+        
+        setTotalSteps(stepCount)
       } catch (error) {
-        console.error('Error loading setup profile:', error)
+        console.error('Error loading launch assistant data:', error)
       } finally {
         setLoading(false)
       }
     }
 
-    loadSetupProfile()
-  }, [user])
+    loadData()
+  }, [user, userState])
 
   const completedSteps = setupProfile?.completed_steps?.length || 0
-  const totalSteps = 15
-  const progressPercent = Math.round((completedSteps / totalSteps) * 100)
-  const userState = profile?.quiz_responses?.state || 'FL'
+  const progressPercent = totalSteps > 0 ? Math.round((completedSteps / totalSteps) * 100) : 0
 
   if (loading) {
     return (

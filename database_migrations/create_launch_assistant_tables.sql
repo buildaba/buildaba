@@ -38,10 +38,11 @@ COMMENT ON COLUMN compliance_content.content_version IS 'Version number for trac
 -- Enable RLS for public read access
 ALTER TABLE compliance_content ENABLE ROW LEVEL SECURITY;
 
--- RLS Policy: Anyone can read active content
-CREATE POLICY "Anyone can view active compliance content" 
+-- RLS Policy: Public read access for active content (both anonymous and authenticated)
+CREATE POLICY "Public can view active compliance content" 
   ON compliance_content 
   FOR SELECT 
+  TO anon, authenticated
   USING (status = 'active');
 
 -- ============================================

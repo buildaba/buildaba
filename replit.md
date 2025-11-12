@@ -68,6 +68,78 @@ Preferred communication style: Simple, everyday language.
 - **Code Efficiency:** Optimizations for performance and data safety, including array immutability and `useMemo` for widget lookups.
 - **LLM Optimization:** BCBA Practice Tools directory (`/tools`) designed for LLM ranking with rich metadata, natural language descriptions, and SEO enhancements (JSON-LD schema, dynamic titles).
 - **Template Library:** Filterable gallery system (`/templates`) with professional templates, format support, preview modals, and access control based on user tier.
+- **Practice Launch Assistant:** State-specific practice setup checklist with compliance guides, affiliate monetization, and progress tracking. See Launch Assistant Architecture section below.
+
+### Launch Assistant Architecture (Nov 2024)
+
+**Overview:**
+The Practice Launch Assistant is a freemium feature that guides BCBAs through the business setup process with state-specific compliance checklists, affiliate partner recommendations, and progress tracking.
+
+**Database Schema:**
+Three new tables power the Launch Assistant:
+1. **compliance_content**: Stores state-specific setup guides and checklists
+   - Versioned content with status tracking (active/archived)
+   - JSON structure for steps with time/cost estimates
+   - Affiliate links with commission details
+   - Content verified dates for accuracy tracking
+
+2. **practice_setup_profile**: User progress and personalization
+   - One row per user tracking completed steps
+   - State field auto-syncs from quiz_responses (via trigger)
+   - Custom notes for user annotations
+   - JSONB arrays for flexible step tracking
+
+3. **affiliate_tracking**: Click and conversion attribution
+   - Supports anonymous clicks (user_id nullable)
+   - Conversion marking without re-authentication
+   - Commission value tracking for reporting
+   - Provider and type categorization
+
+**Key Features:**
+- **State Auto-Sync**: Quiz state selection automatically populates practice setup profile
+- **True Toggle Logic**: Users can check/uncheck steps in their checklist
+- **Graceful Empty States**: UI handles missing data (0% progress before migrations)
+- **Freemium Gating**: Basic checklists free, affiliate partner access premium
+- **Affiliate Tracking**: Click tracking with conversion attribution (even for anonymous users)
+
+**UI Components:**
+- `LaunchAssistant.jsx`: Dashboard sidebar widget showing progress summary
+- `LaunchAssistantPage.jsx`: Full checklist page with collapsible categories
+- Route: `/launch-assistant`
+
+**Monetization Strategy:**
+- Free tier: Access to basic checklists and official resources
+- Paid tier: Curated partner recommendations, exclusive discounts, advanced tools
+- Affiliate revenue: Commissions from ZenBusiness, Novo, Hiscox, etc.
+
+**Content Categories (per state):**
+1. LLC Formation
+2. Business Banking
+3. Insurance Coverage
+4. BCBA Licensing
+5. Telehealth Compliance
+
+**Migration Files:**
+- `database_migrations/create_launch_assistant_tables.sql`: Table schema, RLS, triggers
+- `database_migrations/seed_florida_compliance_content.sql`: Initial FL content
+- `database_migrations/MIGRATION_GUIDE.md`: User setup instructions
+
+**Database Service Functions:**
+- `src/lib/db/launchAssistant.js`: CRUD operations for all three tables
+- Error handling with console logging and throw
+- Proper RLS policy support for authenticated and anonymous users
+
+**Security Considerations:**
+- RLS policies restrict user profile access to owners only
+- Compliance content publicly readable (educational content)
+- Affiliate tracking allows anonymous clicks but restricts view to owners
+- State sync trigger prevents manual state tampering
+
+**Integration Points:**
+- Quiz Question 1: State selection feeds practice_setup_profile
+- Dashboard: LaunchAssistant widget in sidebar
+- Signup Modal: Triggered for step completion when not authenticated
+- Upgrade Modal: Triggered for affiliate link access on free tier
 
 ## External Dependencies
 

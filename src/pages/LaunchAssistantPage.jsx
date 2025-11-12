@@ -46,7 +46,7 @@ export default function LaunchAssistantPage() {
   const [expandedCategories, setExpandedCategories] = useState(['llc_formation'])
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
 
-  const userState = profile?.quiz_responses?.state || 'FL'
+  const userState = profile?.quiz_responses?.state || profile?.state || 'FL'
   const userTier = profile?.membership?.tier || 'free'
 
   useEffect(() => {
@@ -55,12 +55,14 @@ export default function LaunchAssistantPage() {
       try {
         const categories = ['llc_formation', 'banking', 'insurance', 'licensing', 'telehealth']
         const dataPromises = categories.map(cat => getComplianceContent(userState, cat))
-        const results = await Promise.all(dataPromises)
+        const results = await Promise.allSettled(dataPromises)
         
         const dataMap = {}
-        categories.forEach((cat, idx) => {
-          if (results[idx]) {
-            dataMap[cat] = results[idx]
+        results.forEach((result, idx) => {
+          if (result.status === 'fulfilled' && result.value) {
+            dataMap[categories[idx]] = result.value
+          } else if (result.status === 'rejected') {
+            console.warn(`Could not load ${categories[idx]} content for ${userState}:`, result.reason)
           }
         })
         setComplianceData(dataMap)
@@ -181,6 +183,42 @@ export default function LaunchAssistantPage() {
             />
           </div>
         </div>
+
+        {Object.keys(complianceData).length === 0 && (
+          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center">
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">
+              Setup Checklist Coming Soon
+            </h3>
+            <p className="text-gray-600 mb-4">
+              Your state-specific practice setup checklist will appear here. This feature includes:
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-left mb-4">
+              <div className="flex items-start gap-2">
+                <Building2 className="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" />
+                <span className="text-sm text-gray-700">LLC Formation Guide</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <CreditCard className="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" />
+                <span className="text-sm text-gray-700">Business Banking Setup</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <Shield className="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" />
+                <span className="text-sm text-gray-700">Insurance Coverage</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <FileCheck className="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" />
+                <span className="text-sm text-gray-700">BCBA Licensing</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <Video className="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" />
+                <span className="text-sm text-gray-700">Telehealth Compliance</span>
+              </div>
+            </div>
+            <p className="text-sm text-gray-500">
+              Please run the database migrations to enable this feature.
+            </p>
+          </div>
+        )}
 
         <div className="space-y-4">
           {Object.entries(complianceData).map(([category, data]) => {
