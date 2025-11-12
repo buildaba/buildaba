@@ -1,9 +1,44 @@
 import { Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
+import { supabase } from '../lib/supabase'
 import { Bookmark, FileCheck, Award } from 'lucide-react'
+import { useState, useEffect } from 'react'
 
 export default function Dashboard() {
   const { user, profile, userTier } = useAuth()
+  const [quizResults, setQuizResults] = useState(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    async function fetchQuizResults() {
+      if (!user) return
+
+      try {
+        const { data, error } = await supabase
+          .from('user_activity')
+          .select('*')
+          .eq('user_id', user.id)
+          .eq('activity_type', 'quiz_completed')
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .single()
+
+        if (error && error.code !== 'PGRST116') {
+          console.error('Error fetching quiz results:', error)
+        }
+
+        if (data) {
+          setQuizResults(data.activity_data?.results || data.metadata?.results)
+        }
+      } catch (err) {
+        console.error('Error:', err)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchQuizResults()
+  }, [user])
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -61,22 +96,75 @@ export default function Dashboard() {
               <h3 className="font-semibold text-gray-900">Quiz Results</h3>
               <FileCheck className="w-5 h-5 text-gray-400" />
             </div>
-            <p className="text-3xl font-bold text-gray-900 mb-2">-</p>
-            <Link 
-              to="/quiz"
-              className="text-sm text-accent-dark hover:underline"
-              >
-              Take Track Finder quiz →
-            </Link>
+            {loading ? (
+              <p className="text-gray-400">Loading...</p>
+            ) : quizResults ? (
+              <>
+                <p className="text-sm text-gray-600 mb-3">
+                  Top match: <span className="font-semibold text-gray-900">{quizResults[0]?.name}</span>
+                </p>
+                <Link 
+                  to="/quiz/results"
+                  className="text-sm text-accent-dark hover:underline"
+                >
+                  View full results →
+                </Link>
+              </>
+            ) : (
+              <>
+                <p className="text-3xl font-bold text-gray-900 mb-2">-</p>
+                <Link 
+                  to="/quiz"
+                  className="text-sm text-accent-dark hover:underline"
+                >
+                  Take Track Finder quiz →
+                </Link>
+              </>
+            )}
           </div>
         </div>
 
+        {quizResults && (
+          <div className="bg-white rounded-lg border border-gray-200 p-6 mb-8">
+            <h2 className="text-xl font-bold text-gray-900 mb-4">
+              Your Top Revenue Track Recommendations
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {quizResults.slice(0, 3).map((track, index) => (
+                <Link
+                  key={track.slug}
+                  to={`/tracks/${track.slug}`}
+                  className="border border-gray-200 rounded-lg p-4 hover:border-accent hover:shadow-sm transition"
+                >
+                  <div className="flex items-start justify-between mb-2">
+                    <span className="text-xs font-semibold text-accent">#{index + 1} Match</span>
+                    <span className="text-sm font-bold text-gray-900">{track.score}%</span>
+                  </div>
+                  <h3 className="font-semibold text-gray-900 mb-2">{track.name}</h3>
+                  <p className="text-xs text-gray-600">{track.category}</p>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-4 text-center">
+              <Link 
+                to="/quiz/results"
+                className="text-sm text-accent-dark hover:underline font-medium"
+              >
+                View detailed analysis →
+              </Link>
+            </div>
+          </div>
+        )}
+
         <div className="bg-white rounded-lg border border-gray-200 p-8 text-center">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">
-            Your workspace is ready
+            {quizResults ? 'Continue Exploring' : 'Your workspace is ready'}
           </h2>
           <p className="text-gray-600 mb-6">
-            Start exploring revenue tracks, take the Track Finder quiz, or browse our curated tools and templates.
+            {quizResults 
+              ? 'Dive deeper into your recommended tracks or explore more tools and templates.'
+              : 'Start exploring revenue tracks, take the Track Finder quiz, or browse our curated tools and templates.'
+            }
           </p>
           <div className="flex gap-4 justify-center flex-wrap">
             <Link 
