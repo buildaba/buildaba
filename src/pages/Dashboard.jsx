@@ -13,6 +13,8 @@ import {
   Lock,
   Edit2
 } from 'lucide-react'
+import MRRCalculator from '../components/MRRCalculator'
+import UpgradeModal from '../components/UpgradeModal'
 
 export default function Dashboard() {
   const { user, userTier } = useAuth()
@@ -20,6 +22,7 @@ export default function Dashboard() {
   const [trackScores, setTrackScores] = useState(null)
   const [quizSummary, setQuizSummary] = useState(null)
   const [progress, setProgress] = useState({ progressPercentage: 0, completedMilestones: [] })
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false)
 
   useEffect(() => {
     loadDashboardData()
@@ -205,6 +208,14 @@ export default function Dashboard() {
                 </div>
               </div>
 
+              {/* MRR Calculator */}
+              <MRRCalculator 
+                defaultTrackSlug={trackScores?.topTrack?.slug}
+                defaultHours={quizSummary?.hoursPerWeek === 'full-time' ? 30 : quizSummary?.hoursPerWeek === 'part-time' ? 15 : 20}
+                onUpgradeClick={() => setShowUpgradeModal(true)}
+                userTier={userTier}
+              />
+
               {/* 90-Day Action Plan */}
               <div className="bg-white border border-gray-100 rounded-xl shadow-sm p-6">
                 <h2 className="text-xl font-bold text-gray-900 mb-4">Your 90-Day Action Plan</h2>
@@ -308,6 +319,11 @@ export default function Dashboard() {
           </div>
         )}
       </div>
+
+      {/* Upgrade Modal */}
+      {showUpgradeModal && (
+        <UpgradeModal onClose={() => setShowUpgradeModal(false)} />
+      )}
     </div>
   )
 }
