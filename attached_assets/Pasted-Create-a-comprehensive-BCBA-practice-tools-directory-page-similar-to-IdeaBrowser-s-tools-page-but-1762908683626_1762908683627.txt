@@ -1,0 +1,113 @@
+Create a comprehensive BCBA practice tools directory page similar 
+to IdeaBrowser's /tools page but optimized for the BCBA market.
+
+PAGE URL: /tools
+
+LAYOUT:
+Hero Section:
+- Headline: "BCBA Practice Tools"
+- Subheadline: "80+ curated tools to launch and scale your 
+  independent BCBA practice"
+- Search bar: "Search tools..."
+
+Navigation:
+COLLECTIONS (Stack-based):
+- All (80)
+- The Foundation Stack (Business setup - 11 tools)
+- The Clinical Practice Stack (EMR, billing - 18 tools)
+- The Non-Clinical Business Stack (Community, scheduling - 15 tools)
+- The Website & Tech Stack (Website builders - 8 tools)
+- The Storage & Collaboration Stack (File storage - 10 tools)
+- The AI & Research Stack (AI tools - 12 tools)
+
+CATEGORIES (Function-based):
+- All Tools (80)
+- EMR & Practice Management (8)
+- Billing & Insurance (5)
+- Telehealth (5)
+- Community & Courses (6)
+- Scheduling & Automation (8)
+- Marketing & Outreach (7)
+- Website Builders (5)
+- File Storage (5)
+- Collaboration (5)
+- AI Tools (7)
+- Research (5)
+- And more...
+
+TOOL CARDS (4-column grid):
+Each card shows:
+- Tool logo/icon
+- Tool name (bold)
+- One-line description
+- Category badge (EMR, Billing, AI, etc.)
+- Pricing badge (Free/Freemium/Paid with $ amount)
+- Why BCBAs need it (1 sentence)
+- Build ABA note (recommendation/warning)
+- [Visit Site →] button (affiliate link if available)
+
+TOOL DATA STRUCTURE:
+Create tools collection with fields:
+- id
+- name
+- logo_url
+- description_short (1 line)
+- description_long (2-3 sentences)
+- category (EMR, Billing, AI, etc.)
+- stack (Foundation, Clinical, Non-Clinical, etc.)
+- pricing_model (Free/Freemium/Paid)
+- pricing_details (exact $ amounts)
+- why_bcbas_need_it (1 sentence)
+- build_aba_note (recommendation/warning)
+- website_url (affiliate link if available)
+- is_affiliate (boolean)
+- is_recommended (boolean - for ⭐ badge)
+- search_keywords (for SEO)
+
+FILTERING:
+- Filter by stack (6 stacks)
+- Filter by category (15+ categories)
+- Filter by pricing (Free/Freemium/Paid)
+- Filter by "Build ABA Recommended" (⭐)
+- Search by name or description
+
+SORTING:
+- Most Popular (view count)
+- Alphabetical (A-Z)
+- Pricing (Low to High)
+- Recently Added
+
+SEO OPTIMIZATION:
+- Title tag: "BCBA Practice Tools: 80+ Tools for Independent BCBAs 
+  | Build ABA"
+- Meta description: "Curated directory of 80+ tools for launching 
+  and scaling your BCBA practice. EMR, billing, automation, and more."
+- H1: "BCBA Practice Tools"
+- H2s: Stack names (Foundation Stack, Clinical Stack, etc.)
+- Alt text on all logos
+- Schema markup for SoftwareApplication
+
+AFFILIATE TRACKING:
+- Track clicks on affiliate links
+- UTM parameters for analytics
+- Revenue attribution by tool
+
+MOBILE RESPONSIVE:
+Desktop: 4-column grid
+Tablet: 2-column grid
+Mobile: 1-column grid
+
+COLORS & BADGES:
+- Free: Green badge (#38A169)
+- Freemium: Blue badge (#3182CE)
+- Paid: Orange badge (#DD6B20)
+- Build ABA Recommended: Purple star (#805AD5)
+- Category badges: Various colors by category
+
+Build this tools library to:
+1. Rank #1-3 for "BCBA practice management software" and related 
+   keywords
+2. Generate $5K-10K/mo in affiliate revenue
+3. Attract 30-50 backlinks from tool vendors
+4. Convert 5% of visitors to free Skool community
+5. Establish Build ABA as the authority on BCBA practice tools
