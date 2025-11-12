@@ -51,26 +51,12 @@ export default function AuthCallback() {
         return
       }
 
-      console.log('[AuthCallback] 🚀 CHECKPOINT 1: Intent check passed, starting profile fetch logic')
+      console.log('[AuthCallback] 🚀 Starting profile fetch for user:', session.user.id)
 
       // FIX #1: Replace hardcoded sleep with intelligent retry loop
       // Retry profile fetch up to 5 times with exponential backoff
       let profile = null
       let profileError = null
-      
-      console.log('[AuthCallback] 🔄 CHECKPOINT 2: Starting profile retry loop for user:', session.user.id)
-      
-      console.log('[AuthCallback] 🔐 CHECKPOINT 3: About to call supabase.auth.getSession()...')
-      
-      // CRITICAL: Verify session is set in Supabase client before querying
-      const currentSession = await supabase.auth.getSession()
-      
-      console.log('[AuthCallback] ✅ CHECKPOINT 4: getSession() completed successfully')
-      console.log('[AuthCallback] 📍 Current session state:', {
-        hasSession: !!currentSession.data.session,
-        sessionUserId: currentSession.data.session?.user?.id,
-        matchesProvidedUser: currentSession.data.session?.user?.id === session.user.id
-      })
       
       for (let attempt = 0; attempt < 5; attempt++) {
         console.log(`[AuthCallback] 🔍 Attempt ${attempt + 1}/5: Fetching profile from database...`)
