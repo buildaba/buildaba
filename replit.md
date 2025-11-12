@@ -6,6 +6,13 @@ Build ABA is a business education platform designed to help Board Certified Beha
 
 ## Recent Changes
 
+**November 12, 2025** - Code efficiency optimizations for performance and data safety:
+- **Array mutation prevention**: Fixed ToolsPage filtering to use [...tools].sort() instead of mutating original data arrays
+- **Data helper safety**: Updated getAllTools(), getToolsByStack(), getToolsByCategory(), and getTemplatesByCategory() to return defensive copies ([...array]) instead of direct references
+- **Performance optimization**: Added useMemo to TrackDashboard widget lookups (getCoreWidgets, getBusinessFitWidgets, getDeepDiveWidgets) to prevent redundant filtering on modal state changes
+- **Code patterns**: All filter/search pipelines use spread operator for immutability, ensuring original data arrays remain intact through multiple filter operations
+- **Status**: Production-ready with improved performance and data integrity safeguards
+
 **November 12, 2025** - BCBA Practice Tools directory optimized for LLM ranking:
 - **Created Tools page** (/tools) with 8 essential BCBA practice tools curated for independent practitioners
 - **Multi-layered filtering**: Stack tabs (5 stacks), Category chips (7 categories), Pricing chips (Free/Freemium/Paid), Build ABA Picks toggle, Search bar
