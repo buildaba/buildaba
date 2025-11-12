@@ -189,21 +189,9 @@ export default function AuthCallback() {
           console.log('⚠️  Implicit Flow (tokens in hash) - DEPRECATED')
         }
         
-        // Set a timeout to prevent infinite waiting
-        timeout = setTimeout(() => {
-          if (mounted) {
-            console.error('[AuthCallback] ✗ Timeout: No auth event after 15 seconds')
-            console.error('[AuthCallback] Possible issues:')
-            console.error('  1. Redirect URL not whitelisted in Supabase')
-            console.error('  2. Supabase credentials incorrect')
-            console.error('  3. Network/CORS issue preventing token exchange')
-            navigate('/', { replace: true })
-          }
-        }, 15000)
-        
-        // Listen for auth state change
-        // For PKCE: detectSessionInUrl auto-exchanges code and fires INITIAL_SESSION
-        // For implicit: we manually call setSession which fires SIGNED_IN
+        // CRITICAL: Register listener FIRST before any async operations
+        // This ensures we catch SIGNED_IN event when setSession() is called
+        console.log('[AuthCallback] Registering auth state listener...')
         const { data } = supabase.auth.onAuthStateChange(async (event, session) => {
           if (!mounted) return
           
@@ -216,6 +204,19 @@ export default function AuthCallback() {
         })
         
         subscription = data.subscription
+        console.log('[AuthCallback] Listener registered successfully')
+        
+        // Set a timeout to prevent infinite waiting
+        timeout = setTimeout(() => {
+          if (mounted) {
+            console.error('[AuthCallback] ✗ Timeout: No auth event after 15 seconds')
+            console.error('[AuthCallback] Possible issues:')
+            console.error('  1. Redirect URL not whitelisted in Supabase')
+            console.error('  2. Supabase credentials incorrect')
+            console.error('  3. Network/CORS issue preventing token exchange')
+            navigate('/', { replace: true })
+          }
+        }, 15000)
         
         // Handle implicit flow: Manually set session if tokens are in URL hash
         // (PKCE flow auto-exchanges via detectSessionInUrl, so skip this)
