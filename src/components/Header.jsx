@@ -1,12 +1,22 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, User, LogOut, Crown } from 'lucide-react'
 import NavItem from './NavItem'
 import RevenueTracksDropdown from './RevenueTracksDropdown'
 import BusinessIdeasDropdown from './BusinessIdeasDropdown'
+import { useAuth } from '../contexts/AuthContext'
+import SignupModal from './SignupModal'
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [showSignupModal, setShowSignupModal] = useState(false)
+  const [showUserMenu, setShowUserMenu] = useState(false)
+  const { user, profile, userTier, signOut } = useAuth()
+
+  const handleSignOut = async () => {
+    await signOut()
+    setShowUserMenu(false)
+  }
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
@@ -60,9 +70,80 @@ export default function Header() {
               Pricing
             </Link>
 
-            <button className="ml-4 bg-accent text-gray-900 px-5 py-2 rounded-lg font-semibold hover:bg-accent-dark transition shadow-sm hover:shadow-md hover:-translate-y-0.5">
-              Sign In
-            </button>
+            {user ? (
+              <div className="relative ml-4">
+                <button
+                  onClick={() => setShowUserMenu(!showUserMenu)}
+                  className="flex items-center space-x-2 bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-lg transition"
+                >
+                  <User className="w-5 h-5 text-gray-700" />
+                  <span className="text-sm font-medium text-gray-900">
+                    {profile?.full_name || user.email?.split('@')[0] || 'Account'}
+                  </span>
+                  {userTier === 'paid' && (
+                    <Crown className="w-4 h-4 text-yellow-600" />
+                  )}
+                </button>
+
+                {showUserMenu && (
+                  <div className="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
+                    <div className="px-4 py-3 border-b border-gray-100">
+                      <p className="text-sm font-medium text-gray-900">{profile?.full_name || 'User'}</p>
+                      <p className="text-xs text-gray-500">{user.email}</p>
+                      <div className="mt-2">
+                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                          userTier === 'paid' 
+                            ? 'bg-yellow-100 text-yellow-800' 
+                            : 'bg-gray-100 text-gray-800'
+                        }`}>
+                          {userTier === 'paid' ? (
+                            <>
+                              <Crown className="w-3 h-3 mr-1" />
+                              Premium Member
+                            </>
+                          ) : (
+                            'Free Tier'
+                          )}
+                        </span>
+                      </div>
+                    </div>
+                    
+                    <Link
+                      to="/dashboard"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                      onClick={() => setShowUserMenu(false)}
+                    >
+                      Dashboard
+                    </Link>
+                    
+                    {userTier === 'free' && (
+                      <Link
+                        to="/pricing"
+                        className="block px-4 py-2 text-sm text-accent hover:bg-gray-50 font-medium"
+                        onClick={() => setShowUserMenu(false)}
+                      >
+                        Upgrade to Premium
+                      </Link>
+                    )}
+                    
+                    <button
+                      onClick={handleSignOut}
+                      className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-50 flex items-center"
+                    >
+                      <LogOut className="w-4 h-4 mr-2" />
+                      Sign Out
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <button 
+                onClick={() => setShowSignupModal(true)}
+                className="ml-4 bg-accent text-gray-900 px-5 py-2 rounded-lg font-semibold hover:bg-accent-dark transition shadow-sm hover:shadow-md hover:-translate-y-0.5"
+              >
+                Sign In
+              </button>
+            )}
           </div>
 
           <button 
@@ -114,12 +195,46 @@ export default function Header() {
             >
               Pricing
             </Link>
-            <button className="w-full bg-accent text-gray-900 px-4 py-2.5 rounded-lg font-semibold hover:bg-accent-dark transition">
-              Sign In
-            </button>
+            
+            {user ? (
+              <div className="space-y-2 pt-2 border-t border-gray-100">
+                <Link
+                  to="/dashboard"
+                  className="block px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Dashboard
+                </Link>
+                <button
+                  onClick={() => {
+                    handleSignOut()
+                    setMobileMenuOpen(false)
+                  }}
+                  className="w-full text-left px-4 py-2.5 text-red-600 hover:bg-gray-50 rounded-lg"
+                >
+                  Sign Out
+                </button>
+              </div>
+            ) : (
+              <button 
+                onClick={() => {
+                  setShowSignupModal(true)
+                  setMobileMenuOpen(false)
+                }}
+                className="w-full bg-accent text-gray-900 px-4 py-2.5 rounded-lg font-semibold hover:bg-accent-dark transition"
+              >
+                Sign In
+              </button>
+            )}
           </div>
         )}
       </nav>
+      
+      <SignupModal 
+        isOpen={showSignupModal}
+        onClose={() => setShowSignupModal(false)}
+        featureName="Build ABA"
+      />
     </header>
   )
 }
