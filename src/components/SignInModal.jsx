@@ -101,7 +101,7 @@ export default function SignInModal({ isOpen, onClose, onSignUpClick }) {
 
   if (view === 'password') {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
         <div 
           className="absolute inset-0 bg-white/95 backdrop-blur-sm"
           onClick={resetAndClose}
@@ -175,7 +175,7 @@ export default function SignInModal({ isOpen, onClose, onSignUpClick }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       <div 
         className="absolute inset-0 bg-white/95 backdrop-blur-sm"
         onClick={resetAndClose}
