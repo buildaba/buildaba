@@ -70,23 +70,52 @@ export function calculateQuizResults(quizAnswers) {
     })
   })
 
-  const trackNames = {
-    PC: 'Parent/Caregiver Coaching',
-    EDU: 'Educator Professional Development',
-    OBM: 'OBM/Clinic Operations Consulting',
-    TH: 'Clinical Therapy',
-    SUP: 'Clinical Supervision',
-    AS: 'Assessment Services',
+  const trackInfo = {
+    PC: { 
+      name: 'Parent/Caregiver Coaching',
+      slug: 'parent-caregiver-coaching',
+      category: 'Non-Clinical'
+    },
+    EDU: { 
+      name: 'Educator Professional Development',
+      slug: 'educator-professional-development',
+      category: 'Non-Clinical'
+    },
+    OBM: { 
+      name: 'OBM/Clinic Operations Consulting',
+      slug: 'obm-clinic-operations-consulting',
+      category: 'Non-Clinical'
+    },
+    TH: { 
+      name: 'Clinical Therapy',
+      slug: 'clinical-therapy',
+      category: 'Clinical'
+    },
+    SUP: { 
+      name: 'Clinical Supervision',
+      slug: 'clinical-supervision',
+      category: 'Clinical'
+    },
+    AS: { 
+      name: 'Assessment Services',
+      slug: 'assessment-services',
+      category: 'Clinical'
+    },
   }
+
+  // Find the max score to calculate meaningful percentages
+  const maxScore = Math.max(...Object.values(scores))
 
   const sortedTracks = Object.entries(scores)
     .sort(([, a], [, b]) => b - a)
     .slice(0, 3)
     .map(([code, score]) => ({ 
-      code, 
-      name: trackNames[code], 
+      code,
+      name: trackInfo[code].name,
+      slug: trackInfo[code].slug,
+      category: trackInfo[code].category,
       score,
-      percentage: Math.round((score / 9) * 100)
+      percentage: maxScore > 0 ? Math.round((score / maxScore) * 100) : 0
     }))
 
   return sortedTracks
