@@ -7,12 +7,18 @@ import TemplatesPage from './pages/TemplatesPage'
 import ToolsPage from './pages/ToolsPage'
 import QuizPage from './pages/QuizPage'
 import PricingPage from './pages/PricingPage'
+import AuthCallback from './pages/AuthCallback'
+import ProfileOnboarding from './pages/ProfileOnboarding'
+import Dashboard from './pages/Dashboard'
 
 function App() {
   return (
     <Routes>
+      <Route path="/auth/callback" element={<AuthCallback />} />
+      <Route path="/profile/onboarding" element={<ProfileOnboarding />} />
       <Route path="/" element={<Layout />}>
         <Route index element={<HomePage />} />
+        <Route path="dashboard" element={<Dashboard />} />
         <Route path="tracks" element={<TracksPage />} />
         <Route path="tracks/:trackSlug" element={<TrackDashboard />} />
         <Route path="templates" element={<TemplatesPage />} />

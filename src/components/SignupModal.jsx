@@ -1,15 +1,92 @@
 import { X } from 'lucide-react'
+import { useState } from 'react'
 import { useAuth } from '../contexts/AuthContext'
 
 export default function SignupModal({ isOpen, onClose, featureName }) {
-  const { handleSignup } = useAuth()
+  const { signUpWithEmail, signInWithEmail, signInWithGoogle } = useAuth()
+  const [mode, setMode] = useState('signup')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [fullName, setFullName] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
+  const [message, setMessage] = useState(null)
   
   if (!isOpen) return null
 
-  const handleSubmit = (e) => {
+  const handleEmailSignup = async (e) => {
     e.preventDefault()
-    handleSignup()
-    onClose()
+    setError(null)
+    setMessage(null)
+    setLoading(true)
+
+    try {
+      const { data, error } = await signUpWithEmail(email, password, fullName)
+      
+      if (error) {
+        setError(error.message)
+      } else {
+        setMessage('Check your email to confirm your account!')
+        setTimeout(() => {
+          onClose()
+        }, 3000)
+      }
+    } catch (err) {
+      setError(err.message || 'An error occurred during signup')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleEmailSignin = async (e) => {
+    e.preventDefault()
+    setError(null)
+    setMessage(null)
+    setLoading(true)
+
+    try {
+      const { data, error } = await signInWithEmail(email, password)
+      
+      if (error) {
+        setError(error.message)
+      } else {
+        onClose()
+      }
+    } catch (err) {
+      setError(err.message || 'An error occurred during sign in')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleGoogleSignin = async () => {
+    setError(null)
+    setLoading(true)
+
+    try {
+      const { error } = await signInWithGoogle()
+      
+      if (error) {
+        setError(error.message)
+        setLoading(false)
+      }
+    } catch (err) {
+      setError(err.message || 'An error occurred with Google sign in')
+      setLoading(false)
+    }
+  }
+
+  const resetForm = () => {
+    setEmail('')
+    setPassword('')
+    setFullName('')
+    setError(null)
+    setMessage(null)
+  }
+
+  const toggleMode = () => {
+    setMode(mode === 'signup' ? 'signin' : 'signup')
+    resetForm()
   }
 
   return (
@@ -29,27 +106,68 @@ export default function SignupModal({ isOpen, onClose, featureName }) {
 
         <div className="text-center mb-6">
           <h2 className="text-2xl font-bold text-gray-900 mb-2">
-            Sign up to access
+            {mode === 'signup' ? 'Sign up to access' : 'Welcome back'}
           </h2>
           <p className="text-gray-600">
-            {featureName}
+            {mode === 'signup' ? featureName : 'Sign in to your account'}
           </p>
         </div>
 
-        <form className="space-y-4" onSubmit={handleSubmit}>
+        {error && (
+          <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+            {error}
+          </div>
+        )}
+
+        {message && (
+          <div className="mb-4 p-3 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm">
+            {message}
+          </div>
+        )}
+
+        <form className="space-y-4" onSubmit={mode === 'signup' ? handleEmailSignup : handleEmailSignin}>
+          {mode === 'signup' && (
+            <div>
+              <input
+                type="text"
+                placeholder="Full name"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                required
+                className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+              />
+            </div>
+          )}
+
           <div>
             <input
               type="email"
               placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+            />
+          </div>
+
+          <div>
+            <input
+              type="password"
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              minLength={6}
               className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full bg-accent text-gray-900 font-semibold py-3 rounded-lg hover:bg-accent-dark transition shadow-sm hover:shadow-md"
+            disabled={loading}
+            className="w-full bg-accent text-gray-900 font-semibold py-3 rounded-lg hover:bg-accent-dark transition shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Continue
+            {loading ? 'Please wait...' : (mode === 'signup' ? 'Create account' : 'Sign in')}
           </button>
 
           <div className="relative">
@@ -63,7 +181,9 @@ export default function SignupModal({ isOpen, onClose, featureName }) {
 
           <button
             type="button"
-            className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition"
+            onClick={handleGoogleSignin}
+            disabled={loading}
+            className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -76,9 +196,12 @@ export default function SignupModal({ isOpen, onClose, featureName }) {
         </form>
 
         <p className="text-center text-sm text-gray-600 mt-6">
-          Already have an account?{' '}
-          <button className="text-accent-dark font-semibold hover:underline">
-            Sign in
+          {mode === 'signup' ? 'Already have an account?' : "Don't have an account?"}{' '}
+          <button 
+            onClick={toggleMode}
+            className="text-accent-dark font-semibold hover:underline"
+          >
+            {mode === 'signup' ? 'Sign in' : 'Sign up'}
           </button>
         </p>
       </div>
