@@ -3,30 +3,25 @@ import { tracks } from '../data/tracks'
 
 export default function HomePage() {
   return (
-    <div className="bg-gray-50 min-h-screen">
+    <div className="min-h-screen">
       <section className="bg-white py-20 border-b border-gray-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Build Your Independent BCBA Practice
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+              Turn your ABA experience into a profitable practice and land your 1st client in 90 days
+              <span className="block text-gray-600 text-3xl md:text-4xl mt-2">
+                (even if you've never started a business before)
+              </span>
             </h1>
-            <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-              Join 500+ BCBAs who've successfully transitioned to independent practice with BACB ethics-aligned guidance
+            <p className="text-xl text-gray-700 mb-8 max-w-3xl mx-auto leading-relaxed">
+              Take the free quiz to get your personalized <strong>BCBA Blueprint</strong> — a step-by-step roadmap to turn your ABA skills into recurring revenue, fast.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link 
-                to="/quiz" 
-                className="bg-accent text-white px-8 py-3 rounded-md text-base font-medium hover:bg-accent-dark transition"
-              >
-                Take Track Finder Quiz
-              </Link>
-              <Link 
-                to="/tracks" 
-                className="bg-white text-gray-700 border border-gray-300 px-8 py-3 rounded-md text-base font-medium hover:bg-gray-50 transition"
-              >
-                Explore Revenue Tracks
-              </Link>
-            </div>
+            <Link 
+              to="/quiz" 
+              className="inline-block bg-[#f8d481] text-gray-900 px-10 py-4 rounded-lg text-lg font-semibold hover:bg-[#f5c961] transition shadow-sm hover:shadow-md hover:-translate-y-0.5"
+            >
+              Get My Blueprint
+            </Link>
           </div>
         </div>
       </section>
@@ -41,7 +36,7 @@ export default function HomePage() {
             {tracks.map(track => (
               <Link 
                 key={track.id}
-                to={`/tracks/${track.slug}`}
+                to={`/track/${track.slug}`}
                 className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition"
               >
                 <div className="flex items-start gap-3 mb-3">
@@ -87,32 +82,6 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-
-          <div className="text-center mt-8">
-            <Link 
-              to="/tracks" 
-              className="inline-block text-accent hover:text-accent-dark font-medium"
-            >
-              View all tracks →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">
-            Not sure where to start?
-          </h2>
-          <p className="text-gray-600 mb-6">
-            Take our 5-minute quiz to discover which revenue track matches your goals and experience
-          </p>
-          <Link 
-            to="/quiz" 
-            className="inline-block bg-accent text-white px-8 py-3 rounded-md text-base font-medium hover:bg-accent-dark transition"
-          >
-            Take the Quiz
-          </Link>
         </div>
       </section>
     </div>
