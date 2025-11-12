@@ -136,7 +136,7 @@ export default function TemplatesPage() {
               <button
                 key={track.code}
                 onClick={() => handleTrackChange(track.code)}
-                className={`px-3 py-1 rounded text-xs font-medium transition ${
+                className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
                   trackFilter === track.code
                     ? 'bg-accent text-gray-900'
                     : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
