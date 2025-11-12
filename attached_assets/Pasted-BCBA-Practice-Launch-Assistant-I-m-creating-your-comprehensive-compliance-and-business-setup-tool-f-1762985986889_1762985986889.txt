@@ -1,0 +1,34 @@
+BCBA Practice Launch Assistant
+I'm creating your comprehensive compliance and business setup tool for Board Certified Behavior Analysts! This tool will be incredibly valuable for BCBAs starting their private practice journey, providing personalized guidance through the complex maze of legal and logistical requirements.
+
+How This Tool Will Work
+Your form will collect key information about the BCBA's specific situation:
+
+Their state location (crucial for state-specific regulations)
+Their chosen business entity structure
+Whether they plan to accept insurance
+The specific ABA services they'll offer
+Based on these inputs, the AI will generate a complete, customized roadmap covering:
+
+1. LLC Formation & Compliance Checklist
+The tool will provide step-by-step guidance tailored to their state, including naming requirements, registered agent information, and filing procedures. This saves BCBAs hours of research and helps prevent costly filing mistakes.
+
+2. Business Banking Setup Guide
+The AI will outline exactly what documents they need to bring to the bank and provide insider tips specifically relevant to ABA practices, helping them establish proper financial foundations from day one.
+
+3. Tax and Licensing Guidance
+The tool will simplify the often confusing process of obtaining an EIN, registering for state taxes, and securing their NPI number with direct links to their state's licensing body.
+
+4. Insurance & Credentialing Quickstart
+Users will receive a comprehensive checklist covering all necessary insurance types and a clear path to begin the insurance credentialing process, which is essential for practice growth.
+
+5. Pitfall Prevention
+The AI will highlight common mistakes specific to their chosen entity type and service model, helping them avoid expensive errors that many new practice owners make.
+
+6. Compliance & Recordkeeping Framework
+The tool will outline ongoing requirements and red flags to watch for, ensuring their practice stays compliant beyond just the setup phase.
+
+The Value This Creates
+This tool transforms what's typically a stressful, confusing process into a clear, actionable roadmap. BCBAs can focus on their clinical expertise while having confidence that their business foundation is solid. The state-specific compliance calendar and customized document checklists will ensure nothing falls through the cracks.
+
+The plain-English summaries and template links make this accessible even to those with no business background, empowering more skilled BCBAs to successfully launch independent practices and serve their communities.
