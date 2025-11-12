@@ -11,21 +11,78 @@ export default function AuthCallback() {
     let timeout
     let subscription
 
+    // Shared post-auth routing logic
+    async function handlePostAuthRouting(session) {
+      if (!mounted) return
+
+      console.log('[AuthCallback] ✓ Authentication successful for:', session.user.email)
+      
+      // Clean up
+      clearTimeout(timeout)
+      if (subscription) subscription.unsubscribe()
+
+      // Update any unauthenticated quiz data with the new user ID
+      const quizDataJson = localStorage.getItem('quizAnswers')
+      if (quizDataJson) {
+        try {
+          const quizData = JSON.parse(quizDataJson)
+          if (!quizData.userId || quizData.userId === null) {
+            console.log('[AuthCallback] Associating quiz data with newly authenticated user')
+            quizData.userId = session.user.id
+            localStorage.setItem('quizAnswers', JSON.stringify(quizData))
+          }
+        } catch (e) {
+          console.error('[AuthCallback] Error updating quiz data userId:', e)
+        }
+      }
+
+      // Check for signup intent (e.g., quiz results)
+      const intent = intentManager.getIntent()
+      console.log('[AuthCallback] Intent found:', intent)
+
+      if (intent === 'quiz_results') {
+        // User just completed quiz, show loading animation then dashboard
+        intentManager.clearIntent()
+        console.log('[AuthCallback] Redirecting to quiz loading')
+        navigate('/quiz/loading', { replace: true })
+        return
+      }
+
+      // Check if user needs onboarding (wait a bit for profile creation trigger)
+      await new Promise(resolve => setTimeout(resolve, 500))
+      
+      const { data: profile, error: profileError } = await supabase
+        .from('profiles')
+        .select('bcba_cert_number, employment_status')
+        .eq('id', session.user.id)
+        .maybeSingle()
+
+      console.log('[AuthCallback] Profile check:', { 
+        found: !!profile, 
+        hasBCBA: !!profile?.bcba_cert_number,
+        error: profileError?.message 
+      })
+
+      if (!profile || !profile.bcba_cert_number) {
+        console.log('[AuthCallback] Redirecting to onboarding')
+        navigate('/profile/onboarding', { replace: true })
+      } else {
+        console.log('[AuthCallback] Redirecting to dashboard')
+        navigate('/dashboard', { replace: true })
+      }
+    }
+
     const handleCallback = async () => {
       try {
-        console.log('[AuthCallback] Page loaded, URL:', window.location.href)
-        console.log('[AuthCallback] Hash present:', !!window.location.hash)
-        console.log('[AuthCallback] Query params:', window.location.search)
-        
-        // Extract tokens from URL hash (OAuth callback format)
+        const urlParams = new URLSearchParams(window.location.search)
         const hashParams = new URLSearchParams(window.location.hash.substring(1))
-        const access_token = hashParams.get('access_token')
-        const refresh_token = hashParams.get('refresh_token')
         
-        if (access_token && refresh_token) {
-          console.log('[AuthCallback] Found tokens in URL, manually processing session...')
-        } else {
-          console.log('[AuthCallback] No tokens in URL, checking for existing session...')
+        console.log('[AuthCallback] Page loaded, URL:', window.location.href)
+        console.log('[AuthCallback] OAuth Flow Type:')
+        if (urlParams.has('code')) {
+          console.log('✅ PKCE Flow (code in query params) - SECURE')
+        } else if (hashParams.has('access_token')) {
+          console.log('⚠️  Implicit Flow (tokens in hash) - DEPRECATED')
         }
         
         // Set a timeout to prevent infinite waiting
@@ -41,77 +98,29 @@ export default function AuthCallback() {
         }, 15000)
         
         // Listen for auth state change
+        // For PKCE: detectSessionInUrl auto-exchanges code and fires INITIAL_SESSION
+        // For implicit: we manually call setSession which fires SIGNED_IN
         const { data } = supabase.auth.onAuthStateChange(async (event, session) => {
           if (!mounted) return
           
           console.log('[AuthCallback] Auth event:', event, session?.user?.email || 'no session')
           
-          if (event === 'SIGNED_IN' && session) {
-            console.log('[AuthCallback] ✓ Authentication successful for:', session.user.email)
-            
-            clearTimeout(timeout)
-            if (subscription) subscription.unsubscribe()
-
-            // Update any unauthenticated quiz data with the new user ID
-            const quizDataJson = localStorage.getItem('quizAnswers')
-            if (quizDataJson) {
-              try {
-                const quizData = JSON.parse(quizDataJson)
-                if (!quizData.userId || quizData.userId === null) {
-                  console.log('[AuthCallback] Associating quiz data with newly authenticated user')
-                  quizData.userId = session.user.id
-                  localStorage.setItem('quizAnswers', JSON.stringify(quizData))
-                }
-              } catch (e) {
-                console.error('[AuthCallback] Error updating quiz data userId:', e)
-              }
-            }
-
-            // Check for signup intent (e.g., quiz results)
-            const intent = intentManager.getIntent()
-            console.log('[AuthCallback] Intent found:', intent)
-
-            if (intent === 'quiz_results') {
-              // User just completed quiz, show loading animation then dashboard
-              intentManager.clearIntent()
-              console.log('[AuthCallback] Redirecting to quiz loading')
-              navigate('/quiz/loading', { replace: true })
-              return
-            }
-
-            // Check if user needs onboarding (wait a bit for profile creation trigger)
-            await new Promise(resolve => setTimeout(resolve, 500))
-            
-            const { data: profile, error: profileError } = await supabase
-              .from('profiles')
-              .select('bcba_cert_number, employment_status')
-              .eq('id', session.user.id)
-              .maybeSingle()
-
-            console.log('[AuthCallback] Profile check:', { 
-              found: !!profile, 
-              hasBCBA: !!profile?.bcba_cert_number,
-              error: profileError?.message 
-            })
-
-            if (!profile || !profile.bcba_cert_number) {
-              console.log('[AuthCallback] Redirecting to onboarding')
-              navigate('/profile/onboarding', { replace: true })
-            } else {
-              console.log('[AuthCallback] Redirecting to dashboard')
-              navigate('/dashboard', { replace: true })
-            }
-          } else if (event === 'TOKEN_REFRESHED') {
-            console.log('[AuthCallback] Token refreshed, waiting for SIGNED_IN event')
+          // Handle both PKCE (INITIAL_SESSION) and implicit flow (SIGNED_IN)
+          if ((event === 'INITIAL_SESSION' || event === 'SIGNED_IN') && session) {
+            await handlePostAuthRouting(session)
           }
         })
         
         subscription = data.subscription
         
-        // Manually set session if tokens are present in URL
+        // Handle implicit flow: Manually set session if tokens are in URL hash
+        // (PKCE flow auto-exchanges via detectSessionInUrl, so skip this)
+        const access_token = hashParams.get('access_token')
+        const refresh_token = hashParams.get('refresh_token')
+        
         if (access_token && refresh_token) {
-          console.log('[AuthCallback] Calling setSession() with extracted tokens...')
-          const { data: sessionData, error: sessionError } = await supabase.auth.setSession({
+          console.log('[AuthCallback] Implicit flow detected, manually setting session...')
+          const { error: sessionError } = await supabase.auth.setSession({
             access_token,
             refresh_token
           })
@@ -121,68 +130,9 @@ export default function AuthCallback() {
             throw sessionError
           }
           
-          if (!sessionData.session) {
-            console.error('[AuthCallback] No session returned from setSession()')
-            throw new Error('No session returned from setSession()')
-          }
-          
-          const session = sessionData.session
-          console.log('[AuthCallback] ✓ Session created successfully for:', session.user.email)
-          
-          // Clean up URL hash and timeout since we're done
+          // Clean up URL hash
           window.history.replaceState({}, document.title, window.location.pathname)
-          clearTimeout(timeout)
-          subscription.unsubscribe()
-          
-          // Update any unauthenticated quiz data with the new user ID
-          const quizDataJson = localStorage.getItem('quizAnswers')
-          if (quizDataJson) {
-            try {
-              const quizData = JSON.parse(quizDataJson)
-              if (!quizData.userId || quizData.userId === null) {
-                console.log('[AuthCallback] Associating quiz data with newly authenticated user')
-                quizData.userId = session.user.id
-                localStorage.setItem('quizAnswers', JSON.stringify(quizData))
-              }
-            } catch (e) {
-              console.error('[AuthCallback] Error updating quiz data userId:', e)
-            }
-          }
-
-          // Check for signup intent (e.g., quiz results)
-          const intent = intentManager.getIntent()
-          console.log('[AuthCallback] Intent found:', intent)
-
-          if (intent === 'quiz_results') {
-            // User just completed quiz, show loading animation then dashboard
-            intentManager.clearIntent()
-            console.log('[AuthCallback] Redirecting to quiz loading')
-            navigate('/quiz/loading', { replace: true })
-            return
-          }
-
-          // Check if user needs onboarding (wait a bit for profile creation trigger)
-          await new Promise(resolve => setTimeout(resolve, 500))
-          
-          const { data: profile, error: profileError } = await supabase
-            .from('profiles')
-            .select('bcba_cert_number, employment_status')
-            .eq('id', session.user.id)
-            .maybeSingle()
-
-          console.log('[AuthCallback] Profile check:', { 
-            found: !!profile, 
-            hasBCBA: !!profile?.bcba_cert_number,
-            error: profileError?.message 
-          })
-
-          if (!profile || !profile.bcba_cert_number) {
-            console.log('[AuthCallback] Redirecting to onboarding')
-            navigate('/profile/onboarding', { replace: true })
-          } else {
-            console.log('[AuthCallback] Redirecting to dashboard')
-            navigate('/dashboard', { replace: true })
-          }
+          console.log('[AuthCallback] Session set, waiting for SIGNED_IN event...')
         }
       } catch (error) {
         console.error('[AuthCallback] Unexpected error:', error)
