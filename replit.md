@@ -6,6 +6,18 @@ Build ABA is a business education platform designed to help Board Certified Beha
 
 ## Recent Changes
 
+**November 12, 2025** - Template Library feature for free-to-paid conversion:
+- **Created Template Library page** (/templates) with 30+ professional templates (scalable to 100+)
+- **Filterable gallery system**: Category tabs (8 categories), track filter chips (6 tracks), search functionality, Load More pagination
+- **Template data architecture**: src/data/templates/manifest.js with metadata (format, category, value prop, estimated value, download counts)
+- **Format support**: PDF, Word, Excel, Google Sheets, Google Docs, Google Forms with visual icons
+- **TemplateCard component**: Shows template title, format icon, description, value prop, download count, Preview CTA button
+- **TemplatePreviewModal**: Displays blurred content preview with Lock icon overlay, value bullets, and conversion CTA
+- **Authentication context**: Created AuthContext for global auth state management (signup/upgrade flow)
+- **Conversion flow**: Anonymous → Signup Modal → Free Tier → Upgrade Modal → Paid Tier → Download Access
+- **Access control**: useAccess hook checks user tier and returns appropriate actions (signup/upgrade/download)
+- **Status**: Fully functional conversion flow with proper auth state management. Ready for content population and user testing.
+
 **November 12, 2025** - Major data integration with validated market research:
 - **Integrated validated data** from 20+ research files including trackscollection CSV (6 tracks) and widgetscollection CSV (72 widgets)
 - **Created data infrastructure**: src/data/tracksData.js (complete track metadata with scores, revenue ranges, descriptions) and src/data/widgetsData.js (72 widgets with access tier gating)
