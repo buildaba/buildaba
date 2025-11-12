@@ -41,16 +41,29 @@
 
 ## Step 5: Run Database Migrations
 
-Once you have Supabase credentials configured, we'll run SQL migrations to create all the necessary tables. The migration file will be created in the next step.
+Once you have Supabase credentials configured, run the SQL migration to create quiz and progress tracking tables.
+
+### How to Run:
+1. Go to your Supabase project dashboard
+2. Navigate to **SQL Editor**
+3. Copy the contents of `supabase/migrations/001_quiz_and_progress.sql`
+4. Paste into the SQL Editor
+5. Click **Run** to execute
+
+### What This Creates:
+- `quiz_responses` - Stores user quiz answers (business stage, hours, budget, goals, constraints, challenges)
+- `progress_states` - Tracks milestone completion and progress percentage
+- `track_scores` - Stores calculated track recommendations (top 3 tracks)
+
+All tables have Row Level Security (RLS) policies so users can only access their own data.
 
 ## Database Schema Overview
 
-**Tables we'll create:**
-- `profiles` - BCBA user profile data
-- `profile_specializations` - User specializations (ASD, early intervention, etc.)
-- `profile_preferences` - Practice preferences (revenue goals, time availability, etc.)
-- `profile_constraints` - Red flags to avoid (insurance, regulatory complexity, etc.)
+**Current Tables:**
+- `profiles` - BCBA user profile data (Supabase Auth)
 - `memberships` - Free vs paid tier tracking
-- `user_activity` - Bookmarks, quiz results, downloads
+- `quiz_responses` - Quiz answers for Blueprint generation
+- `progress_states` - User progress tracking
+- `track_scores` - Track recommendations and scores
 
-All tables will have Row-Level Security (RLS) enabled to protect user data.
+All tables have Row-Level Security (RLS) enabled to protect user data.
