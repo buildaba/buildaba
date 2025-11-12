@@ -5,7 +5,7 @@ import { supabase } from '../lib/supabase'
 
 export default function ProfileOnboarding() {
   const navigate = useNavigate()
-  const { user } = useAuth()
+  const { user, loading: authLoading } = useAuth()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   
@@ -17,6 +17,12 @@ export default function ProfileOnboarding() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    
+    if (!user) {
+      setError('You must be logged in to complete your profile')
+      return
+    }
+    
     setError(null)
     setLoading(true)
 
@@ -48,6 +54,40 @@ export default function ProfileOnboarding() {
       setError(err.message || 'Failed to save profile')
       setLoading(false)
     }
+  }
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-gray-600">Loading...</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (!user) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+        <div className="max-w-md mx-auto px-4 text-center">
+          <div className="bg-white border border-gray-200 rounded-lg p-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-3">
+              Authentication Required
+            </h2>
+            <p className="text-gray-600 mb-6">
+              Please sign in to complete your profile
+            </p>
+            <button
+              onClick={() => navigate('/quiz')}
+              className="w-full bg-accent text-gray-900 font-semibold py-3 rounded-lg hover:bg-accent-dark transition shadow-sm hover:shadow-md"
+            >
+              Go to Quiz
+            </button>
+          </div>
+        </div>
+      </div>
+    )
   }
 
   return (

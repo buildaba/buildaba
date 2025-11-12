@@ -7,46 +7,43 @@ export default function AuthCallback() {
   const navigate = useNavigate()
 
   useEffect(() => {
+    let mounted = true
+    let timeoutId = null
+
     const handleCallback = async () => {
       try {
         console.log('[AuthCallback] Starting callback handling...')
         
-        // Get the OAuth code from URL
-        const hashParams = new URLSearchParams(window.location.hash.substring(1))
-        const searchParams = new URLSearchParams(window.location.search)
-        const code = hashParams.get('code') || searchParams.get('code')
-        
-        console.log('[AuthCallback] Code found:', !!code)
-        
-        let session = null
-        
-        if (code) {
-          // Exchange code for session
-          const { data: { session: newSession }, error } = await supabase.auth.exchangeCodeForSession(code)
-          
-          if (error) {
-            console.error('[AuthCallback] Error exchanging code:', error)
-            navigate('/', { replace: true })
-            return
-          }
-          session = newSession
-        } else {
-          // Fallback: get current session
-          const { data: { session: currentSession }, error } = await supabase.auth.getSession()
-          
-          if (error) {
-            console.error('[AuthCallback] Error getting session:', error)
-            navigate('/', { replace: true })
-            return
-          }
-          session = currentSession
-        }
+        // Create a promise that resolves when auth state changes to signed in
+        const waitForSession = () => new Promise((resolve, reject) => {
+          // Set timeout after 10 seconds
+          timeoutId = setTimeout(() => {
+            reject(new Error('Session timeout'))
+          }, 10000)
 
-        if (!session) {
-          console.log('[AuthCallback] No session found, redirecting home')
-          navigate('/', { replace: true })
-          return
-        }
+          // Listen for auth state change
+          const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+            console.log('[AuthCallback] Auth state changed:', event)
+            if (session && mounted) {
+              clearTimeout(timeoutId)
+              subscription.unsubscribe()
+              resolve(session)
+            }
+          })
+
+          // Also check immediately in case session already exists
+          supabase.auth.getSession().then(({ data: { session } }) => {
+            if (session && mounted) {
+              clearTimeout(timeoutId)
+              subscription.unsubscribe()
+              resolve(session)
+            }
+          })
+        })
+
+        const session = await waitForSession()
+        
+        if (!mounted) return
 
         console.log('[AuthCallback] Session established for user:', session.user.email)
 
@@ -86,11 +83,18 @@ export default function AuthCallback() {
         }
       } catch (error) {
         console.error('[AuthCallback] Unexpected error:', error)
-        navigate('/', { replace: true })
+        if (mounted) {
+          navigate('/', { replace: true })
+        }
       }
     }
 
     handleCallback()
+
+    return () => {
+      mounted = false
+      if (timeoutId) clearTimeout(timeoutId)
+    }
   }, [navigate])
 
   return (
