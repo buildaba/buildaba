@@ -207,6 +207,8 @@ export function AuthProvider({ children }) {
       localStorage.removeItem('quizAnswers')
       intentManager.clearIntent()
       
+      window.location.href = '/login'
+      
       return { error: null }
     } catch (error) {
       console.error('Error signing out:', error)
