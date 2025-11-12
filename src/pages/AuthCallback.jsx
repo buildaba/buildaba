@@ -21,20 +21,23 @@ export default function AuthCallback() {
       clearTimeout(timeout)
       if (subscription) subscription.unsubscribe()
 
-      // Update any unauthenticated quiz data with the new user ID
-      const quizDataJson = localStorage.getItem('quizAnswers')
-      if (quizDataJson) {
-        try {
-          const quizData = JSON.parse(quizDataJson)
-          if (!quizData.userId || quizData.userId === null) {
-            console.log('[AuthCallback] Associating quiz data with newly authenticated user')
-            quizData.userId = session.user.id
-            localStorage.setItem('quizAnswers', JSON.stringify(quizData))
+      // FIX #3: Move quiz data mutation to non-blocking microtask
+      // Don't block auth flow on quiz data update
+      queueMicrotask(() => {
+        const quizDataJson = localStorage.getItem('quizAnswers')
+        if (quizDataJson) {
+          try {
+            const quizData = JSON.parse(quizDataJson)
+            if (!quizData.userId || quizData.userId === null) {
+              console.log('[AuthCallback] Associating quiz data with newly authenticated user')
+              quizData.userId = session.user.id
+              localStorage.setItem('quizAnswers', JSON.stringify(quizData))
+            }
+          } catch (e) {
+            console.error('[AuthCallback] Error updating quiz data userId:', e)
           }
-        } catch (e) {
-          console.error('[AuthCallback] Error updating quiz data userId:', e)
         }
-      }
+      })
 
       // Check for signup intent (e.g., quiz results)
       const intent = intentManager.getIntent()
@@ -48,14 +51,42 @@ export default function AuthCallback() {
         return
       }
 
-      // Check if user needs onboarding (wait a bit for profile creation trigger)
-      await new Promise(resolve => setTimeout(resolve, 500))
+      // FIX #1: Replace hardcoded sleep with intelligent retry loop
+      // Retry profile fetch up to 5 times with exponential backoff
+      let profile = null
+      let profileError = null
       
-      const { data: profile, error: profileError } = await supabase
-        .from('profiles')
-        .select('bcba_cert_number, employment_status')
-        .eq('id', session.user.id)
-        .maybeSingle()
+      for (let attempt = 0; attempt < 5; attempt++) {
+        const { data, error } = await supabase
+          .from('profiles')
+          .select('bcba_cert_number, employment_status')
+          .eq('id', session.user.id)
+          .maybeSingle()
+        
+        profileError = error
+        profile = data
+        
+        if (profile || (error && error.code !== 'PGRST116')) {
+          // Profile found or real error occurred (not "not found")
+          break
+        }
+        
+        // Wait with exponential backoff: 100ms, 200ms, 400ms, 800ms, 1000ms
+        if (attempt < 4) {
+          const delay = Math.min(100 * Math.pow(2, attempt), 1000)
+          console.log(`[AuthCallback] Profile not found, retrying in ${delay}ms (attempt ${attempt + 1}/5)`)
+          await new Promise(resolve => setTimeout(resolve, delay))
+        }
+      }
+
+      // FIX #2: Add explicit error handling for profile query failures
+      if (profileError && profileError.code !== 'PGRST116') {
+        // Real network/database error occurred (not just "profile not found")
+        console.error('[AuthCallback] Profile fetch failed with error:', profileError)
+        console.error('[AuthCallback] Defaulting to dashboard to prevent onboarding loop')
+        navigate('/dashboard', { replace: true })
+        return
+      }
 
       console.log('[AuthCallback] Profile check:', { 
         found: !!profile, 
