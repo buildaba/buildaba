@@ -6,10 +6,12 @@ import RevenueTracksDropdown from './RevenueTracksDropdown'
 import BusinessIdeasDropdown from './BusinessIdeasDropdown'
 import { useAuth } from '../contexts/AuthContext'
 import SignupModal from './SignupModal'
+import SignInModal from './SignInModal'
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [showSignupModal, setShowSignupModal] = useState(false)
+  const [showSigninModal, setShowSigninModal] = useState(false)
   const [showUserMenu, setShowUserMenu] = useState(false)
   const { user, profile, userTier, signOut } = useAuth()
 
@@ -137,12 +139,20 @@ export default function Header() {
                 )}
               </div>
             ) : (
-              <button 
-                onClick={() => setShowSignupModal(true)}
-                className="ml-4 bg-accent text-gray-900 px-5 py-2 rounded-lg font-semibold hover:bg-accent-dark transition shadow-sm hover:shadow-md hover:-translate-y-0.5"
-              >
-                Sign In
-              </button>
+              <div className="flex items-center gap-2 ml-4">
+                <button 
+                  onClick={() => setShowSigninModal(true)}
+                  className="px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100 transition"
+                >
+                  Sign In
+                </button>
+                <button 
+                  onClick={() => setShowSignupModal(true)}
+                  className="bg-accent text-gray-900 px-5 py-2 rounded-lg font-semibold hover:bg-accent-dark transition shadow-sm hover:shadow-md hover:-translate-y-0.5"
+                >
+                  Sign Up
+                </button>
+              </div>
             )}
           </div>
 
@@ -216,15 +226,26 @@ export default function Header() {
                 </button>
               </div>
             ) : (
-              <button 
-                onClick={() => {
-                  setShowSignupModal(true)
-                  setMobileMenuOpen(false)
-                }}
-                className="w-full bg-accent text-gray-900 px-4 py-2.5 rounded-lg font-semibold hover:bg-accent-dark transition"
-              >
-                Sign In
-              </button>
+              <div className="space-y-2">
+                <button 
+                  onClick={() => {
+                    setShowSigninModal(true)
+                    setMobileMenuOpen(false)
+                  }}
+                  className="w-full px-4 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50 font-medium"
+                >
+                  Sign In
+                </button>
+                <button 
+                  onClick={() => {
+                    setShowSignupModal(true)
+                    setMobileMenuOpen(false)
+                  }}
+                  className="w-full bg-accent text-gray-900 px-4 py-2.5 rounded-lg font-semibold hover:bg-accent-dark transition"
+                >
+                  Sign Up
+                </button>
+              </div>
             )}
           </div>
         )}
@@ -234,6 +255,12 @@ export default function Header() {
         isOpen={showSignupModal}
         onClose={() => setShowSignupModal(false)}
         featureName="Build ABA"
+      />
+      
+      <SignInModal 
+        isOpen={showSigninModal}
+        onClose={() => setShowSigninModal(false)}
+        onSignUpClick={() => setShowSignupModal(true)}
       />
     </header>
   )
