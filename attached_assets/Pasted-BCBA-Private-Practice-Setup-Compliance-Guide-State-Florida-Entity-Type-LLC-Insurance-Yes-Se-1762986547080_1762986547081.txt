@@ -1,0 +1,75 @@
+BCBA Private Practice Setup & Compliance Guide
+State: Florida
+Entity Type: LLC
+Insurance: Yes
+Service Track: ABA Therapy, Assessment
+Get Started Now!
+Begin your BCBA private practice journey with our expert guidance.
+
+Start Your Practice
+Key Action Items
+File Articles of Organization with Florida Division of Corporations
+Apply for EIN through IRS website
+Open business bank account
+Apply for Florida BCBA license
+Secure professional liability insurance
+Begin insurance credentialing process
+Accelerate Your Setup
+Fast-track your practice setup with our premium resources and support.
+
+Accelerate Now
+
+1. LLC Formation & Compliance Checklist
+State-specific steps for business name selection and registration:
+Search Florida Division of Corporations database (Sunbiz.org) to verify name availability
+Reserve name online for $35 (optional but recommended)
+Ensure name includes "LLC", "L.L.C.", or "Limited Liability Company"
+Registered agent requirements:
+Must maintain Florida street address (not P.O. Box)
+Available during business hours
+Recommended: Consider professional registered agent service ($100-$300/year)
+
+2. Business Bank Account Setup
+Required documents checklist:
+EIN confirmation letter from IRS
+Articles of Organization (filed with Florida Division of Corporations)
+Operating Agreement
+Florida business license
+Two forms of ID for all LLC members with >25% ownership
+
+3. Tax and State Licensing Guidance
+EIN application process:
+Apply online through IRS website
+Immediate issuance of EIN upon approval
+No filing fee required
+
+4. Insurance & Credentialing Quickstart
+Professional liability insurance:
+Minimum recommended coverage: $1M per occurrence, $3M aggregate
+Recommended providers: CPH & Associates, HPSO, The Hartford
+Estimated annual cost: $500-$1,500 based on services provided
+
+5. Telehealth Compliance & Risks
+Key Compliance Areas:
+HIPAA-compliant video conferencing platform
+Secure data transmission and storage
+Patient consent for telehealth services
+State-specific telehealth regulations
+Potential Risks:
+Data breaches
+Technology failures during sessions
+Licensing issues for inter-state practice
+Inadequate assessment or treatment due to virtual limitations
+
+6. ABA/BCBA State Licensure Requirements
+Florida BCBA Licensure:
+Hold current BCBA certification from the BACB
+Complete Florida jurisprudence exam
+Submit application to Florida Board of Applied Behavior Analysis
+Pay $155 application fee
+Undergo background check
+Renewal Requirements:
+Renew license every 2 years
+Complete 32 CEUs, including 2 in medical error prevention
+Maintain active BCBA certification
+Pay $155 renewal fee
