@@ -121,10 +121,68 @@ export default function AuthCallback() {
             throw sessionError
           }
           
-          console.log('[AuthCallback] setSession() called, waiting for SIGNED_IN event...')
+          if (!sessionData.session) {
+            console.error('[AuthCallback] No session returned from setSession()')
+            throw new Error('No session returned from setSession()')
+          }
           
-          // Clean up URL hash after processing tokens
+          const session = sessionData.session
+          console.log('[AuthCallback] ✓ Session created successfully for:', session.user.email)
+          
+          // Clean up URL hash and timeout since we're done
           window.history.replaceState({}, document.title, window.location.pathname)
+          clearTimeout(timeout)
+          subscription.unsubscribe()
+          
+          // Update any unauthenticated quiz data with the new user ID
+          const quizDataJson = localStorage.getItem('quizAnswers')
+          if (quizDataJson) {
+            try {
+              const quizData = JSON.parse(quizDataJson)
+              if (!quizData.userId || quizData.userId === null) {
+                console.log('[AuthCallback] Associating quiz data with newly authenticated user')
+                quizData.userId = session.user.id
+                localStorage.setItem('quizAnswers', JSON.stringify(quizData))
+              }
+            } catch (e) {
+              console.error('[AuthCallback] Error updating quiz data userId:', e)
+            }
+          }
+
+          // Check for signup intent (e.g., quiz results)
+          const intent = intentManager.getIntent()
+          console.log('[AuthCallback] Intent found:', intent)
+
+          if (intent === 'quiz_results') {
+            // User just completed quiz, show loading animation then dashboard
+            intentManager.clearIntent()
+            console.log('[AuthCallback] Redirecting to quiz loading')
+            navigate('/quiz/loading', { replace: true })
+            return
+          }
+
+          // Check if user needs onboarding (wait a bit for profile creation trigger)
+          await new Promise(resolve => setTimeout(resolve, 500))
+          
+          const { data: profile, error: profileError } = await supabase
+            .from('profiles')
+            .select('bcba_cert_number, employment_status')
+            .eq('id', session.user.id)
+            .maybeSingle()
+
+          console.log('[AuthCallback] Profile check:', { 
+            found: !!profile, 
+            hasBCBA: !!profile?.bcba_cert_number,
+            error: profileError?.message 
+          })
+
+          if (!profile || !profile.bcba_cert_number) {
+            console.log('[AuthCallback] Redirecting to onboarding')
+            navigate('/profile/onboarding', { replace: true })
+          } else {
+            console.log('[AuthCallback] Redirecting to dashboard')
+            navigate('/dashboard', { replace: true })
+          }
         }
       } catch (error) {
         console.error('[AuthCallback] Unexpected error:', error)
