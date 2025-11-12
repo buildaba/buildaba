@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { getQuizResponses, getTrackScores, getProgress } from '../lib/db/quiz'
-import { calculateTrackScores, getQuizSummary, getHoursPerWeekLabel, getBudgetLabel, getIncomeGoalLabel, convertHoursToNumber } from '../utils/trackScoring'
+import { calculateTrackScores, getQuizSummary, getHoursPerWeekLabel, getBudgetLabel, getIncomeGoalLabel, convertHoursToNumber, generateTrackJustifications } from '../utils/trackScoring'
 import { 
   Target, 
   Clock, 
@@ -23,10 +23,18 @@ export default function Dashboard() {
   const [quizSummary, setQuizSummary] = useState(null)
   const [progress, setProgress] = useState({ progressPercentage: 0, completedMilestones: [] })
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
+  const [justifications, setJustifications] = useState({})
 
   useEffect(() => {
     loadDashboardData()
   }, [user])
+
+  useEffect(() => {
+    if (trackScores?.allTracks && quizSummary) {
+      const newJustifications = generateTrackJustifications(trackScores.allTracks, quizSummary)
+      setJustifications(newJustifications)
+    }
+  }, [trackScores, quizSummary])
 
   async function loadDashboardData() {
     if (!user) {
@@ -225,6 +233,9 @@ export default function Dashboard() {
                             </h3>
                             <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-indigo-600" />
                           </div>
+                          {justifications[track.code] && (
+                            <p className="text-xs text-gray-600 mb-2">{justifications[track.code]}</p>
+                          )}
                           <div className="flex items-center gap-2">
                             <div className="flex-1 bg-gray-200 rounded-full h-2">
                               <div 

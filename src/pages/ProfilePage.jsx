@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { getQuizResponses, saveQuizResponses, saveTrackScores } from '../lib/db/quiz'
-import { calculateTrackScores, getQuizSummary } from '../utils/trackScoring'
+import { calculateTrackScores, mapProfileToQuizAnswers } from '../utils/trackScoring'
 import { ChevronLeft, Save, Check } from 'lucide-react'
 
 const businessStageOptions = [
@@ -125,15 +125,7 @@ export default function ProfilePage() {
 
       await saveQuizResponses(user.id, responses)
 
-      const quizAnswers = {
-        1: { value: businessStage },
-        2: { value: hoursPerWeek },
-        3: { value: budget },
-        4: { value: incomeGoal },
-        5: constraints.map(c => ({ value: c })),
-        6: challenges.map(c => ({ value: c })),
-        7: { value: experienceLevel }
-      }
+      const quizAnswers = mapProfileToQuizAnswers(responses)
 
       const trackScores = calculateTrackScores(quizAnswers)
       await saveTrackScores(user.id, {

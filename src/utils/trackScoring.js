@@ -177,3 +177,234 @@ export function convertHoursToNumber(hoursValue) {
   
   return hoursMap[hoursValue] || 15
 }
+
+export function mapProfileToQuizAnswers(profileResponses) {
+  const quizAnswers = {}
+  
+  if (profileResponses.businessStage) {
+    quizAnswers[1] = {
+      value: profileResponses.businessStage,
+      scores: getBusinessStageScores(profileResponses.businessStage)
+    }
+  }
+  
+  if (profileResponses.hoursPerWeek) {
+    quizAnswers[2] = {
+      value: profileResponses.hoursPerWeek,
+      scores: getHoursScores(profileResponses.hoursPerWeek)
+    }
+  }
+  
+  if (profileResponses.budget) {
+    quizAnswers[3] = {
+      value: profileResponses.budget,
+      scores: getBudgetScores(profileResponses.budget)
+    }
+  }
+  
+  if (profileResponses.incomeGoal) {
+    quizAnswers[4] = {
+      value: profileResponses.incomeGoal,
+      scores: getIncomeGoalScores(profileResponses.incomeGoal)
+    }
+  }
+  
+  if (profileResponses.constraints && profileResponses.constraints.length > 0) {
+    quizAnswers[5] = profileResponses.constraints.map(c => ({
+      value: c,
+      impacts: getConstraintImpacts(c)
+    }))
+  }
+  
+  if (profileResponses.challenges && profileResponses.challenges.length > 0) {
+    quizAnswers[6] = profileResponses.challenges.map(c => ({
+      value: c,
+      impacts: getChallengeImpacts(c)
+    }))
+  }
+  
+  if (profileResponses.experienceLevel) {
+    quizAnswers[7] = {
+      value: profileResponses.experienceLevel,
+      scores: getExperienceScores(profileResponses.experienceLevel)
+    }
+  }
+  
+  return quizAnswers
+}
+
+function getBusinessStageScores(stage) {
+  const scoreMap = {
+    exploring: { PC: 3, EDU: 3, OBM: 2, TH: 1, SUP: 1, AS: 1 },
+    idea: { PC: 3, EDU: 3, OBM: 3, TH: 2, SUP: 2, AS: 2 },
+    planning: { PC: 4, EDU: 4, OBM: 4, TH: 3, SUP: 3, AS: 3 },
+    launching: { PC: 5, EDU: 5, OBM: 5, TH: 4, SUP: 4, AS: 4 },
+    growing: { PC: 4, EDU: 4, OBM: 5, TH: 5, SUP: 5, AS: 5 }
+  }
+  return scoreMap[stage] || { PC: 3, EDU: 3, OBM: 3, TH: 3, SUP: 3, AS: 3 }
+}
+
+function getHoursScores(hours) {
+  const scoreMap = {
+    '<5': { PC: 5, EDU: 5, OBM: 2, TH: 1, SUP: 3, AS: 4 },
+    '5-10': { PC: 5, EDU: 5, OBM: 4, TH: 2, SUP: 4, AS: 5 },
+    '10-20': { PC: 4, EDU: 4, OBM: 5, TH: 4, SUP: 5, AS: 5 },
+    '20-30': { PC: 3, EDU: 3, OBM: 4, TH: 5, SUP: 5, AS: 4 },
+    '30+': { PC: 2, EDU: 2, OBM: 3, TH: 5, SUP: 5, AS: 3 }
+  }
+  return scoreMap[hours] || { PC: 3, EDU: 3, OBM: 3, TH: 3, SUP: 3, AS: 3 }
+}
+
+function getBudgetScores(budget) {
+  const scoreMap = {
+    minimal: { PC: 5, EDU: 5, OBM: 3, TH: 1, SUP: 3, AS: 2 },
+    low: { PC: 5, EDU: 5, OBM: 4, TH: 2, SUP: 4, AS: 3 },
+    moderate: { PC: 4, EDU: 4, OBM: 5, TH: 3, SUP: 5, AS: 4 },
+    significant: { PC: 3, EDU: 3, OBM: 5, TH: 5, SUP: 5, AS: 5 },
+    high: { PC: 2, EDU: 2, OBM: 4, TH: 5, SUP: 4, AS: 5 }
+  }
+  return scoreMap[budget] || { PC: 3, EDU: 3, OBM: 3, TH: 3, SUP: 3, AS: 3 }
+}
+
+function getIncomeGoalScores(goal) {
+  const scoreMap = {
+    extra: { PC: 5, EDU: 5, OBM: 3, TH: 2, SUP: 3, AS: 3 },
+    supplement: { PC: 4, EDU: 4, OBM: 4, TH: 3, SUP: 4, AS: 4 },
+    replace: { PC: 3, EDU: 3, OBM: 5, TH: 4, SUP: 5, AS: 5 },
+    growth: { PC: 2, EDU: 2, OBM: 5, TH: 5, SUP: 5, AS: 5 },
+    substantial: { PC: 1, EDU: 1, OBM: 4, TH: 5, SUP: 4, AS: 5 }
+  }
+  return scoreMap[goal] || { PC: 3, EDU: 3, OBM: 3, TH: 3, SUP: 3, AS: 3 }
+}
+
+function getConstraintImpacts(constraint) {
+  const impactMap = {
+    insurance: { TH: -5, SUP: -3, AS: -5 },
+    compliance: { TH: -4, SUP: -3, AS: -4, PC: 2, EDU: 2, OBM: 1 },
+    employees: { TH: -3, OBM: -2, PC: 2, EDU: 1 },
+    direct_clients: { TH: -4, SUP: -2, AS: -3, PC: 3, EDU: 4, OBM: 5 },
+    marketing: { PC: -2, EDU: -2, OBM: -1, TH: 1, SUP: 2, AS: 1 },
+    investment: { TH: -5, AS: -4, OBM: -3, PC: 3, EDU: 3, SUP: 2 },
+    education: { SUP: -2, TH: -1, AS: -2, PC: 1, EDU: 1, OBM: 2 }
+  }
+  return impactMap[constraint] || {}
+}
+
+function getChallengeImpacts(challenge) {
+  const impactMap = {
+    business_model: { PC: 2, EDU: 2, OBM: 1 },
+    limited_time: { PC: 3, EDU: 3, OBM: 2, TH: -2, SUP: -1 },
+    no_experience: { PC: 2, EDU: 2, TH: -2, OBM: -1 },
+    market_demand: { PC: 1, EDU: 1, OBM: 1 },
+    fear_stability: { PC: 2, EDU: 2, TH: -1 },
+    find_clients: { PC: 1, EDU: 1, OBM: 2 },
+    financial: { PC: 3, EDU: 3, OBM: 2, TH: -2 }
+  }
+  return impactMap[challenge] || {}
+}
+
+function getExperienceScores(level) {
+  const scoreMap = {
+    new: { PC: 3, EDU: 4, OBM: 2, TH: 3, SUP: 2, AS: 3 },
+    experienced: { PC: 4, EDU: 4, OBM: 4, TH: 4, SUP: 4, AS: 4 },
+    senior: { PC: 4, EDU: 5, OBM: 5, TH: 5, SUP: 5, AS: 5 },
+    veteran: { PC: 5, EDU: 5, OBM: 5, TH: 5, SUP: 5, AS: 5 }
+  }
+  return scoreMap[level] || { PC: 3, EDU: 3, OBM: 3, TH: 3, SUP: 3, AS: 3 }
+}
+
+export function generateTrackJustifications(allTracks, profileSummary) {
+  if (!allTracks || !profileSummary) return {}
+  
+  const justifications = {}
+  
+  allTracks.forEach(track => {
+    const reasons = []
+    
+    if (track.code === 'PC') {
+      if (profileSummary.hoursPerWeek && ['<5', '5-10'].includes(profileSummary.hoursPerWeek)) {
+        reasons.push('Perfect for your limited time availability')
+      }
+      if (profileSummary.budget && ['minimal', 'low'].includes(profileSummary.budget)) {
+        reasons.push('Very low startup costs')
+      }
+      if (profileSummary.constraints && profileSummary.constraints.includes('direct_clients')) {
+        reasons.push('No direct clinical client work required')
+      }
+      if (profileSummary.constraints && profileSummary.constraints.includes('insurance')) {
+        reasons.push('No insurance billing needed')
+      }
+    }
+    
+    if (track.code === 'EDU') {
+      if (profileSummary.hoursPerWeek && ['<5', '5-10'].includes(profileSummary.hoursPerWeek)) {
+        reasons.push('Flexible time commitment')
+      }
+      if (profileSummary.budget && ['minimal', 'low'].includes(profileSummary.budget)) {
+        reasons.push('Minimal upfront investment')
+      }
+      if (profileSummary.experienceLevel && ['senior', 'veteran'].includes(profileSummary.experienceLevel)) {
+        reasons.push('Great leverage for your expertise')
+      }
+    }
+    
+    if (track.code === 'OBM') {
+      if (profileSummary.hoursPerWeek && ['10-20', '20-30'].includes(profileSummary.hoursPerWeek)) {
+        reasons.push('Good fit for your time commitment')
+      }
+      if (profileSummary.budget && ['moderate', 'significant'].includes(profileSummary.budget)) {
+        reasons.push('Matches your investment level')
+      }
+      if (profileSummary.experienceLevel && ['senior', 'veteran'].includes(profileSummary.experienceLevel)) {
+        reasons.push('Leverages your operational expertise')
+      }
+      if (profileSummary.constraints && profileSummary.constraints.includes('direct_clients')) {
+        reasons.push('Consulting-focused, not direct client work')
+      }
+    }
+    
+    if (track.code === 'TH') {
+      if (profileSummary.hoursPerWeek && ['20-30', '30+'].includes(profileSummary.hoursPerWeek)) {
+        reasons.push('Aligned with your full-time commitment')
+      }
+      if (profileSummary.budget && ['significant', 'high'].includes(profileSummary.budget)) {
+        reasons.push('Supported by your investment budget')
+      }
+      if (profileSummary.incomeGoal && ['growth', 'substantial'].includes(profileSummary.incomeGoal)) {
+        reasons.push('Strong income potential matches your goals')
+      }
+    }
+    
+    if (track.code === 'SUP') {
+      if (profileSummary.hoursPerWeek && ['10-20', '20-30', '30+'].includes(profileSummary.hoursPerWeek)) {
+        reasons.push('Good match for your availability')
+      }
+      if (profileSummary.experienceLevel && ['senior', 'veteran'].includes(profileSummary.experienceLevel)) {
+        reasons.push('Your experience is ideal for supervision')
+      }
+      if (profileSummary.budget && ['moderate', 'significant'].includes(profileSummary.budget)) {
+        reasons.push('Fits your investment capacity')
+      }
+    }
+    
+    if (track.code === 'AS') {
+      if (profileSummary.hoursPerWeek && ['5-10', '10-20'].includes(profileSummary.hoursPerWeek)) {
+        reasons.push('Flexible scheduling fits your availability')
+      }
+      if (profileSummary.budget && ['moderate', 'significant', 'high'].includes(profileSummary.budget)) {
+        reasons.push('Investment aligns with setup needs')
+      }
+      if (profileSummary.experienceLevel && ['experienced', 'senior', 'veteran'].includes(profileSummary.experienceLevel)) {
+        reasons.push('Your expertise supports this specialized service')
+      }
+    }
+    
+    if (reasons.length === 0) {
+      reasons.push('Matches your overall profile and goals')
+    }
+    
+    justifications[track.code] = reasons.join(' • ')
+  })
+  
+  return justifications
+}
