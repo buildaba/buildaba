@@ -5,7 +5,8 @@ import TracksPage from './pages/TracksPage'
 import TrackDashboard from './pages/TrackDashboard'
 import TemplatesPage from './pages/TemplatesPage'
 import ToolsPage from './pages/ToolsPage'
-import QuizPage from './pages/QuizPage'
+import NewQuizPage from './pages/NewQuizPage'
+import QuizLoadingPage from './pages/QuizLoadingPage'
 import QuizResults from './pages/QuizResults'
 import PricingPage from './pages/PricingPage'
 import AuthCallback from './pages/AuthCallback'
@@ -21,10 +22,11 @@ function App() {
         <Route index element={<HomePage />} />
         <Route path="dashboard" element={<Dashboard />} />
         <Route path="tracks" element={<TracksPage />} />
-        <Route path="tracks/:trackSlug" element={<TrackDashboard />} />
+        <Route path="track/:trackSlug" element={<TrackDashboard />} />
         <Route path="templates" element={<TemplatesPage />} />
         <Route path="tools" element={<ToolsPage />} />
-        <Route path="quiz" element={<QuizPage />} />
+        <Route path="quiz" element={<NewQuizPage />} />
+        <Route path="quiz/loading" element={<QuizLoadingPage />} />
         <Route path="quiz/results" element={<QuizResults />} />
         <Route path="pricing" element={<PricingPage />} />
       </Route>
