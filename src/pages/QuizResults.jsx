@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useAuth } from '../contexts/AuthContext'
+import { useAuth, intentManager } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
 import { calculateQuizResults, mapQuizToProfile } from '../utils/quizMapping'
+import SignupModal from '../components/SignupModal'
 
 export default function QuizResults() {
   const { user } = useAuth()
   const navigate = useNavigate()
   const [topTracks, setTopTracks] = useState([])
   const [saving, setSaving] = useState(true)
+  const [showSignupModal, setShowSignupModal] = useState(false)
 
   useEffect(() => {
     const loadAndSaveResults = async () => {
@@ -21,46 +23,53 @@ export default function QuizResults() {
         return
       }
 
+      // CRITICAL: Check authentication before showing results
+      if (!user) {
+        // User is not authenticated - gate the content
+        intentManager.setIntent('quiz_results')
+        setShowSignupModal(true)
+        setSaving(false)
+        return
+      }
+
       const quizAnswers = JSON.parse(quizAnswersJson)
       const results = calculateQuizResults(quizAnswers)
       setTopTracks(results)
 
-      // If user is authenticated, save results and profile data
-      if (user) {
-        try {
-          // Map quiz answers to profile preferences/constraints
-          const profileData = mapQuizToProfile(quizAnswers)
-          
-          if (profileData) {
-            // Update profile with preferences and constraints
-            await supabase
-              .from('profiles')
-              .update({
-                preferences: profileData.preferences,
-                constraints: profileData.constraints
-              })
-              .eq('id', user.id)
-          }
-
-          // Save quiz results to user_activity
+      // Save results and profile data for authenticated users
+      try {
+        // Map quiz answers to profile preferences/constraints
+        const profileData = mapQuizToProfile(quizAnswers)
+        
+        if (profileData) {
+          // Update profile with preferences and constraints
           await supabase
-            .from('user_activity')
-            .insert({
-              user_id: user.id,
-              activity_type: 'quiz_completed',
-              activity_data: {
-                quiz_type: 'track_finder',
-                answers: quizAnswers,
-                results: results,
-                timestamp: new Date().toISOString()
-              }
+            .from('profiles')
+            .update({
+              preferences: profileData.preferences,
+              constraints: profileData.constraints
             })
-
-          // Clear quiz data from localStorage after saving
-          localStorage.removeItem('quizAnswers')
-        } catch (error) {
-          console.error('Error saving quiz results:', error)
+            .eq('id', user.id)
         }
+
+        // Save quiz results to user_activity
+        await supabase
+          .from('user_activity')
+          .insert({
+            user_id: user.id,
+            activity_type: 'quiz_completed',
+            activity_data: {
+              quiz_type: 'track_finder',
+              answers: quizAnswers,
+              results: results,
+              timestamp: new Date().toISOString()
+            }
+          })
+
+        // Clear quiz data from localStorage after successful save
+        localStorage.removeItem('quizAnswers')
+      } catch (error) {
+        console.error('Error saving quiz results:', error)
       }
 
       setSaving(false)
@@ -68,6 +77,34 @@ export default function QuizResults() {
 
     loadAndSaveResults()
   }, [user, navigate])
+
+  // Show signup modal for unauthenticated users
+  if (showSignupModal) {
+    return (
+      <>
+        <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+          <div className="text-center">
+            <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg className="w-8 h-8 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">
+              Sign up to see your results
+            </h2>
+            <p className="text-gray-600">
+              Create a free account to view your personalized track recommendations
+            </p>
+          </div>
+        </div>
+        <SignupModal 
+          isOpen={showSignupModal}
+          onClose={() => setShowSignupModal(false)}
+          featureName="your personalized track recommendations"
+        />
+      </>
+    )
+  }
 
   if (saving && user) {
     return (
