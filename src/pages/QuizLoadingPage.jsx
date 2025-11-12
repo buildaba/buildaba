@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
+import { saveQuizResponses, saveTrackScores, saveProgress } from '../lib/db/quiz'
+import { calculateTrackScores, getQuizSummary } from '../utils/trackScoring'
 import { BarChart3, Target, Map, Sparkles } from 'lucide-react'
 
 const steps = [
@@ -30,12 +32,40 @@ export default function QuizLoadingPage() {
   const { user } = useAuth()
   const navigate = useNavigate()
   const [currentStep, setCurrentStep] = useState(0)
+  const [dataSaved, setDataSaved] = useState(false)
 
   useEffect(() => {
     if (!user) {
       navigate('/quiz')
       return
     }
+
+    async function saveQuizData() {
+      if (currentStep === steps.length - 1 && !dataSaved) {
+        try {
+          const quizAnswers = JSON.parse(localStorage.getItem('quizAnswers') || '{}')
+          
+          if (Object.keys(quizAnswers).length > 0) {
+            const summary = getQuizSummary(quizAnswers)
+            await saveQuizResponses(user.id, summary)
+            
+            const trackScores = calculateTrackScores(quizAnswers)
+            await saveTrackScores(user.id, trackScores)
+            
+            await saveProgress(user.id, {
+              progressPercentage: 10,
+              completedMilestones: ['quiz_completed']
+            })
+          }
+          
+          setDataSaved(true)
+        } catch (error) {
+          console.error('Error saving quiz data:', error)
+        }
+      }
+    }
+
+    saveQuizData()
 
     const timer = setTimeout(() => {
       if (currentStep < steps.length - 1) {
@@ -46,7 +76,7 @@ export default function QuizLoadingPage() {
     }, steps[currentStep].duration)
 
     return () => clearTimeout(timer)
-  }, [currentStep, user, navigate])
+  }, [currentStep, user, navigate, dataSaved])
 
   const progress = ((currentStep + 1) / steps.length) * 100
 

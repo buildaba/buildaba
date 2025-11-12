@@ -52,10 +52,10 @@ export default function AuthCallback() {
         console.log('[AuthCallback] Intent found:', intent)
 
         if (intent === 'quiz_results') {
-          // User was trying to view quiz results
+          // User just completed quiz, show loading animation then dashboard
           intentManager.clearIntent()
-          console.log('[AuthCallback] Redirecting to quiz results')
-          navigate('/quiz/results', { replace: true })
+          console.log('[AuthCallback] Redirecting to quiz loading')
+          navigate('/quiz/loading', { replace: true })
           return
         }
 
