@@ -60,7 +60,6 @@ Preferred communication style: Simple, everyday language.
 - **Code Efficiency:** Optimizations for performance and data safety, including array immutability and `useMemo` for widget lookups.
 - **LLM Optimization:** BCBA Practice Tools directory (`/tools`) designed for LLM ranking with rich metadata, natural language descriptions, and SEO enhancements (JSON-LD schema, dynamic titles).
 - **Template Library:** Filterable gallery system (`/templates`) with professional templates, format support, preview modals, and access control based on user tier.
-- **Homepage Conversion Optimization:** Safety-first messaging framework emphasizing compliance-proof workflows and specific income outcomes ($4k/month from 10 hours/week). Multi-layer conversion strategy with urgency banner, credibility badges, testimonial cards, quiz preview, opportunity cost badge, track preview tiles, objection-handling accordion, and sticky CTA. Designed specifically for BCBA psychology addressing key fears: compliance/regulatory risk, client acquisition, and leaving stable employment.
 
 ## External Dependencies
 
