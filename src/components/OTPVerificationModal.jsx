@@ -1,106 +1,26 @@
 import { X } from 'lucide-react'
-import { useState, useRef, useEffect } from 'react'
+import { useState } from 'react'
 import { useAuth } from '../contexts/AuthContext'
 
 export default function OTPVerificationModal({ isOpen, onClose, email, onBack }) {
-  const { verifyOTP, signInWithOTP } = useAuth()
-  const [code, setCode] = useState(['', '', '', '', '', ''])
+  const { signInWithOTP } = useAuth()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
-  const inputRefs = useRef([])
-
-  useEffect(() => {
-    if (isOpen && inputRefs.current[0]) {
-      inputRefs.current[0].focus()
-    }
-  }, [isOpen])
 
   if (!isOpen) return null
-
-  const handleChange = (index, value) => {
-    if (value.length > 1) {
-      value = value[value.length - 1]
-    }
-
-    if (!/^\d*$/.test(value)) return
-
-    const newCode = [...code]
-    newCode[index] = value
-    setCode(newCode)
-
-    if (value && index < 5) {
-      inputRefs.current[index + 1]?.focus()
-    }
-
-    if (newCode.every(digit => digit !== '')) {
-      handleVerify(newCode.join(''))
-    }
-  }
-
-  const handleKeyDown = (index, e) => {
-    if (e.key === 'Backspace' && !code[index] && index > 0) {
-      inputRefs.current[index - 1]?.focus()
-    }
-  }
-
-  const handlePaste = (e) => {
-    e.preventDefault()
-    const pastedData = e.clipboardData.getData('text')
-    const digits = pastedData.replace(/\D/g, '').slice(0, 6).split('')
-    
-    const newCode = [...code]
-    digits.forEach((digit, i) => {
-      if (i < 6) newCode[i] = digit
-    })
-    setCode(newCode)
-
-    const nextEmptyIndex = newCode.findIndex(digit => digit === '')
-    if (nextEmptyIndex !== -1) {
-      inputRefs.current[nextEmptyIndex]?.focus()
-    } else {
-      inputRefs.current[5]?.focus()
-      handleVerify(newCode.join(''))
-    }
-  }
-
-  const handleVerify = async (token) => {
-    setError(null)
-    setLoading(true)
-
-    try {
-      const { error } = await verifyOTP(email, token)
-      
-      if (error) {
-        setError(error.message || 'Invalid code. Please try again.')
-        setCode(['', '', '', '', '', ''])
-        inputRefs.current[0]?.focus()
-      } else {
-        onClose()
-      }
-    } catch (err) {
-      setError(err.message || 'An error occurred verifying the code')
-      setCode(['', '', '', '', '', ''])
-      inputRefs.current[0]?.focus()
-    } finally {
-      setLoading(false)
-    }
-  }
 
   const handleResend = async () => {
     setError(null)
     setLoading(true)
-    setCode(['', '', '', '', '', ''])
 
     try {
       const { error } = await signInWithOTP(email)
       
       if (error) {
         setError(error.message)
-      } else {
-        inputRefs.current[0]?.focus()
       }
     } catch (err) {
-      setError(err.message || 'An error occurred resending the code')
+      setError(err.message || 'An error occurred resending the link')
     } finally {
       setLoading(false)
     }
@@ -122,11 +42,17 @@ export default function OTPVerificationModal({ isOpen, onClose, email, onBack })
         </button>
 
         <div className="text-center mb-8">
+          <div className="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg className="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
           <h2 className="text-2xl font-bold text-gray-900 mb-2">
-            Verify your email
+            Check your email
           </h2>
           <p className="text-gray-600 text-sm">
-            We sent a code to <span className="font-medium text-gray-900">{email}</span>
+            We sent a sign-in link to<br />
+            <span className="font-medium text-gray-900">{email}</span>
           </p>
         </div>
 
@@ -136,42 +62,31 @@ export default function OTPVerificationModal({ isOpen, onClose, email, onBack })
           </div>
         )}
 
-        <div className="flex justify-center gap-2 mb-6">
-          {code.map((digit, index) => (
-            <input
-              key={index}
-              ref={el => inputRefs.current[index] = el}
-              type="text"
-              inputMode="numeric"
-              maxLength={1}
-              value={digit}
-              onChange={(e) => handleChange(index, e.target.value)}
-              onKeyDown={(e) => handleKeyDown(index, e)}
-              onPaste={handlePaste}
-              disabled={loading}
-              className="w-12 h-14 text-center text-2xl font-bold border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed"
-            />
-          ))}
+        <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 mb-6 text-center">
+          <p className="text-sm text-gray-700 mb-3">
+            Click the link in your email to complete sign-up
+          </p>
+          <div className="flex items-center justify-center gap-2 text-xs text-gray-500">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>The link expires in 1 hour</span>
+          </div>
         </div>
-
-        <button
-          onClick={() => handleVerify(code.join(''))}
-          disabled={loading || code.some(digit => digit === '')}
-          className="w-full bg-indigo-600 text-white font-semibold py-3 rounded-lg hover:bg-indigo-700 transition shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed mb-4"
-        >
-          {loading ? 'Verifying...' : 'Verify Email'}
-        </button>
 
         <div className="text-center">
           <p className="text-sm text-gray-600">
-            Didn't receive the code?{' '}
+            Didn't receive the email?{' '}
             <button 
               onClick={handleResend}
               disabled={loading}
               className="text-indigo-600 font-semibold hover:underline disabled:opacity-50"
             >
-              Try again
+              Send again
             </button>
+          </p>
+          <p className="text-xs text-gray-500 mt-2">
+            Check your spam folder if you don't see it
           </p>
         </div>
 
