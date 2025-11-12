@@ -255,6 +255,7 @@ export default function Header() {
         isOpen={showSignupModal}
         onClose={() => setShowSignupModal(false)}
         featureName="Build ABA"
+        onSignInClick={() => setShowSigninModal(true)}
       />
       
       <SignInModal 

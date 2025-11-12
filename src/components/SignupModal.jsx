@@ -1,65 +1,18 @@
 import { X } from 'lucide-react'
 import { useState } from 'react'
 import { useAuth } from '../contexts/AuthContext'
+import OTPVerificationModal from './OTPVerificationModal'
 
-export default function SignupModal({ isOpen, onClose, featureName }) {
-  const { signUpWithEmail, signInWithEmail, signInWithGoogle } = useAuth()
-  const [mode, setMode] = useState('signup')
+export default function SignupModal({ isOpen, onClose, featureName, onSignInClick }) {
+  const { signInWithGoogle, signInWithOTP } = useAuth()
+  const [view, setView] = useState('main')
   const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [fullName, setFullName] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
-  const [message, setMessage] = useState(null)
   
   if (!isOpen) return null
 
-  const handleEmailSignup = async (e) => {
-    e.preventDefault()
-    setError(null)
-    setMessage(null)
-    setLoading(true)
-
-    try {
-      const { data, error } = await signUpWithEmail(email, password, fullName)
-      
-      if (error) {
-        setError(error.message)
-      } else {
-        setMessage('Check your email to confirm your account!')
-        setTimeout(() => {
-          onClose()
-        }, 3000)
-      }
-    } catch (err) {
-      setError(err.message || 'An error occurred during signup')
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const handleEmailSignin = async (e) => {
-    e.preventDefault()
-    setError(null)
-    setMessage(null)
-    setLoading(true)
-
-    try {
-      const { data, error } = await signInWithEmail(email, password)
-      
-      if (error) {
-        setError(error.message)
-      } else {
-        onClose()
-      }
-    } catch (err) {
-      setError(err.message || 'An error occurred during sign in')
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const handleGoogleSignin = async () => {
+  const handleGoogleSignup = async () => {
     setError(null)
     setLoading(true)
 
@@ -71,34 +24,66 @@ export default function SignupModal({ isOpen, onClose, featureName }) {
         setLoading(false)
       }
     } catch (err) {
-      setError(err.message || 'An error occurred with Google sign in')
+      setError(err.message || 'An error occurred with Google sign up')
       setLoading(false)
     }
   }
 
-  const resetForm = () => {
-    setEmail('')
-    setPassword('')
-    setFullName('')
+  const handleContinue = async (e) => {
+    e.preventDefault()
+    if (!email) {
+      setError('Please enter your email')
+      return
+    }
+
     setError(null)
-    setMessage(null)
+    setLoading(true)
+
+    try {
+      const { error } = await signInWithOTP(email)
+      
+      if (error) {
+        setError(error.message)
+      } else {
+        setView('otp')
+      }
+    } catch (err) {
+      setError(err.message || 'An error occurred sending the code')
+    } finally {
+      setLoading(false)
+    }
   }
 
-  const toggleMode = () => {
-    setMode(mode === 'signup' ? 'signin' : 'signup')
-    resetForm()
+  const resetAndClose = () => {
+    setTimeout(() => {
+      setView('main')
+      setEmail('')
+      setError(null)
+    }, 200)
+    onClose()
+  }
+
+  if (view === 'otp') {
+    return (
+      <OTPVerificationModal
+        isOpen={isOpen}
+        onClose={resetAndClose}
+        email={email}
+        onBack={() => setView('main')}
+      />
+    )
   }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div 
         className="absolute inset-0 bg-white/95 backdrop-blur-sm"
-        onClick={onClose}
+        onClick={resetAndClose}
       />
       
       <div className="relative bg-white border border-gray-100 rounded-2xl shadow-lg max-w-md w-full p-8">
         <button
-          onClick={onClose}
+          onClick={resetAndClose}
           className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition"
         >
           <X className="w-5 h-5" />
@@ -106,10 +91,10 @@ export default function SignupModal({ isOpen, onClose, featureName }) {
 
         <div className="text-center mb-6">
           <h2 className="text-2xl font-bold text-gray-900 mb-2">
-            {mode === 'signup' ? 'Sign up to access' : 'Welcome back'}
+            Sign up for a free account
           </h2>
-          <p className="text-gray-600">
-            {mode === 'signup' ? featureName : 'Sign in to your account'}
+          <p className="text-gray-600 text-sm">
+            Full access to track intelligence and business tools
           </p>
         </div>
 
@@ -119,69 +104,10 @@ export default function SignupModal({ isOpen, onClose, featureName }) {
           </div>
         )}
 
-        {message && (
-          <div className="mb-4 p-3 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm">
-            {message}
-          </div>
-        )}
-
-        <form className="space-y-4" onSubmit={mode === 'signup' ? handleEmailSignup : handleEmailSignin}>
-          {mode === 'signup' && (
-            <div>
-              <input
-                type="text"
-                placeholder="Full name"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                required
-                className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
-              />
-            </div>
-          )}
-
-          <div>
-            <input
-              type="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
-            />
-          </div>
-
-          <div>
-            <input
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              minLength={6}
-              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-accent text-gray-900 font-semibold py-3 rounded-lg hover:bg-accent-dark transition shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {loading ? 'Please wait...' : (mode === 'signup' ? 'Create account' : 'Sign in')}
-          </button>
-
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-200" />
-            </div>
-            <div className="relative flex justify-center text-xs">
-              <span className="px-2 bg-white text-gray-500">or</span>
-            </div>
-          </div>
-
+        <div className="space-y-3">
           <button
             type="button"
-            onClick={handleGoogleSignin}
+            onClick={handleGoogleSignup}
             disabled={loading}
             className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
@@ -193,15 +119,50 @@ export default function SignupModal({ isOpen, onClose, featureName }) {
             </svg>
             Continue with Google
           </button>
-        </form>
+
+          <div className="relative">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-gray-200" />
+            </div>
+            <div className="relative flex justify-center text-xs">
+              <span className="px-2 bg-white text-gray-500">Or</span>
+            </div>
+          </div>
+
+          <form onSubmit={handleContinue} className="space-y-3">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            />
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-indigo-600 text-white font-semibold py-3 rounded-lg hover:bg-indigo-700 transition shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {loading ? 'Sending...' : 'Continue'}
+            </button>
+          </form>
+
+          <p className="text-xs text-center text-gray-500 mt-2">
+            Get access to track intelligence—unsubscribe anytime.
+          </p>
+        </div>
 
         <p className="text-center text-sm text-gray-600 mt-6">
-          {mode === 'signup' ? 'Already have an account?' : "Don't have an account?"}{' '}
+          Already have an account?{' '}
           <button 
-            onClick={toggleMode}
-            className="text-accent-dark font-semibold hover:underline"
+            onClick={() => {
+              resetAndClose()
+              if (onSignInClick) onSignInClick()
+            }}
+            className="text-indigo-600 font-semibold hover:underline"
           >
-            {mode === 'signup' ? 'Sign in' : 'Sign up'}
+            Sign in
           </button>
         </p>
       </div>
