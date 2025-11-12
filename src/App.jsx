@@ -9,7 +9,6 @@ import NewQuizPage from './pages/NewQuizPage'
 import QuizLoadingPage from './pages/QuizLoadingPage'
 import QuizResults from './pages/QuizResults'
 import PricingPage from './pages/PricingPage'
-import AuthCallback from './pages/AuthCallback'
 import ProfileOnboarding from './pages/ProfileOnboarding'
 import Dashboard from './pages/Dashboard'
 import ProfilePage from './pages/ProfilePage'
@@ -17,7 +16,6 @@ import ProfilePage from './pages/ProfilePage'
 function App() {
   return (
     <Routes>
-      <Route path="/auth/callback" element={<AuthCallback />} />
       <Route path="/profile/onboarding" element={<ProfileOnboarding />} />
       <Route path="/" element={<Layout />}>
         <Route index element={<HomePage />} />

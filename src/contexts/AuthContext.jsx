@@ -114,7 +114,6 @@ export function AuthProvider({ children }) {
         email,
         password,
         options: {
-          emailRedirectTo: `${window.location.origin}/auth/callback`,
           data: {
             full_name: fullName
           }
@@ -140,57 +139,6 @@ export function AuthProvider({ children }) {
       return { data, error: null }
     } catch (error) {
       console.error('Error signing in:', error)
-      return { data: null, error }
-    }
-  }
-
-  async function signInWithGoogle() {
-    try {
-      const { data, error } = await supabase.auth.signInWithOAuth({
-        provider: 'google',
-        options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
-          flowType: 'pkce'
-        }
-      })
-
-      if (error) throw error
-      return { data, error: null }
-    } catch (error) {
-      console.error('Error signing in with Google:', error)
-      return { data: null, error }
-    }
-  }
-
-  async function signInWithOTP(email) {
-    try {
-      const { data, error } = await supabase.auth.signInWithOtp({
-        email,
-        options: {
-          emailRedirectTo: `${window.location.origin}/auth/callback`
-        }
-      })
-
-      if (error) throw error
-      return { data, error: null }
-    } catch (error) {
-      console.error('Error sending OTP:', error)
-      return { data: null, error }
-    }
-  }
-
-  async function verifyOTP(email, token) {
-    try {
-      const { data, error } = await supabase.auth.verifyOtp({
-        email,
-        token,
-        type: 'email'
-      })
-
-      if (error) throw error
-      return { data, error: null }
-    } catch (error) {
-      console.error('Error verifying OTP:', error)
       return { data: null, error }
     }
   }
@@ -238,8 +186,6 @@ export function AuthProvider({ children }) {
     }
   }
 
-  const handleSignup = signInWithGoogle
-  
   const handleUpgrade = async () => {
     console.log('Upgrade functionality will be implemented with Stripe integration')
   }
@@ -255,13 +201,9 @@ export function AuthProvider({ children }) {
     authLoading: loading,
     signUpWithEmail,
     signInWithEmail,
-    signInWithGoogle,
-    signInWithOTP,
-    verifyOTP,
     signOut,
     updateProfile,
     fetchUserProfile,
-    handleSignup,
     handleUpgrade,
     handleLogout
   }
