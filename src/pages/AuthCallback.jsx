@@ -39,18 +39,6 @@ export default function AuthCallback() {
         }
       })
 
-      // Check for signup intent (e.g., quiz results)
-      const intent = intentManager.getIntent()
-      console.log('[AuthCallback] Intent found:', intent)
-
-      if (intent === 'quiz_results') {
-        // User just completed quiz, show loading animation then dashboard
-        intentManager.clearIntent()
-        console.log('[AuthCallback] Redirecting to quiz loading')
-        navigate('/quiz/loading', { replace: true })
-        return
-      }
-
       console.log('[AuthCallback] 🚀 Starting profile fetch for user:', session.user.id)
 
       // FIX #1: Replace hardcoded sleep with intelligent retry loop
@@ -147,10 +135,26 @@ export default function AuthCallback() {
         error: profileError?.message 
       })
 
+      // CRITICAL FIX: Check profile completeness BEFORE intent routing
+      // All users must complete onboarding before accessing other features
       if (!profile || !profile.bcba_cert_number) {
-        console.log('[AuthCallback] Redirecting to onboarding')
+        console.log('[AuthCallback] Profile incomplete - redirecting to onboarding')
+        console.log('[AuthCallback] Intent will be handled by ProfileOnboarding after form submission')
         navigate('/profile/onboarding', { replace: true })
+        return
+      }
+
+      // Profile is complete - now check if user came from quiz
+      const intent = intentManager.getIntent()
+      console.log('[AuthCallback] Profile complete. Intent found:', intent)
+
+      if (intent === 'quiz_results') {
+        // User completed quiz AND has complete profile - go to quiz results
+        intentManager.clearIntent()
+        console.log('[AuthCallback] Redirecting to quiz loading')
+        navigate('/quiz/loading', { replace: true })
       } else {
+        // Regular signup with complete profile - go to dashboard
         console.log('[AuthCallback] Redirecting to dashboard')
         navigate('/dashboard', { replace: true })
       }
