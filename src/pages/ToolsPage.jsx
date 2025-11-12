@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { Search } from 'lucide-react'
 import ToolCard from '../components/ToolCard'
 import { 
@@ -16,6 +16,10 @@ export default function ToolsPage() {
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [showRecommendedOnly, setShowRecommendedOnly] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
+
+  useEffect(() => {
+    document.title = 'BCBA Practice Tools: 8+ Essential Tools for Independent BCBAs | Build ABA'
+  }, [])
 
   const handleAffiliateClick = (toolId, url) => {
     console.log(`Affiliate click tracked: ${toolId} -> ${url}`)
