@@ -9,12 +9,24 @@ export default function AuthCallback() {
   useEffect(() => {
     let mounted = true
     let timeout
+    let subscription
 
     const handleCallback = async () => {
       try {
         console.log('[AuthCallback] Page loaded, URL:', window.location.href)
         console.log('[AuthCallback] Hash present:', !!window.location.hash)
         console.log('[AuthCallback] Query params:', window.location.search)
+        
+        // Extract tokens from URL hash (OAuth callback format)
+        const hashParams = new URLSearchParams(window.location.hash.substring(1))
+        const access_token = hashParams.get('access_token')
+        const refresh_token = hashParams.get('refresh_token')
+        
+        if (access_token && refresh_token) {
+          console.log('[AuthCallback] Found tokens in URL, manually processing session...')
+        } else {
+          console.log('[AuthCallback] No tokens in URL, checking for existing session...')
+        }
         
         // Set a timeout to prevent infinite waiting
         timeout = setTimeout(() => {
@@ -28,9 +40,8 @@ export default function AuthCallback() {
           }
         }, 15000)
         
-        // Listen for auth state change instead of polling
-        console.log('[AuthCallback] Waiting for authentication...')
-        const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+        // Listen for auth state change
+        const { data } = supabase.auth.onAuthStateChange(async (event, session) => {
           if (!mounted) return
           
           console.log('[AuthCallback] Auth event:', event, session?.user?.email || 'no session')
@@ -39,7 +50,7 @@ export default function AuthCallback() {
             console.log('[AuthCallback] ✓ Authentication successful for:', session.user.email)
             
             clearTimeout(timeout)
-            subscription.unsubscribe()
+            if (subscription) subscription.unsubscribe()
 
             // Update any unauthenticated quiz data with the new user ID
             const quizDataJson = localStorage.getItem('quizAnswers')
@@ -94,6 +105,27 @@ export default function AuthCallback() {
             console.log('[AuthCallback] Token refreshed, waiting for SIGNED_IN event')
           }
         })
+        
+        subscription = data.subscription
+        
+        // Manually set session if tokens are present in URL
+        if (access_token && refresh_token) {
+          console.log('[AuthCallback] Calling setSession() with extracted tokens...')
+          const { data: sessionData, error: sessionError } = await supabase.auth.setSession({
+            access_token,
+            refresh_token
+          })
+          
+          if (sessionError) {
+            console.error('[AuthCallback] Error setting session:', sessionError.message)
+            throw sessionError
+          }
+          
+          console.log('[AuthCallback] setSession() called, waiting for SIGNED_IN event...')
+          
+          // Clean up URL hash after processing tokens
+          window.history.replaceState({}, document.title, window.location.pathname)
+        }
       } catch (error) {
         console.error('[AuthCallback] Unexpected error:', error)
         if (mounted) {
@@ -108,6 +140,9 @@ export default function AuthCallback() {
     return () => {
       mounted = false
       clearTimeout(timeout)
+      if (subscription) {
+        subscription.unsubscribe()
+      }
     }
   }, [navigate])
 
