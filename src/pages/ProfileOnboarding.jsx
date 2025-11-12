@@ -102,12 +102,10 @@ export default function ProfileOnboarding() {
                 className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
               >
                 <option value="">Select status</option>
-                <option value="employed_fulltime">Employed Full-Time</option>
-                <option value="employed_parttime">Employed Part-Time</option>
-                <option value="independent_fulltime">Independent Practice (Full-Time)</option>
-                <option value="independent_parttime">Independent Practice (Part-Time)</option>
+                <option value="employed">Employed (Full-Time or Part-Time)</option>
+                <option value="independent">Independent Practice</option>
                 <option value="transitioning">Transitioning to Independent Practice</option>
-                <option value="unemployed">Currently Not Working</option>
+                <option value="other">Other</option>
               </select>
             </div>
 
