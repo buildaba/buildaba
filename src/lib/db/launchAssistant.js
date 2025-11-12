@@ -62,30 +62,28 @@ export async function updateCompletedSteps(userId, stepId) {
   const profile = await getPracticeSetupProfile(userId)
   const currentSteps = profile?.completed_steps || []
   
-  if (!currentSteps.includes(stepId)) {
-    const newSteps = [...currentSteps, stepId]
-    
-    const { data, error } = await supabase
-      .from('practice_setup_profile')
-      .upsert({
-        user_id: userId,
-        completed_steps: newSteps,
-        updated_at: new Date().toISOString()
-      }, {
-        onConflict: 'user_id'
-      })
-      .select()
-      .single()
-    
-    if (error) {
-      console.error('Error updating completed steps:', error)
-      throw error
-    }
-    
-    return data
+  const newSteps = currentSteps.includes(stepId)
+    ? currentSteps.filter(id => id !== stepId)
+    : [...currentSteps, stepId]
+  
+  const { data, error } = await supabase
+    .from('practice_setup_profile')
+    .upsert({
+      user_id: userId,
+      completed_steps: newSteps,
+      updated_at: new Date().toISOString()
+    }, {
+      onConflict: 'user_id'
+    })
+    .select()
+    .single()
+  
+  if (error) {
+    console.error('Error updating completed steps:', error)
+    throw error
   }
   
-  return profile
+  return data
 }
 
 export async function trackAffiliateClick(userId, affiliateType, provider) {

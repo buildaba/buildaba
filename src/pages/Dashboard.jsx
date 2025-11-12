@@ -14,6 +14,7 @@ import {
   Edit2
 } from 'lucide-react'
 import MRRCalculator from '../components/MRRCalculator'
+import LaunchAssistant from '../components/LaunchAssistant'
 import UpgradeModal from '../components/UpgradeModal'
 
 export default function Dashboard() {
@@ -259,6 +260,9 @@ export default function Dashboard() {
                 onUpgradeClick={() => setShowUpgradeModal(true)}
                 userTier={userTier}
               />
+
+              {/* Practice Launch Assistant */}
+              <LaunchAssistant />
 
               {/* 90-Day Action Plan */}
               <div className="bg-white border border-gray-100 rounded-xl shadow-sm p-6">

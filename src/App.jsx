@@ -12,6 +12,7 @@ import PricingPage from './pages/PricingPage'
 import ProfileOnboarding from './pages/ProfileOnboarding'
 import Dashboard from './pages/Dashboard'
 import ProfilePage from './pages/ProfilePage'
+import LaunchAssistantPage from './pages/LaunchAssistantPage'
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
         <Route index element={<HomePage />} />
         <Route path="dashboard" element={<Dashboard />} />
         <Route path="dashboard/profile" element={<ProfilePage />} />
+        <Route path="launch-assistant" element={<LaunchAssistantPage />} />
         <Route path="tracks" element={<TracksPage />} />
         <Route path="track/:trackSlug" element={<TrackDashboard />} />
         <Route path="templates" element={<TemplatesPage />} />
