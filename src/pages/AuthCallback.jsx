@@ -8,51 +8,60 @@ export default function AuthCallback() {
 
   useEffect(() => {
     let mounted = true
-    let timeoutId = null
 
     const handleCallback = async () => {
       try {
-        console.log('[AuthCallback] Starting callback handling...')
-        console.log('[AuthCallback] URL hash present:', !!window.location.hash)
+        console.log('[AuthCallback] Page loaded, URL:', window.location.href)
+        console.log('[AuthCallback] Hash present:', !!window.location.hash)
+        console.log('[AuthCallback] Query params:', window.location.search)
         
-        // Set up auth listener FIRST before Supabase processes the hash
-        const session = await new Promise((resolve, reject) => {
-          // Set longer timeout for OAuth flows
-          timeoutId = setTimeout(() => {
-            console.error('[AuthCallback] Session timeout after 20 seconds')
-            reject(new Error('Session timeout - please try again'))
-          }, 20000)
-
-          // Listen for auth state changes (Supabase will trigger this when it processes the hash)
-          const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, newSession) => {
-            console.log('[AuthCallback] Auth event:', event, 'Session:', !!newSession)
-            
-            // Accept SIGNED_IN or INITIAL_SESSION events
-            if (newSession && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')) {
-              clearTimeout(timeoutId)
-              subscription.unsubscribe()
-              resolve(newSession)
-            }
-          })
+        // Supabase with detectSessionInUrl:true automatically processes tokens on page load
+        // For hash-based auth (#access_token), it processes client-side
+        // For PKCE (?code=), it exchanges the code for tokens
+        // Both happen asynchronously, so we need to wait for completion
+        
+        let session = null
+        let attempts = 0
+        const maxAttempts = 20 // 20 attempts × 500ms = 10 seconds max
+        
+        // Poll for session until it appears or timeout
+        while (!session && attempts < maxAttempts && mounted) {
+          attempts++
+          console.log(`[AuthCallback] Checking for session (attempt ${attempts}/${maxAttempts})...`)
           
-          // Also check immediately in case session already exists
-          setTimeout(async () => {
-            const { data: { session: existingSession } } = await supabase.auth.getSession()
-            if (existingSession && mounted) {
-              console.log('[AuthCallback] Found existing session')
-              clearTimeout(timeoutId)
-              subscription.unsubscribe()
-              resolve(existingSession)
-            }
-          }, 500)
-        })
+          const { data, error } = await supabase.auth.getSession()
+          
+          if (error) {
+            console.error('[AuthCallback] Error getting session:', error.message)
+            throw error
+          }
+          
+          if (data.session) {
+            session = data.session
+            console.log('[AuthCallback] ✓ Session found!', session.user.email)
+            break
+          }
+          
+          // Wait 500ms before next check
+          await new Promise(resolve => setTimeout(resolve, 500))
+        }
         
-        if (!mounted || !session) {
-          console.error('[AuthCallback] No session after auth flow')
+        if (!mounted) {
+          console.log('[AuthCallback] Component unmounted during auth check')
+          return
+        }
+        
+        if (!session) {
+          console.error('[AuthCallback] ✗ No session after 10 seconds, auth failed')
+          console.error('[AuthCallback] This could mean:')
+          console.error('  1. Supabase redirect URLs not configured correctly')
+          console.error('  2. Tokens expired before being processed')
+          console.error('  3. Invalid auth flow configuration')
+          navigate('/', { replace: true })
           return
         }
 
-        console.log('[AuthCallback] ✓ Session established for:', session.user.email)
+        console.log('[AuthCallback] ✓ Authentication successful for:', session.user.email)
 
         // Check for signup intent (e.g., quiz results)
         const intent = intentManager.getIntent()
@@ -100,7 +109,6 @@ export default function AuthCallback() {
 
     return () => {
       mounted = false
-      if (timeoutId) clearTimeout(timeoutId)
     }
   }, [navigate])
 
