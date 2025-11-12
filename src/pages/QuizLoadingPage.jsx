@@ -43,7 +43,19 @@ export default function QuizLoadingPage() {
     async function saveQuizData() {
       if (currentStep === steps.length - 1 && !dataSaved) {
         try {
-          const quizAnswers = JSON.parse(localStorage.getItem('quizAnswers') || '{}')
+          const quizDataJson = localStorage.getItem('quizAnswers')
+          if (!quizDataJson) return
+          
+          const quizData = JSON.parse(quizDataJson)
+          const quizAnswers = quizData.answers || quizData
+          const cachedUserId = quizData.userId
+          
+          if (!cachedUserId || cachedUserId !== user.id) {
+            console.warn('Quiz data in localStorage is missing userId or belongs to different user, clearing and redirecting...')
+            localStorage.removeItem('quizAnswers')
+            navigate('/quiz', { replace: true })
+            return
+          }
           
           if (Object.keys(quizAnswers).length > 0) {
             const summary = getQuizSummary(quizAnswers)

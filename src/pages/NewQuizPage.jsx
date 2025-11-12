@@ -151,7 +151,12 @@ export default function NewQuizPage() {
   }
 
   const finishQuiz = (finalAnswers) => {
-    localStorage.setItem('quizAnswers', JSON.stringify(finalAnswers))
+    const quizData = {
+      answers: finalAnswers,
+      userId: user?.id || null,
+      timestamp: Date.now()
+    }
+    localStorage.setItem('quizAnswers', JSON.stringify(quizData))
     
     if (user) {
       navigate('/quiz/loading')

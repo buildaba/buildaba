@@ -63,6 +63,21 @@ export default function AuthCallback() {
 
         console.log('[AuthCallback] ✓ Authentication successful for:', session.user.email)
 
+        // Update any unauthenticated quiz data with the new user ID
+        const quizDataJson = localStorage.getItem('quizAnswers')
+        if (quizDataJson) {
+          try {
+            const quizData = JSON.parse(quizDataJson)
+            if (!quizData.userId || quizData.userId === null) {
+              console.log('[AuthCallback] Associating quiz data with newly authenticated user')
+              quizData.userId = session.user.id
+              localStorage.setItem('quizAnswers', JSON.stringify(quizData))
+            }
+          } catch (e) {
+            console.error('[AuthCallback] Error updating quiz data userId:', e)
+          }
+        }
+
         // Check for signup intent (e.g., quiz results)
         const intent = intentManager.getIntent()
         console.log('[AuthCallback] Intent found:', intent)

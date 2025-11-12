@@ -61,8 +61,18 @@ export default function QuizResults() {
         return
       }
 
-      // User has new quiz data in localStorage - calculate and save
-      const quizAnswers = JSON.parse(quizAnswersJson)
+      // User has new quiz data in localStorage - validate it belongs to current user
+      const quizData = JSON.parse(quizAnswersJson)
+      const quizAnswers = quizData.answers || quizData
+      const cachedUserId = quizData.userId
+      
+      if (!cachedUserId || cachedUserId !== user.id) {
+        console.warn('Quiz data in localStorage is missing userId or belongs to different user, clearing...')
+        localStorage.removeItem('quizAnswers')
+        navigate('/quiz', { replace: true })
+        return
+      }
+      
       const results = calculateQuizResults(quizAnswers)
       setTopTracks(results)
 

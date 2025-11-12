@@ -47,11 +47,20 @@ export default function Dashboard() {
           scores: storedScores.scores?.scores || {}
         })
       } else {
-        const quizAnswers = JSON.parse(localStorage.getItem('quizAnswers') || '{}')
-        
-        if (Object.keys(quizAnswers).length > 0) {
-          const calculatedScores = calculateTrackScores(quizAnswers)
-          setTrackScores(calculatedScores)
+        const quizDataJson = localStorage.getItem('quizAnswers')
+        if (quizDataJson) {
+          try {
+            const quizData = JSON.parse(quizDataJson)
+            const quizAnswers = quizData.answers || quizData
+            const cachedUserId = quizData.userId
+            
+            if (cachedUserId === user.id && Object.keys(quizAnswers).length > 0) {
+              const calculatedScores = calculateTrackScores(quizAnswers)
+              setTrackScores(calculatedScores)
+            }
+          } catch (e) {
+            console.error('Error parsing quiz data:', e)
+          }
         }
       }
       
@@ -66,11 +75,20 @@ export default function Dashboard() {
           challenges: storedResponses.challenges || []
         })
       } else {
-        const quizAnswers = JSON.parse(localStorage.getItem('quizAnswers') || '{}')
-        
-        if (Object.keys(quizAnswers).length > 0) {
-          const summary = getQuizSummary(quizAnswers)
-          setQuizSummary(summary)
+        const quizDataJson = localStorage.getItem('quizAnswers')
+        if (quizDataJson) {
+          try {
+            const quizData = JSON.parse(quizDataJson)
+            const quizAnswers = quizData.answers || quizData
+            const cachedUserId = quizData.userId
+            
+            if (cachedUserId === user.id && Object.keys(quizAnswers).length > 0) {
+              const summary = getQuizSummary(quizAnswers)
+              setQuizSummary(summary)
+            }
+          } catch (e) {
+            console.error('Error parsing quiz data:', e)
+          }
         }
       }
 
