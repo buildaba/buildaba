@@ -1,10 +1,11 @@
 import { supabase } from '../supabase'
 
 export async function saveQuizResponses(userId, responses) {
-  const { data, error } = await supabase
+  const { data, error} = await supabase
     .from('quiz_responses')
     .upsert({
       user_id: userId,
+      state: responses.state || null,
       business_stage: responses.businessStage,
       hours_per_week: responses.hoursPerWeek,
       budget: responses.budget,

@@ -87,6 +87,7 @@ function getTopTracks(scores) {
 export function getQuizSummary(quizAnswers) {
   if (!quizAnswers || Object.keys(quizAnswers).length === 0) {
     return {
+      state: null,
       businessStage: null,
       hoursPerWeek: null,
       budget: null,
@@ -98,13 +99,14 @@ export function getQuizSummary(quizAnswers) {
   }
 
   return {
-    businessStage: quizAnswers[1]?.value || null,
-    hoursPerWeek: quizAnswers[2]?.value || null,
-    budget: quizAnswers[3]?.value || null,
-    incomeGoal: quizAnswers[4]?.value || null,
-    constraints: Array.isArray(quizAnswers[5]) ? quizAnswers[5].map(a => a.value) : [],
-    challenges: Array.isArray(quizAnswers[6]) ? quizAnswers[6].map(a => a.value) : [],
-    experienceLevel: quizAnswers[7]?.value || null
+    state: quizAnswers[1]?.value || null,
+    businessStage: quizAnswers[2]?.value || null,
+    hoursPerWeek: quizAnswers[3]?.value || null,
+    budget: quizAnswers[4]?.value || null,
+    incomeGoal: quizAnswers[5]?.value || null,
+    constraints: Array.isArray(quizAnswers[6]) ? quizAnswers[6].map(a => a.value) : [],
+    challenges: Array.isArray(quizAnswers[7]) ? quizAnswers[7].map(a => a.value) : [],
+    experienceLevel: quizAnswers[8]?.value || null
   }
 }
 
@@ -181,56 +183,82 @@ export function convertHoursToNumber(hoursValue) {
 export function mapProfileToQuizAnswers(profileResponses) {
   const quizAnswers = {}
   
-  if (profileResponses.businessStage) {
+  if (profileResponses.state) {
     quizAnswers[1] = {
+      value: profileResponses.state,
+      scores: {}
+    }
+  }
+  
+  if (profileResponses.businessStage) {
+    quizAnswers[2] = {
       value: profileResponses.businessStage,
       scores: getBusinessStageScores(profileResponses.businessStage)
     }
   }
   
   if (profileResponses.hoursPerWeek) {
-    quizAnswers[2] = {
+    quizAnswers[3] = {
       value: profileResponses.hoursPerWeek,
       scores: getHoursScores(profileResponses.hoursPerWeek)
     }
   }
   
   if (profileResponses.budget) {
-    quizAnswers[3] = {
+    quizAnswers[4] = {
       value: profileResponses.budget,
       scores: getBudgetScores(profileResponses.budget)
     }
   }
   
   if (profileResponses.incomeGoal) {
-    quizAnswers[4] = {
+    quizAnswers[5] = {
       value: profileResponses.incomeGoal,
       scores: getIncomeGoalScores(profileResponses.incomeGoal)
     }
   }
   
   if (profileResponses.constraints && profileResponses.constraints.length > 0) {
-    quizAnswers[5] = profileResponses.constraints.map(c => ({
+    quizAnswers[6] = profileResponses.constraints.map(c => ({
       value: c,
       impacts: getConstraintImpacts(c)
     }))
   }
   
   if (profileResponses.challenges && profileResponses.challenges.length > 0) {
-    quizAnswers[6] = profileResponses.challenges.map(c => ({
+    quizAnswers[7] = profileResponses.challenges.map(c => ({
       value: c,
       impacts: getChallengeImpacts(c)
     }))
   }
   
   if (profileResponses.experienceLevel) {
-    quizAnswers[7] = {
+    quizAnswers[8] = {
       value: profileResponses.experienceLevel,
       scores: getExperienceScores(profileResponses.experienceLevel)
     }
   }
   
   return quizAnswers
+}
+
+export function getStateLabel(value) {
+  const stateNames = {
+    'AL': 'Alabama', 'AK': 'Alaska', 'AZ': 'Arizona', 'AR': 'Arkansas',
+    'CA': 'California', 'CO': 'Colorado', 'CT': 'Connecticut', 'DE': 'Delaware',
+    'FL': 'Florida', 'GA': 'Georgia', 'HI': 'Hawaii', 'ID': 'Idaho',
+    'IL': 'Illinois', 'IN': 'Indiana', 'IA': 'Iowa', 'KS': 'Kansas',
+    'KY': 'Kentucky', 'LA': 'Louisiana', 'ME': 'Maine', 'MD': 'Maryland',
+    'MA': 'Massachusetts', 'MI': 'Michigan', 'MN': 'Minnesota', 'MS': 'Mississippi',
+    'MO': 'Missouri', 'MT': 'Montana', 'NE': 'Nebraska', 'NV': 'Nevada',
+    'NH': 'New Hampshire', 'NJ': 'New Jersey', 'NM': 'New Mexico', 'NY': 'New York',
+    'NC': 'North Carolina', 'ND': 'North Dakota', 'OH': 'Ohio', 'OK': 'Oklahoma',
+    'OR': 'Oregon', 'PA': 'Pennsylvania', 'RI': 'Rhode Island', 'SC': 'South Carolina',
+    'SD': 'South Dakota', 'TN': 'Tennessee', 'TX': 'Texas', 'UT': 'Utah',
+    'VT': 'Vermont', 'VA': 'Virginia', 'WA': 'Washington', 'WV': 'West Virginia',
+    'WI': 'Wisconsin', 'WY': 'Wyoming'
+  }
+  return stateNames[value] || value
 }
 
 function getBusinessStageScores(stage) {

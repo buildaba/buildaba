@@ -6,6 +6,63 @@ import SignupModal from '../components/SignupModal'
 const questions = [
   {
     id: 1,
+    question: 'What state will you primarily practice in?',
+    type: 'single',
+    options: [
+      { text: 'Alabama', value: 'AL', scores: {} },
+      { text: 'Alaska', value: 'AK', scores: {} },
+      { text: 'Arizona', value: 'AZ', scores: {} },
+      { text: 'Arkansas', value: 'AR', scores: {} },
+      { text: 'California', value: 'CA', scores: {} },
+      { text: 'Colorado', value: 'CO', scores: {} },
+      { text: 'Connecticut', value: 'CT', scores: {} },
+      { text: 'Delaware', value: 'DE', scores: {} },
+      { text: 'Florida', value: 'FL', scores: {} },
+      { text: 'Georgia', value: 'GA', scores: {} },
+      { text: 'Hawaii', value: 'HI', scores: {} },
+      { text: 'Idaho', value: 'ID', scores: {} },
+      { text: 'Illinois', value: 'IL', scores: {} },
+      { text: 'Indiana', value: 'IN', scores: {} },
+      { text: 'Iowa', value: 'IA', scores: {} },
+      { text: 'Kansas', value: 'KS', scores: {} },
+      { text: 'Kentucky', value: 'KY', scores: {} },
+      { text: 'Louisiana', value: 'LA', scores: {} },
+      { text: 'Maine', value: 'ME', scores: {} },
+      { text: 'Maryland', value: 'MD', scores: {} },
+      { text: 'Massachusetts', value: 'MA', scores: {} },
+      { text: 'Michigan', value: 'MI', scores: {} },
+      { text: 'Minnesota', value: 'MN', scores: {} },
+      { text: 'Mississippi', value: 'MS', scores: {} },
+      { text: 'Missouri', value: 'MO', scores: {} },
+      { text: 'Montana', value: 'MT', scores: {} },
+      { text: 'Nebraska', value: 'NE', scores: {} },
+      { text: 'Nevada', value: 'NV', scores: {} },
+      { text: 'New Hampshire', value: 'NH', scores: {} },
+      { text: 'New Jersey', value: 'NJ', scores: {} },
+      { text: 'New Mexico', value: 'NM', scores: {} },
+      { text: 'New York', value: 'NY', scores: {} },
+      { text: 'North Carolina', value: 'NC', scores: {} },
+      { text: 'North Dakota', value: 'ND', scores: {} },
+      { text: 'Ohio', value: 'OH', scores: {} },
+      { text: 'Oklahoma', value: 'OK', scores: {} },
+      { text: 'Oregon', value: 'OR', scores: {} },
+      { text: 'Pennsylvania', value: 'PA', scores: {} },
+      { text: 'Rhode Island', value: 'RI', scores: {} },
+      { text: 'South Carolina', value: 'SC', scores: {} },
+      { text: 'South Dakota', value: 'SD', scores: {} },
+      { text: 'Tennessee', value: 'TN', scores: {} },
+      { text: 'Texas', value: 'TX', scores: {} },
+      { text: 'Utah', value: 'UT', scores: {} },
+      { text: 'Vermont', value: 'VT', scores: {} },
+      { text: 'Virginia', value: 'VA', scores: {} },
+      { text: 'Washington', value: 'WA', scores: {} },
+      { text: 'West Virginia', value: 'WV', scores: {} },
+      { text: 'Wisconsin', value: 'WI', scores: {} },
+      { text: 'Wyoming', value: 'WY', scores: {} }
+    ]
+  },
+  {
+    id: 2,
     question: 'What stage is your business idea currently in?',
     type: 'single',
     options: [
@@ -17,7 +74,7 @@ const questions = [
     ]
   },
   {
-    id: 2,
+    id: 3,
     question: 'How many hours per week can you realistically commit to your BCBA business?',
     type: 'single',
     options: [
@@ -29,7 +86,7 @@ const questions = [
     ]
   },
   {
-    id: 3,
+    id: 4,
     question: 'What is your starting budget for launching your BCBA business?',
     type: 'single',
     options: [
@@ -41,7 +98,7 @@ const questions = [
     ]
   },
   {
-    id: 4,
+    id: 5,
     question: 'What is your primary income goal?',
     type: 'single',
     options: [
@@ -53,7 +110,7 @@ const questions = [
     ]
   },
   {
-    id: 5,
+    id: 6,
     question: 'What business elements do NOT work for you? (Select up to 3)',
     type: 'multiple',
     maxSelections: 3,
@@ -68,7 +125,7 @@ const questions = [
     ]
   },
   {
-    id: 6,
+    id: 7,
     question: 'What are your top challenges? (Select up to 3)',
     type: 'multiple',
     maxSelections: 3,
@@ -83,7 +140,7 @@ const questions = [
     ]
   },
   {
-    id: 7,
+    id: 8,
     question: 'What best describes your ABA experience level?',
     type: 'single',
     options: [
