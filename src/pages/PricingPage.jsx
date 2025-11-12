@@ -11,7 +11,7 @@ export default function PricingPage() {
       price: 0,
       period: '/month',
       features: [
-        { text: 'Private BCBA Community → Network, get your questions answered, and unlock 100% support.', type: 'included', link: 'https://skool.com/aba' },
+        { text: 'Private BCBA Community', type: 'link', link: 'https://skool.com/aba' },
         { text: 'Founder Fit Assessment → Learn which business model fits your skills, lifestyle & goals.', type: 'included' },
         { text: 'Practice Builder Toolkit → Start w/ a proven system. Clear, compliant, built for BCBAs.', type: 'included' },
       ],
@@ -49,7 +49,7 @@ export default function PricingPage() {
   const currentTier = tiers.find(t => t.id === userTier) || tiers[0]
 
   const renderFeatureIcon = (feature) => {
-    if (feature.type === 'included') {
+    if (feature.type === 'included' || feature.type === 'link') {
       return <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
     } else if (feature.type === 'premium') {
       return <Plus className="w-5 h-5 text-green-600 flex-shrink-0" />
@@ -102,10 +102,9 @@ export default function PricingPage() {
                           href={feature.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-sm text-gray-700 hover:text-gray-900 flex items-center gap-1 group"
+                          className="text-sm text-gray-700 hover:text-gray-900 group"
                         >
-                          {feature.text.replace(' →', '')}
-                          <ArrowRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100" />
+                          {feature.text} <ArrowRight className="inline w-3.5 h-3.5 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
                         </a>
                       ) : (
                         <span className="text-sm text-gray-700">{feature.text}</span>
