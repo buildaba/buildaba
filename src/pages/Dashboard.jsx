@@ -28,7 +28,7 @@ export default function Dashboard() {
         }
 
         if (data) {
-          setQuizResults(data.activity_data?.results || data.metadata?.results)
+          setQuizResults(data.metadata?.results)
         }
       } catch (err) {
         console.error('Error:', err)

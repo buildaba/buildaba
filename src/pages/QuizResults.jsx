@@ -58,7 +58,7 @@ export default function QuizResults() {
           .insert({
             user_id: user.id,
             activity_type: 'quiz_completed',
-            activity_data: {
+            metadata: {
               quiz_type: 'track_finder',
               answers: quizAnswers,
               results: results,
