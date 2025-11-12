@@ -58,14 +58,37 @@ export default function AuthCallback() {
       
       console.log('[AuthCallback] 🔄 Starting profile retry loop for user:', session.user.id)
       
+      // CRITICAL: Verify session is set in Supabase client before querying
+      const currentSession = await supabase.auth.getSession()
+      console.log('[AuthCallback] 📍 Current session state:', {
+        hasSession: !!currentSession.data.session,
+        sessionUserId: currentSession.data.session?.user?.id,
+        matchesProvidedUser: currentSession.data.session?.user?.id === session.user.id
+      })
+      
       for (let attempt = 0; attempt < 5; attempt++) {
         console.log(`[AuthCallback] 🔍 Attempt ${attempt + 1}/5: Fetching profile from database...`)
         
-        const { data, error } = await supabase
+        // Add 5-second timeout to prevent infinite hanging
+        const queryPromise = supabase
           .from('profiles')
           .select('bcba_cert_number, employment_status')
           .eq('id', session.user.id)
           .maybeSingle()
+        
+        const timeoutPromise = new Promise((_, reject) => 
+          setTimeout(() => reject(new Error('Query timeout after 5 seconds')), 5000)
+        )
+        
+        let data, error
+        try {
+          const result = await Promise.race([queryPromise, timeoutPromise])
+          data = result.data
+          error = result.error
+        } catch (timeoutError) {
+          console.error(`[AuthCallback] ⏱️ Attempt ${attempt + 1}/5 - Query TIMEOUT:`, timeoutError.message)
+          error = { code: 'TIMEOUT', message: timeoutError.message }
+        }
         
         console.log(`[AuthCallback] 📦 Attempt ${attempt + 1}/5 - Supabase response:`, {
           data: data,
@@ -82,12 +105,16 @@ export default function AuthCallback() {
           break
         }
         
-        if (error && error.code !== 'PGRST116') {
+        if (error && error.code !== 'PGRST116' && error.code !== 'TIMEOUT') {
           console.log(`[AuthCallback] ❌ Attempt ${attempt + 1}/5 - Real error occurred (code: ${error.code}). Breaking loop.`)
           break
         }
         
-        console.log(`[AuthCallback] ⚠️  Attempt ${attempt + 1}/5 - Profile NOT found (error code: ${error?.code || 'none'})`)
+        if (error?.code === 'TIMEOUT') {
+          console.log(`[AuthCallback] ⏱️ Attempt ${attempt + 1}/5 - Query timed out. RLS policy might be blocking access.`)
+        } else {
+          console.log(`[AuthCallback] ⚠️  Attempt ${attempt + 1}/5 - Profile NOT found (error code: ${error?.code || 'none'})`)
+        }
         
         // Wait with exponential backoff: 100ms, 200ms, 400ms, 800ms, 1000ms
         if (attempt < 4) {
@@ -110,8 +137,15 @@ export default function AuthCallback() {
       if (profileError && profileError.code !== 'PGRST116') {
         // Real network/database error occurred (not just "profile not found")
         console.error('[AuthCallback] Profile fetch failed with error:', profileError)
-        console.error('[AuthCallback] Defaulting to dashboard to prevent onboarding loop')
-        navigate('/dashboard', { replace: true })
+        
+        if (profileError.code === 'TIMEOUT') {
+          console.error('[AuthCallback] Query timeout detected - likely RLS policy blocking access')
+          console.error('[AuthCallback] Sending to onboarding to create profile')
+          navigate('/profile/onboarding', { replace: true })
+        } else {
+          console.error('[AuthCallback] Defaulting to dashboard to prevent onboarding loop')
+          navigate('/dashboard', { replace: true })
+        }
         return
       }
 
