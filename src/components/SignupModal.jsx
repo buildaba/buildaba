@@ -1,10 +1,15 @@
 import { X } from 'lucide-react'
+import { useAuth } from '../contexts/AuthContext'
 
 export default function SignupModal({ isOpen, onClose, featureName }) {
+  const { handleSignup } = useAuth()
+  
   if (!isOpen) return null
 
   const handleSubmit = (e) => {
     e.preventDefault()
+    handleSignup()
+    onClose()
   }
 
   return (

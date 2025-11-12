@@ -1,7 +1,15 @@
 import { X, Check } from 'lucide-react'
+import { useAuth } from '../contexts/AuthContext'
 
 export default function UpgradeModal({ isOpen, onClose, featureName }) {
+  const { handleUpgrade } = useAuth()
+  
   if (!isOpen) return null
+
+  const handleUpgradeClick = () => {
+    handleUpgrade()
+    onClose()
+  }
 
   const tiers = [
     {
@@ -93,6 +101,7 @@ export default function UpgradeModal({ isOpen, onClose, featureName }) {
               </ul>
 
               <button
+                onClick={handleUpgradeClick}
                 className={`
                   w-full py-3 rounded-lg font-semibold transition
                   ${tier.featured

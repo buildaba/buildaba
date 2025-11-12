@@ -33,6 +33,13 @@ export default function Header() {
             />
 
             <Link 
+              to="/templates" 
+              className="px-3.5 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-all"
+            >
+              Templates
+            </Link>
+
+            <Link 
               to="/quiz" 
               className="px-3.5 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-all"
             >
@@ -71,6 +78,13 @@ export default function Header() {
               onClick={() => setMobileMenuOpen(false)}
             >
               Revenue Tracks
+            </Link>
+            <Link 
+              to="/templates" 
+              className="block px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Templates
             </Link>
             <Link 
               to="/quiz" 
