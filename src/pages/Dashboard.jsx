@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
 import { Bookmark, FileCheck, Award } from 'lucide-react'
@@ -6,39 +6,84 @@ import { useState, useEffect } from 'react'
 
 export default function Dashboard() {
   const { user, profile, userTier } = useAuth()
+  const navigate = useNavigate()
   const [quizResults, setQuizResults] = useState(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     async function fetchQuizResults() {
-      if (!user) return
-
-      try {
-        const { data, error } = await supabase
-          .from('user_activity')
-          .select('*')
-          .eq('user_id', user.id)
-          .eq('activity_type', 'quiz_completed')
-          .order('created_at', { ascending: false })
-          .limit(1)
-          .single()
-
-        if (error && error.code !== 'PGRST116') {
-          console.error('Error fetching quiz results:', error)
-        }
-
-        if (data) {
-          setQuizResults(data.metadata?.results)
-        }
-      } catch (err) {
-        console.error('Error:', err)
-      } finally {
+      if (!user) {
         setLoading(false)
+        return
       }
+
+      const { data, error } = await supabase
+        .from('user_activity')
+        .select('*')
+        .eq('user_id', user.id)
+        .eq('activity_type', 'quiz_completed')
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .single()
+
+      if (error && error.code !== 'PGRST116') {
+        console.error('Error fetching quiz results:', error)
+      }
+
+      if (data) {
+        setQuizResults(data.metadata?.results)
+      }
+
+      setLoading(false)
     }
 
     fetchQuizResults()
   }, [user])
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-gray-600">Loading dashboard...</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (!user) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="max-w-md mx-auto px-4 text-center">
+          <div className="bg-white border border-gray-200 rounded-lg p-8">
+            <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg className="w-8 h-8 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <h2 className="text-2xl font-bold text-gray-900 mb-3">
+              Sign in Required
+            </h2>
+            <p className="text-gray-600 mb-6">
+              Please sign in to access your personalized dashboard
+            </p>
+            <button
+              onClick={() => navigate('/quiz')}
+              className="w-full bg-accent text-gray-900 font-semibold py-3 rounded-lg hover:bg-accent-dark transition shadow-sm hover:shadow-md mb-3"
+            >
+              Start with Track Finder Quiz
+            </button>
+            <Link 
+              to="/"
+              className="block text-sm text-accent-dark hover:underline"
+            >
+              Go to home page
+            </Link>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">

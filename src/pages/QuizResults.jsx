@@ -14,24 +14,54 @@ export default function QuizResults() {
 
   useEffect(() => {
     const loadAndSaveResults = async () => {
-      // Load quiz answers from localStorage
-      const quizAnswersJson = localStorage.getItem('quizAnswers')
-      
-      if (!quizAnswersJson) {
-        // No quiz data - redirect to quiz
-        navigate('/quiz', { replace: true })
+      // CRITICAL: Check authentication before showing results
+      if (!user) {
+        // Check if user has quiz data in localStorage (new quiz taker)
+        const quizAnswersJson = localStorage.getItem('quizAnswers')
+        if (quizAnswersJson) {
+          // User has quiz data but not authenticated - gate the content
+          intentManager.setIntent('quiz_results')
+          setShowSignupModal(true)
+          setSaving(false)
+        } else {
+          // No quiz data and not authenticated - redirect to quiz
+          navigate('/quiz', { replace: true })
+        }
         return
       }
 
-      // CRITICAL: Check authentication before showing results
-      if (!user) {
-        // User is not authenticated - gate the content
-        intentManager.setIntent('quiz_results')
-        setShowSignupModal(true)
+      // User is authenticated - try to load results from database first
+      const { data: savedResults, error: dbError } = await supabase
+        .from('user_activity')
+        .select('metadata')
+        .eq('user_id', user.id)
+        .eq('activity_type', 'quiz_completed')
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .single()
+
+      if (dbError) {
+        // No saved results found (PGRST116 error is expected for new users)
+        if (dbError.code !== 'PGRST116') {
+          console.error('Error loading saved results:', dbError)
+        }
+      } else if (savedResults && savedResults.metadata?.results) {
+        // Found saved results in database - display them
+        setTopTracks(savedResults.metadata.results)
         setSaving(false)
         return
       }
 
+      // No database results found - check localStorage for new quiz
+      const quizAnswersJson = localStorage.getItem('quizAnswers')
+      
+      if (!quizAnswersJson) {
+        // No quiz data anywhere - redirect to quiz
+        navigate('/quiz', { replace: true })
+        return
+      }
+
+      // User has new quiz data in localStorage - calculate and save
       const quizAnswers = JSON.parse(quizAnswersJson)
       const results = calculateQuizResults(quizAnswers)
       setTopTracks(results)
@@ -99,7 +129,10 @@ export default function QuizResults() {
         </div>
         <SignupModal 
           isOpen={showSignupModal}
-          onClose={() => setShowSignupModal(false)}
+          onClose={() => {
+            // Redirect to quiz instead of allowing bypass
+            navigate('/quiz', { replace: true })
+          }}
           featureName="your personalized track recommendations"
         />
       </>
