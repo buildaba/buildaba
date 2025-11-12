@@ -14,6 +14,7 @@ import {
 export default function ToolsPage() {
   const [selectedStack, setSelectedStack] = useState('all')
   const [selectedCategory, setSelectedCategory] = useState('all')
+  const [selectedPricing, setSelectedPricing] = useState('all')
   const [showRecommendedOnly, setShowRecommendedOnly] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
 
@@ -36,19 +37,121 @@ export default function ToolsPage() {
       tools = tools.filter(tool => tool.category === selectedCategory)
     }
 
+    if (selectedPricing !== 'all') {
+      tools = tools.filter(tool => tool.pricing.model.toLowerCase() === selectedPricing.toLowerCase())
+    }
+
     if (showRecommendedOnly) {
       tools = tools.filter(tool => tool.recommended)
     }
 
     if (searchQuery.trim()) {
-      tools = searchTools(searchQuery)
+      const lowerQuery = searchQuery.toLowerCase()
+      tools = tools.filter(tool => 
+        tool.name.toLowerCase().includes(lowerQuery) ||
+        tool.descriptionShort.toLowerCase().includes(lowerQuery) ||
+        tool.whyBCBAsUse.toLowerCase().includes(lowerQuery) ||
+        tool.buildABANote.toLowerCase().includes(lowerQuery) ||
+        tool.searchKeywords.some(keyword => keyword.includes(lowerQuery))
+      )
     }
 
     return tools.sort((a, b) => b.popularityScore - a.popularityScore)
-  }, [selectedStack, selectedCategory, showRecommendedOnly, searchQuery])
+  }, [selectedStack, selectedCategory, selectedPricing, showRecommendedOnly, searchQuery])
+
+  const extractNumericPrice = (priceString) => {
+    const match = priceString.match(/\$?(\d+)/)
+    return match ? match[1] : null
+  }
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ItemList",
+        "name": "BCBA Practice Tools",
+        "description": "Curated directory of essential tools for launching and scaling your BCBA practice",
+        "numberOfItems": filteredTools.length,
+        "itemListElement": filteredTools.map((tool, index) => {
+          const numericPrice = extractNumericPrice(tool.pricing.amount)
+          const item = {
+            "@type": "SoftwareApplication",
+            "name": tool.name,
+            "description": tool.descriptionShort,
+            "applicationCategory": tool.category,
+            "operatingSystem": "Web",
+            "url": tool.websiteUrl
+          }
+          
+          if (numericPrice && tool.pricing.model !== 'Free') {
+            item.offers = {
+              "@type": "Offer",
+              "price": numericPrice,
+              "priceCurrency": "USD"
+            }
+          }
+          
+          return {
+            "@type": "ListItem",
+            "position": index + 1,
+            "item": item
+          }
+        })
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What tools do BCBAs need to start an independent practice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BCBAs need three essential tools to launch: (1) Professional liability insurance (Next Insurance, $500/year), (2) HIPAA-compliant email and storage (Google Workspace with BAA, $6/month), and (3) Scheduling software (Cal.com, free tier). For clinical practices, add an EMR like Perspective ($149/month). For non-clinical work like parent coaching, add Skool ($99/month) for community building."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much do BCBA practice tools cost per month?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Minimum monthly cost is $6-50 for essentials (Google Workspace + Cal.com free tier). Clinical practices run $155-200/month (add Perspective EMR). Non-clinical practices (parent coaching, consulting) run $105-150/month (add Skool). Many BCBAs spend $150-250/month total on their tech stack depending on revenue track."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What's the best alternative to CentralReach for solo BCBAs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Perspective is the top CentralReach alternative for solo/small BCBA practices. It costs less ($149/month vs $300+), has better UX, includes built-in credentialing and claims management, and doesn't require expensive multi-year contracts. It's specifically built for behavioral health providers rather than large ABA agencies."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which AI tools should BCBAs use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BCBAs should use three AI tools: (1) Perplexity for research (cites ABA sources), (2) ChatGPT or Claude for content creation (parent handouts, blog posts), and (3) Google NotebookLM for analyzing research papers and session data. Use Lindy for automating admin tasks like email triage and scheduling. Never use AI to replace clinical judgment on treatment decisions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need HIPAA-compliant tools for parent coaching?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, parent coaching that focuses on educational content (not individualized treatment plans) typically doesn't require HIPAA compliance. Tools like Skool, regular Gmail, and Calendly are fine for non-clinical parent coaching groups. If you're providing clinical supervision or individual treatment plans, you need HIPAA-compliant tools (Google Workspace with BAA, Perspective EMR)."
+            }
+          }
+        ]
+      }
+    ]
+  }
 
   return (
     <div className="min-h-screen bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-gray-900 mb-2">
@@ -90,6 +193,76 @@ export default function ToolsPage() {
           </div>
         </div>
 
+        <div className="mb-6">
+          <h2 className="text-sm font-semibold text-gray-700 mb-3">CATEGORIES</h2>
+          <div className="flex flex-wrap gap-2">
+            {CATEGORIES.map((category) => (
+              <button
+                key={category.id}
+                onClick={() => setSelectedCategory(category.id)}
+                className={`
+                  px-3 py-1.5 rounded-lg text-sm font-medium transition border
+                  ${selectedCategory === category.id
+                    ? 'bg-gray-900 text-white border-gray-900'
+                    : 'bg-white text-gray-700 border-gray-300 hover:border-gray-400'}
+                `}
+              >
+                {category.name}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mb-6">
+          <h2 className="text-sm font-semibold text-gray-700 mb-3">PRICING</h2>
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={() => setSelectedPricing('all')}
+              className={`
+                px-3 py-1.5 rounded-lg text-sm font-medium transition border
+                ${selectedPricing === 'all'
+                  ? 'bg-gray-900 text-white border-gray-900'
+                  : 'bg-white text-gray-700 border-gray-300 hover:border-gray-400'}
+              `}
+            >
+              All Pricing
+            </button>
+            <button
+              onClick={() => setSelectedPricing('free')}
+              className={`
+                px-3 py-1.5 rounded-lg text-sm font-medium transition border
+                ${selectedPricing === 'free'
+                  ? 'bg-green-600 text-white border-green-600'
+                  : 'bg-white text-gray-700 border-gray-300 hover:border-gray-400'}
+              `}
+            >
+              Free
+            </button>
+            <button
+              onClick={() => setSelectedPricing('freemium')}
+              className={`
+                px-3 py-1.5 rounded-lg text-sm font-medium transition border
+                ${selectedPricing === 'freemium'
+                  ? 'bg-blue-600 text-white border-blue-600'
+                  : 'bg-white text-gray-700 border-gray-300 hover:border-gray-400'}
+              `}
+            >
+              Freemium
+            </button>
+            <button
+              onClick={() => setSelectedPricing('paid')}
+              className={`
+                px-3 py-1.5 rounded-lg text-sm font-medium transition border
+                ${selectedPricing === 'paid'
+                  ? 'bg-orange-600 text-white border-orange-600'
+                  : 'bg-white text-gray-700 border-gray-300 hover:border-gray-400'}
+              `}
+            >
+              Paid
+            </button>
+          </div>
+        </div>
+
         <div className="flex items-center justify-between mb-8">
           <div className="flex flex-wrap gap-2">
             <button
@@ -127,6 +300,7 @@ export default function ToolsPage() {
               onClick={() => {
                 setSelectedStack('all')
                 setSelectedCategory('all')
+                setSelectedPricing('all')
                 setShowRecommendedOnly(false)
                 setSearchQuery('')
               }}
