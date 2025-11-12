@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom'
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { useAuth } from '../contexts/AuthContext'
 import { tracks } from '../data/tracks'
 import { getWidgetsByTrackCode, getCoreWidgets, getBusinessFitWidgets, getDeepDiveWidgets } from '../data/widgetsData'
@@ -15,6 +15,12 @@ export default function TrackDashboard() {
   const [showSignupModal, setShowSignupModal] = useState(false)
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
   const [selectedWidget, setSelectedWidget] = useState(null)
+
+  useEffect(() => {
+    if (!authLoading && !user) {
+      setShowSignupModal(true)
+    }
+  }, [authLoading, user])
 
   if (!track) {
     return (
