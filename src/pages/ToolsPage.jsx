@@ -180,12 +180,11 @@ export default function ToolsPage() {
               <button
                 key={stack.id}
                 onClick={() => setSelectedStack(stack.id)}
-                className={`
-                  px-4 py-2 rounded-lg font-medium transition
-                  ${selectedStack === stack.id
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
+                  selectedStack === stack.id
                     ? 'bg-accent text-gray-900'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}
-                `}
+                    : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
+                }`}
               >
                 {stack.emoji} {stack.name}
               </button>
@@ -200,12 +199,11 @@ export default function ToolsPage() {
               <button
                 key={category.id}
                 onClick={() => setSelectedCategory(category.id)}
-                className={`
-                  px-3 py-1.5 rounded-lg text-sm font-medium transition border
-                  ${selectedCategory === category.id
-                    ? 'bg-gray-900 text-white border-gray-900'
-                    : 'bg-white text-gray-700 border-gray-300 hover:border-gray-400'}
-                `}
+                className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
+                  selectedCategory === category.id
+                    ? 'bg-accent text-gray-900'
+                    : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
+                }`}
               >
                 {category.name}
               </button>
@@ -218,45 +216,41 @@ export default function ToolsPage() {
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => setSelectedPricing('all')}
-              className={`
-                px-3 py-1.5 rounded-lg text-sm font-medium transition border
-                ${selectedPricing === 'all'
-                  ? 'bg-gray-900 text-white border-gray-900'
-                  : 'bg-white text-gray-700 border-gray-300 hover:border-gray-400'}
-              `}
+              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
+                selectedPricing === 'all'
+                  ? 'bg-accent text-gray-900'
+                  : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
+              }`}
             >
               All Pricing
             </button>
             <button
               onClick={() => setSelectedPricing('free')}
-              className={`
-                px-3 py-1.5 rounded-lg text-sm font-medium transition border
-                ${selectedPricing === 'free'
-                  ? 'bg-green-600 text-white border-green-600'
-                  : 'bg-white text-gray-700 border-gray-300 hover:border-gray-400'}
-              `}
+              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
+                selectedPricing === 'free'
+                  ? 'bg-accent text-gray-900'
+                  : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
+              }`}
             >
               Free
             </button>
             <button
               onClick={() => setSelectedPricing('freemium')}
-              className={`
-                px-3 py-1.5 rounded-lg text-sm font-medium transition border
-                ${selectedPricing === 'freemium'
-                  ? 'bg-blue-600 text-white border-blue-600'
-                  : 'bg-white text-gray-700 border-gray-300 hover:border-gray-400'}
-              `}
+              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
+                selectedPricing === 'freemium'
+                  ? 'bg-accent text-gray-900'
+                  : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
+              }`}
             >
               Freemium
             </button>
             <button
               onClick={() => setSelectedPricing('paid')}
-              className={`
-                px-3 py-1.5 rounded-lg text-sm font-medium transition border
-                ${selectedPricing === 'paid'
-                  ? 'bg-orange-600 text-white border-orange-600'
-                  : 'bg-white text-gray-700 border-gray-300 hover:border-gray-400'}
-              `}
+              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
+                selectedPricing === 'paid'
+                  ? 'bg-accent text-gray-900'
+                  : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
+              }`}
             >
               Paid
             </button>
@@ -267,11 +261,10 @@ export default function ToolsPage() {
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => setShowRecommendedOnly(!showRecommendedOnly)}
-              className={`
-                px-3 py-1.5 rounded-lg text-sm font-medium transition border
-                ${showRecommendedOnly
-                  ? 'bg-purple-100 text-purple-800 border-purple-300'
-                  : 'bg-gray-100 text-gray-700 border-gray-200 hover:bg-gray-200'}
+              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
+                showRecommendedOnly
+                  ? 'bg-accent text-gray-900'
+                  : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'}
               `}
             >
               ⭐ Build ABA Picks Only

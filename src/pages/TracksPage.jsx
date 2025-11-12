@@ -35,30 +35,30 @@ export default function TracksPage() {
             <div className="flex gap-2">
               <button
                 onClick={() => setFilter('all')}
-                className={`px-4 py-2 rounded-md text-sm font-medium transition ${
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
                   filter === 'all' 
-                    ? 'bg-accent text-white' 
-                    : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
+                    ? 'bg-accent text-gray-900' 
+                    : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'
                 }`}
               >
                 All Tracks
               </button>
               <button
                 onClick={() => setFilter('nonclinical')}
-                className={`px-4 py-2 rounded-md text-sm font-medium transition ${
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
                   filter === 'nonclinical' 
-                    ? 'bg-accent text-white' 
-                    : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
+                    ? 'bg-accent text-gray-900' 
+                    : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'
                 }`}
               >
                 Non-Clinical
               </button>
               <button
                 onClick={() => setFilter('clinical')}
-                className={`px-4 py-2 rounded-md text-sm font-medium transition ${
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
                   filter === 'clinical' 
-                    ? 'bg-accent text-white' 
-                    : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
+                    ? 'bg-accent text-gray-900' 
+                    : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'
                 }`}
               >
                 Clinical
