@@ -64,6 +64,11 @@ CREATE POLICY "Users can insert own quiz responses"
 
 CREATE POLICY "Users can update own quiz responses"
   ON quiz_responses FOR UPDATE
+  USING (auth.uid() = user_id)
+  WITH CHECK (auth.uid() = user_id);
+
+CREATE POLICY "Users can delete own quiz responses"
+  ON quiz_responses FOR DELETE
   USING (auth.uid() = user_id);
 
 CREATE POLICY "Users can view own progress"
@@ -76,6 +81,11 @@ CREATE POLICY "Users can insert own progress"
 
 CREATE POLICY "Users can update own progress"
   ON progress_states FOR UPDATE
+  USING (auth.uid() = user_id)
+  WITH CHECK (auth.uid() = user_id);
+
+CREATE POLICY "Users can delete own progress"
+  ON progress_states FOR DELETE
   USING (auth.uid() = user_id);
 
 CREATE POLICY "Users can view own track scores"
@@ -88,6 +98,11 @@ CREATE POLICY "Users can insert own track scores"
 
 CREATE POLICY "Users can update own track scores"
   ON track_scores FOR UPDATE
+  USING (auth.uid() = user_id)
+  WITH CHECK (auth.uid() = user_id);
+
+CREATE POLICY "Users can delete own track scores"
+  ON track_scores FOR DELETE
   USING (auth.uid() = user_id);
 
 -- Indexes for performance
