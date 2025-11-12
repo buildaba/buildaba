@@ -13,44 +13,46 @@ export default function AuthCallback() {
     const handleCallback = async () => {
       try {
         console.log('[AuthCallback] Starting callback handling...')
-        console.log('[AuthCallback] Current URL:', window.location.href)
+        console.log('[AuthCallback] URL hash present:', !!window.location.hash)
         
-        // Wait a moment for Supabase to process the URL hash/tokens
-        await new Promise(resolve => setTimeout(resolve, 1000))
-        
-        // Check if we have a session after Supabase processes the tokens
-        let { data: { session }, error: sessionError } = await supabase.auth.getSession()
-        
-        console.log('[AuthCallback] Session check:', {
-          hasSession: !!session,
-          error: sessionError?.message,
-          userId: session?.user?.id
+        // Set up auth listener FIRST before Supabase processes the hash
+        const session = await new Promise((resolve, reject) => {
+          // Set longer timeout for OAuth flows
+          timeoutId = setTimeout(() => {
+            console.error('[AuthCallback] Session timeout after 20 seconds')
+            reject(new Error('Session timeout - please try again'))
+          }, 20000)
+
+          // Listen for auth state changes (Supabase will trigger this when it processes the hash)
+          const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, newSession) => {
+            console.log('[AuthCallback] Auth event:', event, 'Session:', !!newSession)
+            
+            // Accept SIGNED_IN or INITIAL_SESSION events
+            if (newSession && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')) {
+              clearTimeout(timeoutId)
+              subscription.unsubscribe()
+              resolve(newSession)
+            }
+          })
+          
+          // Also check immediately in case session already exists
+          setTimeout(async () => {
+            const { data: { session: existingSession } } = await supabase.auth.getSession()
+            if (existingSession && mounted) {
+              console.log('[AuthCallback] Found existing session')
+              clearTimeout(timeoutId)
+              subscription.unsubscribe()
+              resolve(existingSession)
+            }
+          }, 500)
         })
         
-        if (!session) {
-          console.error('[AuthCallback] No session found after magic link, waiting for auth state change...')
-          
-          // Try to listen for auth state change as fallback
-          session = await new Promise((resolve, reject) => {
-            timeoutId = setTimeout(() => {
-              console.error('[AuthCallback] Session timeout after 15 seconds')
-              reject(new Error('Session timeout'))
-            }, 15000)
-
-            const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, newSession) => {
-              console.log('[AuthCallback] Auth state changed:', event, !!newSession)
-              if (newSession && mounted) {
-                clearTimeout(timeoutId)
-                subscription.unsubscribe()
-                resolve(newSession)
-              }
-            })
-          })
+        if (!mounted || !session) {
+          console.error('[AuthCallback] No session after auth flow')
+          return
         }
-        
-        if (!mounted || !session) return
 
-        console.log('[AuthCallback] Session established for user:', session.user.email)
+        console.log('[AuthCallback] ✓ Session established for:', session.user.email)
 
         // Check for signup intent (e.g., quiz results)
         const intent = intentManager.getIntent()
