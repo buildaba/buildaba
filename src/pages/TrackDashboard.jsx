@@ -1,11 +1,18 @@
 import { useParams, Link } from 'react-router-dom'
+import { useState } from 'react'
 import { tracks } from '../data/tracks'
+import { getWidgetsByTrackCode, getCoreWidgets, getBusinessFitWidgets, getDeepDiveWidgets } from '../data/widgetsData'
 import ScoreWidget from '../components/ScoreWidget'
 import BusinessFitCard from '../components/BusinessFitCard'
+import SignupModal from '../components/SignupModal'
+import UpgradeModal from '../components/UpgradeModal'
 
 export default function TrackDashboard() {
   const { trackSlug } = useParams()
   const track = tracks.find(t => t.slug === trackSlug)
+  const [showSignupModal, setShowSignupModal] = useState(false)
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false)
+  const [selectedWidget, setSelectedWidget] = useState(null)
 
   if (!track) {
     return (
@@ -20,16 +27,23 @@ export default function TrackDashboard() {
     )
   }
 
-  const deepDivePages = [
-    { name: 'Value Ladder', slug: 'value-ladder', icon: '📊' },
-    { name: 'Launch Roadmap', slug: 'launch-roadmap', icon: '🗺️' },
-    { name: 'Market Gaps', slug: 'market-gaps', icon: '🎯' },
-    { name: 'Community Signals', slug: 'community-signals', icon: '💬' },
-    { name: 'Money Models', slug: 'money-models', icon: '💰' },
-    { name: 'Dream 100', slug: 'dream-100', icon: '🤝' },
-    { name: 'BCBA Fit Check', slug: 'fit-check', icon: '✓' },
-    { name: 'Execution Plan', slug: 'execution-plan', icon: '📋' },
-  ]
+  const coreWidgets = getCoreWidgets(track.code)
+  const businessFitWidgets = getBusinessFitWidgets(track.code)
+  const deepDiveWidgets = getDeepDiveWidgets(track.code)
+
+  const handleWidgetClick = (widget) => {
+    if (widget.accessLevel === 'premium' || widget.accessLevel === 'preview') {
+      setSelectedWidget(widget)
+      setShowSignupModal(true)
+    }
+  }
+
+  const getScoreColor = (score) => {
+    if (score >= 90) return 'text-green-600'
+    if (score >= 75) return 'text-blue-600'
+    if (score >= 60) return 'text-yellow-600'
+    return 'text-gray-600'
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -42,16 +56,19 @@ export default function TrackDashboard() {
           <div className="flex items-start justify-between">
             <div>
               <div className="flex items-center gap-3 mb-3">
-                <h1 className="text-3xl font-bold text-gray-900">{track.name}</h1>
-                <span className={`px-3 py-1 rounded text-sm font-medium ${
-                  track.isClinical 
-                    ? 'bg-amber-100 text-amber-800' 
-                    : 'bg-green-100 text-green-800'
-                }`}>
-                  {track.isClinical ? 'Clinical Track' : 'Non-Clinical Track'}
-                </span>
+                <span className="text-4xl">{track.iconEmoji}</span>
+                <div>
+                  <h1 className="text-3xl font-bold text-gray-900">{track.name}</h1>
+                  <span className={`inline-block mt-1 px-3 py-1 rounded text-sm font-medium ${
+                    track.isClinical 
+                      ? 'bg-amber-100 text-amber-800' 
+                      : 'bg-green-100 text-green-800'
+                  }`}>
+                    {track.isClinical ? 'Clinical Track' : 'Non-Clinical Track'}
+                  </span>
+                </div>
               </div>
-              <p className="text-lg text-gray-600">{track.description}</p>
+              <p className="text-lg text-gray-700 mt-3">{track.heroDescription}</p>
             </div>
           </div>
 
@@ -70,48 +87,47 @@ export default function TrackDashboard() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
           <div className="bg-white border border-gray-200 rounded-lg p-4">
-            <div className="text-sm text-gray-500 mb-1">Market Demand</div>
-            <div className="text-2xl font-bold text-gray-900">{track.marketDemandScore}/10</div>
-          </div>
-          <div className="bg-white border border-gray-200 rounded-lg p-4">
             <div className="text-sm text-gray-500 mb-1">Revenue Range</div>
-            <div className="text-xl font-bold text-gray-900">
-              ${(track.revenueMin/1000).toFixed(0)}K-${(track.revenueMax/1000).toFixed(0)}K
-            </div>
+            <div className="text-xl font-bold text-gray-900">{track.revenueRangeDisplay}</div>
           </div>
           <div className="bg-white border border-gray-200 rounded-lg p-4">
-            <div className="text-sm text-gray-500 mb-1">Launch Timeline</div>
-            <div className="text-2xl font-bold text-gray-900">90 days</div>
+            <div className="text-sm text-gray-500 mb-1">Time to Revenue</div>
+            <div className="text-lg font-bold text-gray-900">{track.timeToRevenue}</div>
           </div>
           <div className="bg-white border border-gray-200 rounded-lg p-4">
-            <div className="text-sm text-gray-500 mb-1">Complexity</div>
-            <div className="text-2xl font-bold text-gray-900">{track.setupComplexity}/10</div>
+            <div className="text-sm text-gray-500 mb-1">Setup Complexity</div>
+            <div className="text-lg font-bold text-gray-900">{track.setupComplexityLabel}</div>
+          </div>
+          <div className="bg-white border border-gray-200 rounded-lg p-4">
+            <div className="text-sm text-gray-500 mb-1">Overall Fit Score</div>
+            <div className="text-2xl font-bold text-gray-900">{track.overallFitScore}/100</div>
           </div>
         </div>
 
         <section className="mb-8">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Core Intelligence Scores</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <ScoreWidget
-              title="Market Demand"
-              score={track.marketDemandScore}
-              description="Industry size and growth rate"
-            />
-            <ScoreWidget
-              title="Pain Point Intensity"
-              score={track.painIntensityScore}
-              description="Urgency and willingness to pay"
-            />
-            <ScoreWidget
-              title="Launch Readiness"
-              score={track.launchReadinessScore}
-              description="Setup time and complexity"
-            />
-            <ScoreWidget
-              title="Market Timing"
-              score={track.marketTimingScore}
-              description="Industry trends and shifts"
-            />
+            {coreWidgets.map(widget => (
+              <div key={widget.widgetID} className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-2xl">{widget.iconEmoji}</span>
+                  <span className={`text-3xl font-bold ${getScoreColor(widget.score)}`}>
+                    {widget.score}
+                  </span>
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-1">{widget.widgetName}</h3>
+                <p className="text-sm text-gray-500 mb-2">{widget.scoreLabel}</p>
+                <p className="text-sm text-gray-700 mb-3">{widget.shortSummary}</p>
+                {widget.accessLevel === 'preview' && (
+                  <button 
+                    onClick={() => handleWidgetClick(widget)}
+                    className="text-accent text-sm font-medium hover:underline"
+                  >
+                    View detailed analysis →
+                  </button>
+                )}
+              </div>
+            ))}
           </div>
         </section>
 
@@ -120,23 +136,33 @@ export default function TrackDashboard() {
             <section className="mb-8">
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Deep-Dive Analysis</h2>
               <div className="grid md:grid-cols-2 gap-3">
-                {deepDivePages.map(page => (
+                {deepDiveWidgets.map(widget => (
                   <div
-                    key={page.slug}
+                    key={widget.widgetID}
+                    onClick={() => handleWidgetClick(widget)}
                     className="bg-white border border-gray-200 rounded-lg p-4 hover:border-accent hover:shadow-sm transition cursor-pointer"
                   >
                     <div className="flex items-center gap-3 mb-2">
-                      <span className="text-2xl">{page.icon}</span>
-                      <h3 className="text-base font-semibold text-gray-900">{page.name}</h3>
+                      <span className="text-2xl">{widget.iconEmoji}</span>
+                      <h3 className="text-base font-semibold text-gray-900">{widget.widgetName}</h3>
                     </div>
                     <p className="text-sm text-gray-600 mb-3">
-                      Detailed insights and strategies
+                      {widget.shortSummary}
                     </p>
                     <div className="flex items-center justify-between">
-                      <span className="text-accent text-sm font-medium">View Analysis →</span>
-                      <span className="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded">
-                        Premium
+                      <span className="text-accent text-sm font-medium">
+                        {widget.ctaText} →
                       </span>
+                      {widget.accessLevel === 'premium' && (
+                        <span className="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded">
+                          Premium
+                        </span>
+                      )}
+                      {widget.accessLevel === 'preview' && (
+                        <span className="text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
+                          Preview
+                        </span>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -148,44 +174,59 @@ export default function TrackDashboard() {
             <section className="sticky top-20">
               <h2 className="text-xl font-bold text-gray-900 mb-4">Business Fit</h2>
               <div className="space-y-3 mb-6">
-                <BusinessFitCard
-                  title="Revenue Potential"
-                  value={`$${(track.revenueMin/1000).toFixed(0)}K-$${(track.revenueMax/1000).toFixed(0)}K`}
-                  icon="💵"
-                />
-                <BusinessFitCard
-                  title="Setup Complexity"
-                  value={`${track.setupComplexity}/10`}
-                  icon="⚙️"
-                />
-                <BusinessFitCard
-                  title="Client Acquisition"
-                  value={`${track.clientAcquisition}/10`}
-                  icon="👥"
-                />
-                <BusinessFitCard
-                  title="Compliance Risk"
-                  value={`${track.complianceRisk}/10`}
-                  icon="⚖️"
-                />
+                {businessFitWidgets.map(widget => (
+                  <div key={widget.widgetID} className="bg-white border border-gray-200 rounded-lg p-4">
+                    <div className="flex items-center gap-3 mb-2">
+                      <span className="text-xl">{widget.iconEmoji}</span>
+                      <h3 className="font-semibold text-gray-900">{widget.widgetName}</h3>
+                    </div>
+                    {widget.score !== null && (
+                      <div className="text-2xl font-bold text-gray-900 mb-2">
+                        {widget.score} <span className="text-sm text-gray-500">/ 100</span>
+                      </div>
+                    )}
+                    {widget.scoreLabel && (
+                      <div className="text-sm font-medium text-gray-700 mb-2">{widget.scoreLabel}</div>
+                    )}
+                    <p className="text-sm text-gray-600">{widget.shortSummary}</p>
+                  </div>
+                ))}
               </div>
 
               <div className="bg-accent text-white rounded-lg p-5">
                 <h3 className="text-lg font-bold mb-2">Ready to Launch?</h3>
                 <p className="text-sm mb-4 opacity-90">
-                  Get full access to all analyses and 90-day roadmap
+                  Get full access to all analyses, templates, and 90-day roadmap with our Skool community
                 </p>
-                <Link
-                  to="/pricing"
+                <a
+                  href="https://skool.com/buildaba"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="block w-full bg-white text-accent text-center font-semibold py-2 rounded-md hover:bg-gray-100 transition"
                 >
-                  View Pricing
-                </Link>
+                  Join Build ABA Skool
+                </a>
               </div>
             </section>
           </div>
         </div>
       </div>
+
+      <SignupModal 
+        isOpen={showSignupModal}
+        onClose={() => {
+          setShowSignupModal(false)
+          setSelectedWidget(null)
+        }}
+      />
+      
+      <UpgradeModal 
+        isOpen={showUpgradeModal}
+        onClose={() => {
+          setShowUpgradeModal(false)
+          setSelectedWidget(null)
+        }}
+      />
     </div>
   )
 }

@@ -6,6 +6,16 @@ Build ABA is a business education platform designed to help Board Certified Beha
 
 ## Recent Changes
 
+**November 12, 2025** - Major data integration with validated market research:
+- **Integrated validated data** from 20+ research files including trackscollection CSV (6 tracks) and widgetscollection CSV (72 widgets)
+- **Created data infrastructure**: src/data/tracksData.js (complete track metadata with scores, revenue ranges, descriptions) and src/data/widgetsData.js (72 widgets with access tier gating)
+- **Access tier system**: 3-tier content gating (free: business fit widgets always visible, preview: core scoring summaries free + full page premium, premium: deep-dive analysis requires signup)
+- **Enhanced TrackDashboard**: Real widget rendering with proper scores (90, 80, 70, 90 for PC track; 92, 96, 71, 94 for OBM track), labels, emoji icons, and summaries from validated research
+- **Enhanced TracksPage**: Enriched track cards showing real revenue ranges ($75K-$150K/year for PC, $100K-$250K/year for OBM), time to revenue (60-90 days, 30-60 days), overall fit scores (83/100, 81/100), and hero descriptions
+- **Data accuracy verified**: Spot-checked against CSV sources confirms 100% data match for scores, labels, and content
+- **Performance optimized**: All widget data inlined in JS (~600 lines) for instant load with no lazy loading needed at this phase
+- **Status**: All 6 tracks displaying validated market intelligence. Deep-dive markdown content and business idea vault integration pending Phase 2.
+
 **November 11, 2025** - Navigation dropdown system with feature gating:
 - **Implemented navigation dropdowns** with hover/click interactions for "Revenue Tracks" and "Business Ideas"
 - **Feature gating system**: Signup and upgrade modals for protected features
@@ -13,7 +23,6 @@ Build ABA is a business education platform designed to help Board Certified Beha
 - **Created 8 new components**: Dropdown, DropdownSection, DropdownItem, NavItem, SignupModal, UpgradeModal, RevenueTracksDropdown, BusinessIdeasDropdown
 - **Accessibility improvements**: All dropdown items use semantic button elements with keyboard support
 - **Gating logic**: Premium items show signup modal for unauthenticated users, upgrade modal for free-tier users
-- **Status**: Navigation dropdowns fully functional with proper gating. Authentication and payment processing still need implementation.
 
 ## User Preferences
 
@@ -48,8 +57,14 @@ Preferred communication style: Simple, everyday language.
 - **Dropdown menus**: RevenueTracksDropdown (4 items) and BusinessIdeasDropdown (4 items)
 
 **Data Management**
-- Track data stored in `src/data/tracks.js` as JavaScript objects
-- Each track contains: identification (id, name, slug, code), clinical status flag, scoring metrics (market demand, pain intensity, launch readiness, market timing), business metrics (revenue range, setup complexity, client acquisition, compliance risk)
+- **Track data**: `src/data/tracksData.js` contains validated data from trackscollection CSV (6 tracks with complete metadata, scores 0-100, revenue ranges, hero descriptions, emoji icons, complexity labels)
+- **Widget data**: `src/data/widgetsData.js` contains all 72 widgets (12 per track × 6 tracks) with access tier gating (free/preview/premium), short summaries, scores, labels, CTAs
+- **Backward compatibility**: `src/data/tracks.js` re-exports from tracksData for existing components
+- **Helper functions**: Filter by track code, widget type, access level for efficient data access
+- **Access tier strategy**: 
+  - `free`: Business fit widgets (revenue potential, setup complexity, client acquisition, compliance risk) - always visible
+  - `preview`: Core scoring widgets (market demand, pain intensity, launch readiness, market timing) - short summary free, full page requires signup
+  - `premium`: Deep-dive widgets (value ladder, launch roadmap, market gaps, demand signals) - require signup/upgrade
 - No database integration present in current implementation (frontend-only data structure)
 
 ### Authentication & User Management

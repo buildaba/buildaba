@@ -1,104 +1,33 @@
-export const tracks = [
-  {
-    id: 1,
-    name: 'Parent/Caregiver Coaching',
-    slug: 'parent-coaching',
-    code: 'PC',
-    isClinical: false,
-    description: 'Help parents implement behavior strategies at home without providing clinical therapy.',
-    marketDemandScore: 9,
-    painIntensityScore: 8,
-    launchReadinessScore: 9,
-    marketTimingScore: 8,
-    revenueMin: 75000,
-    revenueMax: 200000,
-    setupComplexity: 3,
-    clientAcquisition: 8,
-    complianceRisk: 2
-  },
-  {
-    id: 2,
-    name: 'Educator Professional Development',
-    slug: 'educator-pd',
-    code: 'EDU',
-    isClinical: false,
-    description: 'Train teachers and school staff on behavior management and classroom strategies.',
-    marketDemandScore: 8,
-    painIntensityScore: 7,
-    launchReadinessScore: 8,
-    marketTimingScore: 9,
-    revenueMin: 60000,
-    revenueMax: 180000,
-    setupComplexity: 4,
-    clientAcquisition: 7,
-    complianceRisk: 2
-  },
-  {
-    id: 3,
-    name: 'OBM/Clinic Operations Consulting',
-    slug: 'obm-consulting',
-    code: 'OBM',
-    isClinical: false,
-    description: 'Optimize operations, staff performance, and business systems for ABA clinics.',
-    marketDemandScore: 7,
-    painIntensityScore: 8,
-    launchReadinessScore: 6,
-    marketTimingScore: 7,
-    revenueMin: 90000,
-    revenueMax: 250000,
-    setupComplexity: 6,
-    clientAcquisition: 6,
-    complianceRisk: 3
-  },
-  {
-    id: 4,
-    name: 'Clinical Therapy',
-    slug: 'clinical-therapy',
-    code: 'TH',
-    isClinical: true,
-    description: 'Provide direct ABA therapy services to clients (high compliance requirements).',
-    marketDemandScore: 10,
-    painIntensityScore: 9,
-    launchReadinessScore: 5,
-    marketTimingScore: 8,
-    revenueMin: 80000,
-    revenueMax: 220000,
-    setupComplexity: 8,
-    clientAcquisition: 7,
-    complianceRisk: 9
-  },
-  {
-    id: 5,
-    name: 'Clinical Supervision',
-    slug: 'clinical-supervision',
-    code: 'SUP',
-    isClinical: true,
-    description: 'Supervise RBTs and BCBA candidates toward certification (BACB oversight required).',
-    marketDemandScore: 9,
-    painIntensityScore: 8,
-    launchReadinessScore: 7,
-    marketTimingScore: 8,
-    revenueMin: 70000,
-    revenueMax: 190000,
-    setupComplexity: 7,
-    clientAcquisition: 8,
-    complianceRisk: 8
-  },
-  {
-    id: 6,
-    name: 'Assessment Services',
-    slug: 'assessment-services',
-    code: 'AS',
-    isClinical: true,
-    description: 'Conduct functional behavior assessments and program development (clinical protocols).',
-    marketDemandScore: 8,
-    painIntensityScore: 9,
-    launchReadinessScore: 6,
-    marketTimingScore: 7,
-    revenueMin: 85000,
-    revenueMax: 210000,
-    setupComplexity: 7,
-    clientAcquisition: 6,
-    complianceRisk: 8
-  }
-]
+// Re-export from tracksData for backward compatibility
+// This file is now a thin wrapper around the validated data
+
+import { tracksData, getTrackBySlug, getTrackByCode, getNonClinicalTracks, getClinicalTracks } from './tracksData';
+
+export const tracks = tracksData.map(track => ({
+  id: track.id,
+  name: track.trackName,
+  slug: track.trackSlug,
+  code: track.trackCode,
+  isClinical: track.isClinical,
+  description: track.shortDescription,
+  heroDescription: track.heroDescription,
+  iconEmoji: track.iconEmoji,
+  revenueRangeDisplay: track.revenueRangeDisplay,
+  timeToRevenue: track.timeToRevenue,
+  setupComplexityLabel: track.setupComplexityLabel,
+  overallFitScore: track.overallFitScore,
+  // Scoring metrics
+  marketDemandScore: track.marketDemandScore,
+  painIntensityScore: track.painIntensityScore,
+  launchReadinessScore: track.launchReadinessScore,
+  marketTimingScore: track.marketTimingScore,
+  // Business metrics (keeping old names for compatibility)
+  revenueMin: track.revenueRangeMin,
+  revenueMax: track.revenueRangeMax,
+  setupComplexity: track.setupComplexity,
+  clientAcquisition: null, // Not a score in old format
+  complianceRisk: null // Not a score in old format
+}));
+
+// Export helper functions
+export { getTrackBySlug, getTrackByCode, getNonClinicalTracks, getClinicalTracks };
