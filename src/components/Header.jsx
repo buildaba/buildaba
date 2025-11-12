@@ -40,6 +40,13 @@ export default function Header() {
             </Link>
 
             <Link 
+              to="/tools" 
+              className="px-3.5 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-all"
+            >
+              Tools
+            </Link>
+
+            <Link 
               to="/quiz" 
               className="px-3.5 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-all"
             >
@@ -85,6 +92,13 @@ export default function Header() {
               onClick={() => setMobileMenuOpen(false)}
             >
               Templates
+            </Link>
+            <Link 
+              to="/tools" 
+              className="block px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Tools
             </Link>
             <Link 
               to="/quiz" 
