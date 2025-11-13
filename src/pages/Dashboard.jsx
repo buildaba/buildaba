@@ -133,71 +133,34 @@ export default function Dashboard() {
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
       <div className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="flex items-start justify-between">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">
-                Your BCBA Blueprint
-              </h1>
-              {hasQuizData && trackScores.topTrack && (
-                <p className="text-lg text-gray-600">
-                  You're on the <span className="font-semibold text-gray-900">{trackScores.topTrack.name}</span> path
-                </p>
-              )}
-              {!hasQuizData && (
-                <p className="text-lg text-gray-600">
-                  Take the quiz to get your personalized business roadmap
-                </p>
-              )}
-            </div>
-            {hasQuizData ? (
-              <Link
-                to="/dashboard/profile"
-                className="flex items-center gap-2 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50 transition"
-              >
-                <Edit2 className="w-4 h-4" />
-                Update Preferences
-              </Link>
-            ) : (
-              <Link
-                to="/quiz"
-                className="flex items-center gap-2 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50 transition"
-              >
-                <Edit2 className="w-4 h-4" />
-                Take Quiz
-              </Link>
-            )}
-          </div>
-
-          {/* Progress Bar */}
-          {hasQuizData && (
-            <div className="mt-6">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-medium text-gray-700">Blueprint Progress</span>
-                <span className="text-sm font-semibold text-green-600">{progress.progressPercentage}% Complete</span>
-              </div>
-              <div className="w-full bg-gray-200 rounded-full h-3">
-                <div 
-                  className="h-full bg-green-500 rounded-full transition-all duration-500"
-                  style={{ width: `${progress.progressPercentage}%` }}
-                />
-              </div>
-            </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+            Your BCBA Blueprint
+          </h1>
+          {hasQuizData && trackScores.topTrack && (
+            <p className="text-lg text-gray-600">
+              You're on the <span className="font-semibold text-gray-900">{trackScores.topTrack.name}</span> path
+            </p>
+          )}
+          {!hasQuizData && (
+            <p className="text-lg text-gray-600">
+              Take the quiz to get your personalized business roadmap
+            </p>
           )}
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {!hasQuizData ? (
-          <div className="bg-white border border-gray-100 rounded-xl shadow-sm p-12 text-center">
-            <Target className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+          <div className="bg-white border border-gray-200 rounded-lg p-12 text-center">
+            <Target className="w-12 h-12 text-gray-400 mx-auto mb-4" />
             <h2 className="text-2xl font-bold text-gray-900 mb-2">Get Your Personalized Blueprint</h2>
             <p className="text-gray-600 mb-6 max-w-md mx-auto">
               Take our 3-minute quiz to discover your ideal BCBA business track and get a custom 90-day action plan
             </p>
             <Link
               to="/quiz"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-gray-900 font-semibold rounded-lg hover:bg-accent-dark transition shadow-sm hover:shadow-md"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-gray-900 font-medium rounded-lg hover:bg-yellow-400 transition"
             >
               Start Quiz
               <ChevronRight className="w-5 h-5" />
@@ -208,18 +171,18 @@ export default function Dashboard() {
             {/* Main Content - Left 2 columns */}
             <div className="lg:col-span-2 space-y-8">
               {/* Track Recommendations */}
-              <div className="bg-white border border-gray-100 rounded-xl shadow-sm p-6">
+              <div className="bg-white border border-gray-200 rounded-lg p-6">
                 <h2 className="text-xl font-bold text-gray-900 mb-4">Your Top Track Matches</h2>
                 <div className="space-y-3">
                   {topThreeTracks.map((track, index) => (
                     <Link
                       key={track.code}
                       to={`/track/${track.slug}`}
-                      className="block border border-gray-200 rounded-lg p-4 hover:bg-gray-50 hover:border-gray-300 hover:shadow-md transition group"
+                      className="block border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition group"
                     >
                       <div className="flex items-center gap-4">
                         <div className="flex-shrink-0">
-                          <div className={`w-12 h-12 rounded-full flex items-center justify-center text-lg font-bold ${
+                          <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-sm font-bold ${
                             index === 0 ? 'bg-accent text-gray-900' : 
                             index === 1 ? 'bg-green-100 text-green-700' :
                             'bg-blue-100 text-blue-700'
@@ -227,15 +190,15 @@ export default function Dashboard() {
                             #{index + 1}
                           </div>
                         </div>
-                        <div className="flex-1">
+                        <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between mb-1">
-                            <h3 className="font-semibold text-gray-900 group-hover:text-indigo-600">
+                            <h3 className="font-semibold text-gray-900">
                               {track.name}
                             </h3>
-                            <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-indigo-600" />
+                            <ChevronRight className="w-5 h-5 text-gray-400" />
                           </div>
                           {justifications[track.code] && (
-                            <p className="text-xs text-gray-600 mb-2">{justifications[track.code]}</p>
+                            <p className="text-sm text-gray-600 mb-2">{justifications[track.code]}</p>
                           )}
                           <div className="flex items-center gap-2">
                             <div className="flex-1 bg-gray-200 rounded-full h-2">
@@ -261,11 +224,8 @@ export default function Dashboard() {
                 userTier={userTier}
               />
 
-              {/* Practice Launch Assistant */}
-              <LaunchAssistant />
-
               {/* 90-Day Action Plan */}
-              <div className="bg-white border border-gray-100 rounded-xl shadow-sm p-6">
+              <div className="bg-white border border-gray-200 rounded-lg p-6">
                 <h2 className="text-xl font-bold text-gray-900 mb-4">Your 90-Day Action Plan</h2>
                 <div className="space-y-4">
                   <ActionPhase 
@@ -305,7 +265,7 @@ export default function Dashboard() {
             <div className="space-y-6">
               {/* Quick Stats */}
               {quizSummary && (
-                <div className="bg-white border border-gray-100 rounded-xl shadow-sm p-6">
+                <div className="bg-white border border-gray-200 rounded-lg p-6">
                   <h3 className="font-semibold text-gray-900 mb-4">Your Profile</h3>
                   <div className="space-y-3">
                     {quizSummary.hoursPerWeek && (
@@ -329,7 +289,7 @@ export default function Dashboard() {
               )}
 
               {/* Quick Launch Tools */}
-              <div className="bg-white border border-gray-100 rounded-xl shadow-sm p-6">
+              <div className="bg-white border border-gray-200 rounded-lg p-6">
                 <h3 className="font-semibold text-gray-900 mb-4">Quick Launch Tools</h3>
                 <div className="space-y-2">
                   <QuickTool 
@@ -347,22 +307,8 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              {/* Upgrade CTA */}
-              {userTier !== 'paid' && (
-                <div className="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl shadow-sm p-6 text-white">
-                  <Lock className="w-8 h-8 mb-3" />
-                  <h3 className="font-bold text-lg mb-2">Unlock Full Blueprint</h3>
-                  <p className="text-sm text-indigo-100 mb-4">
-                    Get access to detailed analysis, all templates, and premium tools
-                  </p>
-                  <Link
-                    to="/pricing"
-                    className="block w-full px-4 py-2 bg-white text-indigo-600 font-semibold rounded-lg hover:bg-indigo-50 transition text-center"
-                  >
-                    Upgrade Now
-                  </Link>
-                </div>
-              )}
+              {/* Practice Launch Assistant */}
+              <LaunchAssistant />
             </div>
           </div>
         )}
