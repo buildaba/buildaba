@@ -20,8 +20,8 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold mb-4">Platform</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/tracks" className="text-gray-400 hover:text-white transition">Revenue Tracks</Link></li>
-              <li><Link to="/quiz" className="text-gray-400 hover:text-white transition">Track Finder Quiz</Link></li>
+              <li><Link to="/tracks" className="text-gray-400 hover:text-white transition">Practice Models</Link></li>
+              <li><Link to="/quiz" className="text-gray-400 hover:text-white transition">Practice Model Assessment</Link></li>
               <li><Link to="/pricing" className="text-gray-400 hover:text-white transition">Pricing</Link></li>
             </ul>
           </div>

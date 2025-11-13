@@ -67,7 +67,7 @@ export default function FeaturesPage() {
               to="/quiz"
               className="inline-block bg-accent text-gray-900 font-semibold px-8 py-4 rounded-lg hover:bg-accent-dark transition text-lg"
             >
-              Take the Track Finder Quiz
+              Take the Practice Model Assessment
             </Link>
             <Link
               to="/pricing"
@@ -87,7 +87,7 @@ export default function FeaturesPage() {
               </div>
               <div className="flex flex-col items-center">
                 <div className="text-2xl font-bold text-gray-900">6</div>
-                <div>Revenue Tracks</div>
+                <div>Practice Models</div>
               </div>
               <div className="flex flex-col items-center">
                 <div className="text-2xl font-bold text-gray-900">90 Days</div>

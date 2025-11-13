@@ -151,7 +151,7 @@ export default function Header() {
                           className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
                           onClick={() => setShowUserMenu(false)}
                         >
-                          Track Finder Quiz
+                          Practice Model Assessment
                         </Link>
                         
                         {userTier === 'free' && (
@@ -262,7 +262,7 @@ export default function Header() {
                   className="block px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg font-medium"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  Track Finder Quiz
+                  Practice Model Assessment
                 </Link>
                 <button
                   onClick={() => {

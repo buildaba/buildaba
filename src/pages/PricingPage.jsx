@@ -478,7 +478,7 @@ export default function PricingPage() {
             href="/quiz"
             className="inline-block px-6 py-3 bg-[#f8d481] text-gray-900 font-semibold rounded-lg hover:bg-[#f5c961] transition"
           >
-            Take the Track Finder Quiz
+            Take the Practice Model Assessment
           </a>
         </div>
       </div>

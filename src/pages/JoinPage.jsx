@@ -49,7 +49,7 @@ export default function JoinPage() {
     },
     {
       question: "What if I'm not sure which business model is right for me?",
-      answer: "That's exactly what the Track Finder Quiz solves. In 8 questions, you'll get personalized recommendations based on your time, budget, experience, and goals. Free members can explore all 6 tracks to find their best fit."
+      answer: "That's exactly what the Practice Model Assessment solves. In 8 questions, you'll get personalized recommendations based on your time, budget, experience, and goals. Free members can explore all 6 practice models to find their best fit."
     },
     {
       question: "Is this BACB Ethics Code compliant?",
@@ -57,7 +57,7 @@ export default function JoinPage() {
     },
     {
       question: "What's the difference between free and paid membership?",
-      answer: "Free members get the Track Finder Quiz, business fit analysis, and foundational resources. Paid members unlock state-specific compliance guides, launch checklists, document templates, audit defense toolkits, and exclusive partner discounts that save thousands in setup costs."
+      answer: "Free members get the Practice Model Assessment, business fit analysis, and foundational resources. Paid members unlock state-specific compliance guides, launch checklists, document templates, audit defense toolkits, and exclusive partner discounts that save thousands in setup costs."
     },
     {
       question: "How quickly will I see ROI on the paid membership?",
@@ -183,7 +183,7 @@ export default function JoinPage() {
               <h3 className="text-xl font-bold text-gray-900 mb-3">Launch</h3>
               <p className="text-gray-600 mb-4 text-sm">Get from idea to first client in 45-90 days</p>
               <ul className="space-y-2 text-sm text-gray-700">
-                <li className="flex gap-2"><Check className="w-4 h-4 text-green-600 mt-0.5" /> Track Finder Quiz (6 revenue models)</li>
+                <li className="flex gap-2"><Check className="w-4 h-4 text-green-600 mt-0.5" /> Practice Model Assessment (6 revenue models)</li>
                 <li className="flex gap-2"><Check className="w-4 h-4 text-green-600 mt-0.5" /> State-specific LLC & licensing guides</li>
                 <li className="flex gap-2"><Check className="w-4 h-4 text-green-600 mt-0.5" /> Business banking & insurance setup</li>
                 <li className="flex gap-2"><Check className="w-4 h-4 text-green-600 mt-0.5" /> First client acquisition roadmap</li>
@@ -269,8 +269,8 @@ export default function JoinPage() {
                 <div className="text-sm text-gray-500">Forever free</div>
               </div>
               <ul className="space-y-3 mb-8 text-gray-700">
-                <li className="flex gap-2"><Check className="w-5 h-5 text-green-600" /> Track Finder Quiz</li>
-                <li className="flex gap-2"><Check className="w-5 h-5 text-green-600" /> Business Fit Analysis (6 tracks)</li>
+                <li className="flex gap-2"><Check className="w-5 h-5 text-green-600" /> Practice Model Assessment</li>
+                <li className="flex gap-2"><Check className="w-5 h-5 text-green-600" /> Business Fit Analysis (6 practice models)</li>
                 <li className="flex gap-2"><Check className="w-5 h-5 text-green-600" /> Basic practice launch checklist</li>
                 <li className="flex gap-2"><Check className="w-5 h-5 text-green-600" /> Revenue model comparisons</li>
                 <li className="flex gap-2"><X className="w-5 h-5 text-gray-300" /> State-specific compliance guides</li>
