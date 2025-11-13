@@ -141,3 +141,150 @@ export async function getAllComplianceCategories(state) {
   
   return data
 }
+
+// ============================================
+// Hierarchical Compliance System Functions
+// ============================================
+
+export async function getSystemContent(state, system, userTier = 'free') {
+  let query = supabase
+    .from('compliance_content')
+    .select('*')
+    .eq('state', state)
+    .eq('system', system)
+    .eq('status', 'active')
+  
+  // Enforce tier-based access control
+  if (userTier !== 'paid') {
+    query = query.eq('tier_requirement', 'free')
+  }
+  
+  const { data, error } = await query
+    .order('section')
+    .order('display_order')
+  
+  if (error) {
+    console.error(`Error fetching ${system} content:`, error)
+    throw error
+  }
+  
+  return data
+}
+
+export async function getSectionContent(state, system, section, userTier = 'free') {
+  // First check if this section requires paid tier
+  const { data: sectionInfo, error: checkError } = await supabase
+    .from('compliance_content')
+    .select('tier_requirement')
+    .eq('state', state)
+    .eq('system', system)
+    .eq('section', section)
+    .eq('status', 'active')
+    .limit(1)
+    .single()
+  
+  if (checkError && checkError.code !== 'PGRST116') {
+    console.error(`Error checking section ${section} tier:`, checkError)
+    throw checkError
+  }
+  
+  // If section requires paid tier and user is not paid, deny access
+  if (sectionInfo?.tier_requirement === 'paid' && userTier !== 'paid') {
+    console.warn(`Access denied: Section ${section} requires paid tier`)
+    return []
+  }
+  
+  const { data, error } = await supabase
+    .from('compliance_content')
+    .select('*')
+    .eq('state', state)
+    .eq('system', system)
+    .eq('section', section)
+    .eq('status', 'active')
+    .order('display_order')
+  
+  if (error) {
+    console.error(`Error fetching section ${section} content:`, error)
+    throw error
+  }
+  
+  return data
+}
+
+export async function getSystemSections(state, system) {
+  const { data, error } = await supabase
+    .from('compliance_content')
+    .select('section, tier_requirement')
+    .eq('state', state)
+    .eq('system', system)
+    .eq('status', 'active')
+    .order('display_order')
+  
+  if (error) {
+    console.error(`Error fetching ${system} sections:`, error)
+    throw error
+  }
+  
+  // Get unique sections with their tier requirements
+  const uniqueSections = {}
+  data.forEach(item => {
+    if (!uniqueSections[item.section]) {
+      uniqueSections[item.section] = item.tier_requirement
+    }
+  })
+  
+  return Object.keys(uniqueSections).map(section => ({
+    section,
+    tier_requirement: uniqueSections[section]
+  }))
+}
+
+export async function getSystemProgress(userId, state, system, userTier = 'free') {
+  const setupProfile = await getPracticeSetupProfile(userId)
+  const completedSteps = setupProfile?.completed_steps || []
+  
+  // Only get content user has access to
+  const systemContent = await getSystemContent(state, system, userTier)
+  
+  let totalSteps = 0
+  let completedCount = 0
+  
+  systemContent.forEach(category => {
+    if (category.content_json?.steps) {
+      const steps = category.content_json.steps
+      totalSteps += steps.length
+      completedCount += steps.filter(step => completedSteps.includes(step.id)).length
+    }
+  })
+  
+  return {
+    total: totalSteps,
+    completed: completedCount,
+    percent: totalSteps > 0 ? Math.round((completedCount / totalSteps) * 100) : 0
+  }
+}
+
+export async function getSectionProgress(userId, state, system, section, userTier = 'free') {
+  const setupProfile = await getPracticeSetupProfile(userId)
+  const completedSteps = setupProfile?.completed_steps || []
+  
+  // Only get content user has access to
+  const sectionContent = await getSectionContent(state, system, section, userTier)
+  
+  let totalSteps = 0
+  let completedCount = 0
+  
+  sectionContent.forEach(category => {
+    if (category.content_json?.steps) {
+      const steps = category.content_json.steps
+      totalSteps += steps.length
+      completedCount += steps.filter(step => completedSteps.includes(step.id)).length
+    }
+  })
+  
+  return {
+    total: totalSteps,
+    completed: completedCount,
+    percent: totalSteps > 0 ? Math.round((completedCount / totalSteps) * 100) : 0
+  }
+}

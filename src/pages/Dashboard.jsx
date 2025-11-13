@@ -14,7 +14,8 @@ import {
   Edit2
 } from 'lucide-react'
 import MRRCalculator from '../components/MRRCalculator'
-import LaunchAssistant from '../components/LaunchAssistant'
+import ComplianceSystem from '../components/ComplianceSystem'
+import AuditDefenseToolkit from '../components/AuditDefenseToolkit'
 import UpgradeModal from '../components/UpgradeModal'
 
 export default function Dashboard() {
@@ -307,8 +308,11 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              {/* Practice Launch Assistant */}
-              <LaunchAssistant />
+              {/* Compliance Operating System */}
+              <ComplianceSystem />
+
+              {/* Audit Defense Toolkit */}
+              <AuditDefenseToolkit />
             </div>
           </div>
         )}
