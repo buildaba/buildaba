@@ -1,0 +1,126 @@
+1. Compliance Operating System
+
+How your practice is set up and run so you’re operating ethically, legally, and consistently day-to-day.
+
+1. Practice Launch Assistant (State Setup Checklist)
+
+Anchor: the UI you already built.
+Sub-checklists:
+
+LLC Formation Checklist – step-by-step tasks to register your entity in your state.
+
+Business Banking Setup Guide – bank account, EIN, bookkeeping basics.
+
+Practice Insurance Coverage Checklist – professional liability + general liability.
+
+State BCBA Licensing Checklist – what to file, fees, and renewal reminders.
+
+Telehealth Setup Checklist – state rules, consent language, and platform requirements.
+
+2. Scope & Ethics Guardrails Pack
+
+Clinical vs Non-Clinical Boundaries Guide – for each of the 6 tracks: what counts as educational/consulting vs treatment, what must be off Skool, and where HIPAA kicks in.
+
+Track-Specific Ethics One-Pagers – mini reference sheets for common traps per track (parent coaching, OBM, PD, SUP, TH, AS).
+
+Marketing & Testimonials Compliance Guide – what you can/can’t say, use of client stories, social media do’s/don’ts, and required disclaimers.
+
+3. Client Agreements & Money Systems Pack
+
+Service Agreement Templates (6 Tracks) – editable contracts with BACB 5.06 disclaimers, scope, boundaries, cancellation, and communication terms for each track.
+
+Client Billing & Financial Policy Template – late cancel / no-show policy, refunds, sliding scale rules, card-on-file language.
+
+Payment Workflow SOP – step-by-step for invoicing, receipts, handling failed payments, and documenting all of it.
+
+Funding Model Decision Kit (Cash-Pay vs Insurance vs Hybrid) – worksheet + decision tree to choose your funding model now, with “change later” notes.
+
+(This replaces the vague “orientation” with a concrete tool.)
+
+4. HIPAA-Ready Operations Kit
+
+HIPAA Applicability Decision Tree – per track + service type: when HIPAA actually applies, when it doesn’t.
+
+HIPAA-Ready Tech Stack Blueprint – recommended categories (email, docs, EHR, messaging) and how to set up BAAs (e.g., Google Workspace).
+
+Minimal PHI Handling SOP – standard process for intake, storing, sharing, and exporting PHI.
+
+Breach Triage Checklist – what to do if a laptop is stolen, email is mis-sent, or files are exposed.
+
+5. Records & Retention Basics Pack
+
+(This is one area you didn’t name yet but absolutely matters.)
+
+Record Retention Schedule Cheat Sheet – how long to keep what (clinical vs non-clinical, supervision, HR).
+
+Folder Structure & File Naming SOP – standard naming conventions and folder layout to keep documentation auditable.
+
+Core Documentation Minimums Checklist – the minimum notes/records you should have for each service type (even non-clinical coaching).
+
+2. Audit Defense Toolkit
+
+Everything you need to prove you did it right when payers, boards, BACB, or lawyers come knocking.
+
+1. Payer & Credentialing Kit
+
+Insurance Credentialing Roadmap – step-by-step paneling checklist, from CAQH to contracts.
+
+Payer & Panel Tracker Sheet – simple tracker for applications, effective dates, and re-credentialing timelines.
+
+Contract Red-Flag Checklist – clauses to watch (clawbacks, rate changes, documentation demands).
+
+Fee Schedule Benchmarking Sheet – place to compare your contracted rates vs common benchmarks.
+
+2. Medicaid & Insurance Audit Prep Kit
+
+Medicaid Audit Preparation Checklist (5-Year Lookback) – exactly what documentation you should be able to pull for an audit.
+
+Claims Documentation Index Template – how to map treatment notes and authorizations to specific claims.
+
+Quarterly Self-Audit Checklist – recurring checklist to self-audit a sample of charts/claims.
+
+Audit Response Letter Templates – structured response outlines for records requests and initial audit letters.
+
+3. Clinical Documentation Standards Pack
+
+(Another gap you hadn’t explicitly named, but it’s central to audit defense.)
+
+Assessment & Treatment Plan Templates (Payer-Ready) – with sections payers and auditors look for.
+
+Progress Note Templates (ABA-Aligned) – options for SOAP + ABA-specific formats with billing tie-ins (units, codes).
+
+Medical Necessity Justification Guide – how to document need, goals, and progress in a way auditors recognize.
+
+Outcome & Data Collection Templates – standard data sheets that support your treatment decisions.
+
+4. Supervision Risk Management Pack
+
+Supervision Documentation System – monthly logs, supervision summaries, and BACB M-FVF/F-FVF guides.
+
+Supervisor–Supervisee Agreement Template – expectations, scope, boundaries, and documentation requirements.
+
+Fieldwork Tracker Spreadsheet – hours, activities, and supervision minutes in one place.
+
+Supervision Competency Rubric – structured evaluation tool for supervisee skills.
+
+5. Staff & RBT Compliance Pack
+
+RBT Hiring & Staffing Guide – job descriptions, comp benchmarks, and sourcing tips.
+
+Personnel File Checklist – what goes into each staff member’s file (licenses, trainings, evaluations).
+
+Training & Competency Checklist – required trainings and a simple way to track completion.
+
+Delegation & Task List Template – what RBTs can/can’t do under your license, mapped to tasks.
+
+6. Incident & Complaint Response Pack
+
+(Big missing piece in most practices; critical for boards/BACB.)
+
+Incident Report Template – standard form for safety events, near misses, and boundary issues.
+
+Complaint & Grievance Handling SOP – step-by-step flow for documenting and resolving complaints.
+
+Board/BACB Investigation Prep Checklist – what to gather and how to present it if you’re contacted by a board or BACB.
+
+Post-Incident Review Worksheet – structured debrief to adjust policies after something goes wrong.
