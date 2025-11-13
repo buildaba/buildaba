@@ -12,10 +12,10 @@ export default function FeaturesPage() {
       <section className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6 py-16 text-center">
           <h1 className="text-5xl font-bold text-gray-900 mb-6">
-            Everything You Need to Launch Your Independent BCBA Practice
+            Pick a Practice Model That Protects Your BACB Credential While Actually Funding Your Life
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-            Stop guessing which business model to pursue. Get personalized track intelligence, compliance tools, and launch support in one platform.
+            Stop second-guessing which path to take. Compare compliance requirements, startup costs, revenue timelines, and market demand across all 6 models before you commit.
           </p>
           <div className="flex items-center justify-center gap-6 text-sm text-gray-700">
             <div className="flex items-center gap-2">
@@ -57,10 +57,10 @@ export default function FeaturesPage() {
       <section className="bg-white border-t border-gray-200">
         <div className="max-w-4xl mx-auto px-6 py-16 text-center">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">
-            Ready to Launch Your Practice?
+            Stop Building in Isolation
           </h2>
           <p className="text-lg text-gray-600 mb-8">
-            Join hundreds of BCBAs building sustainable independent practices with Build ABA's proven framework and tools.
+            Join 200+ BCBAs who borrowed proven playbooks instead of guessing their way through ethics compliance, pricing strategies, and market validation.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link

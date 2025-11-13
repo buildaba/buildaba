@@ -3,7 +3,7 @@ export const featureCategories = [
     id: 'discover',
     name: 'Discover Your Track',
     headline: 'Find your perfect revenue model in 3 minutes',
-    description: 'Stop guessing which business model fits you best—get personalized recommendations based on your experience, goals, and market fit.',
+    description: 'Stop second-guessing which path to take. See which models match your BACB certification level, startup capital, and tolerance for compliance complexity before you invest.',
     features: [
       {
         id: 'track-finder-quiz',
@@ -51,7 +51,7 @@ export const featureCategories = [
     id: 'track-intelligence',
     name: 'Track Intelligence Analysis',
     headline: '50+ data points analyzed for each revenue track',
-    description: 'Comprehensive market research condensed into actionable insights—save weeks of analysis and get straight to decision-making.',
+    description: 'Skip weeks of solo research. Get market demand, pricing benchmarks, compliance requirements, and revenue timelines analyzed for you—so you can launch confidently instead of endlessly planning.',
     features: [
       {
         id: 'market-signals-grid',
@@ -115,7 +115,7 @@ export const featureCategories = [
     id: 'deep-dive-content',
     name: 'Deep-Dive Analysis',
     headline: 'Market research and execution plans done for you',
-    description: 'Each track comes with comprehensive narrative content explaining the opportunity, timing, proof points, and exact launch strategy.',
+    description: 'Stop wondering "is there really demand for this?" Get market proof, revenue models, and 90-day launch roadmaps—so you know exactly what to build and when it\'ll pay you back.',
     features: [
       {
         id: 'offer-structure',
@@ -162,8 +162,8 @@ export const featureCategories = [
   {
     id: 'business-foundation',
     name: 'Business Foundation',
-    headline: 'Launch compliant and confident with state-specific guidance',
-    description: 'Navigate LLC formation, BCBA licensing, HIPAA compliance, and payer credentialing with done-for-you checklists and affiliate partners.',
+    headline: 'Protect your BACB credential while building your business',
+    description: 'Navigate BACB ethics boundaries, state licensure, business setup, and documentation requirements without accidentally triggering compliance violations or wasting money on wrong tools.',
     features: [
       {
         id: 'practice-launch-assistant',
@@ -211,7 +211,7 @@ export const featureCategories = [
     id: 'templates-resources',
     name: 'Templates & Resources',
     headline: 'Done-for-you templates and AI-powered tools',
-    description: 'Skip the blank page—get professional templates, practice management tools, and AI-generated content to accelerate your launch.',
+    description: 'Stop reinventing the wheel. Borrow proven client agreements, consent forms, pricing calculators, and documentation templates so you can focus on serving clients instead of building infrastructure.',
     features: [
       {
         id: 'template-library',
