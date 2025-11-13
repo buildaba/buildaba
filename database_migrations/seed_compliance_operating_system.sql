@@ -19,7 +19,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'compliance_operating_system',
+  'compliance_os',
   'scope_ethics',
   'clinical_boundaries',
   'Clinical vs Non-Clinical Boundaries Guide',
@@ -67,7 +67,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'compliance_operating_system',
+  'compliance_os',
   'scope_ethics',
   'track_ethics',
   'Track-Specific Ethics One-Pagers',
@@ -114,7 +114,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'compliance_operating_system',
+  'compliance_os',
   'scope_ethics',
   'marketing_compliance',
   'Marketing & Testimonials Compliance Guide',
@@ -166,7 +166,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'compliance_operating_system',
+  'compliance_os',
   'client_agreements',
   'service_agreements',
   'Service Agreement Templates (6 Tracks)',
@@ -220,7 +220,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'compliance_operating_system',
+  'compliance_os',
   'client_agreements',
   'billing_policy',
   'Client Billing & Financial Policy Template',
@@ -267,7 +267,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'compliance_operating_system',
+  'compliance_os',
   'client_agreements',
   'payment_workflow',
   'Payment Workflow SOP',
@@ -314,7 +314,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'compliance_operating_system',
+  'compliance_os',
   'client_agreements',
   'funding_model',
   'Funding Model Decision Kit',
@@ -365,7 +365,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'compliance_operating_system',
+  'compliance_os',
   'hipaa_operations',
   'hipaa_applicability',
   'HIPAA Applicability Decision Tree',
@@ -412,7 +412,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'compliance_operating_system',
+  'compliance_os',
   'hipaa_operations',
   'tech_stack',
   'HIPAA-Ready Tech Stack Blueprint',
@@ -462,7 +462,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'compliance_operating_system',
+  'compliance_os',
   'hipaa_operations',
   'phi_handling',
   'Minimal PHI Handling SOP',
@@ -509,7 +509,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'compliance_operating_system',
+  'compliance_os',
   'hipaa_operations',
   'breach_triage',
   'Breach Triage Checklist',
@@ -560,7 +560,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'compliance_operating_system',
+  'compliance_os',
   'records_retention',
   'retention_schedule',
   'Record Retention Schedule Cheat Sheet',
@@ -607,7 +607,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'compliance_operating_system',
+  'compliance_os',
   'records_retention',
   'folder_structure',
   'Folder Structure & File Naming SOP',
@@ -654,7 +654,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'compliance_operating_system',
+  'compliance_os',
   'records_retention',
   'documentation_minimums',
   'Core Documentation Minimums Checklist',

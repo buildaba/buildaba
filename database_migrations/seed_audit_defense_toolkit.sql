@@ -18,7 +18,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'payer_credentialing',
   'credentialing_roadmap',
   'Insurance Credentialing Roadmap',
@@ -76,7 +76,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'payer_credentialing',
   'panel_tracker',
   'Payer & Panel Tracker Sheet',
@@ -123,7 +123,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'payer_credentialing',
   'contract_red_flags',
   'Contract Red-Flag Checklist',
@@ -170,7 +170,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'payer_credentialing',
   'fee_benchmarking',
   'Fee Schedule Benchmarking Sheet',
@@ -221,7 +221,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'medicaid_audit_prep',
   'audit_checklist',
   'Medicaid Audit Preparation Checklist (5-Year Lookback)',
@@ -275,7 +275,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'medicaid_audit_prep',
   'documentation_index',
   'Claims Documentation Index Template',
@@ -322,7 +322,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'medicaid_audit_prep',
   'self_audit',
   'Quarterly Self-Audit Checklist',
@@ -369,7 +369,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'medicaid_audit_prep',
   'response_templates',
   'Audit Response Letter Templates',
@@ -420,7 +420,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'clinical_documentation',
   'assessment_templates',
   'Assessment & Treatment Plan Templates (Payer-Ready)',
@@ -467,7 +467,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'clinical_documentation',
   'progress_notes',
   'Progress Note Templates (ABA-Aligned)',
@@ -514,7 +514,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'clinical_documentation',
   'medical_necessity',
   'Medical Necessity Justification Guide',
@@ -561,7 +561,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'clinical_documentation',
   'data_collection',
   'Outcome & Data Collection Templates',
@@ -612,7 +612,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'supervision_risk',
   'supervision_documentation',
   'Supervision Documentation System',
@@ -660,7 +660,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'supervision_risk',
   'supervision_agreement',
   'Supervisor–Supervisee Agreement Template',
@@ -707,7 +707,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'supervision_risk',
   'fieldwork_tracker',
   'Fieldwork Tracker Spreadsheet',
@@ -754,7 +754,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'supervision_risk',
   'competency_rubric',
   'Supervision Competency Rubric',
@@ -805,7 +805,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'staff_rbt_compliance',
   'hiring_guide',
   'RBT Hiring & Staffing Guide',
@@ -852,7 +852,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'staff_rbt_compliance',
   'personnel_files',
   'Personnel File Checklist',
@@ -899,7 +899,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'staff_rbt_compliance',
   'training_competency',
   'Training & Competency Checklist',
@@ -946,7 +946,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'staff_rbt_compliance',
   'delegation_tasks',
   'Delegation & Task List Template',
@@ -997,7 +997,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'incident_complaint',
   'incident_reports',
   'Incident Report Template',
@@ -1044,7 +1044,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'incident_complaint',
   'complaint_handling',
   'Complaint & Grievance Handling SOP',
@@ -1091,7 +1091,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'incident_complaint',
   'investigation_prep',
   'Board/BACB Investigation Prep Checklist',
@@ -1139,7 +1139,7 @@ INSERT INTO compliance_content (
   last_verified_date
 ) VALUES (
   'FL',
-  'audit_defense_toolkit',
+  'audit_defense',
   'incident_complaint',
   'post_incident_review',
   'Post-Incident Review Worksheet',
