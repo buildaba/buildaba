@@ -32,6 +32,13 @@ const SECTION_TITLES = {
   records_retention: 'Records & Retention Basics'
 }
 
+const SECTION_PREVIEWS = {
+  scope_ethics: ['BACB dual relationship decision trees', 'Scope boundary red flags checklist'],
+  client_agreements: ['Fee structure templates for 6 revenue models', 'Cancellation policy scripts'],
+  hipaa_kit: ['Business Associate Agreement (BAA) template', 'HIPAA breach response protocol'],
+  records_retention: ['State-specific retention schedules', 'Secure file disposal procedures']
+}
+
 const SECTION_ORDER = ['practice_launch', 'scope_ethics', 'client_agreements', 'hipaa_kit', 'records_retention']
 
 export default function ComplianceSystem() {
@@ -57,10 +64,11 @@ export default function ComplianceSystem() {
         {SECTION_ORDER.map((section) => {
           const Icon = SECTION_ICONS[section]
           const isLocked = isSectionLocked(section)
+          const previewBullets = SECTION_PREVIEWS[section] || []
 
           return (
-            <div key={section} className="px-4 py-3 flex items-center justify-between">
-              <div className="flex items-center gap-2.5 flex-1 min-w-0">
+            <div key={section} className="px-4 py-3">
+              <div className="flex items-center gap-2.5 mb-2">
                 <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
                   isLocked ? 'bg-gray-100' : 'bg-yellow-50'
                 }`}>
@@ -79,6 +87,18 @@ export default function ComplianceSystem() {
                   </div>
                 </div>
               </div>
+              
+              {/* Preview Bullets for Locked Sections */}
+              {isLocked && previewBullets.length > 0 && (
+                <div className="ml-10 space-y-1">
+                  {previewBullets.map((bullet, idx) => (
+                    <div key={idx} className="text-xs text-gray-600 flex items-start gap-1.5">
+                      <span className="text-green-600 mt-0.5">✓</span>
+                      <span>{bullet}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )
         })}

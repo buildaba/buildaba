@@ -247,6 +247,11 @@ export default function Dashboard() {
                     ]}
                     completed={progress.progressPercentage >= 66}
                     locked={userTier !== 'paid'}
+                    previewBullets={[
+                      'Access 15+ done-for-you client agreement templates',
+                      'Download BACB-compliant informed consent forms',
+                      'Get proven pricing calculators for your track'
+                    ]}
                   />
                   <ActionPhase 
                     phase="Days 61-90: Go Live"
@@ -257,6 +262,11 @@ export default function Dashboard() {
                     ]}
                     completed={progress.progressPercentage >= 100}
                     locked={userTier !== 'paid'}
+                    previewBullets={[
+                      'Unlock 8 proven client acquisition channels analyzed',
+                      'Access outreach email templates with 40%+ open rates',
+                      'Get pricing negotiation scripts to avoid undercharging'
+                    ]}
                   />
                 </div>
               </div>
@@ -326,37 +336,56 @@ export default function Dashboard() {
   )
 }
 
-function ActionPhase({ phase, items, completed, locked }) {
+function ActionPhase({ phase, items, completed, locked, previewBullets = [] }) {
   return (
-    <div className={`border rounded-lg p-4 ${
-      locked ? 'border-gray-200 bg-gray-50' : 'border-gray-200 bg-white'
+    <div className={`border rounded-lg overflow-hidden ${
+      locked ? 'border-gray-200' : 'border-gray-200'
     }`}>
-      <div className="flex items-center gap-3 mb-3">
-        {completed ? (
-          <CheckCircle2 className="w-6 h-6 text-green-500 flex-shrink-0" />
-        ) : locked ? (
-          <Lock className="w-6 h-6 text-gray-400 flex-shrink-0" />
-        ) : (
-          <div className="w-6 h-6 border-2 border-gray-300 rounded-full flex-shrink-0" />
+      <div className="p-4 bg-white">
+        <div className="flex items-center gap-3 mb-3">
+          {completed ? (
+            <CheckCircle2 className="w-6 h-6 text-green-500 flex-shrink-0" />
+          ) : (
+            <div className="w-6 h-6 border-2 border-gray-300 rounded-full flex-shrink-0" />
+          )}
+          <h3 className="font-semibold text-gray-900">
+            {phase}
+          </h3>
+        </div>
+        
+        {/* Preview Bullets - Show value BEFORE lock */}
+        {locked && previewBullets.length > 0 && (
+          <ul className="space-y-2 ml-9 mb-3">
+            {previewBullets.map((bullet, index) => (
+              <li key={index} className="text-sm flex items-start gap-2 text-gray-700 font-medium">
+                <span className="text-green-600">✓</span>
+                {bullet}
+              </li>
+            ))}
+          </ul>
         )}
-        <h3 className={`font-semibold ${locked ? 'text-gray-500' : 'text-gray-900'}`}>
-          {phase}
-        </h3>
+        
+        {/* Actual Items - Only shown if not locked */}
+        {!locked && (
+          <ul className="space-y-2 ml-9">
+            {items.map((item, index) => (
+              <li key={index} className="text-sm flex items-start gap-2 text-gray-600">
+                <span className="text-xs mt-1">•</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-      <ul className="space-y-2 ml-9">
-        {items.map((item, index) => (
-          <li key={index} className={`text-sm flex items-start gap-2 ${
-            locked ? 'text-gray-400' : 'text-gray-600'
-          }`}>
-            <span className="text-xs mt-1">•</span>
-            {item}
-          </li>
-        ))}
-      </ul>
+      
+      {/* Lock Footer Banner */}
       {locked && (
-        <p className="text-xs text-gray-500 mt-3 ml-9">
-          🔒 Upgrade to unlock this phase
-        </p>
+        <div className="bg-accent-light border-t border-accent-dark px-4 py-3 flex items-center justify-between">
+          <p className="text-sm font-medium text-gray-900">
+            Join 200+ BCBAs to unlock this phase
+          </p>
+          <Lock className="w-5 h-5 text-gray-600" />
+        </div>
       )}
     </div>
   )

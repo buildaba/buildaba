@@ -34,6 +34,15 @@ const SECTION_TITLES = {
   incident_complaint: 'Incident & Complaint Response'
 }
 
+const SECTION_PREVIEWS = {
+  payer_credentialing: ['State-by-state Medicaid enrollment checklists', 'Commercial payer NPI registration guide'],
+  medicaid_audit_prep: ['Red flag audit triggers to avoid', 'Documentation standards for 12 billing codes'],
+  clinical_documentation: ['Session note templates with SOAP format', 'Progress report checklists for 3/6/12-month reviews'],
+  supervision_risk: ['BACB fieldwork tracking spreadsheet', 'Monthly supervision log templates'],
+  staff_rbt_compliance: ['RBT onboarding checklist with background checks', '40-hour training verification forms'],
+  incident_complaint: ['Critical incident report templates', 'Parent complaint response scripts']
+}
+
 const SECTION_ORDER = [
   'payer_credentialing',
   'medicaid_audit_prep',
@@ -68,23 +77,33 @@ export default function AuditDefenseToolkit() {
         <div className="divide-y divide-gray-100">
           {SECTION_ORDER.map((section) => {
             const Icon = SECTION_ICONS[section]
+            const previewBullets = SECTION_PREVIEWS[section] || []
 
             return (
-              <div key={section} className="px-4 py-3 flex items-center justify-between">
-                <div className="flex items-center gap-2.5 flex-1 min-w-0">
+              <div key={section} className="px-4 py-3">
+                <div className="flex items-center gap-2.5 mb-2">
                   <div className="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
                     <Lock className="w-4 h-4 text-gray-400" />
                   </div>
                   <div className="flex-1 min-w-0 text-left">
-                    <div className="text-sm font-medium text-gray-900 mb-0.5 flex items-center gap-2">
+                    <div className="text-sm font-medium text-gray-900 flex items-center gap-2">
                       <span>{SECTION_TITLES[section]}</span>
                       <span className="text-xs px-2 py-0.5 bg-gray-100 text-gray-600 rounded-full">Premium</span>
                     </div>
-                    <div className="text-xs text-gray-500">
-                      Unlock to access
-                    </div>
                   </div>
                 </div>
+                
+                {/* Preview Bullets */}
+                {previewBullets.length > 0 && (
+                  <div className="ml-10 space-y-1">
+                    {previewBullets.map((bullet, idx) => (
+                      <div key={idx} className="text-xs text-gray-600 flex items-start gap-1.5">
+                        <span className="text-green-600 mt-0.5">✓</span>
+                        <span>{bullet}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )
           })}
