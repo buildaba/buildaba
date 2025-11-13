@@ -11,15 +11,37 @@ import {
   Scale,
   FileText,
   Shield,
-  FolderOpen
+  FolderOpen,
+  CreditCard,
+  Video,
+  FileCheck,
+  ExternalLink
 } from 'lucide-react'
 import {
   getSectionContent,
   getSectionProgress,
   getPracticeSetupProfile,
-  updateCompletedSteps
+  updateCompletedSteps,
+  getComplianceContent,
+  trackAffiliateClick
 } from '../lib/db/launchAssistant'
 import UpgradeModal from '../components/UpgradeModal'
+
+const PRACTICE_LAUNCH_CATEGORY_ICONS = {
+  llc_formation: Building2,
+  banking: CreditCard,
+  insurance: Shield,
+  licensing: FileCheck,
+  telehealth: Video
+}
+
+const PRACTICE_LAUNCH_CATEGORY_TITLES = {
+  llc_formation: 'LLC Formation',
+  banking: 'Business Banking',
+  insurance: 'Insurance Coverage',
+  licensing: 'BCBA Licensing',
+  telehealth: 'Telehealth Setup'
+}
 
 const SECTION_CONFIG = {
   practice_launch: {
@@ -63,7 +85,9 @@ export default function ComplianceSystemPage() {
   const [setupProfile, setSetupProfile] = useState(null)
   const [sectionData, setSectionData] = useState({})
   const [sectionProgress, setSectionProgress] = useState({})
+  const [practiceLaunchData, setPracticeLaunchData] = useState({})
   const [expandedSections, setExpandedSections] = useState(['practice_launch'])
+  const [expandedCategories, setExpandedCategories] = useState(['llc_formation'])
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
 
   const userState = profile?.quiz_responses?.state || profile?.state || 'FL'
@@ -75,15 +99,26 @@ export default function ComplianceSystemPage() {
       try {
         const system = 'compliance_os'
         
-        // Determine which sections user has access to based on current tier
-        // Recomputes on every render, so tier upgrades will fetch new sections
-        const accessibleSections = SECTION_ORDER.filter(section => 
-          SECTION_CONFIG[section].tier === 'free' || isPaid
+        // Load Practice Launch data (old LaunchAssistant format)
+        const categories = ['llc_formation', 'banking', 'insurance', 'licensing', 'telehealth']
+        const practiceLaunchPromises = categories.map(cat => getComplianceContent(userState, cat))
+        const practiceLaunchResults = await Promise.allSettled(practiceLaunchPromises)
+        
+        const practiceLaunchMap = {}
+        practiceLaunchResults.forEach((result, idx) => {
+          if (result.status === 'fulfilled' && result.value) {
+            practiceLaunchMap[categories[idx]] = result.value
+          }
+        })
+        setPracticeLaunchData(practiceLaunchMap)
+        
+        // Determine which sections user has access to (excluding practice_launch which is handled separately)
+        const nonPracticeLaunchSections = SECTION_ORDER.filter(section => 
+          section !== 'practice_launch' && (SECTION_CONFIG[section].tier === 'free' || isPaid)
         )
 
-        // Always fetch content for all sections user currently has access to
-        // This ensures paid users see all content after upgrading
-        const contentPromises = accessibleSections.map(async (section) => {
+        // Load hierarchical content for Sections 2-5
+        const contentPromises = nonPracticeLaunchSections.map(async (section) => {
           try {
             const content = await getSectionContent(userState, system, section, userTier)
             return { section, content }
@@ -102,12 +137,12 @@ export default function ComplianceSystemPage() {
         })
         setSectionData(dataMap)
 
-        // Load progress for accessible sections
+        // Load progress
         if (user) {
           const profileData = await getPracticeSetupProfile(user.id)
           setSetupProfile(profileData)
 
-          const progressPromises = accessibleSections.map(async (section) => {
+          const progressPromises = nonPracticeLaunchSections.map(async (section) => {
             try {
               const progress = await getSectionProgress(user.id, userState, system, section, userTier)
               return { section, progress }
