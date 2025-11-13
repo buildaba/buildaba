@@ -13,6 +13,8 @@ import ProfileOnboarding from './pages/ProfileOnboarding'
 import Dashboard from './pages/Dashboard'
 import ProfilePage from './pages/ProfilePage'
 import LaunchAssistantPage from './pages/LaunchAssistantPage'
+import ComplianceSystemPage from './pages/ComplianceSystemPage'
+import AuditDefenseToolkitPage from './pages/AuditDefenseToolkitPage'
 
 function App() {
   return (
@@ -23,6 +25,8 @@ function App() {
         <Route path="dashboard" element={<Dashboard />} />
         <Route path="dashboard/profile" element={<ProfilePage />} />
         <Route path="launch-assistant" element={<LaunchAssistantPage />} />
+        <Route path="compliance-system" element={<ComplianceSystemPage />} />
+        <Route path="audit-defense" element={<AuditDefenseToolkitPage />} />
         <Route path="tracks" element={<TracksPage />} />
         <Route path="track/:trackSlug" element={<TrackDashboard />} />
         <Route path="templates" element={<TemplatesPage />} />

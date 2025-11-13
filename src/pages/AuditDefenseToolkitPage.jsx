@@ -1,0 +1,415 @@
+import { useState, useEffect } from 'react'
+import { useAuth } from '../contexts/AuthContext'
+import { useNavigate } from 'react-router-dom'
+import {
+  CheckCircle2,
+  Circle,
+  ChevronDown,
+  ChevronUp,
+  Lock,
+  CreditCard,
+  FileWarning,
+  FileCheck,
+  Users,
+  UserCheck,
+  AlertTriangle
+} from 'lucide-react'
+import {
+  getSectionContent,
+  getSectionProgress,
+  getPracticeSetupProfile,
+  updateCompletedSteps
+} from '../lib/db/launchAssistant'
+import UpgradeModal from '../components/UpgradeModal'
+
+const SECTION_CONFIG = {
+  payer_credentialing: {
+    icon: CreditCard,
+    title: 'Payer & Credentialing',
+    description: 'Insurance setup, credentialing, enrollment'
+  },
+  medicaid_audit: {
+    icon: FileWarning,
+    title: 'Medicaid Audit Prep',
+    description: 'Documentation standards, billing compliance'
+  },
+  clinical_docs: {
+    icon: FileCheck,
+    title: 'Clinical Documentation',
+    description: 'Progress notes, treatment plans, data collection'
+  },
+  supervision_risk: {
+    icon: Users,
+    title: 'Supervision Risk',
+    description: 'RBT oversight, supervision logs, fieldwork tracking'
+  },
+  staff_compliance: {
+    icon: UserCheck,
+    title: 'Staff & RBT Compliance',
+    description: 'Onboarding, training, background checks'
+  },
+  incident_response: {
+    icon: AlertTriangle,
+    title: 'Incident Response',
+    description: 'Crisis protocols, reporting requirements, client safety'
+  }
+}
+
+const SECTION_ORDER = ['payer_credentialing', 'medicaid_audit', 'clinical_docs', 'supervision_risk', 'staff_compliance', 'incident_response']
+
+export default function AuditDefenseToolkitPage() {
+  const { user, profile, userTier } = useAuth()
+  const navigate = useNavigate()
+  const [loading, setLoading] = useState(true)
+  const [setupProfile, setSetupProfile] = useState(null)
+  const [sectionData, setSectionData] = useState({})
+  const [sectionProgress, setSectionProgress] = useState({})
+  const [expandedSections, setExpandedSections] = useState([])
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false)
+
+  const userState = profile?.quiz_responses?.state || profile?.state || 'FL'
+  const isPaid = userTier === 'paid'
+
+  useEffect(() => {
+    async function loadData() {
+      setLoading(true)
+      try {
+        const system = 'audit_defense'
+
+        // Only load if user is paid tier - entire toolkit is paid only
+        if (isPaid && user) {
+          const contentPromises = SECTION_ORDER.map(async (section) => {
+            try {
+              const content = await getSectionContent(userState, system, section, userTier)
+              return { section, content }
+            } catch (error) {
+              console.warn(`Could not load ${section} content:`, error)
+              return { section, content: [] }
+            }
+          })
+
+          const results = await Promise.allSettled(contentPromises)
+          const dataMap = {}
+          results.forEach((result) => {
+            if (result.status === 'fulfilled') {
+              dataMap[result.value.section] = result.value.content
+            }
+          })
+          setSectionData(dataMap)
+
+          // Load progress for each section
+          const profileData = await getPracticeSetupProfile(user.id)
+          setSetupProfile(profileData)
+
+          const progressPromises = SECTION_ORDER.map(async (section) => {
+            try {
+              const progress = await getSectionProgress(user.id, userState, system, section, userTier)
+              return { section, progress }
+            } catch (error) {
+              return { section, progress: { total: 0, completed: 0, percent: 0 } }
+            }
+          })
+
+          const progressResults = await Promise.allSettled(progressPromises)
+          const progressMap = {}
+          progressResults.forEach((result) => {
+            if (result.status === 'fulfilled') {
+              progressMap[result.value.section] = result.value.progress
+            }
+          })
+          setSectionProgress(progressMap)
+        }
+      } catch (error) {
+        console.error('Error loading audit defense toolkit data:', error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    loadData()
+  }, [user, userState, userTier, isPaid])
+
+  const toggleSection = (section) => {
+    setExpandedSections(prev =>
+      prev.includes(section)
+        ? prev.filter(s => s !== section)
+        : [...prev, section]
+    )
+  }
+
+  const isStepCompleted = (stepId) => {
+    const namespacedId = `audit_defense:${stepId}`
+    return setupProfile?.completed_steps?.includes(namespacedId) || false
+  }
+
+  const handleStepToggle = async (stepId) => {
+    if (!user) {
+      navigate('/signup')
+      return
+    }
+
+    try {
+      const namespacedId = `audit_defense:${stepId}`
+      const updatedProfile = await updateCompletedSteps(user.id, namespacedId)
+      setSetupProfile(updatedProfile)
+    } catch (error) {
+      console.error('Error updating step:', error)
+    }
+  }
+
+  const getTotalProgress = () => {
+    let totalSteps = 0
+    let completedSteps = 0
+
+    Object.entries(sectionData).forEach(([section, categories]) => {
+      categories.forEach(category => {
+        const steps = category?.content_json?.steps || []
+        totalSteps += steps.length
+        steps.forEach(step => {
+          if (isStepCompleted(step.id)) {
+            completedSteps++
+          }
+        })
+      })
+    })
+
+    return { total: totalSteps, completed: completedSteps }
+  }
+
+  const { total, completed } = getTotalProgress()
+  const progressPercent = total > 0 ? Math.round((completed / total) * 100) : 0
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 p-6">
+        <div className="max-w-4xl mx-auto">
+          <div className="animate-pulse space-y-4">
+            <div className="h-8 bg-gray-200 rounded w-1/3"></div>
+            <div className="h-4 bg-gray-200 rounded w-2/3"></div>
+            <div className="h-64 bg-gray-200 rounded"></div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  // Show upgrade prompt if not paid tier
+  if (!isPaid) {
+    return (
+      <div className="min-h-screen bg-gray-50">
+        <div className="max-w-4xl mx-auto p-6">
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">
+              Audit Defense Toolkit
+            </h1>
+            <p className="text-gray-600">
+              Payer compliance & audit protection - 6 specialized systems
+            </p>
+          </div>
+
+          <div className="bg-white rounded-lg border border-gray-200 p-8">
+            <div className="text-center">
+              <Lock className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+              <h2 className="text-2xl font-bold text-gray-900 mb-3">
+                Premium Feature
+              </h2>
+              <p className="text-gray-600 mb-6 max-w-lg mx-auto">
+                The Audit Defense Toolkit includes comprehensive payer compliance checklists, Medicaid audit prep, clinical documentation standards, and risk mitigation protocols.
+              </p>
+              <button
+                onClick={() => setShowUpgradeModal(true)}
+                className="px-6 py-3 bg-yellow-500 text-gray-900 rounded-lg font-semibold hover:bg-yellow-400 transition-colors"
+              >
+                Upgrade to Premium
+              </button>
+            </div>
+
+            <div className="mt-8 pt-8 border-t border-gray-200">
+              <h3 className="font-semibold text-gray-900 mb-4">What's Included:</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {SECTION_ORDER.map((sectionKey) => {
+                  const section = SECTION_CONFIG[sectionKey]
+                  const Icon = section.icon
+                  return (
+                    <div key={sectionKey} className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded bg-gray-100 flex items-center justify-center flex-shrink-0">
+                        <Icon className="w-4 h-4 text-gray-600" />
+                      </div>
+                      <div>
+                        <h4 className="font-medium text-gray-900">{section.title}</h4>
+                        <p className="text-sm text-gray-500">{section.description}</p>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {showUpgradeModal && <UpgradeModal onClose={() => setShowUpgradeModal(false)} />}
+      </div>
+    )
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <div className="max-w-4xl mx-auto p-6">
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+            Audit Defense Toolkit
+          </h1>
+          <p className="text-gray-600">
+            Payer compliance & audit protection for your {userState} BCBA practice
+          </p>
+        </div>
+
+        <div className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h2 className="text-lg font-semibold text-gray-900">Your Progress</h2>
+              <p className="text-sm text-gray-500">
+                {completed} of {total} steps completed
+              </p>
+            </div>
+            <div className="text-right">
+              <div className="text-3xl font-bold text-yellow-600">{progressPercent}%</div>
+            </div>
+          </div>
+          <div className="w-full bg-gray-200 rounded-full h-3">
+            <div
+              className="bg-yellow-500 h-3 rounded-full transition-all duration-300"
+              style={{ width: `${progressPercent}%` }}
+            />
+          </div>
+        </div>
+
+        {Object.keys(sectionData).length === 0 && (
+          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center">
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">
+              Audit Defense Toolkit Coming Soon
+            </h3>
+            <p className="text-gray-600 mb-4">
+              Your audit defense checklists will appear here after database migrations.
+            </p>
+          </div>
+        )}
+
+        <div className="space-y-4">
+          {SECTION_ORDER.map((sectionKey) => {
+            const section = SECTION_CONFIG[sectionKey]
+            const Icon = section.icon
+            const isExpanded = expandedSections.includes(sectionKey)
+            const categories = sectionData[sectionKey] || []
+            const progress = sectionProgress[sectionKey] || { total: 0, completed: 0, percent: 0 }
+
+            return (
+              <div
+                key={sectionKey}
+                className="bg-white rounded-lg border border-gray-200 overflow-hidden"
+              >
+                <button
+                  onClick={() => toggleSection(sectionKey)}
+                  className="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 rounded-lg bg-yellow-100 flex items-center justify-center">
+                      <Icon className="w-5 h-5 text-yellow-600" />
+                    </div>
+                    <div className="text-left">
+                      <h3 className="font-semibold text-gray-900">
+                        {section.title}
+                      </h3>
+                      <p className="text-sm text-gray-500">
+                        {progress.completed} of {progress.total} completed
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="text-sm font-medium text-gray-600">
+                      {progress.percent}%
+                    </div>
+                    {isExpanded ? (
+                      <ChevronUp className="w-5 h-5 text-gray-400" />
+                    ) : (
+                      <ChevronDown className="w-5 h-5 text-gray-400" />
+                    )}
+                  </div>
+                </button>
+
+                {isExpanded && (
+                  <div className="px-6 pb-6 border-t border-gray-100">
+                    <div className="space-y-6 mt-4">
+                      {categories.map((category) => {
+                        const steps = category?.content_json?.steps || []
+                        const categoryCompleted = steps.filter(s => isStepCompleted(s.id)).length
+
+                        return (
+                          <div key={category.id} className="space-y-3">
+                            <h4 className="font-medium text-gray-900 text-sm uppercase tracking-wide">
+                              {category.category.replace(/_/g, ' ')}
+                              <span className="ml-2 text-xs text-gray-500 normal-case">
+                                ({categoryCompleted}/{steps.length})
+                              </span>
+                            </h4>
+                            <div className="space-y-3">
+                              {steps.map((step) => {
+                                const completed = isStepCompleted(step.id)
+
+                                return (
+                                  <div
+                                    key={step.id}
+                                    className={`p-4 rounded-lg border ${
+                                      completed
+                                        ? 'border-green-200 bg-green-50'
+                                        : 'border-gray-200 bg-gray-50'
+                                    }`}
+                                  >
+                                    <div className="flex items-start gap-3">
+                                      <button
+                                        onClick={() => handleStepToggle(step.id)}
+                                        className="mt-1 flex-shrink-0"
+                                      >
+                                        {completed ? (
+                                          <CheckCircle2 className="w-5 h-5 text-green-600" />
+                                        ) : (
+                                          <Circle className="w-5 h-5 text-gray-400 hover:text-gray-600" />
+                                        )}
+                                      </button>
+                                      <div className="flex-1">
+                                        <h5 className="font-medium text-gray-900 mb-1">
+                                          {step.title}
+                                        </h5>
+                                        <p className="text-sm text-gray-600">
+                                          {step.description}
+                                        </p>
+                                        {(step.estimated_time || step.cost) && (
+                                          <div className="flex flex-wrap gap-3 text-xs text-gray-500 mt-2">
+                                            {step.estimated_time && (
+                                              <span>⏱️ {step.estimated_time}</span>
+                                            )}
+                                            {step.cost && <span>💵 {step.cost}</span>}
+                                          </div>
+                                        )}
+                                      </div>
+                                    </div>
+                                  </div>
+                                )
+                              })}
+                            </div>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      </div>
+
+      {showUpgradeModal && <UpgradeModal onClose={() => setShowUpgradeModal(false)} />}
+    </div>
+  )
+}
