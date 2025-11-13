@@ -1,132 +1,391 @@
-import { Check, Plus, ArrowRight } from 'lucide-react'
+import React, { useState } from 'react'
+import { Check, X, Info } from 'lucide-react'
 import { useAuth } from '../contexts/AuthContext'
 
 export default function PricingPage() {
   const { user, userTier } = useAuth()
+  const [billingCycle, setBillingCycle] = useState('monthly')
 
-  const tiers = [
+  const plans = [
     {
       id: 'free',
       name: 'Standard',
-      price: 0,
-      period: '/month',
+      monthlyPrice: 0,
+      annualPrice: 0,
+      description: 'Start building your independent practice',
       features: [
-        { text: 'Private BCBA Community', type: 'link', link: 'https://skool.com/aba' },
-        { text: 'Founder Fit Assessment → Learn which business model fits your skills, lifestyle & goals.', type: 'included' },
-        { text: 'Practice Builder Toolkit → Start w/ a proven system. Clear, compliant, built for BCBAs.', type: 'included' },
+        'Private BCBA Community Access',
+        'Founder Fit Assessment',
+        'Practice Builder Toolkit',
+        'Basic State Compliance Checklist',
+        'Track Intelligence Dashboard'
       ],
+      cta: 'Get Started Free',
+      ctaAction: 'signup'
     },
     {
       id: 'premium',
       name: 'Premium',
-      price: 87,
-      period: '/month',
+      monthlyPrice: 87,
+      annualPrice: 777,
+      description: 'Everything you need to launch and grow',
+      badge: 'Most Popular',
       features: [
-        { text: 'EVERYTHING IN FREE PLAN', type: 'included' },
-        { text: '+ 90-Day Launch Program → Day-by-day roadmap to 1st client. Guaranteed or refund.', type: 'premium' },
-        { text: '+ Build ABA AI Assistant → Instant answers on setup, BACB ethics, billing, contracts.', type: 'premium' },
-        { text: '+ Revenue Intel Dashboards → Compare income potential, setup time, compliance risk.', type: 'premium' },
-        { text: '+ Billing & Compliance Kit → Insurance credentialing, prior auths, audit defense.', type: 'premium' },
-        { text: '+ 50+ Plug-and-Play Templates → Contracts, emails, proposals, SOPs, automations.', type: 'premium' },
+        'Everything in Standard',
+        '90-Day Launch Program',
+        'Build ABA AI Assistant',
+        'Revenue Intel Dashboards',
+        'Billing & Compliance Kit',
+        '50+ Professional Templates'
       ],
+      cta: 'Start Premium',
+      ctaAction: 'upgrade'
     },
     {
-      id: 'vip',
-      name: 'VIP',
-      price: 187,
-      period: '/month',
+      id: 'annual',
+      name: 'Annual',
+      monthlyPrice: 65,
+      annualPrice: 777,
+      description: 'Save 25% with annual billing',
+      badge: 'Best Value',
       features: [
-        { text: 'EVERYTHING IN FREE AND PREMIUM PLANS', type: 'included' },
-        { text: '+ Neurodiversity Certificate → 8-CEU specialization to differentiate your practice', type: 'premium' },
-        { text: '+ Ethics & Supervision Fast-Track → Complete your 4+3 required CEUs in one weekend', type: 'premium' },
-        { text: '+ 2 case consultations per quarter → (normally $400 value)', type: 'premium' },
-        { text: '+ Unlimited BACB CEUs → 2 fresh workshops monthly + 40+ vault = never buy CEUs again', type: 'premium' },
-        { text: '+ BCBA Super Match', type: 'premium' },
+        'Everything in Premium',
+        '2 Months Free ($174 savings)',
+        'Priority Support',
+        'Early Access to New Features',
+        'Annual Strategy Session',
+        'Exclusive Member Resources'
       ],
-    },
+      cta: 'Go Annual',
+      ctaAction: 'upgrade'
+    }
   ]
 
-  const currentTier = tiers.find(t => t.id === userTier) || tiers[0]
+  const comparisonCategories = [
+    {
+      name: 'Access & Support',
+      features: [
+        { 
+          name: 'BCBA Community Access', 
+          tooltip: 'Private network of 1,200+ independent BCBAs',
+          free: true, 
+          premium: true, 
+          annual: true 
+        },
+        { 
+          name: 'Support Response Time', 
+          free: '48 hours', 
+          premium: '24 hours', 
+          annual: '12 hours' 
+        },
+        { 
+          name: 'Dedicated Account Manager', 
+          free: false, 
+          premium: false, 
+          annual: true 
+        },
+        { 
+          name: 'Priority Feature Requests', 
+          free: false, 
+          premium: false, 
+          annual: true 
+        }
+      ]
+    },
+    {
+      name: 'Practice Launch',
+      features: [
+        { 
+          name: '90-Day Launch Roadmap', 
+          tooltip: 'Day-by-day action plan to first client',
+          free: false, 
+          premium: true, 
+          annual: true 
+        },
+        { 
+          name: 'State Compliance Checklists', 
+          free: 'Basic', 
+          premium: 'Complete', 
+          annual: 'Complete + Updates' 
+        },
+        { 
+          name: 'Launch Assistant Progress Tracking', 
+          free: false, 
+          premium: true, 
+          annual: true 
+        },
+        { 
+          name: 'Annual Strategy Session', 
+          free: false, 
+          premium: false, 
+          annual: true 
+        }
+      ]
+    },
+    {
+      name: 'Revenue Intelligence',
+      features: [
+        { 
+          name: 'Track Scoring & Recommendations', 
+          free: 'Preview Only', 
+          premium: 'Full Access', 
+          annual: 'Full Access' 
+        },
+        { 
+          name: 'Income Potential Comparisons', 
+          free: false, 
+          premium: true, 
+          annual: true 
+        },
+        { 
+          name: 'Market Fit Analysis', 
+          free: false, 
+          premium: true, 
+          annual: true 
+        },
+        { 
+          name: 'Setup Time & Complexity Scoring', 
+          free: false, 
+          premium: true, 
+          annual: true 
+        }
+      ]
+    },
+    {
+      name: 'Templates & Resources',
+      features: [
+        { 
+          name: 'Professional Templates', 
+          free: '5 templates', 
+          premium: '50+ templates', 
+          annual: '50+ templates' 
+        },
+        { 
+          name: 'Contract Templates', 
+          free: false, 
+          premium: true, 
+          annual: true 
+        },
+        { 
+          name: 'Email Sequences', 
+          free: false, 
+          premium: true, 
+          annual: true 
+        },
+        { 
+          name: 'SOPs & Automation Workflows', 
+          free: false, 
+          premium: true, 
+          annual: true 
+        }
+      ]
+    },
+    {
+      name: 'Compliance & Legal',
+      features: [
+        { 
+          name: 'HIPAA Compliance Kit', 
+          free: false, 
+          premium: true, 
+          annual: true 
+        },
+        { 
+          name: 'Audit Defense Toolkit', 
+          free: false, 
+          premium: true, 
+          annual: true 
+        },
+        { 
+          name: 'Insurance Credentialing Guides', 
+          free: false, 
+          premium: true, 
+          annual: true 
+        },
+        { 
+          name: 'Ethics & Scope Compliance', 
+          free: false, 
+          premium: true, 
+          annual: true 
+        }
+      ]
+    },
+    {
+      name: 'AI & Automation',
+      features: [
+        { 
+          name: 'Build ABA AI Assistant', 
+          tooltip: 'Instant answers on setup, ethics, billing',
+          free: false, 
+          premium: true, 
+          annual: true 
+        },
+        { 
+          name: 'Smart Recommendations', 
+          free: false, 
+          premium: true, 
+          annual: true 
+        },
+        { 
+          name: 'Automated Compliance Checks', 
+          free: false, 
+          premium: false, 
+          annual: true 
+        }
+      ]
+    }
+  ]
 
-  const renderFeatureIcon = (feature) => {
-    if (feature.type === 'included' || feature.type === 'link') {
-      return <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-    } else if (feature.type === 'premium') {
-      return <Plus className="w-5 h-5 text-green-600 flex-shrink-0" />
+  const getPrice = (plan) => {
+    if (plan.id === 'free') return 0
+    if (plan.id === 'annual') {
+      return billingCycle === 'monthly' ? plan.monthlyPrice : plan.annualPrice
+    }
+    return billingCycle === 'monthly' ? plan.monthlyPrice : plan.annualPrice
+  }
+
+  const getPriceDisplay = (plan) => {
+    if (plan.id === 'free') {
+      return { price: '$0', period: '/month' }
+    }
+    if (plan.id === 'annual') {
+      return { price: '$777', period: '/year' }
+    }
+    if (billingCycle === 'annual') {
+      return { price: '$' + plan.annualPrice, period: '/year' }
+    }
+    return { price: '$' + plan.monthlyPrice, period: '/month' }
+  }
+
+  const handleCTAClick = (plan) => {
+    if (plan.ctaAction === 'signup') {
+      window.location.href = '/quiz'
+    } else {
+      window.open('https://skool.com/aba/plans', '_blank', 'noopener,noreferrer')
     }
   }
 
-  const handleUpgradeClick = (tier) => {
-    if (tier.id === 'free') {
-      return
+  const renderCellValue = (value) => {
+    if (typeof value === 'boolean') {
+      return value ? (
+        <Check className="w-5 h-5 text-green-600 mx-auto" />
+      ) : (
+        <X className="w-5 h-5 text-gray-300 mx-auto" />
+      )
     }
-    window.open('https://skool.com/aba/plans', '_blank', 'noopener,noreferrer')
+    return <span className="text-sm text-gray-700">{value}</span>
   }
 
   return (
-    <div className="min-h-screen bg-skool-bg py-12 px-4">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-3xl font-bold text-gray-900">Change your plan</h1>
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <div className="bg-white border-b border-gray-200 py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2 text-center">Select your plan</h1>
+          <p className="text-lg text-gray-600 text-center">
+            Choose the plan that fits your practice goals
+          </p>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Billing Toggle */}
+        <div className="flex justify-center mb-12">
+          <div className="inline-flex items-center bg-white border border-gray-200 rounded-lg p-1">
+            <button
+              onClick={() => setBillingCycle('monthly')}
+              className={`px-6 py-2 rounded-md text-sm font-semibold transition ${
+                billingCycle === 'monthly'
+                  ? 'bg-gray-900 text-white'
+                  : 'text-gray-700 hover:text-gray-900'
+              }`}
+            >
+              Monthly
+            </button>
+            <button
+              onClick={() => setBillingCycle('annual')}
+              className={`px-6 py-2 rounded-md text-sm font-semibold transition flex items-center gap-2 ${
+                billingCycle === 'annual'
+                  ? 'bg-gray-900 text-white'
+                  : 'text-gray-700 hover:text-gray-900'
+              }`}
+            >
+              Yearly
+              <span className="bg-[#f8d481] text-gray-900 text-xs font-bold px-2 py-0.5 rounded">
+                Save 25%
+              </span>
+            </button>
+          </div>
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-3 gap-6 mb-8">
-          {tiers.map((tier) => {
-            const isCurrentPlan = user && tier.id === userTier
+        <div className="grid md:grid-cols-3 gap-8 mb-16">
+          {plans.map((plan) => {
+            const { price, period } = getPriceDisplay(plan)
+            const isCurrentPlan = user && plan.id === userTier
 
             return (
               <div
-                key={tier.id}
-                className="bg-white rounded-lg shadow-sm border border-gray-200 p-6"
+                key={plan.id}
+                className={`bg-white rounded-xl border-2 p-8 transition-all hover:shadow-xl hover:border-[#f8d481] relative ${
+                  plan.badge === 'Most Popular'
+                    ? 'border-[#f8d481] shadow-md'
+                    : 'border-gray-200'
+                }`}
               >
+                {/* Badge */}
+                {plan.badge && (
+                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                    <span className="bg-[#f8d481] text-gray-900 text-xs font-bold px-4 py-1 rounded-full">
+                      {plan.badge}
+                    </span>
+                  </div>
+                )}
+
+                {/* Plan Name */}
+                <div className="text-center mb-6">
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">{plan.name}</h3>
+                  <p className="text-sm text-gray-600">{plan.description}</p>
+                </div>
+
                 {/* Price */}
-                <div className="mb-6">
-                  <div className="flex items-baseline justify-center mb-2">
-                    <span className="text-5xl font-bold text-gray-900">${tier.price}</span>
-                    <span className="text-gray-600 text-lg ml-1">{tier.period}</span>
+                <div className="text-center mb-8">
+                  <div className="flex items-baseline justify-center mb-1">
+                    <span className="text-5xl font-bold text-gray-900">{price}</span>
+                    <span className="text-gray-600 text-lg ml-1">{period}</span>
                   </div>
-                  <div className="text-center">
-                    <span className="text-xl font-semibold text-gray-900">{tier.name}</span>
-                  </div>
+                  {plan.id === 'annual' && billingCycle === 'annual' && (
+                    <p className="text-sm text-gray-500">~$65/month billed annually</p>
+                  )}
                 </div>
 
                 {/* Features */}
-                <div className="space-y-3 mb-6">
-                  {tier.features.map((feature, index) => (
-                    <div key={index} className="flex items-start gap-2.5">
-                      {renderFeatureIcon(feature)}
-                      {feature.link ? (
-                        <a
-                          href={feature.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm text-gray-700 hover:text-gray-900 group"
-                        >
-                          {feature.text} <ArrowRight className="inline w-3.5 h-3.5 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
-                        </a>
-                      ) : (
-                        <span className="text-sm text-gray-700">{feature.text}</span>
-                      )}
+                <div className="space-y-3 mb-8">
+                  {plan.features.map((feature, index) => (
+                    <div key={index} className="flex items-start gap-2">
+                      <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-sm text-gray-700">{feature}</span>
                     </div>
                   ))}
                 </div>
 
-                {/* CTA Button */}
+                {/* CTA */}
                 {isCurrentPlan ? (
                   <button
                     disabled
-                    className="w-full py-3 rounded-lg font-semibold bg-gray-200 text-gray-500 cursor-not-allowed uppercase text-sm"
+                    className="w-full py-3 rounded-lg font-semibold bg-gray-200 text-gray-500 cursor-not-allowed"
                   >
                     Current Plan
                   </button>
                 ) : (
                   <button
-                    onClick={() => handleUpgradeClick(tier)}
-                    className="w-full py-3 rounded-lg font-semibold bg-[#f8d481] text-gray-900 hover:bg-[#f5c961] transition uppercase text-sm"
+                    onClick={() => handleCTAClick(plan)}
+                    className={`w-full py-3 rounded-lg font-semibold transition ${
+                      plan.badge === 'Most Popular'
+                        ? 'bg-[#f8d481] text-gray-900 hover:bg-[#f5c961]'
+                        : 'bg-gray-900 text-white hover:bg-gray-800'
+                    }`}
                   >
-                    {tier.id === 'free' ? 'Current Plan' : tier.id === 'premium' ? 'Join Premium' : 'Join VIP'}
+                    {plan.cta}
                   </button>
                 )}
               </div>
@@ -134,14 +393,94 @@ export default function PricingPage() {
           })}
         </div>
 
-        {/* Footer */}
-        {user && (
-          <div className="text-center">
-            <p className="text-gray-600 text-sm">
-              You're currently paying ${currentTier.price}/month for {currentTier.name}.
+        {/* Comparison Table */}
+        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
+            <h2 className="text-xl font-bold text-gray-900">Compare our plans</h2>
+            <p className="text-sm text-gray-600 mt-1">
+              Detailed feature breakdown across all tiers
             </p>
           </div>
-        )}
+
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-gray-50 border-b border-gray-200 sticky top-0">
+                <tr>
+                  <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900">
+                    Features
+                  </th>
+                  <th className="px-6 py-4 text-center text-sm font-semibold text-gray-900">
+                    Standard
+                  </th>
+                  <th className="px-6 py-4 text-center text-sm font-semibold text-gray-900">
+                    Premium
+                  </th>
+                  <th className="px-6 py-4 text-center text-sm font-semibold text-gray-900">
+                    Annual
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonCategories.map((category, categoryIndex) => (
+                  <React.Fragment key={`category-${categoryIndex}`}>
+                    {/* Category Header */}
+                    <tr className="bg-gray-100">
+                      <td
+                        colSpan={4}
+                        className="px-6 py-3 text-sm font-bold text-gray-900"
+                      >
+                        {category.name}
+                      </td>
+                    </tr>
+                    {/* Category Features */}
+                    {category.features.map((feature, featureIndex) => (
+                      <tr
+                        key={`feature-${categoryIndex}-${featureIndex}`}
+                        className="border-b border-gray-100 hover:bg-[#fffbf0] transition"
+                      >
+                        <td className="px-6 py-4">
+                          <div className="flex items-center gap-2">
+                            <span className="text-sm text-gray-900">{feature.name}</span>
+                            {feature.tooltip && (
+                              <div className="group relative">
+                                <Info className="w-4 h-4 text-gray-400" />
+                                <div className="absolute left-0 bottom-full mb-2 hidden group-hover:block bg-gray-900 text-white text-xs rounded px-2 py-1 w-48 z-10">
+                                  {feature.tooltip}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 text-center">
+                          {renderCellValue(feature.free)}
+                        </td>
+                        <td className="px-6 py-4 text-center">
+                          {renderCellValue(feature.premium)}
+                        </td>
+                        <td className="px-6 py-4 text-center">
+                          {renderCellValue(feature.annual)}
+                        </td>
+                      </tr>
+                    ))}
+                  </React.Fragment>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Footer CTA */}
+        <div className="text-center mt-12">
+          <p className="text-gray-600 mb-4">
+            Not sure which plan is right for you?
+          </p>
+          <a
+            href="/quiz"
+            className="inline-block px-6 py-3 bg-[#f8d481] text-gray-900 font-semibold rounded-lg hover:bg-[#f5c961] transition"
+          >
+            Take the Track Finder Quiz
+          </a>
+        </div>
       </div>
     </div>
   )
