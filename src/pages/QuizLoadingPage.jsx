@@ -35,13 +35,25 @@ export default function QuizLoadingPage() {
   const [dataSaved, setDataSaved] = useState(false)
 
   useEffect(() => {
-    if (!user) {
-      navigate('/quiz')
-      return
+    if (user) {
+      const quizDataJson = localStorage.getItem('quizAnswers')
+      if (quizDataJson) {
+        try {
+          const quizData = JSON.parse(quizDataJson)
+          if (!quizData.userId) {
+            quizData.userId = user.id
+            localStorage.setItem('quizAnswers', JSON.stringify(quizData))
+          }
+        } catch (error) {
+          console.error('Error updating quiz data with user ID:', error)
+        }
+      }
     }
+  }, [user])
 
+  useEffect(() => {
     async function saveQuizData() {
-      if (currentStep === steps.length - 1 && !dataSaved) {
+      if (currentStep === steps.length - 1 && !dataSaved && user) {
         try {
           const quizDataJson = localStorage.getItem('quizAnswers')
           if (!quizDataJson) {
@@ -54,11 +66,16 @@ export default function QuizLoadingPage() {
           const quizAnswers = quizData.answers || quizData
           const cachedUserId = quizData.userId
           
-          if (!cachedUserId || cachedUserId !== user.id) {
-            console.warn('Quiz data in localStorage is missing userId or belongs to different user, clearing and redirecting...')
+          if (cachedUserId && cachedUserId !== user.id) {
+            console.warn('Quiz data belongs to different user, clearing and redirecting...')
             localStorage.removeItem('quizAnswers')
             navigate('/quiz', { replace: true })
             return
+          }
+          
+          if (!cachedUserId) {
+            quizData.userId = user.id
+            localStorage.setItem('quizAnswers', JSON.stringify(quizData))
           }
           
           if (Object.keys(quizAnswers).length > 0) {
@@ -81,14 +98,11 @@ export default function QuizLoadingPage() {
               completedMilestones: ['quiz_completed']
             })
 
-            // Only clear localStorage after all saves complete successfully
             localStorage.removeItem('quizAnswers')
             setDataSaved(true)
           }
         } catch (error) {
           console.error('Error saving quiz data:', error)
-          // Don't clear localStorage on error - user can retry
-          // Navigate to dashboard anyway to show cached data
           navigate('/dashboard', { replace: true })
         }
       }
@@ -100,7 +114,11 @@ export default function QuizLoadingPage() {
       if (currentStep < steps.length - 1) {
         setCurrentStep(currentStep + 1)
       } else {
-        navigate('/dashboard')
+        if (user) {
+          navigate('/dashboard')
+        } else {
+          navigate('/quiz/signup')
+        }
       }
     }, steps[currentStep].duration)
 
@@ -110,29 +128,34 @@ export default function QuizLoadingPage() {
   const progress = ((currentStep + 1) / steps.length) * 100
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-      <div className="max-w-xl w-full">
-        {/* Progress Bar */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-600">Creating your personalized business roadmap</span>
-            <span className="text-sm font-semibold text-green-600">{Math.round(progress)}% Complete</span>
-          </div>
-          <div className="w-full bg-gray-200 rounded-full h-2">
-            <div 
-              className="h-full bg-green-500 rounded-full transition-all duration-500"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
-        </div>
-
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-8">
+      <div className="max-w-lg w-full">
         {/* Main Card */}
-        <div className="bg-white border border-gray-100 rounded-xl shadow-sm p-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">
-            Analyzing Your Answers...
-          </h2>
+        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 sm:p-8">
+          <div className="text-center mb-6">
+            <h2 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-2">
+              Calculating Your Blueprint
+            </h2>
+            <p className="text-sm text-gray-500">
+              Analyzing your responses...
+            </p>
+          </div>
 
-          <div className="space-y-4">
+          {/* Progress Bar */}
+          <div className="mb-6">
+            <div className="w-full bg-gray-200 rounded-full h-1.5 overflow-hidden">
+              <div 
+                className="h-full bg-gray-900 rounded-full transition-all duration-500 ease-out"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+            <div className="flex items-center justify-between mt-2">
+              <span className="text-xs text-gray-400">Progress</span>
+              <span className="text-xs font-medium text-gray-600">{Math.round(progress)}%</span>
+            </div>
+          </div>
+
+          <div className="space-y-2.5">
             {steps.map((step, index) => {
               const StepIcon = step.icon
               const isActive = index === currentStep
@@ -141,35 +164,38 @@ export default function QuizLoadingPage() {
               return (
                 <div
                   key={index}
-                  className={`flex items-center gap-4 p-4 rounded-lg border transition-all duration-500 ${
+                  className={`flex items-center gap-3 p-3 rounded-md transition-all duration-500 ${
                     isActive 
-                      ? 'bg-green-50 border-green-200' 
-                      : isComplete
-                      ? 'bg-white border-gray-200 opacity-60'
-                      : 'bg-white border-gray-100 opacity-30'
+                      ? 'bg-gray-50' 
+                      : ''
                   }`}
+                  style={{
+                    opacity: isComplete ? 0.5 : isActive ? 1 : 0.3
+                  }}
                 >
-                  <div className={`w-12 h-12 rounded-full flex items-center justify-center ${
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${
                     isActive
-                      ? 'bg-green-500 text-white'
+                      ? 'bg-gray-900 text-white'
                       : isComplete
-                      ? 'bg-green-500 text-white'
-                      : 'bg-gray-200 text-gray-400'
+                      ? 'bg-gray-900 text-white'
+                      : 'bg-gray-100 text-gray-400'
                   }`}>
                     {isComplete ? (
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                       </svg>
                     ) : (
-                      <StepIcon className={`w-6 h-6 ${isActive ? 'animate-pulse' : ''}`} />
+                      <StepIcon className="w-4 h-4" strokeWidth={2} style={{
+                        animation: isActive ? 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite' : 'none'
+                      }} />
                     )}
                   </div>
-                  <p className={`flex-1 ${
+                  <p className={`flex-1 text-sm transition-all ${
                     isActive 
-                      ? 'text-gray-900 font-semibold' 
+                      ? 'text-gray-900 font-medium' 
                       : isComplete
-                      ? 'text-gray-700'
-                      : 'text-gray-500'
+                      ? 'text-gray-600'
+                      : 'text-gray-400'
                   }`}>
                     {step.text}
                   </p>
@@ -179,8 +205,8 @@ export default function QuizLoadingPage() {
           </div>
         </div>
 
-        <p className="text-center text-sm text-gray-500 mt-6">
-          This will only take a moment...
+        <p className="text-center text-xs text-gray-400 mt-4">
+          This will only take a moment
         </p>
       </div>
     </div>

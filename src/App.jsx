@@ -14,6 +14,7 @@ import Dashboard from './pages/Dashboard'
 import ProfilePage from './pages/ProfilePage'
 import ComplianceSystemPage from './pages/ComplianceSystemPage'
 import AuditDefenseToolkitPage from './pages/AuditDefenseToolkitPage'
+import ConversionSignupScreen from './components/ConversionSignupScreen'
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
         <Route path="tools" element={<ToolsPage />} />
         <Route path="quiz" element={<NewQuizPage />} />
         <Route path="quiz/loading" element={<QuizLoadingPage />} />
+        <Route path="quiz/signup" element={<ConversionSignupScreen />} />
         <Route path="quiz/results" element={<QuizResults />} />
         <Route path="pricing" element={<PricingPage />} />
       </Route>

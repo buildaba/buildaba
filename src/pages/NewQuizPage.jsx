@@ -2,64 +2,13 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth, intentManager } from '../contexts/AuthContext'
 import SignupModal from '../components/SignupModal'
+import StateSelector from '../components/StateSelector'
 
 const questions = [
   {
     id: 1,
     question: 'What state will you primarily practice in?',
-    type: 'single',
-    options: [
-      { text: 'Alabama', value: 'AL', scores: {} },
-      { text: 'Alaska', value: 'AK', scores: {} },
-      { text: 'Arizona', value: 'AZ', scores: {} },
-      { text: 'Arkansas', value: 'AR', scores: {} },
-      { text: 'California', value: 'CA', scores: {} },
-      { text: 'Colorado', value: 'CO', scores: {} },
-      { text: 'Connecticut', value: 'CT', scores: {} },
-      { text: 'Delaware', value: 'DE', scores: {} },
-      { text: 'Florida', value: 'FL', scores: {} },
-      { text: 'Georgia', value: 'GA', scores: {} },
-      { text: 'Hawaii', value: 'HI', scores: {} },
-      { text: 'Idaho', value: 'ID', scores: {} },
-      { text: 'Illinois', value: 'IL', scores: {} },
-      { text: 'Indiana', value: 'IN', scores: {} },
-      { text: 'Iowa', value: 'IA', scores: {} },
-      { text: 'Kansas', value: 'KS', scores: {} },
-      { text: 'Kentucky', value: 'KY', scores: {} },
-      { text: 'Louisiana', value: 'LA', scores: {} },
-      { text: 'Maine', value: 'ME', scores: {} },
-      { text: 'Maryland', value: 'MD', scores: {} },
-      { text: 'Massachusetts', value: 'MA', scores: {} },
-      { text: 'Michigan', value: 'MI', scores: {} },
-      { text: 'Minnesota', value: 'MN', scores: {} },
-      { text: 'Mississippi', value: 'MS', scores: {} },
-      { text: 'Missouri', value: 'MO', scores: {} },
-      { text: 'Montana', value: 'MT', scores: {} },
-      { text: 'Nebraska', value: 'NE', scores: {} },
-      { text: 'Nevada', value: 'NV', scores: {} },
-      { text: 'New Hampshire', value: 'NH', scores: {} },
-      { text: 'New Jersey', value: 'NJ', scores: {} },
-      { text: 'New Mexico', value: 'NM', scores: {} },
-      { text: 'New York', value: 'NY', scores: {} },
-      { text: 'North Carolina', value: 'NC', scores: {} },
-      { text: 'North Dakota', value: 'ND', scores: {} },
-      { text: 'Ohio', value: 'OH', scores: {} },
-      { text: 'Oklahoma', value: 'OK', scores: {} },
-      { text: 'Oregon', value: 'OR', scores: {} },
-      { text: 'Pennsylvania', value: 'PA', scores: {} },
-      { text: 'Rhode Island', value: 'RI', scores: {} },
-      { text: 'South Carolina', value: 'SC', scores: {} },
-      { text: 'South Dakota', value: 'SD', scores: {} },
-      { text: 'Tennessee', value: 'TN', scores: {} },
-      { text: 'Texas', value: 'TX', scores: {} },
-      { text: 'Utah', value: 'UT', scores: {} },
-      { text: 'Vermont', value: 'VT', scores: {} },
-      { text: 'Virginia', value: 'VA', scores: {} },
-      { text: 'Washington', value: 'WA', scores: {} },
-      { text: 'West Virginia', value: 'WV', scores: {} },
-      { text: 'Wisconsin', value: 'WI', scores: {} },
-      { text: 'Wyoming', value: 'WY', scores: {} }
-    ]
+    type: 'state_selector',
   },
   {
     id: 2,
@@ -215,12 +164,8 @@ export default function NewQuizPage() {
     }
     localStorage.setItem('quizAnswers', JSON.stringify(quizData))
     
-    if (user) {
-      navigate('/quiz/loading')
-    } else {
-      intentManager.setIntent('quiz_results')
-      setShowSignupModal(true)
-    }
+    intentManager.setIntent('quiz_results')
+    navigate('/quiz/loading')
   }
 
   const canContinue = question.type === 'multiple' ? multiSelectAnswers.length > 0 : false
@@ -252,42 +197,46 @@ export default function NewQuizPage() {
             {question.question}
           </h2>
 
-          <div className="space-y-3">
-            {question.options.map((option) => {
-              const isSelected = question.type === 'multiple'
-                ? multiSelectAnswers.some(a => a.value === option.value)
-                : false
+          {question.type === 'state_selector' ? (
+            <StateSelector onSelect={handleSingleAnswer} />
+          ) : (
+            <div className="space-y-3">
+              {question.options?.map((option) => {
+                const isSelected = question.type === 'multiple'
+                  ? multiSelectAnswers.some(a => a.value === option.value)
+                  : false
 
-              return (
-                <button
-                  key={option.value}
-                  onClick={() => question.type === 'single' ? handleSingleAnswer(option) : handleMultiSelect(option)}
-                  className={`w-full text-left p-4 border rounded-lg transition ${
-                    isSelected
-                      ? 'bg-accent border-accent text-gray-900'
-                      : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-gray-300 hover:shadow-md'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    {question.type === 'multiple' && (
-                      <div className={`w-5 h-5 rounded border-2 flex items-center justify-center ${
-                        isSelected ? 'bg-gray-900 border-gray-900' : 'border-gray-300'
-                      }`}>
-                        {isSelected && (
-                          <svg className="w-3 h-3 text-accent" fill="currentColor" viewBox="0 0 12 12">
-                            <path d="M4.5 8.5L1.5 5.5L2.2 4.8L4.5 7.1L9.8 1.8L10.5 2.5L4.5 8.5Z"/>
-                          </svg>
-                        )}
-                      </div>
-                    )}
-                    <span className={`flex-1 ${isSelected ? 'font-semibold' : ''}`}>
-                      {option.text}
-                    </span>
-                  </div>
-                </button>
-              )
-            })}
-          </div>
+                return (
+                  <button
+                    key={option.value}
+                    onClick={() => question.type === 'single' ? handleSingleAnswer(option) : handleMultiSelect(option)}
+                    className={`w-full text-left p-4 border rounded-lg transition ${
+                      isSelected
+                        ? 'bg-accent border-accent text-gray-900'
+                        : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-gray-300 hover:shadow-md'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      {question.type === 'multiple' && (
+                        <div className={`w-5 h-5 rounded border-2 flex items-center justify-center ${
+                          isSelected ? 'bg-gray-900 border-gray-900' : 'border-gray-300'
+                        }`}>
+                          {isSelected && (
+                            <svg className="w-3 h-3 text-accent" fill="currentColor" viewBox="0 0 12 12">
+                              <path d="M4.5 8.5L1.5 5.5L2.2 4.8L4.5 7.1L9.8 1.8L10.5 2.5L4.5 8.5Z"/>
+                            </svg>
+                          )}
+                        </div>
+                      )}
+                      <span className={`flex-1 ${isSelected ? 'font-semibold' : ''}`}>
+                        {option.text}
+                      </span>
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+          )}
 
           {question.type === 'multiple' && (
             <div className="mt-6 flex items-center justify-between">
