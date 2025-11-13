@@ -13,8 +13,8 @@ Preferred communication style: Simple, everyday language.
 ### UI/UX Decisions
 
 -   **Design:** Minimalist, Skool-inspired design using Tailwind CSS with a single accent yellow color (`#f8d481`) and Google Fonts (Inter).
--   **Component Structure:** Features track-based dashboards, interactive scoring widgets, deep-dive analysis pages, and reusable navigation with feature-gating modals.
--   **Conversion Funnel:** Integrates a Track Finder Quiz with an optimized signup flow, leading to a personalized dashboard displaying quiz results and recommendations.
+-   **Component Structure:** Features practice model-based dashboards, interactive scoring widgets, deep-dive analysis pages, and reusable navigation with feature-gating modals.
+-   **Conversion Funnel:** Integrates a Practice Model Assessment with an optimized signup flow, leading to a personalized dashboard displaying quiz results and recommendations.
 -   **Content Gating:** Implements a 3-tier content gating strategy: `free` (business fit widgets), `preview` (core scoring summaries), and `premium` (deep-dive analysis).
 -   **Locked Widget Preview:** Conversion-optimized paywall design showcasing value before locking, with empathetic CTAs and BCBA-specific language.
 
@@ -28,7 +28,7 @@ Preferred communication style: Simple, everyday language.
 
 ### Feature Specifications
 
--   **Track Intelligence Dashboard:** Core feature with individual track dashboards and deep-dive analysis pages.
+-   **Practice Model Analysis Dashboard:** Core feature with individual practice model dashboards and deep-dive analysis pages.
 -   **LLM Optimization:** `/tools` directory is designed for LLM ranking with rich metadata and SEO enhancements.
 -   **Template Library:** Filterable gallery (`/templates`) with professional templates, preview modals, and access control.
 -   **Practice Launch Assistant:** A freemium feature providing state-specific compliance checklists, affiliate partner recommendations, and progress tracking.
@@ -41,21 +41,25 @@ Preferred communication style: Simple, everyday language.
 
 ### Product Naming & Conversion Strategy (Nov 2024)
 
-**Outcome-First Naming Philosophy:**
-All feature names use outcome-first language (what it does) instead of feature-first language (what it is) to maximize conversion for BCBAs at varying experience levels and life situations.
+**Clear Over Clever Philosophy:**
+All feature names prioritize clarity and professional trust over marketing polish. Category names are simple and descriptive; individual feature names use outcome-first language (what it does) to maximize conversion for BCBAs at varying experience levels.
 
-**5 Feature Categories (Productized Names):**
-1. **Market Certainty & Revenue Rescue Center** - Addresses market uncertainty + financial instability (was "Discover Your Track")
-2. **Market Intelligence Automation Vault** - Targets market uncertainty + operational overload (was "Track Intelligence Analysis")
-3. **Cashflow-Locked Launch Playbooks** - Speaks to financial instability + operational overload (was "Deep-Dive Analysis")
-4. **Compliance & Cashflow Shield Suite** - Addresses compliance exposure + financial instability (was "Business Foundation")
-5. **Peer-Tested Systems & Templates** - Reduces operational overload + isolation (was "Templates & Resources")
+**Core Terminology:**
+- **"Practice Model"** (not "Track") - BCBAs already use this term for practice setup and service delivery models
+- **"Assessment"** (not "Quiz" or "Finder") - Professional diagnostic tool positioning; highest conversion for B2B/coaching contexts (35-50% opt-in rate)
+
+**5 Feature Categories (Clear & Simple):**
+1. **Practice Model Assessment** - Addresses market uncertainty + financial instability (was "Discover Your Track")
+2. **Practice Model Analysis** - Targets market uncertainty + operational overload (was "Track Intelligence Analysis")
+3. **Launch Planning** - Speaks to financial instability + operational overload (was "Deep-Dive Analysis")
+4. **Compliance & Business Foundation** - Addresses compliance exposure + financial instability
+5. **Templates & Business Systems** - Reduces operational overload + isolation (was "Templates & Resources")
 
 **25 Individual Features (Examples):**
-- "3-Minute Practice Match Quiz" (was "Track Finder Quiz")
+- "3-Minute Practice Model Assessment" (was "Track Finder Quiz")
 - "Live Market Demand Scorecard" (was "Real-Time Market Scoring")
 - "Ethics & Lifestyle Fit Analyzer" (was "Business Fit Analysis")
-- "Instant Track Action Dashboard" (was "Quiz Results Dashboard")
+- "Instant Practice Model Dashboard" (was "Quiz Results Dashboard")
 - "Revenue Growth Model Matcher" (was "Framework Fit Analysis")
 - "Compliance Armor Dashboard" (was "Compliance Operating System")
 - "Audit Defense Command Vault" (was "Audit Defense Toolkit")
@@ -65,9 +69,9 @@ All feature names use outcome-first language (what it does) instead of feature-f
 **Naming Criteria:**
 - Directly references 5 universal BCBA pain points (compliance 90%, financial 85%, operational 80%, market uncertainty 80%, isolation 75%)
 - Appeals to all experience levels: new BCBAs (clarity/guardrails), mid-career (scale/automation), veterans (de-risking/saleability)
-- Speaks equally to all 6 revenue tracks (Medicaid, Private Pay, Insurance, Consultation, Training, Assessments)
+- Speaks equally to all 6 practice models (Medicaid, Private Pay, Insurance, Consultation, Training, Assessments)
 - Differentiates from generic business coaching by emphasizing BACB-specific compliance, revenue proof, and done-for-you execution assets
-- Premium sound ("Vault", "Command", "Shield", "Arsenal") vs. generic tools
+- Balances professional clarity with conversion effectiveness; category names stay simple while individual features can be more descriptive
 
 ## External Dependencies
 
