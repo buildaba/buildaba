@@ -8,7 +8,7 @@ export const featureCategories = [
       {
         id: 'track-finder-quiz',
         name: 'Track Finder Quiz',
-        description: '3-minute assessment matching your BACB certification, startup capital, and risk tolerance to revenue models that won\'t jeopardize your credentials.',
+        description: '3-minute assessment matching your BACB certification, startup capital, and risk tolerance to revenue models—whether you bill insurance, coach parents, or consult with schools.',
         tier: 'free',
         icon: '🎯',
         color: 'bg-blue-100'
@@ -24,7 +24,7 @@ export const featureCategories = [
       {
         id: 'business-fit-analysis',
         name: 'Business Fit Analysis',
-        description: 'See which models align with your BACB ethics boundaries, available startup funds, and comfort with insurance credentialing vs. direct-pay.',
+        description: 'See which models align with your BACB ethics boundaries, available startup funds, and preferred revenue type—insurance billing, parent coaching packages, or school consulting contracts.',
         tier: 'premium',
         icon: '🎓',
         color: 'bg-purple-100'
@@ -184,7 +184,7 @@ export const featureCategories = [
       {
         id: 'audit-defense-toolkit',
         name: 'Audit Defense Toolkit',
-        description: 'Payer credentialing steps, audit-ready documentation templates, supervision logs, and incident response protocols—whether you bill insurance or run direct-pay programs.',
+        description: 'Insurance credentialing guides, client agreement templates, supervision documentation, and incident protocols—covers billing models AND direct-pay coaching or consulting.',
         tier: 'premium',
         icon: '🛡️',
         color: 'bg-red-100'

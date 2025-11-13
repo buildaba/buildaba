@@ -10,28 +10,28 @@ const questions = [
     options: [
       { text: 'More control over my clinical approach and caseload', value: { TH: 3, SUP: 2, AS: 2 } },
       { text: 'Replacing my W-2 income without burning out', value: { PC: 3, OBM: 3, EDU: 2 } },
-      { text: 'Flexible schedule that fits my life outside work', value: { PC: 3, EDU: 3, SUP: 2 } },
-      { text: 'Teaching and training other BCBAs or professionals', value: { EDU: 3, OBM: 2, PC: 2 } },
+      { text: 'Flexible schedule and ability to work remotely', value: { PC: 3, EDU: 3, SUP: 2 } },
+      { text: 'Teaching, consulting, or training professionals', value: { EDU: 3, OBM: 2, PC: 2 } },
     ],
   },
   {
     id: 2,
-    question: 'How do you feel about insurance credentialing and payer compliance?',
+    question: 'Which revenue model feels most sustainable for you?',
     options: [
-      { text: 'I want to avoid insurance entirely (direct-pay models)', value: { PC: 3, EDU: 3, OBM: 3 } },
-      { text: 'Willing to navigate credentialing if it means stable revenue', value: { SUP: 3, AS: 2 } },
-      { text: 'I prefer the structure of Medicaid/insurance billing', value: { TH: 3, AS: 3 } },
-      { text: 'Open to both - depends on the revenue model', value: { SUP: 2, TH: 1 } },
+      { text: 'Direct-pay coaching or digital programs (no insurance)', value: { PC: 3, EDU: 3, OBM: 3 } },
+      { text: 'Insurance billing for therapy or assessments', value: { TH: 3, AS: 3, SUP: 1 } },
+      { text: 'School district or agency consulting contracts', value: { OBM: 3, EDU: 2, SUP: 2 } },
+      { text: 'Hybrid—mix of billing, coaching, and consulting', value: { SUP: 3, AS: 2, PC: 2 } },
     ],
   },
   {
     id: 3,
     question: 'How much startup capital can you invest before seeing revenue?',
     options: [
-      { text: 'Under $2K (LLC, liability insurance, basic tools only)', value: { PC: 3, EDU: 3 } },
-      { text: '$2K-$5K (add business banking, website, simple EMR)', value: { SUP: 2, AS: 2 } },
-      { text: '$5K-$10K (professional EMR, credentialing, clinic setup)', value: { TH: 2, OBM: 3 } },
-      { text: 'Over $10K (full clinic build-out, staff, equipment)', value: { OBM: 3, TH: 3 } },
+      { text: 'Under $2K (LLC, liability insurance, basic digital tools)', value: { PC: 3, EDU: 3 } },
+      { text: '$2K-$5K (add professional website, contracts, scheduling)', value: { SUP: 2, AS: 2 } },
+      { text: '$5K-$10K (EMR system, credentialing, clinic branding)', value: { TH: 2, OBM: 3 } },
+      { text: 'Over $10K (physical space, staff, clinical equipment)', value: { OBM: 3, TH: 3 } },
     ],
   },
 ]
@@ -203,7 +203,7 @@ export default function QuizPage() {
       <SignupModal 
         isOpen={showSignupModal}
         onClose={handleSignupComplete}
-        featureName="your personalized track recommendations and compliance roadmap"
+        featureName="your personalized track recommendations and launch roadmap"
       />
     </>
   )
