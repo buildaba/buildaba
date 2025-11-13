@@ -4,80 +4,102 @@ export default function FrameworkFitGrid() {
   const frameworks = [
     {
       title: 'The Value Equation',
-      badge: 'REQUEST',
-      icon: '📊',
-      bgColor: 'bg-blue-50'
+      score: 9,
+      maxScore: 10,
+      description: 'High value, fast results, low time investment',
+      badge: 'Core Framework',
+      color: 'emerald'
     },
     {
-      title: 'The Market Matrix',
-      badge: 'NO-CODE',
-      icon: '⚡',
-      bgColor: 'bg-purple-50'
+      title: 'Market Matrix',
+      score: 8,
+      maxScore: 10,
+      description: 'Demand vs. competition positioning',
+      badge: 'Strategy',
+      color: 'blue'
     },
     {
-      title: 'The ABA Framework',
-      badge: 'BOOST ME',
-      icon: '🎯',
-      bgColor: 'bg-green-50'
+      title: 'ABA Framework',
+      score: 9,
+      maxScore: 10,
+      description: 'Evidence-based behavior change model',
+      badge: 'Clinical',
+      color: 'violet'
     },
     {
-      title: 'The Value Ladder',
-      badge: '',
-      icon: '📈',
-      bgColor: 'bg-yellow-50'
+      title: 'Value Ladder',
+      score: 7,
+      maxScore: 10,
+      description: 'Multi-tier monetization strategy',
+      badge: 'Revenue',
+      color: 'amber'
     }
   ]
 
+  const getScoreColor = (score) => {
+    if (score >= 8) return 'text-green-600'
+    if (score >= 6) return 'text-blue-600'
+    return 'text-gray-600'
+  }
+
+  const getBadgeColor = (color) => {
+    const colors = {
+      emerald: 'bg-emerald-100 text-emerald-700',
+      blue: 'bg-blue-100 text-blue-700',
+      violet: 'bg-violet-100 text-violet-700',
+      amber: 'bg-amber-100 text-amber-700'
+    }
+    return colors[color] || 'bg-gray-100 text-gray-700'
+  }
+
   return (
-    <div
-      className="bg-white rounded-xl p-6 transition-all duration-200"
-      style={{
-        boxShadow: 'inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)'
-      }}
-    >
-      {/* Header */}
-      <div className="flex items-center justify-center gap-2 mb-6">
-        <span className="text-lg">📡</span>
-        <h2 className="text-lg font-semibold text-gray-900">Framework Fit</h2>
+    <section>
+      <div className="mb-6">
+        <h2 className="text-xl font-bold text-gray-900 mb-1">Framework Fit</h2>
+        <p className="text-sm text-gray-600">See how this track maps to proven business models</p>
       </div>
 
-      {/* 2x2 Grid */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid md:grid-cols-2 gap-4">
         {frameworks.map((framework, index) => (
           <div
             key={index}
-            className="group relative bg-white rounded-lg p-6 transition-all duration-200 cursor-pointer"
+            className="group bg-white rounded-xl p-5 transition-all duration-200 cursor-pointer hover:shadow-lg"
             style={{
               boxShadow: 'inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)'
             }}
           >
-            {/* Icon/Visual */}
-            <div className={`w-16 h-16 ${framework.bgColor} rounded-lg flex items-center justify-center mb-4 mx-auto`}>
-              <span className="text-2xl">{framework.icon}</span>
-            </div>
-
-            {/* Badge */}
-            {framework.badge && (
-              <div className="text-center mb-2">
-                <span className="text-xs font-semibold text-gray-500 bg-gray-100 px-2 py-1 rounded">
+            {/* Header Row */}
+            <div className="flex items-start justify-between mb-3">
+              <div className="flex-1">
+                <h3 className="text-sm font-semibold text-gray-900 mb-1">
+                  {framework.title}
+                </h3>
+                <span className={`inline-block text-xs font-medium px-2 py-0.5 rounded ${getBadgeColor(framework.color)}`}>
                   {framework.badge}
                 </span>
               </div>
-            )}
+              {/* Circular Score */}
+              <div className="flex flex-col items-center ml-3">
+                <div className={`text-2xl font-bold ${getScoreColor(framework.score)}`}>
+                  {framework.score}
+                </div>
+                <div className="text-xs text-gray-500">/{framework.maxScore}</div>
+              </div>
+            </div>
 
-            {/* Title */}
-            <h3 className="text-sm font-semibold text-gray-900 text-center mb-3">
-              {framework.title}
-            </h3>
+            {/* Description */}
+            <p className="text-sm text-gray-600 mb-4 leading-relaxed">
+              {framework.description}
+            </p>
 
             {/* CTA */}
-            <button className="flex items-center justify-center gap-1 w-full text-sm text-gray-600 group-hover:text-gray-900 transition-colors">
+            <button className="flex items-center gap-1.5 text-sm font-medium text-accent group-hover:text-accent-dark transition-colors">
               <span>View Analysis</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
         ))}
       </div>
-    </div>
+    </section>
   )
 }
