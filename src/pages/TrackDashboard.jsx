@@ -13,6 +13,11 @@ import BuildingPromptsWidget from '../components/BuildingPromptsWidget'
 import CategorizationWidget from '../components/CategorizationWidget'
 import CommunitySignalsWidget from '../components/CommunitySignalsWidget'
 import FrameworkFitGrid from '../components/FrameworkFitGrid'
+import OfferSection from '../components/OfferSection'
+import WhyNowSection from '../components/WhyNowSection'
+import ProofSignalsSection from '../components/ProofSignalsSection'
+import MarketGapSection from '../components/MarketGapSection'
+import ExecutionPlanSection from '../components/ExecutionPlanSection'
 
 export default function TrackDashboard() {
   const { trackSlug } = useParams()
@@ -160,9 +165,24 @@ export default function TrackDashboard() {
         {/* Two Column Layout */}
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Main Content - Left Column (2/3) */}
-          <div className="lg:col-span-2 space-y-8">
+          <div className="lg:col-span-2 space-y-12">
             {/* Framework Fit */}
             <FrameworkFitGrid />
+
+            {/* Offer Section */}
+            <OfferSection track={track} />
+
+            {/* Why Now Section */}
+            <WhyNowSection track={track} />
+
+            {/* Proof & Signals Section */}
+            <ProofSignalsSection track={track} />
+
+            {/* Market Gap Section */}
+            <MarketGapSection track={track} />
+
+            {/* Execution Plan Section */}
+            <ExecutionPlanSection track={track} />
 
             {/* Deep-Dive Analysis */}
             <section>
