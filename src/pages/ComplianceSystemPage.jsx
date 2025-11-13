@@ -85,9 +85,8 @@ export default function ComplianceSystemPage() {
   const [setupProfile, setSetupProfile] = useState(null)
   const [sectionData, setSectionData] = useState({})
   const [sectionProgress, setSectionProgress] = useState({})
-  const [practiceLaunchData, setPracticeLaunchData] = useState({})
   const [expandedSections, setExpandedSections] = useState(['practice_launch'])
-  const [expandedCategories, setExpandedCategories] = useState(['llc_formation'])
+  const [expandedCategories, setExpandedCategories] = useState({})
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
 
   const userState = profile?.quiz_responses?.state || profile?.state || 'FL'
