@@ -141,6 +141,84 @@ Three new tables power the Launch Assistant:
 - Signup Modal: Triggered for step completion when not authenticated
 - Upgrade Modal: Triggered for affiliate link access on free tier
 
+### Hierarchical Compliance System Architecture (Nov 2024)
+
+**Overview:**
+Expanded the compliance content system from simple Practice Launch checklists into a comprehensive two-system architecture: **Compliance Operating System** (practice foundation) and **Audit Defense Toolkit** (payer compliance & risk mitigation).
+
+**System Hierarchy:**
+```
+System (compliance_os / audit_defense)
+  └─ Section (practice_launch, scope_ethics, etc.)
+      └─ Category (llc_formation, business_banking, etc.)
+          └─ Steps (individual checklist items)
+```
+
+**Database Schema Extensions:**
+Extended `compliance_content` table with hierarchical fields:
+- `system` (varchar): compliance_os | audit_defense
+- `section` (varchar): Section identifier (e.g., practice_launch, scope_ethics)
+- `category` (varchar): Legacy field, now represents subcategory within section
+- `tier_requirement` (varchar): free | paid (for access control)
+- `display_order` (int): Controls ordering within section/category
+
+**Compliance Operating System:**
+5 sections with mixed-tier access:
+1. **Practice Launch** (FREE) - LLC, banking, insurance, licensing, telehealth
+2. **Scope & Ethics** (PAID) - BACB guidelines, dual relationships, marketing compliance
+3. **Client Agreements** (PAID) - Contracts, consent forms, financial agreements
+4. **HIPAA Kit** (PAID) - Privacy policies, BAAs, security protocols
+5. **Records & Retention** (PAID) - Documentation standards, storage requirements
+
+**Audit Defense Toolkit:**
+6 sections, entirely PAID tier:
+1. **Payer & Credentialing** - Insurance setup, credentialing, enrollment
+2. **Medicaid Audit Prep** - Documentation standards, billing compliance
+3. **Clinical Documentation** - Progress notes, treatment plans, data collection
+4. **Supervision Risk** - RBT oversight, supervision logs, fieldwork tracking
+5. **Staff & RBT Compliance** - Onboarding, training, background checks
+6. **Incident Response** - Crisis protocols, reporting requirements, client safety
+
+**Security Implementation:**
+- **Server-Side RLS Enforcement** - Two-policy approach preventing paid content exposure:
+  1. "Anyone can view free compliance content" - tier_requirement = 'free'
+  2. "Paid members can view paid compliance content" - tier_requirement = 'paid' AND profiles.membership->>'tier' = 'paid'
+- **Tier Verification** - Database queries validate user tier via auth.uid() and profiles table
+- **Client-Side Protection** - Data service functions accept userTier parameter but rely on RLS for actual enforcement
+- **DevTools-Proof** - Direct Supabase calls cannot bypass RLS policies
+
+**UI Components:**
+- `ComplianceSystem.jsx` - Collapsible accordion widget for 5-section system (Section 1 free, 2-5 paid)
+- `AuditDefenseToolkit.jsx` - Collapsible accordion widget for 6-section toolkit (entirely paid)
+- Dashboard integration replacing old "Unlock Full Blueprint" CTA
+- Lock icons for paid sections with upgrade prompts via UpgradeModal
+
+**Data Service Functions:**
+Extended `src/lib/db/launchAssistant.js` with tier-aware queries:
+- `getSystemContent(state, system, userTier)` - Fetches all content for system filtered by tier
+- `getSectionContent(state, system, section, userTier)` - Fetches section content with tier validation
+- `getSystemProgress(userId, state, system, userTier)` - Calculates progress for accessible content only
+- `getSectionProgress(userId, state, system, section, userTier)` - Section-level progress with tier filtering
+- `getSystemSections(state, system)` - Returns section metadata for UI rendering
+
+**Migration Files:**
+- `database_migrations/extend_compliance_hierarchy.sql` - Schema extensions, RLS policies, indexes
+- `database_migrations/seed_compliance_operating_system.sql` - 5 sections, 25+ categories
+- `database_migrations/seed_audit_defense_toolkit.sql` - 6 sections, 30+ categories
+- `database_migrations/COMPLIANCE_SYSTEM_MIGRATION_GUIDE.md` - Setup instructions
+
+**Monetization Strategy:**
+- **Freemium Hook** - Practice Launch (Section 1) provides immediate value to drive signups
+- **Upgrade Drivers** - 10 paid sections with specialized compliance content justify premium tier
+- **Dashboard Visibility** - Widgets show locked content with progress indicators prompting upgrades
+- **Content Depth** - Each section contains multiple categories with detailed checklists
+
+**Key Design Decisions:**
+- Replaced single "Unlock Full Blueprint" CTA with two specialized compliance widgets
+- Progress tracking excludes locked sections to prevent inflation for free users
+- Collapsible accordions maintain clean dashboard design matching Skool-inspired aesthetic
+- Server-side tier enforcement prevents client-side bypass vulnerabilities
+
 ## External Dependencies
 
 ### Frontend Libraries
