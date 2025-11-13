@@ -62,7 +62,12 @@ Preferred communication style: Simple, everyday language.
 
 ### System Design Choices
 
-- **Conversion Funnel:** Integrated Track Finder Quiz, signup, minimal onboarding, and results saving quiz data to user profiles.
+- **Conversion Funnel:** Integrated Track Finder Quiz with optimized signup flow:
+  - **Authenticated users:** Quiz → Loading animation → Dashboard (results)
+  - **Unauthenticated users:** Quiz → Signup screen → Loading animation → Dashboard (results)
+  - Dashboard serves as the quiz results page, displaying track scores, recommendations, and personalized widgets
+  - Quiz data stored in localStorage during completion, persisted to database by QuizLoadingPage after authentication
+  - Simplified flow eliminates duplicate loading screens by showing signup BEFORE the loading animation for new users
 - **Intent Management:** `localStorage`-based system to track user's desired destination through the signup flow.
 - **Design Consistency:** Standardized card styling, filter buttons, and primary action buttons across the platform for a unified UI/UX.
 - **Code Efficiency:** Optimizations for performance and data safety, including array immutability and `useMemo` for widget lookups.

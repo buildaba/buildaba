@@ -165,7 +165,12 @@ export default function NewQuizPage() {
     localStorage.setItem('quizAnswers', JSON.stringify(quizData))
     
     intentManager.setIntent('quiz_results')
-    navigate('/quiz/loading')
+    
+    if (user) {
+      navigate('/quiz/loading')
+    } else {
+      navigate('/quiz/signup')
+    }
   }
 
   const canContinue = question.type === 'multiple' ? multiSelectAnswers.length > 0 : false
