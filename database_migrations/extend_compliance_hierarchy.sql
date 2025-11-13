@@ -43,7 +43,10 @@ CREATE INDEX IF NOT EXISTS idx_compliance_content_system_section
   WHERE status = 'active';
 
 -- Update RLS policies to enforce tier-based access control
+-- Drop old policies if they exist
 DROP POLICY IF EXISTS "Public can view active compliance content" ON compliance_content;
+DROP POLICY IF EXISTS "Anyone can view free compliance content" ON compliance_content;
+DROP POLICY IF EXISTS "Paid members can view paid compliance content" ON compliance_content;
 
 -- Free tier content accessible to everyone
 CREATE POLICY "Anyone can view free compliance content" 
