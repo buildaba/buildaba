@@ -53,7 +53,7 @@ export default function AuditDefenseToolkit() {
 
   const userState = profile?.quiz_responses?.state || profile?.state || 'FL'
   const userTier = profile?.membership?.tier || 'free'
-  const system = 'audit_defense_toolkit'
+  const system = 'audit_defense'
 
   const isPaid = userTier === 'paid'
 

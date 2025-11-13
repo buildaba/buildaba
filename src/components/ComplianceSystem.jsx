@@ -44,7 +44,7 @@ export default function ComplianceSystem() {
 
   const userState = profile?.quiz_responses?.state || profile?.state || 'FL'
   const userTier = profile?.membership?.tier || 'free'
-  const system = 'compliance_operating_system'
+  const system = 'compliance_os'
 
   useEffect(() => {
     async function loadData() {
