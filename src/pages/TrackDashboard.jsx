@@ -115,11 +115,6 @@ export default function TrackDashboard() {
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* The Shape of Every Track */}
-        <div className="mb-8">
-          <ShapeOfTrackWidget />
-        </div>
-
         {/* Market Signals Grid */}
         <div className="mb-8">
           <MarketSignalsGrid track={track} />
@@ -161,11 +156,6 @@ export default function TrackDashboard() {
             ))}
           </div>
         </section>
-
-        {/* Start Building Widget */}
-        <div className="mb-8">
-          <BuildingPromptsWidget />
-        </div>
 
         {/* Two Column Layout */}
         <div className="grid lg:grid-cols-3 gap-8">
@@ -218,6 +208,12 @@ export default function TrackDashboard() {
           {/* Sidebar - Right Column (1/3) */}
           <div className="lg:col-span-1">
             <div className="sticky top-20 space-y-6">
+              {/* The Shape of Every Track - Context Widget */}
+              <ShapeOfTrackWidget />
+
+              {/* Start Building Widget */}
+              <BuildingPromptsWidget />
+
               {/* Categorization */}
               <CategorizationWidget track={track} />
 

@@ -54,7 +54,7 @@ export default function MarketSignalsGrid({ track }) {
 
             {/* Score */}
             <div className="text-4xl font-bold text-gray-900 mb-2">
-              {signal.score}/10
+              {Math.round(signal.score / 10)}/10
             </div>
 
             {/* Status Label */}
@@ -66,7 +66,7 @@ export default function MarketSignalsGrid({ track }) {
             <div className="w-full bg-gray-200 rounded-full h-1.5">
               <div
                 className="bg-green-500 h-1.5 rounded-full transition-all"
-                style={{ width: `${signal.score * 10}%` }}
+                style={{ width: `${Math.min(signal.score, 100)}%` }}
               />
             </div>
           </div>
