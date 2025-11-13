@@ -78,8 +78,10 @@ export default function ConversionSignupScreen() {
         console.error('Error creating membership:', membershipError)
       }
 
+      sessionStorage.setItem('skipLoadingAnimation', 'true')
+      
       setLoading(false)
-      navigate('/quiz/loading')
+      navigate('/dashboard')
     } catch (err) {
       console.error('Signup error:', err)
       setError(err.message || 'An error occurred during signup')
