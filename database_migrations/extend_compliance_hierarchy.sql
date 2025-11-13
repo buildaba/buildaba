@@ -61,8 +61,9 @@ CREATE POLICY "Paid members can view paid compliance content"
     status = 'active' 
     AND tier_requirement = 'paid' 
     AND EXISTS (
-      SELECT 1 FROM profiles 
-      WHERE profiles.id = auth.uid() 
-      AND profiles.membership->>'tier' = 'paid'
+      SELECT 1 FROM memberships 
+      WHERE memberships.user_id = auth.uid() 
+      AND memberships.tier = 'paid'
+      AND memberships.status = 'active'
     )
   );
