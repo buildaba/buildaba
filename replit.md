@@ -39,6 +39,36 @@ Preferred communication style: Simple, everyday language.
     -   **Audit Defense Toolkit:** 6 sections (Payer & Credentialing, Medicaid Audit Prep, Clinical Documentation, Supervision Risk, Staff & RBT Compliance, Incident Response), entirely paid access.
     -   **Security:** Server-side RLS enforcement ensures content access based on user membership tier.
 
+### Product Naming & Conversion Strategy (Nov 2024)
+
+**Outcome-First Naming Philosophy:**
+All feature names use outcome-first language (what it does) instead of feature-first language (what it is) to maximize conversion for BCBAs at varying experience levels and life situations.
+
+**5 Feature Categories (Productized Names):**
+1. **Market Certainty & Revenue Rescue Center** - Addresses market uncertainty + financial instability (was "Discover Your Track")
+2. **Market Intelligence Automation Vault** - Targets market uncertainty + operational overload (was "Track Intelligence Analysis")
+3. **Cashflow-Locked Launch Playbooks** - Speaks to financial instability + operational overload (was "Deep-Dive Analysis")
+4. **Compliance & Cashflow Shield Suite** - Addresses compliance exposure + financial instability (was "Business Foundation")
+5. **Peer-Tested Systems & Templates** - Reduces operational overload + isolation (was "Templates & Resources")
+
+**25 Individual Features (Examples):**
+- "3-Minute Practice Match Quiz" (was "Track Finder Quiz")
+- "Live Market Demand Scorecard" (was "Real-Time Market Scoring")
+- "Ethics & Lifestyle Fit Analyzer" (was "Business Fit Analysis")
+- "Instant Track Action Dashboard" (was "Quiz Results Dashboard")
+- "Revenue Growth Model Matcher" (was "Framework Fit Analysis")
+- "Compliance Armor Dashboard" (was "Compliance Operating System")
+- "Audit Defense Command Vault" (was "Audit Defense Toolkit")
+- "Client-Ready Document Vault" (was "Template Library")
+- "90-Day Launch Command Plan" (was "90-Day Execution Roadmap")
+
+**Naming Criteria:**
+- Directly references 5 universal BCBA pain points (compliance 90%, financial 85%, operational 80%, market uncertainty 80%, isolation 75%)
+- Appeals to all experience levels: new BCBAs (clarity/guardrails), mid-career (scale/automation), veterans (de-risking/saleability)
+- Speaks equally to all 6 revenue tracks (Medicaid, Private Pay, Insurance, Consultation, Training, Assessments)
+- Differentiates from generic business coaching by emphasizing BACB-specific compliance, revenue proof, and done-for-you execution assets
+- Premium sound ("Vault", "Command", "Shield", "Arsenal") vs. generic tools
+
 ## External Dependencies
 
 ### Frontend Libraries

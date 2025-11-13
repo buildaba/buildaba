@@ -1,13 +1,13 @@
 export const featureCategories = [
   {
     id: 'discover',
-    name: 'Discover Your Track',
+    name: 'Market Certainty & Revenue Rescue Center',
     headline: 'Find your perfect revenue model in 3 minutes',
     description: 'Stop second-guessing which path to take. See which models match your BACB certification level, startup capital, and tolerance for compliance complexity before you invest.',
     features: [
       {
         id: 'track-finder-quiz',
-        name: 'Track Finder Quiz',
+        name: '3-Minute Practice Match Quiz',
         description: '3-minute assessment matching your BACB certification, startup capital, and risk tolerance to revenue models—whether you bill insurance, coach parents, or consult with schools.',
         tier: 'free',
         icon: '🎯',
@@ -15,7 +15,7 @@ export const featureCategories = [
       },
       {
         id: 'market-demand-scoring',
-        name: 'Real-Time Market Scoring',
+        name: 'Live Market Demand Scorecard',
         description: 'Live scoring across 6 revenue tracks showing demand, competition, timing, and revenue potential.',
         tier: 'free',
         icon: '📊',
@@ -23,7 +23,7 @@ export const featureCategories = [
       },
       {
         id: 'business-fit-analysis',
-        name: 'Business Fit Analysis',
+        name: 'Ethics & Lifestyle Fit Analyzer',
         description: 'See which models align with your BACB ethics boundaries, available startup funds, and preferred revenue type—insurance billing, parent coaching packages, or school consulting contracts.',
         tier: 'premium',
         icon: '🎓',
@@ -31,7 +31,7 @@ export const featureCategories = [
       },
       {
         id: 'quiz-results-dashboard',
-        name: 'Quiz Results Dashboard',
+        name: 'Instant Track Action Dashboard',
         description: 'Visual breakdown of all 6 track scores with instant access to deep-dive analysis for each revenue model.',
         tier: 'free',
         icon: '📈',
@@ -39,7 +39,7 @@ export const featureCategories = [
       },
       {
         id: 'track-comparison-tool',
-        name: 'Track Comparison Tool',
+        name: 'Risk & Reward Comparison Matrix',
         description: 'Side-by-side analysis comparing revenue potential, launch speed, complexity, and market timing across tracks.',
         tier: 'premium',
         icon: '⚖️',
@@ -49,13 +49,13 @@ export const featureCategories = [
   },
   {
     id: 'track-intelligence',
-    name: 'Track Intelligence Analysis',
+    name: 'Market Intelligence Automation Vault',
     headline: '50+ data points analyzed for each revenue track',
     description: 'Skip weeks of solo research. Get market demand, pricing benchmarks, compliance requirements, and revenue timelines analyzed for you—so you can launch confidently instead of endlessly planning.',
     features: [
       {
         id: 'market-signals-grid',
-        name: 'Market Signals Grid',
+        name: 'Demand Pulse Dashboard',
         description: 'Compare market demand, revenue timing, compliance complexity, and capital requirements across all 6 models in one visual dashboard.',
         tier: 'premium',
         icon: '📡',
@@ -63,7 +63,7 @@ export const featureCategories = [
       },
       {
         id: 'framework-fit-analysis',
-        name: 'Framework Fit Analysis',
+        name: 'Revenue Growth Model Matcher',
         description: 'Revenue frameworks pre-applied to each track: Value Ladder, ACP Framework, Market Matrix, and more.',
         tier: 'premium',
         icon: '🧩',
@@ -71,7 +71,7 @@ export const featureCategories = [
       },
       {
         id: 'community-signals',
-        name: 'Community Signals',
+        name: 'Community Proof Radar',
         description: 'Reddit, Facebook, LinkedIn engagement metrics showing real demand across parent groups, BCBA communities, and education networks.',
         tier: 'premium',
         icon: '👥',
@@ -79,7 +79,7 @@ export const featureCategories = [
       },
       {
         id: 'shape-of-track',
-        name: 'Shape of Track Visualization',
+        name: '5-Stage Delivery Blueprint',
         description: '5-stage business flow for each track: Marketing → Sales → Onboarding → Delivery → Retention.',
         tier: 'premium',
         icon: '🔄',
@@ -87,7 +87,7 @@ export const featureCategories = [
       },
       {
         id: 'business-fit-widgets',
-        name: 'Business Fit Widgets',
+        name: 'Profit & Capacity Scoring Tiles',
         description: 'Revenue Potential ($/$$/$$$$), Setup Complexity (1-10), Client Acquisition Difficulty (1-10) scored for your situation.',
         tier: 'premium',
         icon: '💰',
@@ -95,7 +95,7 @@ export const featureCategories = [
       },
       {
         id: 'building-prompts',
-        name: 'AI Building Prompts',
+        name: 'AI Offer Builder Scripts',
         description: 'AI-generated business prompts and templates to jumpstart your offer creation, positioning, and go-to-market strategy.',
         tier: 'premium',
         icon: '✨',
@@ -103,7 +103,7 @@ export const featureCategories = [
       },
       {
         id: 'categorization-system',
-        name: 'Categorization System',
+        name: 'Market Positioning Mapper',
         description: 'Market type classification (B2C, B2B, B2B2C), target audience breakdown, and competitive landscape mapping.',
         tier: 'premium',
         icon: '🏷️',
@@ -113,13 +113,13 @@ export const featureCategories = [
   },
   {
     id: 'deep-dive-content',
-    name: 'Deep-Dive Analysis',
+    name: 'Cashflow-Locked Launch Playbooks',
     headline: 'Market research and execution plans done for you',
     description: 'Stop wondering "is there really demand for this?" Get market proof, revenue models, and 90-day launch roadmaps—so you know exactly what to build and when it\'ll pay you back.',
     features: [
       {
         id: 'offer-structure',
-        name: 'Offer Structure Analysis',
+        name: 'Revenue Ladder Blueprint',
         description: '3-tier value ladder breakdown: Lead Magnet (free) → Frontend Offer (starter) → Core Program (main revenue driver).',
         tier: 'premium',
         icon: '🎁',
@@ -127,7 +127,7 @@ export const featureCategories = [
       },
       {
         id: 'why-now-timing',
-        name: 'Why Now? Market Timing',
+        name: 'Now-or-Never Opportunity Brief',
         description: 'Track-specific opportunity analysis: autism diagnosis trends, BCBA burnout rates, insurance mandate expansion, and more.',
         tier: 'premium',
         icon: '⏰',
@@ -135,7 +135,7 @@ export const featureCategories = [
       },
       {
         id: 'proof-signals-validation',
-        name: 'Proof & Signals Validation',
+        name: 'Market Proof Evidence Kit',
         description: 'Real market data: Reddit engagement (2.6M+ members), Facebook groups, YouTube views, conversion rates from practitioners.',
         tier: 'premium',
         icon: '✓',
@@ -143,7 +143,7 @@ export const featureCategories = [
       },
       {
         id: 'market-gap-identification',
-        name: 'Market Gap Identification',
+        name: 'Underserved Opportunity Finder',
         description: 'Demand vs. supply analysis showing exactly where the opportunity exists and why most BCBAs overlook it.',
         tier: 'premium',
         icon: '🎯',
@@ -151,7 +151,7 @@ export const featureCategories = [
       },
       {
         id: 'execution-roadmap',
-        name: '90-Day Execution Roadmap',
+        name: '90-Day Launch Command Plan',
         description: 'Month-by-month launch plan: Foundation (weeks 1-4) → Marketing (5-8) → Client Delivery (9-12) with exact action steps.',
         tier: 'premium',
         icon: '🗺️',
@@ -161,13 +161,13 @@ export const featureCategories = [
   },
   {
     id: 'business-foundation',
-    name: 'Business Foundation',
+    name: 'Compliance & Cashflow Shield Suite',
     headline: 'Protect your BACB credential while building your business',
     description: 'Navigate BACB ethics boundaries, state licensure, business setup, and documentation requirements without accidentally triggering compliance violations or wasting money on wrong tools.',
     features: [
       {
         id: 'practice-launch-assistant',
-        name: 'Practice Launch Assistant',
+        name: 'State Launch Navigator',
         description: 'State-specific checklists for LLC setup, professional liability insurance, business banking, and BACB licensure requirements—track your progress from formation to first client.',
         tier: 'free',
         icon: '🚀',
@@ -175,7 +175,7 @@ export const featureCategories = [
       },
       {
         id: 'compliance-operating-system',
-        name: 'Compliance Operating System',
+        name: 'Compliance Armor Dashboard',
         description: 'Navigate BACB ethics boundaries, dual relationship risks, informed consent, and documentation requirements across all practice types—clinical and non-clinical.',
         tier: 'mixed',
         icon: '📋',
@@ -183,7 +183,7 @@ export const featureCategories = [
       },
       {
         id: 'audit-defense-toolkit',
-        name: 'Audit Defense Toolkit',
+        name: 'Audit Defense Command Vault',
         description: 'Insurance credentialing guides, client agreement templates, supervision documentation, and incident protocols—covers billing models AND direct-pay coaching or consulting.',
         tier: 'premium',
         icon: '🛡️',
@@ -191,7 +191,7 @@ export const featureCategories = [
       },
       {
         id: 'state-specific-compliance',
-        name: 'State-Specific Compliance',
+        name: '50-State Regulatory Intel Files',
         description: 'Compliance content customized for all 50 states with affiliate links to formation services, banks, insurance providers, and software.',
         tier: 'premium',
         icon: '🗺️',
@@ -199,7 +199,7 @@ export const featureCategories = [
       },
       {
         id: 'affiliate-partner-directory',
-        name: 'Affiliate Partner Directory',
+        name: 'Trusted Vendor Negotiated Rates',
         description: 'Curated providers with exclusive discounts: ZenBusiness (LLC), Novo (banking), Hiscox (insurance), SimplePractice (EMR).',
         tier: 'premium',
         icon: '🤝',
@@ -209,13 +209,13 @@ export const featureCategories = [
   },
   {
     id: 'templates-resources',
-    name: 'Templates & Resources',
+    name: 'Peer-Tested Systems & Templates',
     headline: 'Done-for-you templates and AI-powered tools',
     description: 'Stop reinventing the wheel. Borrow proven client agreements, consent forms, pricing calculators, and documentation templates so you can focus on serving clients instead of building infrastructure.',
     features: [
       {
         id: 'template-library',
-        name: 'Template Library',
+        name: 'Client-Ready Document Vault',
         description: 'Filterable gallery with professional templates: client agreements, consent forms, intake packets, treatment plans, and more.',
         tier: 'premium',
         icon: '📄',
@@ -223,7 +223,7 @@ export const featureCategories = [
       },
       {
         id: 'practice-tools-directory',
-        name: 'Practice Tools Directory',
+        name: 'Practice Tech Stack Finder',
         description: 'LLM-optimized tool recommendations: EMR systems, scheduling software, billing platforms, telehealth tools, data collection apps.',
         tier: 'free',
         icon: '🛠️',
@@ -231,7 +231,7 @@ export const featureCategories = [
       },
       {
         id: 'deep-dive-analysis-pages',
-        name: 'Deep-Dive Analysis Pages',
+        name: 'Track Intelligence Dossiers',
         description: '8 analysis pages per track (48 total): Market sizing, competitor landscape, pricing strategies, acquisition channels, and more.',
         tier: 'premium',
         icon: '📊',
