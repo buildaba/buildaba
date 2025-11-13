@@ -1,0 +1,102 @@
+import { Link } from 'react-router-dom'
+import { featureCategories, getFeatureCount } from '../data/featuresData'
+import FeatureCategory from '../components/FeatureCategory'
+import FeatureCard from '../components/FeatureCard'
+
+export default function FeaturesPage() {
+  const totalFeatures = getFeatureCount()
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Hero Section */}
+      <section className="bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-6 py-16 text-center">
+          <h1 className="text-5xl font-bold text-gray-900 mb-6">
+            Everything You Need to Launch Your Independent BCBA Practice
+          </h1>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+            Stop guessing which business model to pursue. Get personalized track intelligence, compliance tools, and launch support in one platform.
+          </p>
+          <div className="flex items-center justify-center gap-6 text-sm text-gray-700">
+            <div className="flex items-center gap-2">
+              <span className="text-2xl">🎯</span>
+              <span><strong>6</strong> Revenue Tracks</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-2xl">⚡</span>
+              <span><strong>{totalFeatures}</strong> Features</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-2xl">🚀</span>
+              <span><strong>90-Day</strong> Launch Roadmap</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Categories */}
+      <div className="max-w-7xl mx-auto px-6 py-16">
+        {featureCategories.map((category, index) => (
+          <FeatureCategory 
+            key={category.id} 
+            category={category}
+            variant={category.features.length <= 3 ? 'twoCol' : 'default'}
+          >
+            {category.features.map(feature => (
+              <FeatureCard 
+                key={feature.id} 
+                feature={feature}
+                variant="default"
+              />
+            ))}
+          </FeatureCategory>
+        ))}
+      </div>
+
+      {/* CTA Section */}
+      <section className="bg-white border-t border-gray-200">
+        <div className="max-w-4xl mx-auto px-6 py-16 text-center">
+          <h2 className="text-4xl font-bold text-gray-900 mb-4">
+            Ready to Launch Your Practice?
+          </h2>
+          <p className="text-lg text-gray-600 mb-8">
+            Join hundreds of BCBAs building sustainable independent practices with Build ABA's proven framework and tools.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              to="/quiz"
+              className="inline-block bg-accent text-gray-900 font-semibold px-8 py-4 rounded-lg hover:bg-accent-dark transition text-lg"
+            >
+              Take the Track Finder Quiz
+            </Link>
+            <Link
+              to="/pricing"
+              className="inline-block bg-gray-900 text-white font-semibold px-8 py-4 rounded-lg hover:bg-gray-800 transition text-lg"
+            >
+              View Pricing
+            </Link>
+          </div>
+          
+          {/* Social Proof */}
+          <div className="mt-12 pt-8 border-t border-gray-200">
+            <p className="text-sm text-gray-500 mb-4">Trusted by BCBAs across the country</p>
+            <div className="flex items-center justify-center gap-8 text-sm text-gray-600">
+              <div className="flex flex-col items-center">
+                <div className="text-2xl font-bold text-gray-900">200+</div>
+                <div>BCBAs Trained</div>
+              </div>
+              <div className="flex flex-col items-center">
+                <div className="text-2xl font-bold text-gray-900">6</div>
+                <div>Revenue Tracks</div>
+              </div>
+              <div className="flex flex-col items-center">
+                <div className="text-2xl font-bold text-gray-900">90 Days</div>
+                <div>To First Client</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
