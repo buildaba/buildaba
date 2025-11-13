@@ -85,6 +85,8 @@ export default function ComplianceSystemPage() {
   const [setupProfile, setSetupProfile] = useState(null)
   const [sectionData, setSectionData] = useState({})
   const [sectionProgress, setSectionProgress] = useState({})
+  const [loadingSections, setLoadingSections] = useState({})
+  const [loadedSections, setLoadedSections] = useState(new Set())
   const [expandedSections, setExpandedSections] = useState(['practice_launch'])
   const [expandedCategories, setExpandedCategories] = useState({})
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
@@ -93,74 +95,73 @@ export default function ComplianceSystemPage() {
   const isPaid = userTier === 'paid'
 
   useEffect(() => {
-    async function loadData() {
+    setSectionData({})
+    setSectionProgress({})
+    setLoadingSections({})
+    setLoadedSections(new Set())
+    setSetupProfile(null)
+
+    async function loadInitialData() {
       setLoading(true)
       try {
-        const system = 'compliance_os'
-        
-        // Load ALL sections from unified hierarchical schema
-        const accessibleSections = SECTION_ORDER.filter(section => 
-          SECTION_CONFIG[section].tier === 'free' || isPaid
-        )
-
-        const contentPromises = accessibleSections.map(async (section) => {
-          try {
-            const content = await getSectionContent(userState, system, section, userTier)
-            return { section, content }
-          } catch (error) {
-            console.warn(`Could not load ${section} content:`, error)
-            return { section, content: [] }
-          }
-        })
-
-        const results = await Promise.allSettled(contentPromises)
-        const dataMap = {}
-        results.forEach((result) => {
-          if (result.status === 'fulfilled') {
-            dataMap[result.value.section] = result.value.content
-          }
-        })
-        setSectionData(dataMap)
-
-        // Load progress for accessible sections
         if (user) {
           const profileData = await getPracticeSetupProfile(user.id)
           setSetupProfile(profileData)
+        }
 
-          const progressPromises = accessibleSections.map(async (section) => {
-            try {
-              const progress = await getSectionProgress(user.id, userState, system, section, userTier)
-              return { section, progress }
-            } catch (error) {
-              return { section, progress: { total: 0, completed: 0, percent: 0 } }
-            }
-          })
-
-          const progressResults = await Promise.allSettled(progressPromises)
-          const progressMap = {}
-          progressResults.forEach((result) => {
-            if (result.status === 'fulfilled') {
-              progressMap[result.value.section] = result.value.progress
-            }
-          })
-          setSectionProgress(progressMap)
+        if (expandedSections.includes('practice_launch')) {
+          await loadSectionData('practice_launch', true)
         }
       } catch (error) {
-        console.error('Error loading compliance system data:', error)
+        console.error('Error loading initial data:', error)
       } finally {
         setLoading(false)
       }
     }
 
-    loadData()
-  }, [user, userState, userTier, isPaid])
+    loadInitialData()
+  }, [user?.id, userTier, userState])
 
-  const toggleSection = (section) => {
+  const loadSectionData = async (sectionKey, forceReload = false) => {
+    if (!forceReload && (loadedSections.has(sectionKey) || loadingSections[sectionKey])) {
+      return
+    }
+
+    setLoadingSections(prev => ({ ...prev, [sectionKey]: true }))
+
+    try {
+      const system = 'compliance_os'
+
+      const content = await getSectionContent(userState, system, sectionKey, userTier)
+      setSectionData(prev => ({ ...prev, [sectionKey]: content }))
+
+      if (user) {
+        const progress = await getSectionProgress(user.id, userState, system, sectionKey, userTier)
+        setSectionProgress(prev => ({ ...prev, [sectionKey]: progress }))
+      }
+
+      setLoadedSections(prev => new Set([...prev, sectionKey]))
+    } catch (error) {
+      console.warn(`Could not load ${sectionKey} content:`, error)
+      setSectionData(prev => ({ ...prev, [sectionKey]: [] }))
+      setSectionProgress(prev => ({ ...prev, [sectionKey]: { total: 0, completed: 0, percent: 0 } }))
+    } finally {
+      setLoadingSections(prev => ({ ...prev, [sectionKey]: false }))
+    }
+  }
+
+  const toggleSection = async (section) => {
+    const isExpanding = !expandedSections.includes(section)
+
     setExpandedSections(prev =>
       prev.includes(section)
         ? prev.filter(s => s !== section)
         : [...prev, section]
     )
+
+    if (isExpanding && !loadedSections.has(section)) {
+      await loadSectionData(section)
+    }
   }
 
   const toggleCategory = (categoryKey) => {
@@ -338,7 +339,12 @@ export default function ComplianceSystemPage() {
 
                 {isExpanded && !isLocked && (
                   <div className="px-6 pb-6 border-t border-gray-100">
-                    {sectionKey === 'practice_launch' ? (
+                    {loadingSections[sectionKey] ? (
+                      <div className="py-8 text-center">
+                        <div className="w-8 h-8 border-4 border-yellow-500 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+                        <p className="text-sm text-gray-500">Loading section content...</p>
+                      </div>
+                    ) : sectionKey === 'practice_launch' ? (
                       <div className="space-y-4 mt-4">
                         {categories.map((category) => {
                           const CategoryIcon = PRACTICE_LAUNCH_CATEGORY_ICONS[category.category] || Building2
