@@ -15,6 +15,7 @@ import ProfilePage from './pages/ProfilePage'
 import ComplianceSystemPage from './pages/ComplianceSystemPage'
 import AuditDefenseToolkitPage from './pages/AuditDefenseToolkitPage'
 import ConversionSignupScreen from './components/ConversionSignupScreen'
+import JoinPage from './pages/JoinPage'
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
         <Route path="quiz/signup" element={<ConversionSignupScreen />} />
         <Route path="quiz/results" element={<QuizResults />} />
         <Route path="pricing" element={<PricingPage />} />
+        <Route path="join" element={<JoinPage />} />
       </Route>
     </Routes>
   )
