@@ -94,87 +94,95 @@ export default function Header() {
           {/* Right Side - Auth */}
           <div className="hidden md:flex items-center gap-3">
             {user ? (
-              <div className="relative">
-                <button
-                  onClick={() => setShowUserMenu(!showUserMenu)}
-                  className="flex items-center gap-2 px-3 py-1.5 hover:bg-gray-50 rounded-lg transition"
-                >
-                  <User className="w-5 h-5 text-gray-600" />
-                  <span className="text-[15px] font-medium text-gray-900">
-                    {profile?.full_name || user.email?.split('@')[0] || 'Account'}
-                  </span>
-                  {userTier === 'paid' && (
-                    <Crown className="w-4 h-4 text-yellow-600" />
-                  )}
-                </button>
+              <>
+                <div className="relative">
+                  <button
+                    onClick={() => setShowUserMenu(!showUserMenu)}
+                    className="flex items-center gap-2 px-3 py-1.5 hover:bg-gray-50 rounded-lg transition"
+                  >
+                    <User className="w-5 h-5 text-gray-600" />
+                    <span className="text-[15px] font-medium text-gray-900">
+                      {profile?.full_name || user.email?.split('@')[0] || 'Account'}
+                    </span>
+                    {userTier === 'paid' && (
+                      <Crown className="w-4 h-4 text-yellow-600" />
+                    )}
+                  </button>
 
-                {showUserMenu && (
-                  <>
-                    <div 
-                      className="fixed inset-0 z-40" 
-                      onClick={() => setShowUserMenu(false)}
-                    />
-                    <div className="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
-                      <div className="px-4 py-3 border-b border-gray-100">
-                        <p className="text-sm font-medium text-gray-900">{profile?.full_name || 'User'}</p>
-                        <p className="text-xs text-gray-500">{user.email}</p>
-                        <div className="mt-2">
-                          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                            userTier === 'paid' 
-                              ? 'bg-yellow-100 text-yellow-800' 
-                              : 'bg-gray-100 text-gray-800'
-                          }`}>
-                            {userTier === 'paid' ? (
-                              <>
-                                <Crown className="w-3 h-3 mr-1" />
-                                Premium Member
-                              </>
-                            ) : (
-                              'Free Tier'
-                            )}
-                          </span>
+                  {showUserMenu && (
+                    <>
+                      <div 
+                        className="fixed inset-0 z-40" 
+                        onClick={() => setShowUserMenu(false)}
+                      />
+                      <div className="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
+                        <div className="px-4 py-3 border-b border-gray-100">
+                          <p className="text-sm font-medium text-gray-900">{profile?.full_name || 'User'}</p>
+                          <p className="text-xs text-gray-500">{user.email}</p>
+                          <div className="mt-2">
+                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                              userTier === 'paid' 
+                                ? 'bg-yellow-100 text-yellow-800' 
+                                : 'bg-gray-100 text-gray-800'
+                            }`}>
+                              {userTier === 'paid' ? (
+                                <>
+                                  <Crown className="w-3 h-3 mr-1" />
+                                  Premium Member
+                                </>
+                              ) : (
+                                'Free Tier'
+                              )}
+                            </span>
+                          </div>
                         </div>
-                      </div>
-                      
-                      <Link
-                        to="/dashboard"
-                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
-                        onClick={() => setShowUserMenu(false)}
-                      >
-                        Dashboard
-                      </Link>
-                      
-                      <Link
-                        to="/quiz"
-                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
-                        onClick={() => setShowUserMenu(false)}
-                      >
-                        Track Finder Quiz
-                      </Link>
-                      
-                      {userTier === 'free' && (
-                        <a
-                          href="https://skool.com/aba"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="block px-4 py-2 text-sm text-accent hover:bg-gray-50 font-medium"
+                        
+                        <Link
+                          to="/dashboard"
+                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
                           onClick={() => setShowUserMenu(false)}
                         >
-                          Upgrade to Premium
-                        </a>
-                      )}
-                      
-                      <button
-                        onClick={handleSignOut}
-                        className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-50 flex items-center"
-                      >
-                        <LogOut className="w-4 h-4 mr-2" />
-                        Sign Out
-                      </button>
-                    </div>
-                  </>
-                )}
-              </div>
+                          Dashboard
+                        </Link>
+                        
+                        <Link
+                          to="/quiz"
+                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                          onClick={() => setShowUserMenu(false)}
+                        >
+                          Track Finder Quiz
+                        </Link>
+                        
+                        {userTier === 'free' && (
+                          <a
+                            href="https://skool.com/aba"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block px-4 py-2 text-sm text-accent hover:bg-gray-50 font-medium"
+                            onClick={() => setShowUserMenu(false)}
+                          >
+                            Upgrade to Premium
+                          </a>
+                        )}
+                        
+                        <button
+                          onClick={handleSignOut}
+                          className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-50 flex items-center"
+                        >
+                          <LogOut className="w-4 h-4 mr-2" />
+                          Sign Out
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </div>
+                <Link
+                  to="/dashboard"
+                  className="px-4 py-2 text-[15px] font-semibold bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition"
+                >
+                  Dashboard
+                </Link>
+              </>
             ) : (
               <div className="flex items-center gap-2">
                 <button 
@@ -183,12 +191,12 @@ export default function Header() {
                 >
                   Sign In
                 </button>
-                <button 
-                  onClick={() => setShowSignupModal(true)}
+                <Link
+                  to="/pricing"
                   className="px-4 py-2 text-[15px] font-semibold bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition"
                 >
-                  Sign Up
-                </button>
+                  Membership
+                </Link>
               </div>
             )}
           </div>
@@ -243,7 +251,7 @@ export default function Header() {
               <div className="space-y-1 pt-2 border-t border-gray-100 mt-2">
                 <Link
                   to="/dashboard"
-                  className="block px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg font-medium"
+                  className="block px-4 py-2.5 bg-gray-900 text-white hover:bg-gray-800 rounded-lg font-semibold text-center transition"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Dashboard
@@ -276,15 +284,13 @@ export default function Header() {
                 >
                   Sign In
                 </button>
-                <button 
-                  onClick={() => {
-                    setShowSignupModal(true)
-                    setMobileMenuOpen(false)
-                  }}
-                  className="w-full bg-gray-900 text-white px-4 py-2.5 rounded-lg font-semibold hover:bg-gray-800 transition"
+                <Link
+                  to="/pricing"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block w-full bg-gray-900 text-white px-4 py-2.5 rounded-lg font-semibold hover:bg-gray-800 transition text-center"
                 >
-                  Sign Up
-                </button>
+                  Membership
+                </Link>
               </div>
             )}
           </div>
