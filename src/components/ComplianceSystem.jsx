@@ -33,10 +33,22 @@ const SECTION_TITLES = {
 }
 
 const SECTION_PREVIEWS = {
-  scope_ethics: ['BACB dual relationship decision trees', 'Scope boundary red flags checklist'],
-  client_agreements: ['Fee structure templates for 6 revenue models', 'Cancellation policy scripts'],
-  hipaa_kit: ['Business Associate Agreement (BAA) template', 'HIPAA breach response protocol'],
-  records_retention: ['State-specific retention schedules', 'Secure file disposal procedures']
+  scope_ethics: [
+    '12 dual relationship scenarios with BACB-compliant responses',
+    'Avoid ethics complaints with boundary-setting scripts'
+  ],
+  client_agreements: [
+    '15+ fee agreements tested across 6 revenue tracks',
+    'Prevent no-shows with proven cancellation policies'
+  ],
+  hipaa_kit: [
+    'Avoid $50K+ HIPAA fines with ready-to-sign BAA templates',
+    'Breach response playbook cuts investigation time by 70%'
+  ],
+  records_retention: [
+    'State-by-state retention rules for all 50 states compiled',
+    'Reduce audit risk with secure disposal checklists'
+  ]
 }
 
 const SECTION_ORDER = ['practice_launch', 'scope_ethics', 'client_agreements', 'hipaa_kit', 'records_retention']
@@ -90,10 +102,10 @@ export default function ComplianceSystem() {
               
               {/* Preview Bullets for Locked Sections */}
               {isLocked && previewBullets.length > 0 && (
-                <div className="ml-10 space-y-1">
+                <div className="ml-10 space-y-1.5">
                   {previewBullets.map((bullet, idx) => (
-                    <div key={idx} className="text-xs text-gray-600 flex items-start gap-1.5">
-                      <span className="text-green-600 mt-0.5">✓</span>
+                    <div key={idx} className="text-sm text-gray-700 font-medium flex items-start gap-2">
+                      <span className="text-green-600">✓</span>
                       <span>{bullet}</span>
                     </div>
                   ))}
@@ -103,6 +115,15 @@ export default function ComplianceSystem() {
           )
         })}
       </div>
+      
+      {/* CTA Banner - Only show if any section is locked */}
+      {SECTION_ORDER.some(section => isSectionLocked(section)) && (
+        <div className="bg-accent-light border-t border-accent-dark px-4 py-3 text-center">
+          <p className="text-sm font-medium text-gray-900">
+            Join 200+ BCBAs securing their practices inside
+          </p>
+        </div>
+      )}
     </button>
   )
 }

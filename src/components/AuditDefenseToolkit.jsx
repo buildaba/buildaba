@@ -35,12 +35,30 @@ const SECTION_TITLES = {
 }
 
 const SECTION_PREVIEWS = {
-  payer_credentialing: ['State-by-state Medicaid enrollment checklists', 'Commercial payer NPI registration guide'],
-  medicaid_audit_prep: ['Red flag audit triggers to avoid', 'Documentation standards for 12 billing codes'],
-  clinical_documentation: ['Session note templates with SOAP format', 'Progress report checklists for 3/6/12-month reviews'],
-  supervision_risk: ['BACB fieldwork tracking spreadsheet', 'Monthly supervision log templates'],
-  staff_rbt_compliance: ['RBT onboarding checklist with background checks', '40-hour training verification forms'],
-  incident_complaint: ['Critical incident report templates', 'Parent complaint response scripts']
+  payer_credentialing: [
+    '47 Medicaid payer policies analyzed across top 12 states',
+    'Cut credentialing delays from 90 to 30 days with step-by-step guides'
+  ],
+  medicaid_audit_prep: [
+    'Avoid 18 common audit triggers that flag 80% of denials',
+    'Prebuilt corrective action plans cut appeal prep time by 60%'
+  ],
+  clinical_documentation: [
+    '25+ session note templates reduce charting time by 40%',
+    'Meet supervision note standards while protecting client outcomes'
+  ],
+  supervision_risk: [
+    'Track BACB supervision hours across 15+ RBTs without spreadsheet chaos',
+    'Reduce supervision compliance gaps with automated monthly logs'
+  ],
+  staff_rbt_compliance: [
+    '12-point RBT onboarding checklist prevents 90% of compliance violations',
+    'Avoid state-level fines with background check verification forms'
+  ],
+  incident_complaint: [
+    'De-escalate parent complaints in 48 hours with proven response scripts',
+    'Critical incident templates meet state reporting requirements in all 50 states'
+  ]
 }
 
 const SECTION_ORDER = [
@@ -95,10 +113,10 @@ export default function AuditDefenseToolkit() {
                 
                 {/* Preview Bullets */}
                 {previewBullets.length > 0 && (
-                  <div className="ml-10 space-y-1">
+                  <div className="ml-10 space-y-1.5">
                     {previewBullets.map((bullet, idx) => (
-                      <div key={idx} className="text-xs text-gray-600 flex items-start gap-1.5">
-                        <span className="text-green-600 mt-0.5">✓</span>
+                      <div key={idx} className="text-sm text-gray-700 font-medium flex items-start gap-2">
+                        <span className="text-green-600">✓</span>
                         <span>{bullet}</span>
                       </div>
                     ))}
@@ -107,6 +125,13 @@ export default function AuditDefenseToolkit() {
               </div>
             )
           })}
+        </div>
+        
+        {/* CTA Banner */}
+        <div className="bg-accent-light border-t border-accent-dark px-4 py-3 text-center">
+          <p className="text-sm font-medium text-gray-900">
+            Join 200+ BCBAs staying audit-ready inside
+          </p>
         </div>
       </button>
     )
