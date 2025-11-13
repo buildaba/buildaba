@@ -6,32 +6,32 @@ import SignupModal from '../components/SignupModal'
 const questions = [
   {
     id: 1,
-    question: 'What is your primary motivation for starting an independent practice?',
+    question: 'What matters most as you consider going independent?',
     options: [
-      { text: 'More clinical autonomy', value: { TH: 3, SUP: 2, AS: 2 } },
-      { text: 'Higher income potential', value: { PC: 3, OBM: 3, EDU: 2 } },
-      { text: 'Work-life balance', value: { PC: 3, EDU: 3, SUP: 2 } },
-      { text: 'Making broader impact', value: { EDU: 3, OBM: 2, PC: 2 } },
+      { text: 'More control over my clinical approach and caseload', value: { TH: 3, SUP: 2, AS: 2 } },
+      { text: 'Replacing my W-2 income without burning out', value: { PC: 3, OBM: 3, EDU: 2 } },
+      { text: 'Flexible schedule that fits my life outside work', value: { PC: 3, EDU: 3, SUP: 2 } },
+      { text: 'Teaching and training other BCBAs or professionals', value: { EDU: 3, OBM: 2, PC: 2 } },
     ],
   },
   {
     id: 2,
-    question: 'How do you feel about clinical compliance requirements?',
+    question: 'How do you feel about insurance credentialing and payer compliance?',
     options: [
-      { text: 'I prefer to avoid them', value: { PC: 3, EDU: 3, OBM: 3 } },
-      { text: 'Necessary but manageable', value: { SUP: 3, AS: 2 } },
-      { text: 'I embrace the structure', value: { TH: 3, AS: 3 } },
-      { text: 'Neutral - depends on the work', value: { SUP: 2, TH: 1 } },
+      { text: 'I want to avoid insurance entirely (direct-pay models)', value: { PC: 3, EDU: 3, OBM: 3 } },
+      { text: 'Willing to navigate credentialing if it means stable revenue', value: { SUP: 3, AS: 2 } },
+      { text: 'I prefer the structure of Medicaid/insurance billing', value: { TH: 3, AS: 3 } },
+      { text: 'Open to both - depends on the revenue model', value: { SUP: 2, TH: 1 } },
     ],
   },
   {
     id: 3,
-    question: 'What is your risk tolerance for business investments?',
+    question: 'How much startup capital can you invest before seeing revenue?',
     options: [
-      { text: 'Very low - minimal startup costs', value: { PC: 3, EDU: 3 } },
-      { text: 'Low to moderate', value: { SUP: 2, AS: 2 } },
-      { text: 'Moderate - willing to invest', value: { TH: 2, OBM: 3 } },
-      { text: 'High - ready for major investment', value: { OBM: 3, TH: 3 } },
+      { text: 'Under $2K (LLC, liability insurance, basic tools only)', value: { PC: 3, EDU: 3 } },
+      { text: '$2K-$5K (add business banking, website, simple EMR)', value: { SUP: 2, AS: 2 } },
+      { text: '$5K-$10K (professional EMR, credentialing, clinic setup)', value: { TH: 2, OBM: 3 } },
+      { text: 'Over $10K (full clinic build-out, staff, equipment)', value: { OBM: 3, TH: 3 } },
     ],
   },
 ]
@@ -203,7 +203,7 @@ export default function QuizPage() {
       <SignupModal 
         isOpen={showSignupModal}
         onClose={handleSignupComplete}
-        featureName="your personalized track recommendations"
+        featureName="your personalized track recommendations and compliance roadmap"
       />
     </>
   )

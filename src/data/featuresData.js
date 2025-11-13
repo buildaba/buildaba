@@ -8,7 +8,7 @@ export const featureCategories = [
       {
         id: 'track-finder-quiz',
         name: 'Track Finder Quiz',
-        description: 'Interactive assessment analyzing your experience, goals, and constraints to recommend your best-fit revenue tracks.',
+        description: '3-minute assessment matching your BACB certification, startup capital, and risk tolerance to revenue models that won\'t jeopardize your credentials.',
         tier: 'free',
         icon: '🎯',
         color: 'bg-blue-100'
@@ -24,7 +24,7 @@ export const featureCategories = [
       {
         id: 'business-fit-analysis',
         name: 'Business Fit Analysis',
-        description: 'Personalized recommendations matching tracks to your certification level, client acquisition skills, and available capital.',
+        description: 'See which models align with your BACB ethics boundaries, available startup funds, and comfort with insurance credentialing vs. direct-pay.',
         tier: 'premium',
         icon: '🎓',
         color: 'bg-purple-100'
@@ -56,7 +56,7 @@ export const featureCategories = [
       {
         id: 'market-signals-grid',
         name: 'Market Signals Grid',
-        description: '4-metric scoring system: Market Demand (9/10), Launch Speed (7/10), Market Timing (9/10), Pain Intensity (8/10).',
+        description: 'Compare market demand, revenue timing, compliance complexity, and capital requirements across all 6 models in one visual dashboard.',
         tier: 'premium',
         icon: '📡',
         color: 'bg-blue-100'
@@ -168,7 +168,7 @@ export const featureCategories = [
       {
         id: 'practice-launch-assistant',
         name: 'Practice Launch Assistant',
-        description: 'State-specific setup checklists with progress tracking: LLC formation, business banking, insurance, licensing, telehealth compliance.',
+        description: 'State-specific checklists for LLC setup, professional liability insurance, business banking, and BACB licensure requirements—track your progress from formation to first client.',
         tier: 'free',
         icon: '🚀',
         color: 'bg-blue-100'
@@ -176,7 +176,7 @@ export const featureCategories = [
       {
         id: 'compliance-operating-system',
         name: 'Compliance Operating System',
-        description: '5-section compliance framework: Practice Launch (free) + Scope & Ethics, Client Agreements, HIPAA Kit, Records & Retention (paid).',
+        description: 'Navigate BACB ethics boundaries, dual relationship risks, informed consent, and documentation requirements across all practice types—clinical and non-clinical.',
         tier: 'mixed',
         icon: '📋',
         color: 'bg-green-100'
@@ -184,7 +184,7 @@ export const featureCategories = [
       {
         id: 'audit-defense-toolkit',
         name: 'Audit Defense Toolkit',
-        description: '6-section toolkit: Payer credentialing, Medicaid audit prep, clinical documentation, supervision risk, staff compliance, incident response.',
+        description: 'Payer credentialing steps, audit-ready documentation templates, supervision logs, and incident response protocols—whether you bill insurance or run direct-pay programs.',
         tier: 'premium',
         icon: '🛡️',
         color: 'bg-red-100'
