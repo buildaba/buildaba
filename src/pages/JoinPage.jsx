@@ -88,7 +88,7 @@ export default function JoinPage() {
                 to="/quiz"
                 className="w-full sm:w-auto px-8 py-4 bg-[#f8d481] text-gray-900 font-bold text-lg rounded-lg hover:bg-[#f5c865] transition shadow-md hover:shadow-lg"
               >
-                Start Free — Take the Quiz
+                Start Free — Take the Assessment
               </Link>
               <button
                 onClick={handleUpgradeClick}
@@ -113,7 +113,7 @@ export default function JoinPage() {
               <div className="text-sm text-gray-600">BCBAs Building Independence</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-gray-900 mb-1">6 Tracks</div>
+              <div className="text-3xl font-bold text-gray-900 mb-1">6 Practice Models</div>
               <div className="text-sm text-gray-600">Revenue Models Analyzed</div>
             </div>
             <div>
@@ -424,7 +424,7 @@ export default function JoinPage() {
               to="/quiz"
               className="w-full sm:w-auto px-8 py-4 bg-[#f8d481] text-gray-900 font-bold text-lg rounded-lg hover:bg-[#f5c865] transition shadow-md hover:shadow-lg"
             >
-              Start Free — Take the Quiz
+              Start Free — Take the Assessment
             </Link>
             <button
               onClick={handleUpgradeClick}

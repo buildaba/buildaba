@@ -18,7 +18,7 @@ export default function PricingPage() {
         'Founder Fit Assessment',
         'Practice Builder Toolkit',
         'Basic State Compliance Checklist',
-        'Track Intelligence Dashboard'
+        'Practice Model Intelligence Dashboard'
       ],
       cta: 'Get Started Free',
       ctaAction: 'signup'
@@ -126,7 +126,7 @@ export default function PricingPage() {
       name: 'Revenue Intelligence',
       features: [
         { 
-          name: 'Track Scoring & Recommendations', 
+          name: 'Practice Model Scoring & Recommendations', 
           free: 'Preview Only', 
           premium: 'Full Access', 
           annual: 'Full Access' 

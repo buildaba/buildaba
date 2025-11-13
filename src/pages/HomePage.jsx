@@ -14,7 +14,7 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="text-xl text-gray-700 mb-8 max-w-3xl mx-auto leading-relaxed">
-              Take the free quiz to get your personalized <strong>BCBA Blueprint</strong> — a step-by-step roadmap to turn your ABA skills into recurring revenue, fast.
+              Take the free assessment to get your personalized <strong>BCBA Blueprint</strong> — a step-by-step roadmap to turn your ABA skills into recurring revenue, fast.
             </p>
             <Link 
               to="/quiz" 
@@ -29,7 +29,7 @@ export default function HomePage() {
       <section className="py-16 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">
-            Six Proven Revenue Tracks
+            Six Proven Practice Models
           </h2>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">

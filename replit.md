@@ -2,7 +2,7 @@
 
 ## Overview
 
-Build ABA is a business education platform for Board Certified Behavior Analysts (BCBAs) transitioning to independent practice. It features dashboards for six revenue tracks, offering scoring, business fit analysis, and strategic guidance based on user experience and objectives. The platform aims to provide a comprehensive conversion funnel from a quiz to signup, with robust authentication, consistent design, and optimized content for discoverability and personalized recommendations.
+Build ABA is a business education platform for Board Certified Behavior Analysts (BCBAs) transitioning to independent practice. It features dashboards for six practice models, offering scoring, business fit analysis, and strategic guidance based on user experience and objectives. The platform aims to provide a comprehensive conversion funnel from an assessment to signup, with robust authentication, consistent design, and optimized content for discoverability and personalized recommendations.
 
 ## User Preferences
 
@@ -14,7 +14,7 @@ Preferred communication style: Simple, everyday language.
 
 -   **Design:** Minimalist, Skool-inspired design using Tailwind CSS with a single accent yellow color (`#f8d481`) and Google Fonts (Inter).
 -   **Component Structure:** Features practice model-based dashboards, interactive scoring widgets, deep-dive analysis pages, and reusable navigation with feature-gating modals.
--   **Conversion Funnel:** Integrates a Practice Model Assessment with an optimized signup flow, leading to a personalized dashboard displaying quiz results and recommendations.
+-   **Conversion Funnel:** Integrates a Practice Model Assessment with an optimized signup flow, leading to a personalized dashboard displaying assessment results and recommendations.
 -   **Content Gating:** Implements a 3-tier content gating strategy: `free` (business fit widgets), `preview` (core scoring summaries), and `premium` (deep-dive analysis).
 -   **Locked Widget Preview:** Conversion-optimized paywall design showcasing value before locking, with empathetic CTAs and BCBA-specific language.
 
@@ -33,7 +33,7 @@ Preferred communication style: Simple, everyday language.
 -   **Template Library:** Filterable gallery (`/templates`) with professional templates, preview modals, and access control.
 -   **Practice Launch Assistant:** A freemium feature providing state-specific compliance checklists, affiliate partner recommendations, and progress tracking.
     -   **Database Schema:** Uses `compliance_content`, `practice_setup_profile`, and `affiliate_tracking` tables.
-    -   **Key Features:** State auto-sync from quiz, true toggle logic for checklist steps, graceful empty states, freemium gating, and affiliate tracking.
+    -   **Key Features:** State auto-sync from assessment, true toggle logic for checklist steps, graceful empty states, freemium gating, and affiliate tracking.
 -   **Hierarchical Compliance System:** Two main systems:
     -   **Compliance Operating System:** 5 sections (Practice Launch, Scope & Ethics, Client Agreements, HIPAA Kit, Records & Retention), with mixed free/paid access.
     -   **Audit Defense Toolkit:** 6 sections (Payer & Credentialing, Medicaid Audit Prep, Clinical Documentation, Supervision Risk, Staff & RBT Compliance, Incident Response), entirely paid access.

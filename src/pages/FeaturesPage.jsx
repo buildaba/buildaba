@@ -20,7 +20,7 @@ export default function FeaturesPage() {
           <div className="flex items-center justify-center gap-6 text-sm text-gray-700">
             <div className="flex items-center gap-2">
               <span className="text-2xl">🎯</span>
-              <span><strong>6</strong> Revenue Tracks</span>
+              <span><strong>6</strong> Practice Models</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-2xl">⚡</span>
