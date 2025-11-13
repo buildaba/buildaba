@@ -7,6 +7,12 @@ import ScoreWidget from '../components/ScoreWidget'
 import BusinessFitCard from '../components/BusinessFitCard'
 import SignupModal from '../components/SignupModal'
 import UpgradeModal from '../components/UpgradeModal'
+import MarketSignalsGrid from '../components/MarketSignalsGrid'
+import ShapeOfTrackWidget from '../components/ShapeOfTrackWidget'
+import BuildingPromptsWidget from '../components/BuildingPromptsWidget'
+import CategorizationWidget from '../components/CategorizationWidget'
+import CommunitySignalsWidget from '../components/CommunitySignalsWidget'
+import FrameworkFitGrid from '../components/FrameworkFitGrid'
 
 export default function TrackDashboard() {
   const { trackSlug } = useParams()
@@ -15,6 +21,10 @@ export default function TrackDashboard() {
   const [showSignupModal, setShowSignupModal] = useState(false)
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
   const [selectedWidget, setSelectedWidget] = useState(null)
+
+  const coreWidgets = useMemo(() => track ? getCoreWidgets(track.code) : [], [track?.code])
+  const businessFitWidgets = useMemo(() => track ? getBusinessFitWidgets(track.code) : [], [track?.code])
+  const deepDiveWidgets = useMemo(() => track ? getDeepDiveWidgets(track.code) : [], [track?.code])
 
   if (!track) {
     return (
@@ -39,10 +49,6 @@ export default function TrackDashboard() {
       </div>
     )
   }
-
-  const coreWidgets = useMemo(() => getCoreWidgets(track.code), [track.code])
-  const businessFitWidgets = useMemo(() => getBusinessFitWidgets(track.code), [track.code])
-  const deepDiveWidgets = useMemo(() => getDeepDiveWidgets(track.code), [track.code])
 
   const handleWidgetClick = (widget) => {
     if (widget.accessLevel === 'free') {
@@ -109,62 +115,77 @@ export default function TrackDashboard() {
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <div className="bg-white border border-gray-200 rounded-lg p-4">
-            <div className="text-sm text-gray-500 mb-1">Revenue Range</div>
-            <div className="text-xl font-bold text-gray-900">{track.revenueRangeDisplay}</div>
-          </div>
-          <div className="bg-white border border-gray-200 rounded-lg p-4">
-            <div className="text-sm text-gray-500 mb-1">Time to Revenue</div>
-            <div className="text-lg font-bold text-gray-900">{track.timeToRevenue}</div>
-          </div>
-          <div className="bg-white border border-gray-200 rounded-lg p-4">
-            <div className="text-sm text-gray-500 mb-1">Setup Complexity</div>
-            <div className="text-lg font-bold text-gray-900">{track.setupComplexityLabel}</div>
-          </div>
-          <div className="bg-white border border-gray-200 rounded-lg p-4">
-            <div className="text-sm text-gray-500 mb-1">Overall Fit Score</div>
-            <div className="text-2xl font-bold text-gray-900">{track.overallFitScore}/100</div>
-          </div>
+        {/* The Shape of Every Track */}
+        <div className="mb-8">
+          <ShapeOfTrackWidget />
         </div>
 
+        {/* Market Signals Grid */}
+        <div className="mb-8">
+          <MarketSignalsGrid track={track} />
+        </div>
+
+        {/* Business Fit - 3 Cards Across */}
         <section className="mb-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">Core Intelligence Scores</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {coreWidgets.map(widget => (
-              <div key={widget.widgetID} className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-2xl">{widget.iconEmoji}</span>
-                  <span className={`text-3xl font-bold ${getScoreColor(widget.score)}`}>
-                    {widget.score}
-                  </span>
-                </div>
-                <h3 className="font-semibold text-gray-900 mb-1">{widget.widgetName}</h3>
-                <p className="text-sm text-gray-500 mb-2">{widget.scoreLabel}</p>
-                <p className="text-sm text-gray-700 mb-3">{widget.shortSummary}</p>
-                {widget.accessLevel === 'preview' && (
-                  <button 
-                    onClick={() => handleWidgetClick(widget)}
-                    className="text-accent text-sm font-medium hover:underline"
-                  >
-                    View detailed analysis →
-                  </button>
+          <div className="flex items-center gap-2 mb-6">
+            <span className="text-lg">👥</span>
+            <h2 className="text-xl font-bold text-gray-900">BUSINESS FIT</h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {businessFitWidgets.slice(0, 3).map(widget => (
+              <div 
+                key={widget.widgetID} 
+                className="bg-white rounded-xl p-6 transition-all duration-200"
+                style={{
+                  boxShadow: 'inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)'
+                }}
+              >
+                <h3 className="font-semibold text-gray-900 mb-2">{widget.widgetName}</h3>
+                <p className="text-sm text-gray-600 mb-3">{widget.scoreLabel}</p>
+                {widget.widgetID === 'rev-potential' && (
+                  <div className="text-3xl font-bold text-gray-900">
+                    {track.revenueRangeMax >= 200000 ? '$$$' : track.revenueRangeMax >= 100000 ? '$$' : '$'}
+                  </div>
+                )}
+                {widget.widgetID === 'setup-complexity' && widget.score !== null && (
+                  <div className="text-3xl font-bold text-gray-900">
+                    {widget.score}/10
+                  </div>
+                )}
+                {widget.widgetID === 'client-acquisition' && widget.score !== null && (
+                  <div className="text-3xl font-bold text-gray-900">
+                    {widget.score}/10
+                  </div>
                 )}
               </div>
             ))}
           </div>
         </section>
 
+        {/* Start Building Widget */}
+        <div className="mb-8">
+          <BuildingPromptsWidget />
+        </div>
+
+        {/* Two Column Layout */}
         <div className="grid lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2">
-            <section className="mb-8">
+          {/* Main Content - Left Column (2/3) */}
+          <div className="lg:col-span-2 space-y-8">
+            {/* Framework Fit */}
+            <FrameworkFitGrid />
+
+            {/* Deep-Dive Analysis */}
+            <section>
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Deep-Dive Analysis</h2>
-              <div className="grid md:grid-cols-2 gap-3">
+              <div className="grid md:grid-cols-2 gap-4">
                 {deepDiveWidgets.map(widget => (
                   <div
                     key={widget.widgetID}
                     onClick={() => handleWidgetClick(widget)}
-                    className="bg-white border border-gray-200 rounded-lg p-4 hover:border-accent hover:shadow-sm transition cursor-pointer"
+                    className="bg-white rounded-xl p-5 hover:shadow-md transition-all duration-200 cursor-pointer"
+                    style={{
+                      boxShadow: 'inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)'
+                    }}
                   >
                     <div className="flex items-center gap-3 mb-2">
                       <span className="text-2xl">{widget.iconEmoji}</span>
@@ -194,44 +215,36 @@ export default function TrackDashboard() {
             </section>
           </div>
 
+          {/* Sidebar - Right Column (1/3) */}
           <div className="lg:col-span-1">
-            <section className="sticky top-20">
-              <h2 className="text-xl font-bold text-gray-900 mb-4">Business Fit</h2>
-              <div className="space-y-3 mb-6">
-                {businessFitWidgets.map(widget => (
-                  <div key={widget.widgetID} className="bg-white border border-gray-200 rounded-lg p-4">
-                    <div className="flex items-center gap-3 mb-2">
-                      <span className="text-xl">{widget.iconEmoji}</span>
-                      <h3 className="font-semibold text-gray-900">{widget.widgetName}</h3>
-                    </div>
-                    {widget.score !== null && (
-                      <div className="text-2xl font-bold text-gray-900 mb-2">
-                        {widget.score} <span className="text-sm text-gray-500">/ 100</span>
-                      </div>
-                    )}
-                    {widget.scoreLabel && (
-                      <div className="text-sm font-medium text-gray-700 mb-2">{widget.scoreLabel}</div>
-                    )}
-                    <p className="text-sm text-gray-600">{widget.shortSummary}</p>
-                  </div>
-                ))}
-              </div>
+            <div className="sticky top-20 space-y-6">
+              {/* Categorization */}
+              <CategorizationWidget track={track} />
 
-              <div className="bg-accent text-white rounded-lg p-5">
+              {/* Community Signals */}
+              <CommunitySignalsWidget />
+
+              {/* Conversion CTA */}
+              <div 
+                className="bg-[#f8d481] text-gray-900 rounded-xl p-6 transition-all duration-200"
+                style={{
+                  boxShadow: 'inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)'
+                }}
+              >
                 <h3 className="text-lg font-bold mb-2">Ready to Launch?</h3>
-                <p className="text-sm mb-4 opacity-90">
-                  Get full access to all analyses, templates, and 90-day roadmap with our Skool community
+                <p className="text-sm mb-4">
+                  Get full access to all analyses, templates, and 90-day roadmap
                 </p>
                 <a
                   href="https://skool.com/buildaba"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block w-full bg-white text-accent text-center font-semibold py-2 rounded-md hover:bg-gray-100 transition"
+                  className="block w-full bg-gray-900 text-white text-center font-semibold py-3 rounded-lg hover:bg-gray-800 transition"
                 >
-                  Join Build ABA Skool
+                  Join Build ABA
                 </a>
               </div>
-            </section>
+            </div>
           </div>
         </div>
       </div>
