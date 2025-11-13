@@ -1,13 +1,13 @@
 export const featureCategories = [
   {
     id: 'discover',
-    name: 'Market Certainty & Revenue Rescue Center',
+    name: 'Practice Model Assessment',
     headline: 'Find your perfect revenue model in 3 minutes',
     description: 'Stop second-guessing which path to take. See which models match your BACB certification level, startup capital, and tolerance for compliance complexity before you invest.',
     features: [
       {
         id: 'track-finder-quiz',
-        name: '3-Minute Practice Match Quiz',
+        name: '3-Minute Practice Model Assessment',
         description: '3-minute assessment matching your BACB certification, startup capital, and risk tolerance to revenue models—whether you bill insurance, coach parents, or consult with schools.',
         tier: 'free',
         icon: '🎯',
@@ -16,7 +16,7 @@ export const featureCategories = [
       {
         id: 'market-demand-scoring',
         name: 'Live Market Demand Scorecard',
-        description: 'Live scoring across 6 revenue tracks showing demand, competition, timing, and revenue potential.',
+        description: 'Live scoring across 6 practice models showing demand, competition, timing, and revenue potential.',
         tier: 'free',
         icon: '📊',
         color: 'bg-green-100'
@@ -31,8 +31,8 @@ export const featureCategories = [
       },
       {
         id: 'quiz-results-dashboard',
-        name: 'Instant Track Action Dashboard',
-        description: 'Visual breakdown of all 6 track scores with instant access to deep-dive analysis for each revenue model.',
+        name: 'Instant Practice Model Dashboard',
+        description: 'Visual breakdown of all 6 practice model scores with instant access to deep-dive analysis for each revenue model.',
         tier: 'free',
         icon: '📈',
         color: 'bg-yellow-100'
@@ -40,7 +40,7 @@ export const featureCategories = [
       {
         id: 'track-comparison-tool',
         name: 'Risk & Reward Comparison Matrix',
-        description: 'Side-by-side analysis comparing revenue potential, launch speed, complexity, and market timing across tracks.',
+        description: 'Side-by-side analysis comparing revenue potential, launch speed, complexity, and market timing across practice models.',
         tier: 'premium',
         icon: '⚖️',
         color: 'bg-orange-100'
@@ -49,8 +49,8 @@ export const featureCategories = [
   },
   {
     id: 'track-intelligence',
-    name: 'Market Intelligence Automation Vault',
-    headline: '50+ data points analyzed for each revenue track',
+    name: 'Practice Model Analysis',
+    headline: '50+ data points analyzed for each practice model',
     description: 'Skip weeks of solo research. Get market demand, pricing benchmarks, compliance requirements, and revenue timelines analyzed for you—so you can launch confidently instead of endlessly planning.',
     features: [
       {
@@ -64,7 +64,7 @@ export const featureCategories = [
       {
         id: 'framework-fit-analysis',
         name: 'Revenue Growth Model Matcher',
-        description: 'Revenue frameworks pre-applied to each track: Value Ladder, ACP Framework, Market Matrix, and more.',
+        description: 'Revenue frameworks pre-applied to each practice model: Value Ladder, ACP Framework, Market Matrix, and more.',
         tier: 'premium',
         icon: '🧩',
         color: 'bg-indigo-100'
@@ -80,7 +80,7 @@ export const featureCategories = [
       {
         id: 'shape-of-track',
         name: '5-Stage Delivery Blueprint',
-        description: '5-stage business flow for each track: Marketing → Sales → Onboarding → Delivery → Retention.',
+        description: '5-stage business flow for each practice model: Marketing → Sales → Onboarding → Delivery → Retention.',
         tier: 'premium',
         icon: '🔄',
         color: 'bg-purple-100'
@@ -113,7 +113,7 @@ export const featureCategories = [
   },
   {
     id: 'deep-dive-content',
-    name: 'Cashflow-Locked Launch Playbooks',
+    name: 'Launch Planning',
     headline: 'Market research and execution plans done for you',
     description: 'Stop wondering "is there really demand for this?" Get market proof, revenue models, and 90-day launch roadmaps—so you know exactly what to build and when it\'ll pay you back.',
     features: [
@@ -128,7 +128,7 @@ export const featureCategories = [
       {
         id: 'why-now-timing',
         name: 'Now-or-Never Opportunity Brief',
-        description: 'Track-specific opportunity analysis: autism diagnosis trends, BCBA burnout rates, insurance mandate expansion, and more.',
+        description: 'Practice model-specific opportunity analysis: autism diagnosis trends, BCBA burnout rates, insurance mandate expansion, and more.',
         tier: 'premium',
         icon: '⏰',
         color: 'bg-green-100'
@@ -161,7 +161,7 @@ export const featureCategories = [
   },
   {
     id: 'business-foundation',
-    name: 'Compliance & Cashflow Shield Suite',
+    name: 'Compliance & Business Foundation',
     headline: 'Protect your BACB credential while building your business',
     description: 'Navigate BACB ethics boundaries, state licensure, business setup, and documentation requirements without accidentally triggering compliance violations or wasting money on wrong tools.',
     features: [
@@ -209,7 +209,7 @@ export const featureCategories = [
   },
   {
     id: 'templates-resources',
-    name: 'Peer-Tested Systems & Templates',
+    name: 'Templates & Business Systems',
     headline: 'Done-for-you templates and AI-powered tools',
     description: 'Stop reinventing the wheel. Borrow proven client agreements, consent forms, pricing calculators, and documentation templates so you can focus on serving clients instead of building infrastructure.',
     features: [
@@ -231,8 +231,8 @@ export const featureCategories = [
       },
       {
         id: 'deep-dive-analysis-pages',
-        name: 'Track Intelligence Dossiers',
-        description: '8 analysis pages per track (48 total): Market sizing, competitor landscape, pricing strategies, acquisition channels, and more.',
+        name: 'Practice Model Intelligence Dossiers',
+        description: '8 analysis pages per practice model (48 total): Market sizing, competitor landscape, pricing strategies, acquisition channels, and more.',
         tier: 'premium',
         icon: '📊',
         color: 'bg-purple-100'
