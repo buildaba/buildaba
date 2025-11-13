@@ -98,26 +98,12 @@ export default function ComplianceSystemPage() {
       try {
         const system = 'compliance_os'
         
-        // Load Practice Launch data (old LaunchAssistant format)
-        const categories = ['llc_formation', 'banking', 'insurance', 'licensing', 'telehealth']
-        const practiceLaunchPromises = categories.map(cat => getComplianceContent(userState, cat))
-        const practiceLaunchResults = await Promise.allSettled(practiceLaunchPromises)
-        
-        const practiceLaunchMap = {}
-        practiceLaunchResults.forEach((result, idx) => {
-          if (result.status === 'fulfilled' && result.value) {
-            practiceLaunchMap[categories[idx]] = result.value
-          }
-        })
-        setPracticeLaunchData(practiceLaunchMap)
-        
-        // Determine which sections user has access to (excluding practice_launch which is handled separately)
-        const nonPracticeLaunchSections = SECTION_ORDER.filter(section => 
-          section !== 'practice_launch' && (SECTION_CONFIG[section].tier === 'free' || isPaid)
+        // Load ALL sections from unified hierarchical schema
+        const accessibleSections = SECTION_ORDER.filter(section => 
+          SECTION_CONFIG[section].tier === 'free' || isPaid
         )
 
-        // Load hierarchical content for Sections 2-5
-        const contentPromises = nonPracticeLaunchSections.map(async (section) => {
+        const contentPromises = accessibleSections.map(async (section) => {
           try {
             const content = await getSectionContent(userState, system, section, userTier)
             return { section, content }
@@ -136,12 +122,12 @@ export default function ComplianceSystemPage() {
         })
         setSectionData(dataMap)
 
-        // Load progress
+        // Load progress for accessible sections
         if (user) {
           const profileData = await getPracticeSetupProfile(user.id)
           setSetupProfile(profileData)
 
-          const progressPromises = nonPracticeLaunchSections.map(async (section) => {
+          const progressPromises = accessibleSections.map(async (section) => {
             try {
               const progress = await getSectionProgress(user.id, userState, system, section, userTier)
               return { section, progress }
@@ -177,6 +163,13 @@ export default function ComplianceSystemPage() {
     )
   }
 
+  const toggleCategory = (categoryKey) => {
+    setExpandedCategories(prev => ({
+      ...prev,
+      [categoryKey]: !prev[categoryKey]
+    }))
+  }
+
   const isStepCompleted = (stepId) => {
     const namespacedId = `compliance_os:${stepId}`
     return setupProfile?.completed_steps?.includes(namespacedId) || false
@@ -195,6 +188,17 @@ export default function ComplianceSystemPage() {
     } catch (error) {
       console.error('Error updating step:', error)
     }
+  }
+
+  const handleAffiliateClick = async (affiliateType, provider, url) => {
+    if (user) {
+      try {
+        await trackAffiliateClick(user.id, affiliateType, provider)
+      } catch (error) {
+        console.error('Error tracking affiliate click:', error)
+      }
+    }
+    window.open(url, '_blank', 'noopener,noreferrer')
   }
 
   const getTotalProgress = () => {
@@ -334,68 +338,207 @@ export default function ComplianceSystemPage() {
 
                 {isExpanded && !isLocked && (
                   <div className="px-6 pb-6 border-t border-gray-100">
-                    <div className="space-y-6 mt-4">
-                      {categories.map((category) => {
-                        const steps = category?.content_json?.steps || []
-                        const categoryCompleted = steps.filter(s => isStepCompleted(s.id)).length
+                    {sectionKey === 'practice_launch' ? (
+                      <div className="space-y-4 mt-4">
+                        {categories.map((category) => {
+                          const CategoryIcon = PRACTICE_LAUNCH_CATEGORY_ICONS[category.category] || Building2
+                          const steps = category?.content_json?.steps || []
+                          const affiliateLinks = category?.affiliate_links || {}
+                          const categoryKey = `${sectionKey}_${category.category}`
+                          const isCategoryExpanded = expandedCategories[categoryKey]
+                          const categoryCompleted = steps.filter(s => isStepCompleted(s.id)).length
 
-                        return (
-                          <div key={category.id} className="space-y-3">
-                            <h4 className="font-medium text-gray-900 text-sm uppercase tracking-wide">
-                              {category.category.replace(/_/g, ' ')}
-                              <span className="ml-2 text-xs text-gray-500 normal-case">
-                                ({categoryCompleted}/{steps.length})
-                              </span>
-                            </h4>
-                            <div className="space-y-3">
-                              {steps.map((step) => {
-                                const completed = isStepCompleted(step.id)
+                          return (
+                            <div key={category.id} className="bg-gray-50 rounded-lg border border-gray-200">
+                              <button
+                                onClick={() => toggleCategory(categoryKey)}
+                                className="w-full px-4 py-3 flex items-center justify-between hover:bg-gray-100 transition-colors"
+                              >
+                                <div className="flex items-center gap-3">
+                                  <div className="w-8 h-8 rounded-lg bg-yellow-100 flex items-center justify-center">
+                                    <CategoryIcon className="w-4 h-4 text-yellow-600" />
+                                  </div>
+                                  <div className="text-left">
+                                    <h4 className="font-medium text-gray-900">
+                                      {PRACTICE_LAUNCH_CATEGORY_TITLES[category.category] || category.category}
+                                    </h4>
+                                    <p className="text-xs text-gray-500">
+                                      {categoryCompleted} of {steps.length} completed
+                                    </p>
+                                  </div>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  <span className="text-xs font-medium text-gray-600">
+                                    {steps.length > 0 ? Math.round((categoryCompleted / steps.length) * 100) : 0}%
+                                  </span>
+                                  {isCategoryExpanded ? (
+                                    <ChevronUp className="w-4 h-4 text-gray-400" />
+                                  ) : (
+                                    <ChevronDown className="w-4 h-4 text-gray-400" />
+                                  )}
+                                </div>
+                              </button>
 
-                                return (
-                                  <div
-                                    key={step.id}
-                                    className={`p-4 rounded-lg border ${
-                                      completed
-                                        ? 'border-green-200 bg-green-50'
-                                        : 'border-gray-200 bg-gray-50'
-                                    }`}
-                                  >
-                                    <div className="flex items-start gap-3">
-                                      <button
-                                        onClick={() => handleStepToggle(step.id)}
-                                        className="mt-1 flex-shrink-0"
+                              {isCategoryExpanded && (
+                                <div className="px-4 pb-4 space-y-3">
+                                  {steps.map((step) => {
+                                    const completed = isStepCompleted(step.id)
+                                    const isPremium = step.affiliate_option && !isPaid
+
+                                    return (
+                                      <div
+                                        key={step.id}
+                                        className={`p-3 rounded border ${
+                                          completed
+                                            ? 'border-green-200 bg-green-50'
+                                            : 'border-gray-200 bg-white'
+                                        }`}
                                       >
-                                        {completed ? (
-                                          <CheckCircle2 className="w-5 h-5 text-green-600" />
-                                        ) : (
-                                          <Circle className="w-5 h-5 text-gray-400 hover:text-gray-600" />
-                                        )}
-                                      </button>
-                                      <div className="flex-1">
-                                        <h5 className="font-medium text-gray-900 mb-1">
-                                          {step.title}
-                                        </h5>
-                                        <p className="text-sm text-gray-600">
-                                          {step.description}
-                                        </p>
-                                        {(step.estimated_time || step.cost) && (
-                                          <div className="flex flex-wrap gap-3 text-xs text-gray-500 mt-2">
-                                            {step.estimated_time && (
-                                              <span>⏱️ {step.estimated_time}</span>
+                                        <div className="flex items-start gap-2">
+                                          <button
+                                            onClick={() => handleStepToggle(step.id)}
+                                            className="mt-0.5 flex-shrink-0"
+                                          >
+                                            {completed ? (
+                                              <CheckCircle2 className="w-4 h-4 text-green-600" />
+                                            ) : (
+                                              <Circle className="w-4 h-4 text-gray-400 hover:text-gray-600" />
                                             )}
-                                            {step.cost && <span>💵 {step.cost}</span>}
+                                          </button>
+                                          <div className="flex-1 min-w-0">
+                                            <h5 className="text-sm font-medium text-gray-900 flex items-center gap-1">
+                                              {step.title}
+                                              {isPremium && <Lock className="w-3 h-3 text-gray-400" />}
+                                            </h5>
+                                            <p className="text-xs text-gray-600 mt-0.5">
+                                              {step.description}
+                                            </p>
+                                            {(step.estimated_time || step.cost || step.coverage) && (
+                                              <div className="flex flex-wrap gap-2 text-xs text-gray-500 mt-1">
+                                                {step.estimated_time && <span>⏱️ {step.estimated_time}</span>}
+                                                {step.cost && <span>💵 {step.cost}</span>}
+                                                {step.coverage && <span>📋 {step.coverage}</span>}
+                                              </div>
+                                            )}
+                                            {step.url && (
+                                              <a
+                                                href={step.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-1 mt-1.5 text-xs text-blue-600 hover:text-blue-700"
+                                              >
+                                                Official Resource
+                                                <ExternalLink className="w-3 h-3" />
+                                              </a>
+                                            )}
                                           </div>
-                                        )}
+                                        </div>
+
+                                        {step.affiliate_option &&
+                                          Object.keys(affiliateLinks).length > 0 && (
+                                            <div className="mt-2 ml-6 p-2 bg-yellow-50 rounded border border-yellow-200">
+                                              <p className="text-xs font-medium text-gray-700 mb-1">
+                                                Recommended Partners:
+                                              </p>
+                                              <div className="space-y-1">
+                                                {Object.entries(affiliateLinks).map(([provider, link]) => (
+                                                  <button
+                                                    key={provider}
+                                                    onClick={() => {
+                                                      if (isPremium) {
+                                                        setShowUpgradeModal(true)
+                                                      } else {
+                                                        handleAffiliateClick(category.category, provider, link.url)
+                                                      }
+                                                    }}
+                                                    className="w-full text-left p-1.5 rounded hover:bg-yellow-100 transition-colors group flex items-center justify-between"
+                                                  >
+                                                    <div>
+                                                      <div className="text-xs font-medium text-gray-900 capitalize flex items-center gap-1">
+                                                        {provider.replace('_', ' ')}
+                                                        {isPremium && <Lock className="w-3 h-3 text-gray-400" />}
+                                                      </div>
+                                                      <div className="text-xs text-gray-500">{link.description}</div>
+                                                    </div>
+                                                    <ExternalLink className="w-3 h-3 text-gray-400 group-hover:text-gray-600" />
+                                                  </button>
+                                                ))}
+                                              </div>
+                                            </div>
+                                          )}
+                                      </div>
+                                    )
+                                  })}
+                                </div>
+                              )}
+                            </div>
+                          )
+                        })}
+                      </div>
+                    ) : (
+                      <div className="space-y-6 mt-4">
+                        {categories.map((category) => {
+                          const steps = category?.content_json?.steps || []
+                          const categoryCompleted = steps.filter(s => isStepCompleted(s.id)).length
+
+                          return (
+                            <div key={category.id} className="space-y-3">
+                              <h4 className="font-medium text-gray-900 text-sm uppercase tracking-wide">
+                                {category.category.replace(/_/g, ' ')}
+                                <span className="ml-2 text-xs text-gray-500 normal-case">
+                                  ({categoryCompleted}/{steps.length})
+                                </span>
+                              </h4>
+                              <div className="space-y-3">
+                                {steps.map((step) => {
+                                  const completed = isStepCompleted(step.id)
+
+                                  return (
+                                    <div
+                                      key={step.id}
+                                      className={`p-4 rounded-lg border ${
+                                        completed
+                                          ? 'border-green-200 bg-green-50'
+                                          : 'border-gray-200 bg-gray-50'
+                                      }`}
+                                    >
+                                      <div className="flex items-start gap-3">
+                                        <button
+                                          onClick={() => handleStepToggle(step.id)}
+                                          className="mt-1 flex-shrink-0"
+                                        >
+                                          {completed ? (
+                                            <CheckCircle2 className="w-5 h-5 text-green-600" />
+                                          ) : (
+                                            <Circle className="w-5 h-5 text-gray-400 hover:text-gray-600" />
+                                          )}
+                                        </button>
+                                        <div className="flex-1">
+                                          <h5 className="font-medium text-gray-900 mb-1">
+                                            {step.title}
+                                          </h5>
+                                          <p className="text-sm text-gray-600">
+                                            {step.description}
+                                          </p>
+                                          {(step.estimated_time || step.cost) && (
+                                            <div className="flex flex-wrap gap-3 text-xs text-gray-500 mt-2">
+                                              {step.estimated_time && (
+                                                <span>⏱️ {step.estimated_time}</span>
+                                              )}
+                                              {step.cost && <span>💵 {step.cost}</span>}
+                                            </div>
+                                          )}
+                                        </div>
                                       </div>
                                     </div>
-                                  </div>
-                                )
-                              })}
+                                  )
+                                })}
+                              </div>
                             </div>
-                          </div>
-                        )
-                      })}
-                    </div>
+                          )
+                        })}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

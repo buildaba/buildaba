@@ -149,29 +149,41 @@ export default function AuditDefenseToolkit() {
     return (
       <button
         onClick={() => navigate('/audit-defense')}
-        className="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg p-6 text-white hover:from-indigo-600 hover:to-purple-700 transition-all w-full text-left"
+        className="bg-white rounded-lg border border-gray-200 hover:border-gray-300 transition-all w-full text-left"
       >
-        <Lock className="w-8 h-8 mb-3" />
-        <h3 className="font-bold text-lg mb-2">Audit Defense Toolkit</h3>
-        <p className="text-sm text-indigo-100 mb-4">
-          Everything you need to prove you did it right when payers, boards, BACB, or lawyers come knocking
-        </p>
-        <ul className="text-sm text-indigo-100 space-y-2 mb-4">
-          <li className="flex items-start gap-2">
-            <span>•</span>
-            <span>Payer credentialing & contract management</span>
-          </li>
-          <li className="flex items-start gap-2">
-            <span>•</span>
-            <span>Medicaid audit prep & documentation standards</span>
-          </li>
-          <li className="flex items-start gap-2">
-            <span>•</span>
-            <span>Supervision, staff compliance, & incident response</span>
-          </li>
-        </ul>
-        <div className="w-full px-4 py-2 bg-white text-indigo-600 font-semibold rounded-lg text-center">
-          Upgrade to Unlock
+        <div className="p-4 border-b border-gray-200">
+          <h3 className="font-semibold text-gray-900 mb-1">Audit Defense Toolkit</h3>
+          <p className="text-xs text-gray-500 mb-3">Audit-Ready Documentation & Risk Management</p>
+          
+          <div className="flex items-center justify-between text-xs mb-1">
+            <span className="text-gray-600">Premium Content</span>
+            <span className="text-xs px-2 py-0.5 bg-gray-100 text-gray-600 rounded-full">Premium</span>
+          </div>
+        </div>
+
+        <div className="divide-y divide-gray-100">
+          {SECTION_ORDER.map((section) => {
+            const Icon = SECTION_ICONS[section]
+
+            return (
+              <div key={section} className="px-4 py-3 flex items-center justify-between">
+                <div className="flex items-center gap-2.5 flex-1 min-w-0">
+                  <div className="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
+                    <Lock className="w-4 h-4 text-gray-400" />
+                  </div>
+                  <div className="flex-1 min-w-0 text-left">
+                    <div className="text-sm font-medium text-gray-900 mb-0.5 flex items-center gap-2">
+                      <span>{SECTION_TITLES[section]}</span>
+                      <span className="text-xs px-2 py-0.5 bg-gray-100 text-gray-600 rounded-full">Premium</span>
+                    </div>
+                    <div className="text-xs text-gray-500">
+                      Unlock to access
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )
+          })}
         </div>
       </button>
     )

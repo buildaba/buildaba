@@ -20,7 +20,7 @@ const SECTION_ICONS = {
   practice_launch: Rocket,
   scope_ethics: Shield,
   client_agreements: FileText,
-  hipaa_operations: Database,
+  hipaa_kit: Database,
   records_retention: FolderOpen
 }
 
@@ -28,11 +28,11 @@ const SECTION_TITLES = {
   practice_launch: 'Practice Launch Assistant',
   scope_ethics: 'Scope & Ethics Guardrails',
   client_agreements: 'Client Agreements & Money Systems',
-  hipaa_operations: 'HIPAA-Ready Operations Kit',
+  hipaa_kit: 'HIPAA-Ready Operations Kit',
   records_retention: 'Records & Retention Basics'
 }
 
-const SECTION_ORDER = ['practice_launch', 'scope_ethics', 'client_agreements', 'hipaa_operations', 'records_retention']
+const SECTION_ORDER = ['practice_launch', 'scope_ethics', 'client_agreements', 'hipaa_kit', 'records_retention']
 
 export default function ComplianceSystem() {
   const { user, profile } = useAuth()
