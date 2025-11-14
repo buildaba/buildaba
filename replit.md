@@ -12,22 +12,26 @@ Preferred communication style: Simple, everyday language.
 
 ### UI/UX Decisions
 
--   **Design:** Minimalist, Skool-inspired design using Tailwind CSS with a single accent yellow color (`#f8d481`) and Google Fonts (Inter).
+-   **Design:** Minimalist, Templates-page inspired design using Tailwind CSS with single accent yellow color (`#f8d481`) and Google Fonts (Inter). Typography: text-2xl (h1), text-base (h2), text-sm (body), no gradients, clean white cards with subtle gray borders.
+-   **Dashboard Structure (Nov 2024):** Nested routing with sidebar layout (20% sidebar + 80% main content) inspired by ideabrowser.com. Sidebar shows profile card with avatar, practice model, completion %, tier badge, and Edit Profile button. Main content displays stacked sections: Practice Toolkit (top 3 model cards), Workspace, Learning Path, Quick Links.
 -   **Component Structure:** Features practice model-based dashboards, interactive scoring widgets, deep-dive analysis pages, and reusable navigation with feature-gating modals.
--   **Conversion Funnel:** Integrates a Practice Model Assessment with an optimized signup flow, leading to a personalized dashboard displaying assessment results and recommendations.
+-   **Conversion Funnel:** Optimized signup flow - anonymous quiz → signup wall (email + password only) → auto-save quiz data → redirect to dashboard with pre-populated results. Zero duplicate questions, immediate value display.
 -   **Content Gating:** Implements a 3-tier content gating strategy: `free` (business fit widgets), `preview` (core scoring summaries), and `premium` (deep-dive analysis).
--   **Locked Widget Preview:** Conversion-optimized paywall design showcasing value before locking, with empathetic CTAs and BCBA-specific language.
+-   **Locked Widget Preview:** Conversion-optimized paywall design showcasing value before locking, with empathetic CTAs and BCBA-specific language. Locked practice model cards show PAID badges and trigger upgrade modal.
 
 ### Technical Implementations
 
--   **Frontend:** React 19 with Vite 7, utilizing React Router DOM v7 for client-side routing.
+-   **Frontend:** React 19 with Vite 7, utilizing React Router DOM v7 for client-side routing with nested dashboard routes (/dashboard, /dashboard/profile).
 -   **Authentication:** Supabase (Google SSO, email/password) with PKCE flow, robust Row-Level Security (RLS) across user data tables, and persistent session management.
 -   **Data Management:** Static data from local JS files, with helper functions for efficient access and immutability. User data is managed via Supabase with RLS.
 -   **State Management:** Primarily relies on React's built-in state.
 -   **Intent Management:** Uses `localStorage` to track user's desired destination through the signup flow.
+-   **Signup Flow (Nov 2024):** Optimized conversion funnel - quiz completion → minimal signup (email + password only) → auto-save quiz data to database → redirect to pre-populated dashboard. Eliminates duplicate questions and provides immediate time-to-value.
 
 ### Feature Specifications
 
+-   **Practice Model Assessment (Nov 2024):** 8-question quiz at `/quiz` (NewQuizPage) capturing state, business stage, hours/week, budget, income goal, constraints, challenges, and experience level. Stores responses in `quiz_responses` table and calculates practice model scores (top 3 recommendations) saved to `track_scores` table. Anonymous users complete quiz, then hit signup wall before seeing results.
+-   **Practice Command Center Dashboard (Nov 2024):** Nested routing dashboard at `/dashboard` with sidebar profile card and stacked content sections. Pre-populated with quiz results after signup, showing personalized practice model recommendations, progress tracking (30% for completing assessment), and conversion-optimized upgrade CTAs.
 -   **Practice Model Analysis Dashboard:** Core feature with individual practice model dashboards and deep-dive analysis pages.
 -   **LLM Optimization:** `/tools` directory is designed for LLM ranking with rich metadata and SEO enhancements.
 -   **Template Library:** Filterable gallery (`/templates`) with professional templates, preview modals, and access control.
