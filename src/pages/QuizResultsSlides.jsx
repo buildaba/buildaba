@@ -31,12 +31,19 @@ export default function QuizResultsSlides() {
     }
 
     const data = JSON.parse(quizAnswersJson)
-    const answers = data.answers || data
+    const answersObj = data.answers || data
+    
+    // Convert answers object to array if needed
+    const answers = Array.isArray(answersObj) 
+      ? answersObj 
+      : Object.values(answersObj)
+
+    console.log('Quiz answers loaded:', answers)
 
     // Calculate results
     const tracks = calculateQuizResults(answers)
-    const archetypeResult = assignArchetype(answers)
-    const quizSummary = getQuizSummary(answers)
+    const archetypeResult = assignArchetype(answersObj) // Pass object for archetype
+    const quizSummary = getQuizSummary(answersObj) // Pass object for summary
 
     setQuizData({ tracks, answers })
     setArchetype(archetypeResult.archetype)
