@@ -1,18 +1,66 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CheckCircle2 } from 'lucide-react'
+import { supabase } from '../lib/supabase'
+import { useAuth } from '../contexts/AuthContext'
+import { calculateQuizResults } from '../utils/quizMapping'
+import { assignArchetype } from '../utils/archetypeMapping'
 
 export default function QuizAILoadingPage() {
   const navigate = useNavigate()
+  const { user } = useAuth()
 
   useEffect(() => {
-    // After 3 seconds, navigate to results
-    const timer = setTimeout(() => {
-      navigate('/quiz/results', { replace: true })
-    }, 3000)
+    saveQuizResultsAndRedirect()
+  }, [navigate, user])
 
-    return () => clearTimeout(timer)
-  }, [navigate])
+  const saveQuizResultsAndRedirect = async () => {
+    try {
+      // Get quiz answers from localStorage
+      const quizAnswersJson = localStorage.getItem('quizAnswers')
+      if (!quizAnswersJson) {
+        navigate('/quiz', { replace: true })
+        return
+      }
+
+      const data = JSON.parse(quizAnswersJson)
+      const answersObj = data.answers || data
+
+      // Calculate results
+      const answers = Array.isArray(answersObj) ? answersObj : Object.values(answersObj)
+      const tracks = calculateQuizResults(answers)
+      const archetypeResult = assignArchetype(answersObj)
+
+      // Save to quiz_results table (shareable)
+      const { data: quizResult, error } = await supabase
+        .from('quiz_results')
+        .insert({
+          user_id: user?.id || null,
+          answers: answersObj,
+          archetype_id: archetypeResult.archetypeId,
+          practice_model_scores: tracks
+        })
+        .select('id')
+        .single()
+
+      if (error) {
+        console.error('Error saving quiz results:', error)
+        alert(`Failed to save quiz results: ${error.message}. Please try again.`)
+        navigate('/quiz/start', { replace: true })
+        return
+      }
+
+      // Wait for animation to complete (3 seconds)
+      await new Promise(resolve => setTimeout(resolve, 3000))
+
+      // Navigate to UUID-based results page
+      navigate(`/quiz/results/${quizResult.id}`, { replace: true })
+    } catch (error) {
+      console.error('Error in saveQuizResultsAndRedirect:', error)
+      alert(`An error occurred: ${error.message}. Please try again.`)
+      navigate('/quiz/start', { replace: true })
+    }
+  }
 
   const steps = [
     { text: 'Analyzing your business stage and goals', delay: 0 },

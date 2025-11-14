@@ -31,7 +31,7 @@ function App() {
       <Route path="/quiz/processing" element={<QuizAILoadingPage />} />
       <Route path="/quiz/loading" element={<QuizLoadingPage />} />
       <Route path="/quiz/signup" element={<ConversionSignupScreen />} />
-      <Route path="/quiz/results" element={<QuizResultsSlides />} />
+      <Route path="/quiz/results/:resultId" element={<QuizResultsSlides />} />
       <Route path="/quiz/results-old" element={<QuizResults />} />
       
       {/* Main App with Layout */}

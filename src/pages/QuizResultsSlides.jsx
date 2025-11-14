@@ -1,74 +1,110 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
-import { calculateQuizResults } from '../utils/quizMapping'
-import { assignArchetype, getQuizSummary } from '../utils/archetypeMapping'
+import { assignArchetype, getQuizSummary, ARCHETYPES } from '../utils/archetypeMapping'
 import { ChevronLeft, ChevronRight, Rocket } from 'lucide-react'
 import SignupModal from '../components/SignupModal'
 
 export default function QuizResultsSlides() {
   const { user } = useAuth()
   const navigate = useNavigate()
+  const { resultId } = useParams()
   const [currentSlide, setCurrentSlide] = useState(0)
   const [quizData, setQuizData] = useState(null)
   const [archetype, setArchetype] = useState(null)
   const [summary, setSummary] = useState(null)
   const [showSignupModal, setShowSignupModal] = useState(false)
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
   useEffect(() => {
     loadQuizResults()
-  }, [user])
+  }, [resultId, user])
 
   const loadQuizResults = async () => {
-    // Load quiz data from localStorage
-    const quizAnswersJson = localStorage.getItem('quizAnswers')
-    
-    if (!quizAnswersJson) {
-      navigate('/quiz', { replace: true })
-      return
-    }
-
-    const data = JSON.parse(quizAnswersJson)
-    const answersObj = data.answers || data
-    
-    // Convert answers object to array if needed
-    const answers = Array.isArray(answersObj) 
-      ? answersObj 
-      : Object.values(answersObj)
-
-    console.log('Quiz answers loaded:', answers)
-
-    // Calculate results
-    const tracks = calculateQuizResults(answers)
-    const archetypeResult = assignArchetype(answersObj) // Pass object for archetype
-    const quizSummary = getQuizSummary(answersObj) // Pass object for summary
-
-    setQuizData({ tracks, answers })
-    setArchetype(archetypeResult.archetype)
-    setSummary(quizSummary)
-    setLoading(false)
-
-    // Save to database if user is authenticated
-    if (user) {
-      try {
-        await supabase
-          .from('user_activity')
-          .insert({
-            user_id: user.id,
-            activity_type: 'quiz_completed',
-            metadata: {
-              quiz_type: 'track_finder',
-              answers,
-              tracks,
-              archetype: archetypeResult.archetypeId
-            }
-          })
-        localStorage.removeItem('quizAnswers')
-      } catch (error) {
-        console.error('Error saving quiz results:', error)
+    try {
+      if (!resultId) {
+        setError('No quiz result found')
+        setLoading(false)
+        return
       }
+
+      // Fetch quiz results from database by UUID
+      const { data: result, error: fetchError } = await supabase
+        .from('quiz_results')
+        .select('*')
+        .eq('id', resultId)
+        .single()
+
+      if (fetchError || !result) {
+        console.error('Error fetching quiz results:', fetchError)
+        setError('Quiz result not found')
+        setLoading(false)
+        return
+      }
+
+      const answersObj = result.answers
+      const tracks = result.practice_model_scores
+
+      // Get archetype data
+      const archetypeData = ARCHETYPES[result.archetype_id.toUpperCase()]
+      const quizSummary = getQuizSummary(answersObj)
+
+      setQuizData({ tracks, answers: answersObj })
+      setArchetype(archetypeData)
+      setSummary(quizSummary)
+      setLoading(false)
+
+      // Save to user profile tables if authenticated (for dashboard)
+      if (user && result.user_id === user.id) {
+        await saveToUserProfile(answersObj, tracks, result.archetype_id)
+      }
+    } catch (err) {
+      console.error('Error loading quiz results:', err)
+      setError('Failed to load quiz results')
+      setLoading(false)
+    }
+  }
+
+  const saveToUserProfile = async (answers, tracks, archetypeId) => {
+    try {
+      // Save to quiz_responses and track_scores for dashboard
+      const answersArray = Array.isArray(answers) ? answers : Object.values(answers)
+      
+      await supabase.from('quiz_responses').upsert({
+        user_id: user.id,
+        state: answersArray[1]?.text || null,
+        business_stage: answersArray[2]?.text || null,
+        hours_per_week: answersArray[3]?.text || null,
+        budget: answersArray[4]?.text || null,
+        income_goal: answersArray[5]?.text || null,
+        constraints: answersArray[6] || [],
+        challenges: answersArray[7] || [],
+        experience_level: answersArray[8]?.text || null
+      })
+
+      const topTracks = Object.entries(tracks)
+        .sort(([,a], [,b]) => b.score - a.score)
+        .slice(0, 3)
+      
+      await supabase.from('track_scores').upsert({
+        user_id: user.id,
+        top_track: topTracks[0]?.[1]?.name || null,
+        second_track: topTracks[1]?.[1]?.name || null,
+        third_track: topTracks[2]?.[1]?.name || null,
+        scores: tracks
+      })
+
+      await supabase.from('user_activity').insert({
+        user_id: user.id,
+        activity_type: 'quiz_completed',
+        metadata: { quiz_type: 'track_finder', archetype: archetypeId }
+      })
+
+      localStorage.removeItem('quizAnswers')
+    } catch (error) {
+      console.error('Error saving to user profile:', error)
     }
   }
 
@@ -92,12 +128,32 @@ export default function QuizResultsSlides() {
     }
   }
 
-  if (loading || !archetype || !summary) {
+  if (loading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center">
         <div className="text-center">
           <div className="w-12 h-12 border-4 border-[#FF6B58] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
           <p className="text-gray-600">Loading your results...</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (error || !archetype || !summary) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center px-4">
+        <div className="max-w-md w-full bg-white rounded-2xl shadow-lg border border-gray-200 p-8 text-center">
+          <div className="text-6xl mb-4">❌</div>
+          <h1 className="text-2xl font-bold text-gray-900 mb-2">Quiz Results Not Found</h1>
+          <p className="text-gray-600 mb-6">
+            {error || 'We could not find this quiz result. It may have been deleted or the link is incorrect.'}
+          </p>
+          <button
+            onClick={() => navigate('/quiz/start')}
+            className="bg-[#FF6B58] hover:bg-[#FF5545] text-white font-semibold py-3 px-6 rounded-lg transition"
+          >
+            Take the Quiz
+          </button>
         </div>
       </div>
     )
