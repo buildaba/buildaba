@@ -11,16 +11,20 @@ import {
   ChevronRight,
   CheckCircle2,
   Lock,
-  Edit2,
-  BookOpen,
   Shield,
-  FileText
+  Rocket,
+  BarChart3,
+  GraduationCap,
+  FileText,
+  BookOpen,
+  AlertCircle,
+  ExternalLink
 } from 'lucide-react'
 import MRRCalculator from '../components/MRRCalculator'
 import ComplianceSystem from '../components/ComplianceSystem'
 import AuditDefenseToolkit from '../components/AuditDefenseToolkit'
-import UpgradeModal from '../components/UpgradeModal'
 import CEUProgressWidget from '../components/CEUProgressWidget'
+import UpgradeModal from '../components/UpgradeModal'
 
 export default function Dashboard() {
   const { user, userTier } = useAuth()
@@ -28,9 +32,9 @@ export default function Dashboard() {
   const [trackScores, setTrackScores] = useState(null)
   const [quizSummary, setQuizSummary] = useState(null)
   const [progress, setProgress] = useState({ progressPercentage: 0, completedMilestones: [] })
-  const [showUpgradeModal, setShowUpgradeModal] = useState(false)
   const [justifications, setJustifications] = useState({})
-  const [activeTab, setActiveTab] = useState('ceu')
+  const [activeTab, setActiveTab] = useState('overview')
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false)
 
   useEffect(() => {
     loadDashboardData()
@@ -126,297 +130,135 @@ export default function Dashboard() {
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading your Blueprint...</p>
+          <p className="text-gray-600">Loading your command center...</p>
         </div>
       </div>
     )
   }
 
   const hasQuizData = trackScores && trackScores.allTracks && trackScores.allTracks.length > 0
-  const topThreeTracks = hasQuizData ? trackScores.allTracks.slice(0, 3) : []
+  const isPaid = userTier === 'paid'
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Hero Section - Enhanced with more breathing room */}
+      {/* Hero Section */}
       <div className="bg-gradient-to-b from-white to-gray-50 border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">
-              Your BCBA Blueprint
-            </h1>
-            {hasQuizData && trackScores.topTrack && (
-              <>
-                <p className="text-xl text-gray-600 mb-6">
-                  You're on the <span className="font-semibold text-gray-900">{trackScores.topTrack.name}</span> path
-                </p>
-                <Link
-                  to={`/track/${trackScores.topTrack.slug}`}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-gray-900 font-semibold rounded-lg hover:bg-yellow-400 transition shadow-sm hover:shadow-md"
-                >
-                  View Your Roadmap
-                  <ChevronRight className="w-5 h-5" />
-                </Link>
-              </>
-            )}
-            {!hasQuizData && (
-              <>
-                <p className="text-xl text-gray-600 mb-6">
-                  Take the quiz to get your personalized business roadmap
-                </p>
-                <Link
-                  to="/quiz"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-gray-900 font-semibold rounded-lg hover:bg-yellow-400 transition shadow-sm hover:shadow-md"
-                >
-                  Start Quiz
-                  <ChevronRight className="w-5 h-5" />
-                </Link>
-              </>
-            )}
-          </div>
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-8">
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
+            Your Practice Command Center
+          </h1>
+          <p className="text-lg text-gray-600">
+            {hasQuizData && trackScores.topTrack
+              ? `Building your ${trackScores.topTrack.name} practice`
+              : 'Start by taking the 3-minute practice model assessment'}
+          </p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-8">
         {!hasQuizData ? (
-          <div className="bg-white border border-gray-200 rounded-lg p-12 text-center">
-            <Target className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Get Your Personalized Blueprint</h2>
-            <p className="text-gray-600 mb-6 max-w-md mx-auto">
-              Take our 3-minute quiz to discover your ideal BCBA business track and get a custom 90-day action plan
-            </p>
-            <Link
-              to="/quiz"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-gray-900 font-medium rounded-lg hover:bg-yellow-400 transition"
-            >
-              Start Quiz
-              <ChevronRight className="w-5 h-5" />
-            </Link>
-          </div>
+          <NoQuizState />
         ) : (
           <>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-              {/* Main Content - Left 2 columns */}
-              <div className="lg:col-span-2 space-y-10">
-                {/* Track Recommendations */}
-                <div className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-8">
-                  <h2 className="text-2xl font-bold text-gray-900 mb-6">Your Top Track Matches</h2>
-                  <div className="space-y-4">
-                  {topThreeTracks.map((track, index) => (
-                    <Link
-                      key={track.code}
-                      to={`/track/${track.slug}`}
-                      className="block border border-gray-200 rounded-xl p-5 hover:border-gray-300 hover:shadow-sm transition-all group"
-                    >
-                      <div className="flex items-center gap-4">
-                        <div className="flex-shrink-0">
-                          <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-sm font-bold ${
-                            index === 0 ? 'bg-accent text-gray-900' : 
-                            index === 1 ? 'bg-green-100 text-green-700' :
-                            'bg-blue-100 text-blue-700'
-                          }`}>
-                            #{index + 1}
-                          </div>
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between mb-1">
-                            <h3 className="font-semibold text-gray-900">
-                              {track.name}
-                            </h3>
-                            <ChevronRight className="w-5 h-5 text-gray-400" />
-                          </div>
-                          {justifications[track.code] && (
-                            <p className="text-sm text-gray-600 mb-2">{justifications[track.code]}</p>
-                          )}
-                          <div className="flex items-center gap-2">
-                            <div className="flex-1 bg-gray-200 rounded-full h-2">
-                              <div 
-                                className="h-full bg-green-500 rounded-full transition-all"
-                                style={{ width: `${track.percentage}%` }}
-                              />
-                            </div>
-                            <span className="text-sm font-medium text-gray-600">{track.percentage}%</span>
-                          </div>
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
+            {/* KPI Metrics Row - Proper 12-column grid */}
+            <div className="grid grid-cols-12 gap-6 mb-8">
+              <div className="col-span-12 sm:col-span-6 lg:col-span-3">
+                <ComplianceRiskCard quizSummary={quizSummary} />
               </div>
+              <div className="col-span-12 sm:col-span-6 lg:col-span-3">
+                <RevenuePotentialCard trackScores={trackScores} quizSummary={quizSummary} />
+              </div>
+              <div className="col-span-12 sm:col-span-6 lg:col-span-3">
+                <LaunchReadinessCard progress={progress} />
+              </div>
+              <div className="col-span-12 sm:col-span-6 lg:col-span-3">
+                <AssessmentStatusCard hasQuizData={hasQuizData} trackScores={trackScores} />
+              </div>
+            </div>
 
-              {/* MRR Calculator */}
-              <MRRCalculator 
-                defaultTrackSlug={trackScores?.topTrack?.slug}
-                defaultHours={convertHoursToNumber(quizSummary?.hoursPerWeek)}
-                onUpgradeClick={() => setShowUpgradeModal(true)}
-                userTier={userTier}
-              />
-
-              {/* 90-Day Action Plan */}
-              <div className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-8">
-                <h2 className="text-2xl font-bold text-gray-900 mb-6">Your 90-Day Action Plan</h2>
-                <div className="space-y-5">
-                  <ActionPhase 
-                    phase="Days 1-30: Foundation"
-                    items={[
-                      'Complete market research for your top track',
-                      'Set up basic business infrastructure',
-                      'Download starter templates'
-                    ]}
-                    completed={progress.progressPercentage >= 33}
+            {/* Tab Navigation */}
+            <div className="bg-white border border-gray-200 rounded-xl shadow-sm mb-8">
+              <div className="border-b border-gray-200 px-6">
+                <nav className="flex gap-1 -mb-px overflow-x-auto">
+                  <TabButton
+                    active={activeTab === 'overview'}
+                    onClick={() => setActiveTab('overview')}
+                    icon={BarChart3}
+                    label="Overview"
                   />
-                  <ActionPhase 
-                    phase="Days 31-60: Launch Prep"
-                    items={[
-                      'Develop your service offering',
-                      'Create marketing materials',
-                      'Set up client intake process'
-                    ]}
-                    completed={progress.progressPercentage >= 66}
-                    locked={userTier !== 'paid'}
-                    previewBullets={[
-                      'Access 15+ done-for-you client agreement templates',
-                      'Download BACB-compliant informed consent forms',
-                      'Get proven pricing calculators for your track'
-                    ]}
+                  <TabButton
+                    active={activeTab === 'practice-models'}
+                    onClick={() => setActiveTab('practice-models')}
+                    icon={Target}
+                    label="Practice Models"
                   />
-                  <ActionPhase 
-                    phase="Days 61-90: Go Live"
-                    items={[
-                      'Launch outreach campaign',
-                      'Land your first 3 clients',
-                      'Establish recurring revenue'
-                    ]}
-                    completed={progress.progressPercentage >= 100}
-                    locked={userTier !== 'paid'}
-                    previewBullets={[
-                      'Unlock 8 proven client acquisition channels analyzed',
-                      'Access outreach email templates with 40%+ open rates',
-                      'Get pricing negotiation scripts to avoid undercharging'
-                    ]}
+                  <TabButton
+                    active={activeTab === 'learning-path'}
+                    onClick={() => setActiveTab('learning-path')}
+                    icon={GraduationCap}
+                    label="Learning Path"
                   />
-                </div>
-              </div>
-            </div>
-
-            {/* Sidebar - Right column - Simplified to 3 essential widgets */}
-            <div className="space-y-8">
-              {/* Your Profile */}
-              {quizSummary && (
-                <div className="bg-white rounded-xl shadow-sm p-6">
-                  <h3 className="text-lg font-bold text-gray-900 mb-5">Your Profile</h3>
-                  <div className="space-y-4">
-                    {quizSummary.hoursPerWeek && (
-                      <QuickStat icon={Clock} label="Time Available" value={getHoursPerWeekLabel(quizSummary.hoursPerWeek)} />
-                    )}
-                    {quizSummary.budget && (
-                      <QuickStat icon={DollarSign} label="Budget" value={getBudgetLabel(quizSummary.budget)} />
-                    )}
-                    {quizSummary.incomeGoal && (
-                      <QuickStat icon={TrendingUp} label="Income Goal" value={getIncomeGoalLabel(quizSummary.incomeGoal)} />
-                    )}
-                  </div>
-                  <Link
-                    to="/dashboard/profile"
-                    className="mt-5 w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm border border-gray-200 rounded-lg hover:bg-gray-50 hover:border-gray-300 transition-all"
-                  >
-                    <Edit2 className="w-4 h-4" />
-                    Update Preferences
-                  </Link>
-                </div>
-              )}
-
-              {/* Your Progress */}
-              <div className="bg-white rounded-xl shadow-sm p-6">
-                <h3 className="text-lg font-bold text-gray-900 mb-5">Your Progress</h3>
-                <div className="space-y-4">
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-medium text-gray-700">Overall Completion</span>
-                      <span className="text-sm font-bold text-gray-900">{progress.progressPercentage}%</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-3">
-                      <div 
-                        className="h-full bg-gradient-to-r from-green-500 to-green-600 rounded-full transition-all duration-500"
-                        style={{ width: `${progress.progressPercentage}%` }}
-                      />
-                    </div>
-                  </div>
-                  <div className="pt-2 border-t border-gray-100">
-                    <p className="text-xs text-gray-500 mb-2">Milestones Completed</p>
-                    <p className="text-2xl font-bold text-gray-900">{progress.completedMilestones?.length || 0} <span className="text-sm font-normal text-gray-500">/ 10</span></p>
-                  </div>
-                </div>
+                  <TabButton
+                    active={activeTab === 'revenue-lab'}
+                    onClick={() => setActiveTab('revenue-lab')}
+                    icon={DollarSign}
+                    label="Revenue Lab"
+                  />
+                  <TabButton
+                    active={activeTab === 'compliance'}
+                    onClick={() => setActiveTab('compliance')}
+                    icon={Shield}
+                    label="Compliance Hub"
+                  />
+                  <TabButton
+                    active={activeTab === 'templates'}
+                    onClick={() => setActiveTab('templates')}
+                    icon={FileText}
+                    label="Templates"
+                  />
+                </nav>
               </div>
 
-              {/* Quick Action - Primary CTA */}
-              <div className="bg-accent rounded-xl shadow-sm p-6">
-                <h3 className="text-lg font-bold text-gray-900 mb-3">Ready to Build?</h3>
-                <p className="text-sm text-gray-700 mb-4">
-                  Access templates, tools, and resources to launch your practice.
-                </p>
-                <Link
-                  to="/templates"
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition shadow-sm"
-                >
-                  Browse Templates
-                  <ChevronRight className="w-4 h-4" />
-                </Link>
+              <div className="p-6 min-h-[500px]">
+                {activeTab === 'overview' && (
+                  <OverviewTab
+                    trackScores={trackScores}
+                    quizSummary={quizSummary}
+                    progress={progress}
+                    justifications={justifications}
+                    isPaid={isPaid}
+                  />
+                )}
+                {activeTab === 'practice-models' && (
+                  <PracticeModelsTab
+                    trackScores={trackScores}
+                    justifications={justifications}
+                    isPaid={isPaid}
+                  />
+                )}
+                {activeTab === 'learning-path' && (
+                  <LearningPathTab 
+                    isPaid={isPaid} 
+                    progress={progress}
+                    onUpgradeClick={() => setShowUpgradeModal(true)}
+                  />
+                )}
+                {activeTab === 'revenue-lab' && (
+                  <RevenueLabTab
+                    trackScores={trackScores}
+                    quizSummary={quizSummary}
+                    isPaid={isPaid}
+                    onUpgradeClick={() => setShowUpgradeModal(true)}
+                  />
+                )}
+                {activeTab === 'compliance' && (
+                  <ComplianceTab isPaid={isPaid} />
+                )}
+                {activeTab === 'templates' && (
+                  <TemplatesTab isPaid={isPaid} />
+                )}
               </div>
             </div>
-          </div>
-
-          {/* Secondary Features - Tabbed Interface Below Fold */}
-          <div className="mt-12 bg-white rounded-xl shadow-sm p-8">
-            <div className="border-b border-gray-200 mb-6">
-              <nav className="flex gap-8">
-                <button
-                  onClick={() => setActiveTab('ceu')}
-                  className={`pb-3 border-b-2 font-medium text-sm transition-colors ${
-                    activeTab === 'ceu'
-                      ? 'border-accent text-gray-900'
-                      : 'border-transparent text-gray-500 hover:text-gray-700'
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    <BookOpen className="w-4 h-4" />
-                    CEU Tracker
-                  </div>
-                </button>
-                <button
-                  onClick={() => setActiveTab('compliance')}
-                  className={`pb-3 border-b-2 font-medium text-sm transition-colors ${
-                    activeTab === 'compliance'
-                      ? 'border-accent text-gray-900'
-                      : 'border-transparent text-gray-500 hover:text-gray-700'
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    <Shield className="w-4 h-4" />
-                    Compliance System
-                  </div>
-                </button>
-                <button
-                  onClick={() => setActiveTab('audit')}
-                  className={`pb-3 border-b-2 font-medium text-sm transition-colors ${
-                    activeTab === 'audit'
-                      ? 'border-accent text-gray-900'
-                      : 'border-transparent text-gray-500 hover:text-gray-700'
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    <FileText className="w-4 h-4" />
-                    Audit Defense
-                  </div>
-                </button>
-              </nav>
-            </div>
-
-            <div className="min-h-[300px]">
-              {activeTab === 'ceu' && <CEUProgressWidget />}
-              {activeTab === 'compliance' && <ComplianceSystem />}
-              {activeTab === 'audit' && <AuditDefenseToolkit />}
-            </div>
-          </div>
           </>
         )}
       </div>
@@ -429,83 +271,541 @@ export default function Dashboard() {
   )
 }
 
-function ActionPhase({ phase, items, completed, locked, previewBullets = [] }) {
+// No Quiz State
+function NoQuizState() {
   return (
-    <div className={`border rounded-lg overflow-hidden ${
-      locked ? 'border-gray-200' : 'border-gray-200'
-    }`}>
-      <div className="p-4 bg-white">
-        <div className="flex items-center gap-3 mb-3">
-          {completed ? (
-            <CheckCircle2 className="w-6 h-6 text-green-500 flex-shrink-0" />
-          ) : (
-            <div className="w-6 h-6 border-2 border-gray-300 rounded-full flex-shrink-0" />
-          )}
-          <h3 className="font-semibold text-gray-900">
-            {phase}
-          </h3>
+    <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
+      <Target className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">Get Your Personalized Blueprint</h2>
+      <p className="text-gray-600 mb-6 max-w-md mx-auto">
+        Take our 3-minute quiz to discover your ideal BCBA business track and unlock your personalized command center
+      </p>
+      <Link
+        to="/quiz"
+        className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-gray-900 font-semibold rounded-lg hover:bg-yellow-400 transition shadow-sm hover:shadow-md"
+      >
+        Start Assessment
+        <ChevronRight className="w-5 h-5" />
+      </Link>
+    </div>
+  )
+}
+
+// KPI Cards
+function ComplianceRiskCard({ quizSummary }) {
+  const riskLevel = 'medium'
+  const riskColor = riskLevel === 'low' ? 'text-green-600 bg-green-100' : riskLevel === 'medium' ? 'text-yellow-600 bg-yellow-100' : 'text-red-600 bg-red-100'
+  
+  return (
+    <div className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+      <div className="flex items-center justify-between mb-3">
+        <Shield className="w-8 h-8 text-gray-400" />
+        <div className={`px-3 py-1 rounded-full text-xs font-semibold ${riskColor}`}>
+          {riskLevel.toUpperCase()}
         </div>
-        
-        {/* Preview Bullets - Show value BEFORE lock */}
-        {locked && previewBullets.length > 0 && (
-          <ul className="space-y-2 ml-9 mb-3">
-            {previewBullets.map((bullet, index) => (
-              <li key={index} className="text-sm flex items-start gap-2 text-gray-700 font-medium">
-                <span className="text-green-600">✓</span>
-                {bullet}
-              </li>
+      </div>
+      <h3 className="text-sm font-medium text-gray-600 mb-1">Compliance Risk</h3>
+      <p className="text-2xl font-bold text-gray-900 mb-2">Medium Risk</p>
+      <p className="text-xs text-gray-500">
+        Complete Month 1 checklist to secure your practice
+      </p>
+    </div>
+  )
+}
+
+function RevenuePotentialCard({ trackScores, quizSummary }) {
+  const estimatedRevenue = trackScores?.topTrack?.name?.includes('Insurance') ? '$12,000' : '$8,500'
+  
+  return (
+    <div className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+      <DollarSign className="w-8 h-8 text-gray-400 mb-3" />
+      <h3 className="text-sm font-medium text-gray-600 mb-1">Revenue Potential</h3>
+      <p className="text-2xl font-bold text-gray-900 mb-2">{estimatedRevenue}<span className="text-sm font-normal text-gray-500">/mo</span></p>
+      <p className="text-xs text-gray-500">
+        Based on your {trackScores?.topTrack?.name || 'selected'} model
+      </p>
+    </div>
+  )
+}
+
+function LaunchReadinessCard({ progress }) {
+  const readinessScore = progress.progressPercentage || 0
+  
+  return (
+    <div className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+      <Rocket className="w-8 h-8 text-gray-400 mb-3" />
+      <h3 className="text-sm font-medium text-gray-600 mb-1">Launch Readiness</h3>
+      <p className="text-2xl font-bold text-gray-900 mb-2">{readinessScore}%</p>
+      <div className="w-full bg-gray-200 rounded-full h-2">
+        <div 
+          className="h-full bg-gradient-to-r from-green-500 to-green-600 rounded-full transition-all"
+          style={{ width: `${readinessScore}%` }}
+        />
+      </div>
+    </div>
+  )
+}
+
+function AssessmentStatusCard({ hasQuizData, trackScores }) {
+  return (
+    <div className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+      <CheckCircle2 className="w-8 h-8 text-green-500 mb-3" />
+      <h3 className="text-sm font-medium text-gray-600 mb-1">Assessment Status</h3>
+      <p className="text-2xl font-bold text-gray-900 mb-2">Complete</p>
+      <Link
+        to={trackScores?.topTrack ? `/track/${trackScores.topTrack.slug}` : '/quiz'}
+        className="text-xs text-blue-600 hover:text-blue-700 font-medium"
+      >
+        View roadmap →
+      </Link>
+    </div>
+  )
+}
+
+// Tab Button
+function TabButton({ active, onClick, icon: Icon, label }) {
+  return (
+    <button
+      onClick={onClick}
+      className={`flex items-center gap-2 px-4 py-3 border-b-2 font-medium text-sm transition-colors whitespace-nowrap ${
+        active
+          ? 'border-accent text-gray-900'
+          : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300'
+      }`}
+    >
+      <Icon className="w-4 h-4" />
+      {label}
+    </button>
+  )
+}
+
+// Tab Content Components
+function OverviewTab({ trackScores, quizSummary, progress, justifications, isPaid }) {
+  const topThreeTracks = trackScores?.allTracks?.slice(0, 3) || []
+  
+  return (
+    <div className="grid grid-cols-12 gap-8">
+      {/* Main content - 8 columns */}
+      <div className="col-span-12 lg:col-span-8 space-y-8">
+        {/* Next Best Action */}
+        <div>
+          <h2 className="text-xl font-bold text-gray-900 mb-4">Your Next Best Step</h2>
+          <div className="bg-accent bg-opacity-20 border border-accent rounded-xl p-6">
+            <div className="flex items-start gap-4">
+              <div className="w-10 h-10 bg-accent rounded-lg flex items-center justify-center flex-shrink-0">
+                <BookOpen className="w-5 h-5 text-gray-900" />
+              </div>
+              <div className="flex-1">
+                <h3 className="font-semibold text-gray-900 mb-2">Start the Foundations Course</h3>
+                <p className="text-sm text-gray-700 mb-4">
+                  Learn the fundamentals of all 6 practice models and how to use Skool as your operating system (FREE)
+                </p>
+                <a
+                  href="https://skool.com/aba/classroom"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white font-medium rounded-lg hover:bg-gray-800 transition text-sm"
+                >
+                  Start Course
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Top Track Matches */}
+        <div>
+          <h2 className="text-xl font-bold text-gray-900 mb-4">Your Top Practice Models</h2>
+          <div className="space-y-3">
+            {topThreeTracks.map((track, index) => (
+              <Link
+                key={track.code}
+                to={`/track/${track.slug}`}
+                className="block border border-gray-200 rounded-xl p-5 hover:border-gray-300 hover:shadow-sm transition-all group"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="flex-shrink-0">
+                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-sm font-bold ${
+                      index === 0 ? 'bg-accent text-gray-900' : 
+                      index === 1 ? 'bg-green-100 text-green-700' :
+                      'bg-blue-100 text-blue-700'
+                    }`}>
+                      #{index + 1}
+                    </div>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between mb-1">
+                      <h3 className="font-semibold text-gray-900">{track.name}</h3>
+                      <ChevronRight className="w-5 h-5 text-gray-400" />
+                    </div>
+                    {justifications[track.code] && (
+                      <p className="text-sm text-gray-600 mb-2">{justifications[track.code]}</p>
+                    )}
+                    <div className="flex items-center gap-2">
+                      <div className="flex-1 bg-gray-200 rounded-full h-2">
+                        <div 
+                          className="h-full bg-green-500 rounded-full transition-all"
+                          style={{ width: `${track.percentage}%` }}
+                        />
+                      </div>
+                      <span className="text-sm font-medium text-gray-600">{track.percentage}%</span>
+                    </div>
+                  </div>
+                </div>
+              </Link>
             ))}
-          </ul>
-        )}
-        
-        {/* Actual Items - Only shown if not locked */}
-        {!locked && (
-          <ul className="space-y-2 ml-9">
-            {items.map((item, index) => (
-              <li key={index} className="text-sm flex items-start gap-2 text-gray-600">
-                <span className="text-xs mt-1">•</span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        )}
+          </div>
+        </div>
+      </div>
+
+      {/* Sidebar - 4 columns */}
+      <div className="col-span-12 lg:col-span-4 space-y-6">
+        {/* Profile Summary */}
+        <div className="bg-gray-50 border border-gray-200 rounded-xl p-6">
+          <h3 className="font-semibold text-gray-900 mb-4">Your Profile</h3>
+          <div className="space-y-3">
+            {quizSummary?.hoursPerWeek && (
+              <div className="flex items-center gap-3">
+                <Clock className="w-5 h-5 text-gray-400" />
+                <div>
+                  <p className="text-xs text-gray-500">Time Available</p>
+                  <p className="text-sm font-medium text-gray-900">{getHoursPerWeekLabel(quizSummary.hoursPerWeek)}</p>
+                </div>
+              </div>
+            )}
+            {quizSummary?.incomeGoal && (
+              <div className="flex items-center gap-3">
+                <TrendingUp className="w-5 h-5 text-gray-400" />
+                <div>
+                  <p className="text-xs text-gray-500">Income Goal</p>
+                  <p className="text-sm font-medium text-gray-900">{getIncomeGoalLabel(quizSummary.incomeGoal)}</p>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Progress */}
+        <div className="bg-gray-50 border border-gray-200 rounded-xl p-6">
+          <h3 className="font-semibold text-gray-900 mb-4">Your Progress</h3>
+          <div className="space-y-3">
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm text-gray-600">Completion</span>
+                <span className="text-lg font-bold text-gray-900">{progress.progressPercentage}%</span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-3">
+                <div 
+                  className="h-full bg-gradient-to-r from-green-500 to-green-600 rounded-full transition-all"
+                  style={{ width: `${progress.progressPercentage}%` }}
+                />
+              </div>
+            </div>
+            <div className="pt-3 border-t border-gray-200">
+              <p className="text-xs text-gray-500 mb-1">Milestones</p>
+              <p className="text-2xl font-bold text-gray-900">{progress.completedMilestones?.length || 0}<span className="text-sm font-normal text-gray-500"> / 10</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function PracticeModelsTab({ trackScores, justifications, isPaid }) {
+  const allTracks = trackScores?.allTracks || []
+  
+  return (
+    <div>
+      <div className="mb-6">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2">All Practice Models</h2>
+        <p className="text-gray-600">Compare all 6 BCBA practice models ranked by fit for your situation</p>
       </div>
       
-      {/* Lock Footer Banner */}
-      {locked && (
-        <div className="bg-accent-light border-t border-accent-dark px-4 py-3 flex items-center justify-between">
-          <p className="text-sm font-medium text-gray-900">
-            Join 200+ BCBAs to unlock this phase
-          </p>
-          <Lock className="w-5 h-5 text-gray-600" />
+      <div className="grid grid-cols-12 gap-4">
+        {allTracks.map((track, index) => (
+          <Link
+            key={track.code}
+            to={`/track/${track.slug}`}
+            className="col-span-12 md:col-span-6 block border border-gray-200 rounded-xl p-6 hover:border-gray-300 hover:shadow-md transition-all group"
+          >
+            <div className="flex items-start justify-between mb-3">
+              <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-lg font-bold ${
+                index === 0 ? 'bg-accent text-gray-900' : 
+                index === 1 ? 'bg-green-100 text-green-700' :
+                index === 2 ? 'bg-blue-100 text-blue-700' :
+                'bg-gray-100 text-gray-700'
+              }`}>
+                #{index + 1}
+              </div>
+              <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-gray-600" />
+            </div>
+            <h3 className="text-lg font-bold text-gray-900 mb-2">{track.name}</h3>
+            {justifications[track.code] && (
+              <p className="text-sm text-gray-600 mb-4">{justifications[track.code]}</p>
+            )}
+            <div className="flex items-center gap-3">
+              <div className="flex-1 bg-gray-200 rounded-full h-2.5">
+                <div 
+                  className="h-full bg-green-500 rounded-full transition-all"
+                  style={{ width: `${track.percentage}%` }}
+                />
+              </div>
+              <span className="text-sm font-bold text-gray-900">{track.percentage}%</span>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function LearningPathTab({ isPaid, progress, onUpgradeClick }) {
+  const courses = [
+    {
+      id: 'foundations',
+      title: 'ABA Monetization Foundations',
+      description: 'Still need to brush up on ABA monetization? These tutorials show you everything you...',
+      locked: false,
+      progress: 0,
+      url: 'https://skool.com/aba/classroom',
+      badge: 'FREE'
+    },
+    {
+      id: 'pre-program',
+      title: 'Pre-Program: Before You Start',
+      description: 'How Build ABA works & what to expect.',
+      locked: false,
+      progress: 0,
+      url: 'https://skool.com/aba/classroom',
+      badge: 'FREE'
+    },
+    {
+      id: 'resource-library',
+      title: 'Resource Library',
+      description: 'Everything you need to build a successful BCBA-led business in half the time.',
+      locked: !isPaid,
+      progress: 0,
+      url: 'https://skool.com/aba/classroom',
+      badge: 'PAID'
+    },
+    {
+      id: 'month-1',
+      title: 'Month 1',
+      description: 'In-depth, thirty day roadmap + accountability to build your BCBA-led business.',
+      locked: !isPaid,
+      progress: 0,
+      url: 'https://skool.com/aba/classroom',
+      badge: 'PAID'
+    },
+    {
+      id: 'month-2',
+      title: 'Month 2',
+      description: 'Productizing systems, doubling down, and scaling. Only accessible after Month 1.',
+      locked: !isPaid,
+      progress: 0,
+      url: 'https://skool.com/aba/classroom',
+      badge: 'PAID'
+    },
+    {
+      id: 'month-3',
+      title: 'Month 3',
+      description: 'Hiring, automating sales, SOPs, and inbound funnels. Only accessible after Month 2.',
+      locked: !isPaid,
+      progress: 0,
+      url: 'https://skool.com/aba/classroom',
+      badge: 'PAID'
+    },
+    {
+      id: 'month-4',
+      title: 'Month 4',
+      description: 'Advanced scaling strategies and team building for established practices.',
+      locked: !isPaid,
+      progress: 0,
+      url: 'https://skool.com/aba/classroom',
+      badge: 'PAID'
+    },
+    {
+      id: 'month-5',
+      title: 'Month 5',
+      description: 'Revenue optimization and systematic growth for scaling BCBAs.',
+      locked: !isPaid,
+      progress: 0,
+      url: 'https://skool.com/aba/classroom',
+      badge: 'PAID'
+    },
+    {
+      id: 'month-6',
+      title: 'Month 6',
+      description: 'Long-term sustainability, leadership development, and practice management mastery.',
+      locked: !isPaid,
+      progress: 0,
+      url: 'https://skool.com/aba/classroom',
+      badge: 'PAID'
+    }
+  ]
+
+  return (
+    <div>
+      <div className="mb-6">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2">Your Learning Path</h2>
+        <p className="text-gray-600">Complete courses in the Build ABA Skool classroom to master your practice model</p>
+      </div>
+      
+      <div className="grid grid-cols-12 gap-6">
+        {courses.map((course) => (
+          <div key={course.id} className="col-span-12 md:col-span-6 lg:col-span-4">
+            <CourseCard course={course} onUpgradeClick={onUpgradeClick} />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function CourseCard({ course, onUpgradeClick }) {
+  const isLocked = course.locked
+  
+  if (isLocked) {
+    return (
+      <div className="bg-gray-50 border border-gray-200 rounded-xl overflow-hidden relative h-full flex flex-col">
+        <div className="aspect-video bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center text-white text-2xl font-bold">
+          {course.title.split(' ')[0]}
         </div>
-      )}
-    </div>
-  )
-}
-
-function QuickStat({ icon: Icon, label, value }) {
-  return (
-    <div className="flex items-center gap-3">
-      <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
-        <Icon className="w-5 h-5 text-gray-600" />
+        <div className="p-5 flex-1 flex flex-col">
+          <div className="flex items-start justify-between mb-2">
+            <h3 className="font-bold text-gray-900 text-lg">{course.title}</h3>
+            <Lock className="w-5 h-5 text-gray-400 flex-shrink-0 ml-2" />
+          </div>
+          <p className="text-sm text-gray-600 mb-4">{course.description}</p>
+          <div className="bg-gray-200 rounded-full h-2 mb-4">
+            <div className="h-full bg-gray-400 rounded-full" style={{ width: '0%' }} />
+          </div>
+          <div className="mt-auto">
+            <button 
+              onClick={onUpgradeClick}
+              className="w-full px-4 py-2 bg-accent text-gray-900 font-semibold rounded-lg hover:bg-yellow-400 transition flex items-center justify-center gap-2"
+            >
+              <Lock className="w-4 h-4" />
+              Unlock with Membership
+            </button>
+          </div>
+        </div>
       </div>
-      <div className="flex-1 min-w-0">
-        <p className="text-xs text-gray-500">{label}</p>
-        <p className="text-sm font-medium text-gray-900 truncate">{value}</p>
-      </div>
-    </div>
-  )
-}
+    )
+  }
 
-function QuickTool({ label, to }) {
   return (
-    <Link
-      to={to}
-      className="flex items-center justify-between px-3 py-2 border border-gray-200 rounded-lg hover:bg-gray-50 hover:border-gray-300 transition group"
+    <a
+      href={course.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-md transition-all group h-full flex flex-col"
     >
-      <span className="text-sm text-gray-700 group-hover:text-gray-900">{label}</span>
-      <ChevronRight className="w-4 h-4 text-gray-400 group-hover:text-gray-600" />
-    </Link>
+      <div className="aspect-video bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center text-white text-2xl font-bold relative">
+        {course.title.split(' ')[0]}
+        {course.badge && (
+          <div className="absolute top-3 right-3 px-2 py-1 bg-accent text-gray-900 text-xs font-bold rounded">
+            {course.badge}
+          </div>
+        )}
+      </div>
+      <div className="p-5">
+        <div className="flex items-start justify-between mb-2">
+          <h3 className="font-bold text-gray-900 text-lg">{course.title}</h3>
+          <ExternalLink className="w-5 h-5 text-gray-400 group-hover:text-gray-600 flex-shrink-0 ml-2" />
+        </div>
+        <p className="text-sm text-gray-600 mb-4">{course.description}</p>
+        <div className="bg-gray-200 rounded-full h-2 mb-4">
+          <div className="h-full bg-green-500 rounded-full" style={{ width: `${course.progress}%` }} />
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-gray-600">{course.progress}% Complete</span>
+          <span className="text-blue-600 font-medium group-hover:text-blue-700">Continue →</span>
+        </div>
+      </div>
+    </a>
+  )
+}
+
+function RevenueLabTab({ trackScores, quizSummary, isPaid, onUpgradeClick }) {
+  return (
+    <div>
+      <div className="mb-6">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2">Revenue Lab</h2>
+        <p className="text-gray-600">Calculate your revenue potential and explore pricing strategies</p>
+      </div>
+      
+      {/* Restore MRR Calculator */}
+      <MRRCalculator 
+        defaultTrackSlug={trackScores?.topTrack?.slug}
+        defaultHours={convertHoursToNumber(quizSummary?.hoursPerWeek)}
+        onUpgradeClick={onUpgradeClick}
+        userTier={isPaid ? 'paid' : 'free'}
+      />
+    </div>
+  )
+}
+
+function ComplianceTab({ isPaid }) {
+  return (
+    <div>
+      <div className="mb-6">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2">Compliance Hub</h2>
+        <p className="text-gray-600">Manage CEU tracking, compliance requirements, and audit defense</p>
+      </div>
+      
+      {/* Restore functional compliance components in 12-column grid */}
+      <div className="grid grid-cols-12 gap-6">
+        <div className="col-span-12 lg:col-span-4">
+          <CEUProgressWidget />
+        </div>
+        
+        <div className="col-span-12 lg:col-span-4">
+          <ComplianceSystem />
+        </div>
+        
+        <div className="col-span-12 lg:col-span-4">
+          <AuditDefenseToolkit />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function TemplatesTab({ isPaid }) {
+  return (
+    <div>
+      <div className="mb-6">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2">Templates & Resources</h2>
+        <p className="text-gray-600">Access done-for-you templates and business systems</p>
+      </div>
+      
+      <div className="bg-gray-50 border border-gray-200 rounded-xl p-8 text-center">
+        <FileText className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+        <h3 className="text-xl font-bold text-gray-900 mb-2">Template Library</h3>
+        <p className="text-gray-600 mb-4">
+          {isPaid 
+            ? 'Browse 67+ BCBA-compliant templates for client agreements, marketing, and operations'
+            : 'Unlock 67+ BCBA-compliant templates with paid membership'
+          }
+        </p>
+        {isPaid ? (
+          <Link
+            to="/templates"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white font-medium rounded-lg hover:bg-gray-800 transition"
+          >
+            Browse Templates
+            <ChevronRight className="w-4 h-4" />
+          </Link>
+        ) : (
+          <button className="inline-flex items-center gap-2 px-4 py-2 bg-gray-200 text-gray-500 font-medium rounded-lg cursor-not-allowed">
+            <Lock className="w-4 h-4" />
+            Unlock with Membership
+          </button>
+        )}
+      </div>
+    </div>
   )
 }
