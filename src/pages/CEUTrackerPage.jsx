@@ -42,6 +42,8 @@ export default function CEUTrackerPage() {
   useEffect(() => {
     if (user) {
       loadData()
+    } else {
+      setLoading(false)
     }
   }, [user])
 
@@ -97,6 +99,83 @@ export default function CEUTrackerPage() {
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-[#f8d481] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
           <p className="text-gray-600">Loading CEU data...</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (!user) {
+    return (
+      <div className="min-h-screen bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="bg-white border border-gray-200 rounded-lg p-8 md:p-12 text-center">
+            <div className="w-16 h-16 rounded-lg bg-purple-100 flex items-center justify-center mx-auto mb-6">
+              <Clock className="w-8 h-8 text-purple-600" />
+            </div>
+            <h1 className="text-3xl font-bold text-gray-900 mb-4">
+              CEU Tracker & Audit Defense
+            </h1>
+            <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+              Track your 32 CEU requirement across your 2-year BACB certification cycle. 
+              Free for all BCBAs: unlimited entry tracking, automatic category classification, 
+              progress dashboard, and CSV export.
+            </p>
+            
+            <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 mb-8 text-left max-w-xl mx-auto">
+              <h3 className="font-semibold text-gray-900 mb-3">Free Features:</h3>
+              <ul className="space-y-2 mb-6">
+                <li className="flex items-start gap-2 text-sm text-gray-700">
+                  <span className="text-[#f8d481]">✓</span>
+                  Unlimited CEU entry tracking across all 4 BACB categories
+                </li>
+                <li className="flex items-start gap-2 text-sm text-gray-700">
+                  <span className="text-[#f8d481]">✓</span>
+                  Automatic progress calculation (ethics, supervision, cultural responsiveness, general)
+                </li>
+                <li className="flex items-start gap-2 text-sm text-gray-700">
+                  <span className="text-[#f8d481]">✓</span>
+                  Visual progress dashboard with renewal countdown
+                </li>
+                <li className="flex items-start gap-2 text-sm text-gray-700">
+                  <span className="text-[#f8d481]">✓</span>
+                  CSV export for your records
+                </li>
+              </ul>
+              
+              <h3 className="font-semibold text-gray-900 mb-3">Premium Features ($87/month):</h3>
+              <ul className="space-y-2">
+                <li className="flex items-start gap-2 text-sm text-gray-700">
+                  <span className="text-[#f8d481]">✓</span>
+                  Certificate vault with 7-year audit-ready archive
+                </li>
+                <li className="flex items-start gap-2 text-sm text-gray-700">
+                  <span className="text-[#f8d481]">✓</span>
+                  One-click audit packet generator
+                </li>
+                <li className="flex items-start gap-2 text-sm text-gray-700">
+                  <span className="text-[#f8d481]">✓</span>
+                  Multi-credential tracking (BCBA + state licenses)
+                </li>
+                <li className="flex items-start gap-2 text-sm text-gray-700">
+                  <span className="text-[#f8d481]">✓</span>
+                  Email deadline reminders
+                </li>
+              </ul>
+            </div>
+
+            <a
+              href="/join"
+              className="inline-block px-8 py-3 bg-[#f8d481] text-gray-900 font-semibold rounded-lg hover:bg-[#f5c961] transition"
+            >
+              Sign Up Free to Get Started
+            </a>
+            <p className="text-sm text-gray-600 mt-4">
+              Already have an account?{' '}
+              <a href="/join" className="text-gray-900 font-medium hover:underline">
+                Sign in
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     )

@@ -38,6 +38,13 @@ Preferred communication style: Simple, everyday language.
     -   **Compliance Operating System:** 5 sections (Practice Launch, Scope & Ethics, Client Agreements, HIPAA Kit, Records & Retention), with mixed free/paid access.
     -   **Audit Defense Toolkit:** 6 sections (Payer & Credentialing, Medicaid Audit Prep, Clinical Documentation, Supervision Risk, Staff & RBT Compliance, Incident Response), entirely paid access.
     -   **Security:** Server-side RLS enforcement ensures content access based on user membership tier.
+-   **CEU Tracker (Freemium Feature - Nov 2024):** Comprehensive continuing education tracking for BACB recertification compliance.
+    -   **Database Schema:** Uses `certification_cycles`, `ceu_entries`, and `ceu_certificates` tables with full RLS.
+    -   **Free Features:** Unlimited CEU entry tracking, automatic category classification (ethics, supervision, cultural responsiveness, general), progress dashboard with visual breakdowns, CSV export, renewal countdown, and completion status.
+    -   **Premium Features:** Certificate vault with 7-year archive, one-click audit packet generation, OCR text extraction, multi-credential tracking, email deadline reminders.
+    -   **UI Components:** Dashboard widget (CEUProgressWidget) shows summary progress, dedicated tracker page with full CRUD operations, modal-based add/edit flows.
+    -   **Business Logic:** Automatic calculation of 32-hour requirement across 4 BACB categories (4h ethics, 3h supervision, 2h cultural responsiveness, 23h general), days-until-renewal tracking, missing category detection.
+    -   **Integration:** Added to Dashboard sidebar, Header/Footer navigation, and featuresData.js under "Compliance & Business Foundation" category.
 
 ### Product Naming & Conversion Strategy (Nov 2024)
 

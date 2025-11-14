@@ -41,29 +41,56 @@
 
 ## Step 5: Run Database Migrations
 
-Once you have Supabase credentials configured, run the SQL migration to create quiz and progress tracking tables.
+**IMPORTANT:** All migrations MUST be run in your Supabase dashboard SQL Editor, NOT against the local Replit PostgreSQL database. The app uses Supabase for all data storage.
 
-### How to Run:
+### Migration Order (run in this exact sequence):
+
+#### 1. Initial Schema (Core Tables)
 1. Go to your Supabase project dashboard
 2. Navigate to **SQL Editor**
-3. Copy the contents of `supabase/migrations/001_quiz_and_progress.sql`
+3. Copy the contents of `supabase/migrations/001_initial_schema.sql`
 4. Paste into the SQL Editor
 5. Click **Run** to execute
 
-### What This Creates:
-- `quiz_responses` - Stores user quiz answers (business stage, hours, budget, goals, constraints, challenges)
-- `progress_states` - Tracks milestone completion and progress percentage
-- `track_scores` - Stores calculated track recommendations (top 3 tracks)
+**Creates:** `profiles`, `memberships`, `profile_specializations`, `profile_preferences`, `profile_constraints`, `user_activity` tables with RLS policies.
 
-All tables have Row Level Security (RLS) policies so users can only access their own data.
+#### 2. Quiz & Progress System
+1. In the same SQL Editor
+2. Copy the contents of `supabase/migrations/001_quiz_and_progress.sql`
+3. Paste and click **Run**
+
+**Creates:** `quiz_responses`, `progress_states`, `track_scores` tables with RLS policies.
+
+#### 3. CEU Tracker System
+1. In the same SQL Editor
+2. Copy the contents of `supabase/migrations/002_ceu_tracker.sql`
+3. Paste and click **Run**
+
+**Creates:** `certification_cycles`, `ceu_entries`, `ceu_certificates` tables with RLS policies, plus helper functions for CEU progress calculation and storage bucket for certificate uploads.
+
+### Verification:
+After running all migrations, verify tables exist:
+- Go to **Database** > **Tables** in Supabase dashboard
+- You should see all 12 tables listed above
+- Each table should show RLS enabled (shield icon)
 
 ## Database Schema Overview
 
-**Current Tables:**
-- `profiles` - BCBA user profile data (Supabase Auth)
-- `memberships` - Free vs paid tier tracking
-- `quiz_responses` - Quiz answers for Blueprint generation
-- `progress_states` - User progress tracking
-- `track_scores` - Track recommendations and scores
+**Core Tables:**
+- `profiles` - BCBA user profile data (linked to Supabase Auth)
+- `memberships` - Free vs paid tier tracking ($87/month Premium, $777/year Annual)
+- `profile_specializations` - User's ABA specializations
+- `profile_preferences` - Practice preferences (revenue goals, time, budget)
+- `profile_constraints` - Red flags to avoid
 
-All tables have Row-Level Security (RLS) enabled to protect user data.
+**Quiz & Progress:**
+- `quiz_responses` - Practice Model Assessment answers
+- `progress_states` - User milestone completion tracking
+- `track_scores` - Practice model recommendations and scores
+
+**CEU Tracker (Freemium Feature):**
+- `certification_cycles` - 2-year BACB recertification cycles
+- `ceu_entries` - Individual CEU course entries (unlimited for all users)
+- `ceu_certificates` - Uploaded certificate PDFs (premium feature, 7-year archive)
+
+**All tables have Row-Level Security (RLS) enabled** - users can only access their own data.
