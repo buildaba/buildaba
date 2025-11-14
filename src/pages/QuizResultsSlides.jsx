@@ -143,10 +143,10 @@ export default function QuizResultsSlides() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center">
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
           <div className="w-12 h-12 border-4 border-[#FF6B58] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-gray-600">Loading your results...</p>
+          <p className="text-sm text-gray-600">Loading your results...</p>
         </div>
       </div>
     )
@@ -154,16 +154,16 @@ export default function QuizResultsSlides() {
 
   if (error || !archetype || !summary) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-white rounded-2xl shadow-lg border border-gray-200 p-8 text-center">
-          <div className="text-6xl mb-4">❌</div>
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+        <div className="max-w-md w-full bg-white rounded-lg shadow-md border border-gray-200 p-6 text-center">
+          <div className="text-5xl mb-3">❌</div>
           <h1 className="text-2xl font-bold text-gray-900 mb-2">Quiz Results Not Found</h1>
-          <p className="text-gray-600 mb-6">
+          <p className="text-sm text-gray-600 mb-5">
             {error || 'We could not find this quiz result. It may have been deleted or the link is incorrect.'}
           </p>
           <button
             onClick={() => navigate('/quiz/start')}
-            className="bg-[#FF6B58] hover:bg-[#FF5545] text-white font-semibold py-3 px-6 rounded-lg transition"
+            className="bg-[#FF6B58] hover:bg-[#FF5545] text-white text-sm font-semibold py-2.5 px-6 rounded-lg transition"
           >
             Take the Quiz
           </button>
@@ -254,7 +254,7 @@ export default function QuizResultsSlides() {
           <div className="flex items-start gap-3 mb-4">
             <Rocket className="w-6 h-6 flex-shrink-0 text-[#FF6B58] mt-0.5" />
             <div className="flex-1">
-              <h3 className="text-lg font-bold text-gray-900 mb-2">Ready to Build Your Independent Practice?</h3>
+              <h3 className="text-base font-bold text-gray-900 mb-2">Ready to Build Your Independent Practice?</h3>
               <p className="text-sm text-gray-600 mb-3">
                 Want support, accountability, and proven systems to launch your BCBA practice the right way?
               </p>

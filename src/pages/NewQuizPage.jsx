@@ -101,9 +101,9 @@ export default function NewQuizPage() {
   const canContinue = question.type === 'multiple' ? multiSelectAnswers.length > 0 : false
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+    <div className="min-h-screen bg-gray-50">
       {/* Header with branding and progress */}
-      <div className="bg-white border-b border-gray-200 shadow-sm">
+      <div className="bg-white border-b border-gray-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between mb-3">
             <h1 className="text-lg font-bold text-gray-900">BCBA Practice Roadmap Assessment</h1>
@@ -124,12 +124,12 @@ export default function NewQuizPage() {
 
       {/* Question Content */}
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-        <div className="bg-white border border-gray-200 rounded-2xl shadow-lg p-6 md:p-10">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
+        <div className="bg-white border border-gray-200 rounded-lg shadow-md p-6 md:p-8">
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">
             {question.question}
           </h2>
           {question.subQuestion && (
-            <p className="text-gray-600 mb-6">{question.subQuestion}</p>
+            <p className="text-sm text-gray-600 mb-5">{question.subQuestion}</p>
           )}
 
           {question.type === 'state_selector' ? (
@@ -164,7 +164,7 @@ export default function NewQuizPage() {
                         </div>
                       )}
                       <div className="flex-1">
-                        <div className={`text-base font-medium ${isSelected ? 'text-gray-900' : 'text-gray-800'}`}>
+                        <div className={`text-sm font-medium ${isSelected ? 'text-gray-900' : 'text-gray-800'}`}>
                           {option.text}
                         </div>
                         {option.subtext && (
@@ -188,7 +188,7 @@ export default function NewQuizPage() {
               <button
                 onClick={handleMultiContinue}
                 disabled={!canContinue}
-                className="px-8 py-3 bg-[#FF6B58] text-white font-semibold rounded-lg hover:bg-[#FF5544] transition-all shadow-md hover:shadow-lg disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-[#FF6B58] flex items-center gap-2"
+                className="px-6 py-2.5 bg-[#FF6B58] text-white text-sm font-semibold rounded-lg hover:bg-[#FF5544] transition shadow-md disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-[#FF6B58] flex items-center gap-2"
               >
                 Next
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

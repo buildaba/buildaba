@@ -17,7 +17,7 @@ export default function QuizLandingPage() {
         </div>
 
         {/* Main Card */}
-        <div className="bg-white rounded-lg shadow-md hover:shadow-lg border border-gray-200 p-6 md:p-8 transition">
+        <div className="bg-white rounded-lg shadow-md border border-gray-200 p-6 md:p-8">
           {/* Journey Visual */}
           <div className="mb-6">
             <svg className="w-full h-24" viewBox="0 0 600 100" fill="none">
