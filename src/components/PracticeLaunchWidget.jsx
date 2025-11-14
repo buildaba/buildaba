@@ -1,9 +1,78 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Rocket, ChevronRight } from 'lucide-react'
+import {
+  Building2,
+  CreditCard,
+  Shield,
+  FileCheck,
+  Video
+} from 'lucide-react'
+import { AccordionSection } from './dashboard/WorkspaceFeatureCard'
 import PreviewRow from './dashboard/PreviewRow'
+
+const SECTION_ICONS = {
+  llc_formation: Building2,
+  business_banking: CreditCard,
+  insurance_coverage: Shield,
+  bcba_licensing: FileCheck,
+  telehealth_setup: Video
+}
+
+const SECTION_TITLES = {
+  llc_formation: 'LLC Formation',
+  business_banking: 'Business Banking',
+  insurance_coverage: 'Insurance Coverage',
+  bcba_licensing: 'BCBA Licensing',
+  telehealth_setup: 'Telehealth Setup'
+}
+
+const SECTION_COMPLETION = {
+  llc_formation: { completed: 0, total: 5 },
+  business_banking: { completed: 0, total: 4 },
+  insurance_coverage: { completed: 0, total: 4 },
+  bcba_licensing: { completed: 0, total: 5 },
+  telehealth_setup: { completed: 0, total: 4 }
+}
+
+const SECTION_PREVIEWS = {
+  llc_formation: [
+    'State-by-state LLC formation requirements for all 50 states',
+    'EIN application walkthrough with IRS form templates'
+  ],
+  business_banking: [
+    'Business bank account setup checklist',
+    'Merchant services comparison for payment processing'
+  ],
+  insurance_coverage: [
+    'Professional liability insurance carrier comparisons',
+    'General liability coverage requirements by state'
+  ],
+  bcba_licensing: [
+    'BACB certification maintenance requirements',
+    'State-level BCBA licensing application guides'
+  ],
+  telehealth_setup: [
+    'HIPAA-compliant telehealth platform selection',
+    'Telehealth consent forms and policies'
+  ]
+}
+
+const SECTION_ORDER = [
+  'llc_formation',
+  'business_banking',
+  'insurance_coverage',
+  'bcba_licensing',
+  'telehealth_setup'
+]
 
 export default function PracticeLaunchWidget() {
   const navigate = useNavigate()
+  const [expandedSection, setExpandedSection] = useState(null)
+
+  const toggleSection = (e, section) => {
+    e.stopPropagation()
+    setExpandedSection(expandedSection === section ? null : section)
+  }
 
   return (
     <div className="bg-white rounded-lg border border-gray-200 shadow-sm w-full">
@@ -11,43 +80,47 @@ export default function PracticeLaunchWidget() {
         onClick={() => navigate('/compliance-system')}
         className="w-full p-4 border-b border-gray-200 hover:bg-gray-50 transition text-left"
       >
-        <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-lg bg-[#f8d481] flex items-center justify-center flex-shrink-0">
-            <Rocket className="w-5 h-5 text-gray-900" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1">
-              <h3 className="font-semibold text-gray-900 truncate">Practice Launch Assistant</h3>
-              <span className="text-xs px-2 py-0.5 bg-[#f8d481] text-gray-900 rounded-full flex-shrink-0">
-                Free
-              </span>
-            </div>
-            <p className="text-xs text-gray-500">
-              Step-by-step setup guide for launching your BCBA practice
-            </p>
-          </div>
-        </div>
+        <h3 className="font-semibold text-gray-900 mb-1 truncate">Practice Launch Assistant</h3>
+        <p className="text-xs text-gray-500">5 essential setup categories for launching your practice</p>
       </button>
 
-      <div className="p-4 space-y-2">
-        <PreviewRow>
-          State-by-state compliance requirements for all 50 states
-        </PreviewRow>
-        <PreviewRow>
-          Legal entity setup, EIN application, business banking
-        </PreviewRow>
-        <PreviewRow>
-          Liability insurance guide with carrier comparisons
-        </PreviewRow>
-      </div>
+      <div className="divide-y divide-gray-100">
+        {SECTION_ORDER.map((section) => {
+          const Icon = SECTION_ICONS[section]
+          const completion = SECTION_COMPLETION[section]
+          const previewBullets = SECTION_PREVIEWS[section] || []
+          const isExpanded = expandedSection === section
+          const completionBadge = {
+            text: `${completion.completed} of ${completion.total} completed`,
+            className: 'bg-gray-100 text-gray-600'
+          }
 
+          return (
+            <AccordionSection
+              key={section}
+              icon={Icon}
+              title={SECTION_TITLES[section]}
+              badge={completionBadge}
+              isExpanded={isExpanded}
+              onToggle={(e) => toggleSection(e, section)}
+              isLocked={false}
+            >
+              {previewBullets.map((bullet, idx) => (
+                <PreviewRow key={idx}>
+                  {bullet}
+                </PreviewRow>
+              ))}
+            </AccordionSection>
+          )
+        })}
+      </div>
+      
       <button
         onClick={() => navigate('/compliance-system')}
         className="w-full bg-[#f8d481] border-t border-gray-200 px-4 py-3 text-center hover:bg-[#f5c961] transition"
       >
-        <p className="text-sm font-medium text-gray-900 flex items-center justify-center gap-1">
+        <p className="text-sm font-medium text-gray-900">
           Get Started
-          <ChevronRight className="w-4 h-4" />
         </p>
       </button>
     </div>

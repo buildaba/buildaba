@@ -94,7 +94,7 @@ export function AccordionSection({
       </button>
       
       {isExpanded && children && (
-        <div className="px-4 pb-3 ml-10 space-y-2">
+        <div className="px-4 pb-3 space-y-2">
           {children}
         </div>
       )}
