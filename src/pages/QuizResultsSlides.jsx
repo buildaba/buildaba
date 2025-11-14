@@ -250,33 +250,33 @@ export default function QuizResultsSlides() {
         </div>
 
         {/* Persistent CTA Box */}
-        <div className="mt-8 bg-[#FF6B58] rounded-2xl shadow-lg p-8 text-white">
-          <div className="flex items-start gap-4">
-            <Rocket className="w-8 h-8 flex-shrink-0 mt-1" />
+        <div className="mt-6 bg-white border border-gray-200 rounded-lg shadow-md p-6">
+          <div className="flex items-start gap-3 mb-4">
+            <Rocket className="w-6 h-6 flex-shrink-0 text-[#FF6B58] mt-0.5" />
             <div className="flex-1">
-              <h3 className="text-2xl font-bold mb-2">Ready to Build Your Independent Practice?</h3>
-              <p className="text-white/90 mb-4">
+              <h3 className="text-lg font-bold text-gray-900 mb-2">Ready to Build Your Independent Practice?</h3>
+              <p className="text-sm text-gray-600 mb-3">
                 Want support, accountability, and proven systems to launch your BCBA practice the right way?
               </p>
-              <p className="text-white/90 mb-1">
+              <p className="text-sm text-gray-700">
                 Join <span className="font-bold">630+ BCBAs</span> building independent practices with compliance templates, business systems, and expert guidance.
               </p>
             </div>
           </div>
           <button
             onClick={handleCTAClick}
-            className="mt-6 w-full bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold py-4 px-8 rounded-lg transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
+            className="w-full bg-[#FF6B58] hover:bg-[#FF5545] text-white text-sm font-semibold py-2.5 px-6 rounded-lg transition flex items-center justify-center gap-2"
           >
             Join Build ABA Community
-            <Rocket className="w-5 h-5" />
+            <Rocket className="w-4 h-4" />
           </button>
         </div>
 
         {/* Share Section */}
-        <div className="mt-8 bg-white rounded-2xl shadow-lg border border-gray-200 p-6">
-          <div className="text-center mb-4">
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Share Your Roadmap</h3>
-            <p className="text-sm text-gray-600">Help other BCBAs discover their path to independent practice</p>
+        <div className="mt-6 bg-white rounded-lg border border-gray-200 p-5">
+          <div className="text-center mb-3">
+            <h3 className="text-base font-semibold text-gray-900 mb-1">Share Your Roadmap</h3>
+            <p className="text-xs text-gray-600">Help other BCBAs discover their path to independent practice</p>
           </div>
           <div className="flex justify-center">
             <ShareButtons 
@@ -287,7 +287,7 @@ export default function QuizResultsSlides() {
         </div>
 
         {/* Footer Note */}
-        <div className="mt-6 text-center text-sm text-gray-500">
+        <div className="mt-4 text-center text-xs text-gray-500">
           <p>This report was generated on {new Date().toLocaleDateString()}</p>
           <p className="mt-1 text-[#FF6B58] font-medium">
             If you start today, you could launch your practice by {getTargetDate()}
@@ -307,19 +307,19 @@ export default function QuizResultsSlides() {
 function Slide1Welcome({ summary }) {
   return (
     <div>
-      <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+      <h2 className="text-2xl font-bold text-gray-900 mb-3">
         Welcome to Your Business Roadmap
       </h2>
       
-      <p className="text-lg text-gray-600 mb-8">
+      <p className="text-sm text-gray-600 mb-5">
         Hi there,
       </p>
 
-      <p className="text-lg text-gray-700 leading-relaxed mb-6">
+      <p className="text-sm text-gray-700 leading-relaxed mb-4">
         You are at the starting line with <span className="font-semibold">{summary.timeCommitment.toLowerCase()}</span> and <span className="font-semibold">{summary.budget.toLowerCase()}</span> - but that is actually forcing you into the exact constraints that create successful businesses.
       </p>
 
-      <p className="text-lg text-gray-700 leading-relaxed">
+      <p className="text-sm text-gray-700 leading-relaxed">
         The biggest challenge is not your time or money; it is the analysis paralysis of finding your niche and getting that first validation. Let us cut through the noise and get you moving.
       </p>
     </div>
@@ -329,55 +329,55 @@ function Slide1Welcome({ summary }) {
 function Slide2Archetype({ archetype }) {
   return (
     <div>
-      <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-4">
         Your Entrepreneurial Snapshot
       </h2>
 
       {/* Archetype Card */}
-      <div className="bg-gradient-to-br from-[#FF6B58]/10 to-[#FF6B58]/5 border-2 border-[#FF6B58]/30 rounded-xl p-6 mb-8">
-        <div className="flex items-center gap-4 mb-4">
-          <div className="text-5xl">{archetype.icon}</div>
+      <div className="bg-[#FF6B58]/5 border border-[#FF6B58]/20 rounded-lg p-5 mb-5">
+        <div className="flex items-center gap-3 mb-3">
+          <div className="text-4xl">{archetype.icon}</div>
           <div>
-            <div className="text-sm font-semibold text-[#FF6B58] uppercase tracking-wide mb-1">
+            <div className="text-xs font-semibold text-[#FF6B58] uppercase tracking-wide mb-0.5">
               Based on your quiz responses, you are
             </div>
-            <h3 className="text-2xl font-bold text-gray-900">{archetype.name}</h3>
-            <p className="text-gray-600 font-medium">{archetype.tagline}</p>
+            <h3 className="text-xl font-bold text-gray-900">{archetype.name}</h3>
+            <p className="text-sm text-gray-600 font-medium">{archetype.tagline}</p>
           </div>
         </div>
-        <p className="text-gray-700">{archetype.description}</p>
+        <p className="text-sm text-gray-700">{archetype.description}</p>
       </div>
 
       {/* Advantages */}
-      <div className="mb-6">
-        <h4 className="text-xl font-bold text-gray-900 mb-3">Your biggest advantage:</h4>
-        <div className="space-y-3">
+      <div className="mb-5">
+        <h4 className="text-base font-bold text-gray-900 mb-2">Your biggest advantage:</h4>
+        <div className="space-y-2">
           {archetype.advantages.map((adv, idx) => (
-            <div key={idx} className="flex gap-3">
-              <div className="text-green-600 flex-shrink-0 mt-1">✓</div>
-              <p className="text-gray-700">{adv}</p>
+            <div key={idx} className="flex gap-2">
+              <div className="text-green-600 flex-shrink-0 text-sm mt-0.5">✓</div>
+              <p className="text-sm text-gray-700">{adv}</p>
             </div>
           ))}
         </div>
       </div>
 
       {/* Limitations */}
-      <div className="mb-6">
-        <h4 className="text-xl font-bold text-gray-900 mb-3">Your primary limitation:</h4>
-        <div className="space-y-3">
+      <div className="mb-5">
+        <h4 className="text-base font-bold text-gray-900 mb-2">Your primary limitation:</h4>
+        <div className="space-y-2">
           {archetype.limitations.map((lim, idx) => (
-            <div key={idx} className="flex gap-3">
-              <div className="text-gray-400 flex-shrink-0">•</div>
-              <p className="text-gray-700">{lim}</p>
+            <div key={idx} className="flex gap-2">
+              <div className="text-gray-400 flex-shrink-0 text-sm">•</div>
+              <p className="text-sm text-gray-700">{lim}</p>
             </div>
           ))}
         </div>
       </div>
 
       {/* Next Move */}
-      <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
-        <h4 className="font-bold text-gray-900 mb-2">Your next move:</h4>
-        <p className="text-gray-700">{archetype.nextMove}</p>
+      <div className="bg-blue-50 border-l-4 border-blue-500 p-3 rounded">
+        <h4 className="text-sm font-bold text-gray-900 mb-1">Your next move:</h4>
+        <p className="text-sm text-gray-700">{archetype.nextMove}</p>
       </div>
     </div>
   )
@@ -424,18 +424,18 @@ function Slide3ActionSteps({ archetype }) {
 
   return (
     <div>
-      <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-4">
         Your 5 Priority Action Steps
       </h2>
 
-      <div className="space-y-6">
+      <div className="space-y-4">
         {actionSteps.map((step, idx) => (
-          <div key={idx} className="border-l-4 border-[#FF6B58] pl-6 py-2">
-            <h4 className="text-xl font-bold text-gray-900 mb-2">{step.title}</h4>
-            <p className="text-gray-700 mb-3"><strong>Action:</strong> {step.action}</p>
-            <p className="text-green-700 mb-2"><strong>Quick win:</strong> {step.quickWin}</p>
-            <p className="text-blue-700 mb-2"><strong>Why this matters:</strong> {step.whyMatters}</p>
-            <p className="text-[#FF6B58] font-semibold"><strong>Success Metric:</strong> {step.successMetric}</p>
+          <div key={idx} className="border-l-4 border-[#FF6B58] pl-4 py-1.5">
+            <h4 className="text-base font-bold text-gray-900 mb-1.5">{step.title}</h4>
+            <p className="text-sm text-gray-700 mb-2"><strong>Action:</strong> {step.action}</p>
+            <p className="text-sm text-green-700 mb-1.5"><strong>Quick win:</strong> {step.quickWin}</p>
+            <p className="text-sm text-blue-700 mb-1.5"><strong>Why this matters:</strong> {step.whyMatters}</p>
+            <p className="text-sm text-[#FF6B58] font-semibold"><strong>Success Metric:</strong> {step.successMetric}</p>
           </div>
         ))}
       </div>
@@ -465,29 +465,29 @@ function Slide4Objections() {
 
   return (
     <div>
-      <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+      <h2 className="text-2xl font-bold text-gray-900 mb-3">
         Can We Be Honest?
       </h2>
       
-      <p className="text-lg text-gray-600 mb-8">
+      <p className="text-sm text-gray-600 mb-5">
         You probably have some concerns about starting an independent practice. Let's address them directly:
       </p>
 
-      <div className="space-y-6">
+      <div className="space-y-4">
         {objections.map((obj, idx) => (
-          <div key={idx} className="border-l-4 border-[#FF6B58] bg-gray-50 rounded-r-lg p-6">
-            <h4 className="text-lg font-bold text-gray-900 mb-3">
+          <div key={idx} className="border-l-4 border-[#FF6B58] bg-gray-50 rounded-r-lg p-4">
+            <h4 className="text-sm font-bold text-gray-900 mb-2">
               "{obj.concern}"
             </h4>
-            <p className="text-gray-700 leading-relaxed">
+            <p className="text-sm text-gray-700 leading-relaxed">
               {obj.response}
             </p>
           </div>
         ))}
       </div>
 
-      <div className="mt-8 bg-blue-50 border-l-4 border-blue-500 p-6 rounded">
-        <p className="text-gray-700 font-medium">
+      <div className="mt-5 bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+        <p className="text-sm text-gray-700 font-medium">
           <strong>Bottom line:</strong> The BCBAs who wait for the "perfect time" never start. The ones who succeed start small, stay ethical, and build systematically. That's exactly what this roadmap is designed to help you do.
         </p>
       </div>
@@ -531,31 +531,31 @@ function Slide5Timeline() {
 
   return (
     <div>
-      <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-4">
         Your 90-Day Launch Timeline
       </h2>
 
-      <p className="text-lg text-gray-600 mb-8">
+      <p className="text-sm text-gray-600 mb-5">
         Here's what a realistic path to independent practice looks like:
       </p>
 
-      <div className="space-y-6">
+      <div className="space-y-4">
         {months.map((month, idx) => (
-          <div key={idx} className="bg-white border-2 border-gray-200 rounded-xl p-6">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-[#f8d481] rounded-full flex items-center justify-center font-bold text-gray-900">
+          <div key={idx} className="bg-white border border-gray-200 rounded-lg p-4">
+            <div className="flex items-center gap-2.5 mb-3">
+              <div className="w-8 h-8 bg-[#f8d481] rounded-full flex items-center justify-center text-sm font-bold text-gray-900">
                 {idx + 1}
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-gray-500 uppercase">{month.month}</h3>
-                <h4 className="text-xl font-bold text-gray-900">{month.title}</h4>
+                <h3 className="text-xs font-semibold text-gray-500 uppercase">{month.month}</h3>
+                <h4 className="text-base font-bold text-gray-900">{month.title}</h4>
               </div>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               {month.milestones.map((milestone, mIdx) => (
-                <div key={mIdx} className="flex gap-3">
-                  <div className="text-green-600 flex-shrink-0 mt-1">✓</div>
-                  <p className="text-gray-700">{milestone}</p>
+                <div key={mIdx} className="flex gap-2">
+                  <div className="text-green-600 flex-shrink-0 text-sm mt-0.5">✓</div>
+                  <p className="text-sm text-gray-700">{milestone}</p>
                 </div>
               ))}
             </div>
@@ -563,8 +563,8 @@ function Slide5Timeline() {
         ))}
       </div>
 
-      <div className="mt-6 text-center text-sm text-gray-500">
-        <p className="text-[#FF6B58] font-semibold text-lg">
+      <div className="mt-4 text-center">
+        <p className="text-[#FF6B58] font-semibold text-sm">
           If you start today, you could be running your own practice by {getTargetDate()}
         </p>
       </div>
@@ -575,22 +575,22 @@ function Slide5Timeline() {
 function Slide6EnhancedActions({ archetype, handleCTAClick }) {
   return (
     <div>
-      <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+      <h2 className="text-2xl font-bold text-gray-900 mb-4">
         Ready to Get Started?
       </h2>
       
-      <p className="text-lg text-gray-600 mb-8">
+      <p className="text-sm text-gray-600 mb-5">
         Your personalized roadmap is ready. The next step is joining the Build ABA community to get support, accountability, and proven systems as you build your independent practice.
       </p>
 
-      <div className="bg-gradient-to-br from-[#FF6B58]/10 to-[#FF6B58]/5 border-2 border-[#FF6B58]/30 rounded-xl p-8 text-center">
-        <h3 className="text-2xl font-bold text-gray-900 mb-4">Join 630+ BCBAs Building Independent Practices</h3>
-        <p className="text-gray-700 mb-6">
+      <div className="bg-[#FF6B58]/5 border border-[#FF6B58]/20 rounded-lg p-6 text-center">
+        <h3 className="text-xl font-bold text-gray-900 mb-3">Join 630+ BCBAs Building Independent Practices</h3>
+        <p className="text-sm text-gray-700 mb-5">
           Get access to compliance templates, business systems, peer support, and expert guidance to launch your practice the right way.
         </p>
         <button
           onClick={handleCTAClick}
-          className="bg-[#FF6B58] hover:bg-[#FF5545] text-white font-bold py-4 px-8 rounded-lg transition-all shadow-md hover:shadow-lg"
+          className="bg-[#FF6B58] hover:bg-[#FF5545] text-white text-sm font-semibold py-3 px-6 rounded-lg transition"
         >
           Join Build ABA Community
         </button>
