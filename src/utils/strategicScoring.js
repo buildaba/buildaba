@@ -368,3 +368,38 @@ function getIncomeGoalScores(goal) {
   }
   return scoreMap[goal] || { PC: 5, EDU: 5, OBM: 5, TH: 5, SUP: 5, AS: 5 }
 }
+
+// Maps profile responses (object from database) to quizAnswers array format for scoring
+// Expects snake_case keys from database (hours_per_week, buyer_preference, etc.)
+export function mapProfileToStrategicAnswers(profile) {
+  // Q0-Q3 are qualifier questions (state/archetype/years) - set to null as they're not editable in profile
+  // Q4: state, Q5: hours_per_week, Q6: budget, Q7: income_goal
+  // Q8: constraints (array), Q9: challenges (array), Q10: experience_level
+  // Q11: buyer_preference, Q12: delivery_style, Q13: hipaa_comfort, Q14: speed_to_revenue, Q15: credentialing_willing
+  
+  const answers = new Array(16).fill(null)
+  
+  // Q0-Q3: Qualifier questions (not in profile)
+  answers[0] = null
+  answers[1] = null
+  answers[2] = null
+  answers[3] = null
+  
+  // Q4-Q10: Core resource/background questions (snake_case keys from database)
+  answers[4] = profile.state ? { value: profile.state } : null
+  answers[5] = profile.hours_per_week ? { value: profile.hours_per_week } : null
+  answers[6] = profile.budget ? { value: profile.budget } : null
+  answers[7] = profile.income_goal ? { value: profile.income_goal } : null
+  answers[8] = Array.isArray(profile.constraints) ? profile.constraints.map(c => ({ value: c })) : []
+  answers[9] = Array.isArray(profile.challenges) ? profile.challenges.map(c => ({ value: c })) : []
+  answers[10] = profile.experience_level ? { value: profile.experience_level } : null
+  
+  // Q11-Q15: Strategic questions (snake_case keys from database)
+  answers[11] = profile.buyer_preference ? { value: profile.buyer_preference } : null
+  answers[12] = profile.delivery_style ? { value: profile.delivery_style } : null
+  answers[13] = profile.hipaa_comfort ? { value: profile.hipaa_comfort } : null
+  answers[14] = profile.speed_to_revenue ? { value: profile.speed_to_revenue } : null
+  answers[15] = profile.credentialing_willing ? { value: profile.credentialing_willing } : null
+  
+  return answers
+}

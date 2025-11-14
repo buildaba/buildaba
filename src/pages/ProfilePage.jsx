@@ -2,16 +2,8 @@ import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { getQuizResponses, saveQuizResponses, saveTrackScores } from '../lib/db/quiz'
-import { calculateTrackScores, mapProfileToQuizAnswers } from '../utils/trackScoring'
+import { calculateStrategicTrackScores, mapProfileToStrategicAnswers } from '../utils/strategicScoring'
 import { ChevronLeft, Save, Check } from 'lucide-react'
-
-const businessStageOptions = [
-  { text: 'No clear idea yet - need to find the right model', value: 'exploring' },
-  { text: 'Have an idea but haven\'t started', value: 'idea' },
-  { text: 'Just starting to plan and research', value: 'planning' },
-  { text: 'Ready to launch soon', value: 'launching' },
-  { text: 'Already running, looking to grow', value: 'growing' }
-]
 
 const hoursPerWeekOptions = [
   { text: 'Less than 5 hours/week (side project)', value: '<5' },
@@ -64,6 +56,37 @@ const challengeOptions = [
   { text: 'Worried about financial viability', value: 'financial' }
 ]
 
+const buyerPreferenceOptions = [
+  { text: 'Families (B2C) - work directly with parents of children needing services', value: 'b2c' },
+  { text: 'Organizations (B2B) - schools, clinics, or companies hiring your expertise', value: 'b2b' },
+  { text: 'Mixed - comfortable serving both families and organizations', value: 'mixed' }
+]
+
+const deliveryStyleOptions = [
+  { text: 'Direct service delivery - hands-on therapy with clients', value: 'direct' },
+  { text: 'Consulting and advising - guidance without direct clinical work', value: 'consulting' },
+  { text: 'Flexible - comfortable with both delivery modes', value: 'flexible' }
+]
+
+const hipaaComfortOptions = [
+  { text: 'Very comfortable - I understand HIPAA requirements', value: 'very_comfortable' },
+  { text: 'Somewhat comfortable - willing to learn', value: 'somewhat_comfortable' },
+  { text: 'Not comfortable - prefer to avoid', value: 'not_comfortable' }
+]
+
+const speedToRevenueOptions = [
+  { text: 'ASAP (within 30 days) - need income immediately', value: 'asap' },
+  { text: '3 months - can wait a quarter to start earning', value: 'ninety_days' },
+  { text: '6+ months - building for long-term, not urgent', value: 'six_months_plus' }
+]
+
+const credentialingWillingOptions = [
+  { text: 'Yes - willing to complete the 3-6 month credentialing process', value: 'yes' },
+  { text: 'No - need to avoid insurance credentialing', value: 'no' },
+  { text: 'Already credentialed - I have active insurance panels', value: 'already_credentialed' },
+  { text: 'Unsure - need to learn more about what this involves', value: 'unsure' }
+]
+
 export default function ProfilePage() {
   const { user } = useAuth()
   const navigate = useNavigate()
@@ -71,13 +94,18 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
   
-  const [businessStage, setBusinessStage] = useState('')
+  const [state, setState] = useState('')
   const [hoursPerWeek, setHoursPerWeek] = useState('')
   const [budget, setBudget] = useState('')
   const [incomeGoal, setIncomeGoal] = useState('')
   const [experienceLevel, setExperienceLevel] = useState('')
   const [constraints, setConstraints] = useState([])
   const [challenges, setChallenges] = useState([])
+  const [buyerPreference, setBuyerPreference] = useState('')
+  const [deliveryStyle, setDeliveryStyle] = useState('')
+  const [hipaaComfort, setHipaaComfort] = useState('')
+  const [speedToRevenue, setSpeedToRevenue] = useState('')
+  const [credentialingWilling, setCredentialingWilling] = useState('')
 
   useEffect(() => {
     if (!user) {
@@ -92,13 +120,18 @@ export default function ProfilePage() {
       const responses = await getQuizResponses(user.id)
       
       if (responses) {
-        setBusinessStage(responses.business_stage || '')
+        setState(responses.state || '')
         setHoursPerWeek(responses.hours_per_week || '')
         setBudget(responses.budget || '')
         setIncomeGoal(responses.income_goal || '')
         setExperienceLevel(responses.experience_level || '')
         setConstraints(responses.constraints || [])
         setChallenges(responses.challenges || [])
+        setBuyerPreference(responses.buyer_preference || '')
+        setDeliveryStyle(responses.delivery_style || '')
+        setHipaaComfort(responses.hipaa_comfort || '')
+        setSpeedToRevenue(responses.speed_to_revenue || '')
+        setCredentialingWilling(responses.credentialing_willing || '')
       }
     } catch (error) {
       console.error('Error loading profile:', error)
@@ -113,29 +146,47 @@ export default function ProfilePage() {
     setSaved(false)
 
     try {
-      const responses = {
-        businessStage,
-        hoursPerWeek,
-        budget,
-        incomeGoal,
-        experienceLevel,
-        constraints,
-        challenges
+      // Convert camelCase to snake_case for database
+      const responsesForDb = {
+        hoursPerWeek: hoursPerWeek,
+        budget: budget,
+        incomeGoal: incomeGoal,
+        experienceLevel: experienceLevel,
+        constraints: constraints,
+        challenges: challenges,
+        buyerPreference: buyerPreference,
+        deliveryStyle: deliveryStyle,
+        hipaaComfort: hipaaComfort,
+        speedToRevenue: speedToRevenue,
+        credentialingWilling: credentialingWilling
       }
 
-      await saveQuizResponses(user.id, responses)
+      await saveQuizResponses(user.id, responsesForDb)
 
-      const quizAnswers = mapProfileToQuizAnswers(responses)
+      // mapProfileToStrategicAnswers expects snake_case, so convert
+      const profileForScoring = {
+        state: state,
+        hours_per_week: hoursPerWeek,
+        budget: budget,
+        income_goal: incomeGoal,
+        experience_level: experienceLevel,
+        constraints: constraints,
+        challenges: challenges,
+        buyer_preference: buyerPreference,
+        delivery_style: deliveryStyle,
+        hipaa_comfort: hipaaComfort,
+        speed_to_revenue: speedToRevenue,
+        credentialing_willing: credentialingWilling
+      }
 
-      const trackScores = calculateTrackScores(quizAnswers)
+      const quizAnswers = mapProfileToStrategicAnswers(profileForScoring)
+      const trackScores = calculateStrategicTrackScores(quizAnswers)
+      
       await saveTrackScores(user.id, {
         topTrack: trackScores.topTrack,
         secondTrack: trackScores.secondTrack,
         thirdTrack: trackScores.thirdTrack,
-        allScores: {
-          allTracks: trackScores.allTracks,
-          scores: trackScores.scores
-        }
+        allTracks: trackScores.allTracks
       })
 
       setSaved(true)
@@ -190,25 +241,6 @@ export default function ProfilePage() {
       )}
 
       <form onSubmit={handleSave} className="space-y-6">
-          {/* Business Stage */}
-          <div className="bg-white border border-gray-200 rounded-xl p-6">
-            <h2 className="text-base font-semibold text-gray-900 mb-2">Business Stage</h2>
-            <p className="text-sm text-gray-600 mb-4">Your technical skills and professional background to match you with suitable business ideas.</p>
-            <select
-              value={businessStage}
-              onChange={(e) => setBusinessStage(e.target.value)}
-              className="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
-              required
-            >
-              <option value="">Select your business stage</option>
-              {businessStageOptions.map(option => (
-                <option key={option.value} value={option.value}>
-                  {option.text}
-                </option>
-              ))}
-            </select>
-          </div>
-
           {/* Time & Resources */}
           <div className="bg-white border border-gray-200 rounded-xl p-6">
             <h2 className="text-base font-semibold text-gray-900 mb-2">Business Preferences</h2>
@@ -349,6 +381,104 @@ export default function ProfilePage() {
             <p className="text-xs text-gray-500 mt-2">
               Selected: {challenges.length}/3
             </p>
+          </div>
+
+          {/* Strategic Preferences */}
+          <div className="bg-white border border-gray-200 rounded-xl p-6">
+            <h2 className="text-base font-semibold text-gray-900 mb-2">Strategic Preferences</h2>
+            <p className="text-sm text-gray-600 mb-4">These preferences help us recommend the best practice model for your situation.</p>
+            
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Who do you prefer to work with?
+                </label>
+                <select
+                  value={buyerPreference}
+                  onChange={(e) => setBuyerPreference(e.target.value)}
+                  className="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
+                >
+                  <option value="">Select your buyer preference</option>
+                  {buyerPreferenceOptions.map(option => (
+                    <option key={option.value} value={option.value}>
+                      {option.text}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  What type of work do you prefer?
+                </label>
+                <select
+                  value={deliveryStyle}
+                  onChange={(e) => setDeliveryStyle(e.target.value)}
+                  className="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
+                >
+                  <option value="">Select your delivery style</option>
+                  {deliveryStyleOptions.map(option => (
+                    <option key={option.value} value={option.value}>
+                      {option.text}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Comfort with HIPAA compliance?
+                </label>
+                <select
+                  value={hipaaComfort}
+                  onChange={(e) => setHipaaComfort(e.target.value)}
+                  className="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
+                >
+                  <option value="">Select your HIPAA comfort level</option>
+                  {hipaaComfortOptions.map(option => (
+                    <option key={option.value} value={option.value}>
+                      {option.text}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  How soon do you need revenue?
+                </label>
+                <select
+                  value={speedToRevenue}
+                  onChange={(e) => setSpeedToRevenue(e.target.value)}
+                  className="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
+                >
+                  <option value="">Select your revenue timeline</option>
+                  {speedToRevenueOptions.map(option => (
+                    <option key={option.value} value={option.value}>
+                      {option.text}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Are you willing to complete insurance credentialing (3-6 month process)?
+                </label>
+                <select
+                  value={credentialingWilling}
+                  onChange={(e) => setCredentialingWilling(e.target.value)}
+                  className="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
+                >
+                  <option value="">Select your credentialing willingness</option>
+                  {credentialingWillingOptions.map(option => (
+                    <option key={option.value} value={option.value}>
+                      {option.text}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
           </div>
 
         {/* Save Button */}
