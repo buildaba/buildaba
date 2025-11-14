@@ -57,29 +57,86 @@ export default function CEUProgressWidget() {
     )
   }
 
-  // If no cycle exists, show setup prompt
+  // If no cycle exists, show preview with sample data
   if (!cycle) {
     return (
-      <div className="bg-white border border-gray-200 rounded-lg p-6">
-        <div className="flex items-start gap-3 mb-4">
-          <div className="w-10 h-10 rounded-lg bg-[#f8d481] flex items-center justify-center flex-shrink-0">
-            <Clock className="w-5 h-5 text-gray-900" />
-          </div>
-          <div className="flex-1">
-            <h3 className="text-lg font-semibold text-gray-900 mb-1">
-              CEU Tracker
-            </h3>
-            <p className="text-sm text-gray-600 mb-4">
-              Track your continuing education hours and stay BACB compliant.
-            </p>
-            <Link
-              to="/ceu-tracker"
-              className="inline-block px-4 py-2 bg-[#f8d481] text-gray-900 font-medium text-sm rounded-lg hover:bg-[#f5c961] transition"
-            >
-              Get Started
-            </Link>
+      <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-4">
+        {/* Header */}
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-lg font-semibold text-gray-900">CEU Progress</h3>
+          <div className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">
+            Preview
           </div>
         </div>
+
+        {/* Sample Preview Disclaimer */}
+        <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+          <p className="text-xs text-gray-700">
+            Sample preview - set up your tracker to see real data
+          </p>
+        </div>
+
+        {/* Overall Progress Bar - Sample Data */}
+        <div className="mb-5">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-sm font-medium text-gray-700">Overall Progress</span>
+            <span className="text-sm font-semibold text-gray-900">
+              8.0/32 hours
+            </span>
+          </div>
+          <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+            <div
+              className="h-full bg-[#f8d481] transition-all duration-300 rounded-full"
+              style={{ width: '25%' }}
+            />
+          </div>
+        </div>
+
+        {/* Category Breakdown - Sample Data */}
+        <div className="space-y-3 mb-5">
+          <CategoryProgress
+            label="Ethics"
+            current={2}
+            required={4}
+            percentage={50}
+            color="purple"
+          />
+          <CategoryProgress
+            label="Supervision"
+            current={1}
+            required={3}
+            percentage={33}
+            color="blue"
+          />
+          <CategoryProgress
+            label="Cultural Resp."
+            current={0.5}
+            required={2}
+            percentage={25}
+            color="green"
+          />
+        </div>
+
+        {/* Sample Renewal Countdown */}
+        <div className="flex items-center gap-2 p-3 rounded-lg bg-gray-50 mb-4">
+          <AlertCircle className="w-5 h-5 flex-shrink-0 text-gray-600" />
+          <div className="flex-1">
+            <p className="text-sm font-medium text-gray-900">
+              365 days until renewal
+            </p>
+            <p className="text-xs text-gray-600">
+              3 categories incomplete
+            </p>
+          </div>
+        </div>
+
+        {/* Get Started CTA */}
+        <Link
+          to="/ceu-tracker"
+          className="block w-full text-center px-4 py-2 bg-[#f8d481] text-gray-900 font-medium text-sm rounded-lg hover:bg-[#f5c961] transition"
+        >
+          Get Started
+        </Link>
       </div>
     )
   }

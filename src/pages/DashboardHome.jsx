@@ -19,6 +19,7 @@ import MRRCalculator from '../components/MRRCalculator'
 import CEUProgressWidget from '../components/CEUProgressWidget'
 import ComplianceSystem from '../components/ComplianceSystem'
 import AuditDefenseToolkit from '../components/AuditDefenseToolkit'
+import PracticeLaunchWidget from '../components/PracticeLaunchWidget'
 import UpgradeModal from '../components/UpgradeModal'
 
 export default function DashboardHome() {
@@ -140,6 +141,8 @@ export default function DashboardHome() {
           />
 
           <CEUProgressWidget />
+
+          <PracticeLaunchWidget />
 
           <ComplianceSystem />
 

@@ -7,7 +7,9 @@ import {
   ClipboardList,
   Users,
   UserCheck,
-  AlertTriangle
+  AlertTriangle,
+  ChevronDown,
+  ChevronRight
 } from 'lucide-react'
 import {
   getSystemContent,
@@ -73,51 +75,65 @@ const SECTION_ORDER = [
 export default function AuditDefenseToolkit() {
   const navigate = useNavigate()
   const { userTier } = useAuth()
+  const [expandedSection, setExpandedSection] = useState(null)
 
   const isPaid = userTier === 'paid'
 
+  const toggleSection = (e, section) => {
+    e.stopPropagation()
+    setExpandedSection(expandedSection === section ? null : section)
+  }
+
   if (!isPaid) {
     return (
-      <button
-        onClick={() => navigate('/audit-defense')}
-        className="bg-white rounded-lg border border-gray-200 hover:border-gray-300 transition-all w-full text-left"
-      >
-        <div className="p-4 border-b border-gray-200">
-          <h3 className="font-semibold text-gray-900 mb-1">Audit Defense Toolkit</h3>
-          <p className="text-xs text-gray-500 mb-3">Audit-Ready Documentation & Risk Management</p>
-          
-          <div className="flex items-center justify-between text-xs mb-1">
-            <span className="text-gray-600">Premium Content</span>
-            <span className="text-xs px-2 py-0.5 bg-gray-100 text-gray-600 rounded-full">Premium</span>
-          </div>
-        </div>
+      <div className="bg-white rounded-lg border border-gray-200 shadow-sm w-full">
+        <button
+          onClick={() => navigate('/audit-defense')}
+          className="w-full p-4 border-b border-gray-200 hover:bg-gray-50 transition text-left"
+        >
+          <h3 className="font-semibold text-gray-900 mb-1 truncate">Audit Defense Toolkit</h3>
+          <p className="text-xs text-gray-500">Audit-Ready Documentation & Risk Management</p>
+        </button>
 
         <div className="divide-y divide-gray-100">
           {SECTION_ORDER.map((section) => {
             const Icon = SECTION_ICONS[section]
             const previewBullets = SECTION_PREVIEWS[section] || []
+            const isExpanded = expandedSection === section
 
             return (
-              <div key={section} className="px-4 py-3">
-                <div className="flex items-center gap-2.5 mb-2">
-                  <div className="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
-                    <Lock className="w-4 h-4 text-gray-400" />
-                  </div>
-                  <div className="flex-1 min-w-0 text-left">
-                    <div className="text-sm font-medium text-gray-900 flex items-center gap-2">
-                      <span>{SECTION_TITLES[section]}</span>
-                      <span className="text-xs px-2 py-0.5 bg-gray-100 text-gray-600 rounded-full">Premium</span>
+              <div key={section}>
+                <button
+                  onClick={(e) => toggleSection(e, section)}
+                  className="w-full px-4 py-3 hover:bg-gray-50 transition text-left"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
+                      <Lock className="w-4 h-4 text-gray-400" />
                     </div>
+                    <div className="flex-1 min-w-0 text-left">
+                      <div className="text-sm font-medium text-gray-900 flex items-center gap-2">
+                        <span className="truncate">{SECTION_TITLES[section]}</span>
+                        <span className="text-xs px-2 py-0.5 bg-gray-100 text-gray-600 rounded-full flex-shrink-0">Premium</span>
+                      </div>
+                    </div>
+                    {previewBullets.length > 0 && (
+                      isExpanded ? (
+                        <ChevronDown className="w-4 h-4 text-gray-400 flex-shrink-0" />
+                      ) : (
+                        <ChevronRight className="w-4 h-4 text-gray-400 flex-shrink-0" />
+                      )
+                    )}
                   </div>
-                </div>
+                </button>
                 
-                {/* Preview Bullets */}
-                {previewBullets.length > 0 && (
-                  <div className="ml-10 space-y-1.5">
+                {/* Preview Bullets - Collapsible */}
+                {isExpanded && previewBullets.length > 0 && (
+                  <div className="px-4 pb-3 ml-10 space-y-1.5">
                     {previewBullets.map((bullet, idx) => (
                       <div key={idx} className="text-sm text-gray-700 font-medium flex items-start gap-2">
-                        <span className="text-green-600">✓</span>
-                        <span>{bullet}</span>
+                        <span className="text-green-600 flex-shrink-0">✓</span>
+                        <span className="line-clamp-2">{bullet}</span>
                       </div>
                     ))}
                   </div>
@@ -128,49 +144,52 @@ export default function AuditDefenseToolkit() {
         </div>
         
         {/* CTA Banner */}
-        <div className="bg-accent-light border-t border-accent-dark px-4 py-3 text-center">
+        <button
+          onClick={() => navigate('/audit-defense')}
+          className="w-full bg-[#f8d481] border-t border-gray-200 px-4 py-3 text-center hover:bg-[#f5c961] transition"
+        >
           <p className="text-sm font-medium text-gray-900">
             Join 200+ BCBAs staying audit-ready inside
           </p>
-        </div>
-      </button>
+        </button>
+      </div>
     )
   }
 
   return (
-    <button
-      onClick={() => navigate('/audit-defense')}
-      className="bg-white rounded-lg border border-gray-200 hover:border-gray-300 transition-all w-full text-left"
-    >
-      <div className="p-4 border-b border-gray-200">
-        <h3 className="font-semibold text-gray-900 mb-1">Audit Defense Toolkit</h3>
+    <div className="bg-white rounded-lg border border-gray-200 shadow-sm w-full">
+      <button
+        onClick={() => navigate('/audit-defense')}
+        className="w-full p-4 border-b border-gray-200 hover:bg-gray-50 transition text-left"
+      >
+        <h3 className="font-semibold text-gray-900 mb-1 truncate">Audit Defense Toolkit</h3>
         <p className="text-xs text-gray-500">6 specialized audit & compliance frameworks</p>
-      </div>
+      </button>
 
       <div className="divide-y divide-gray-100">
         {SECTION_ORDER.map((section) => {
           const Icon = SECTION_ICONS[section]
 
           return (
-            <div key={section} className="px-4 py-3 flex items-center justify-between">
+            <button
+              key={section}
+              onClick={() => navigate('/audit-defense')}
+              className="w-full px-4 py-3 hover:bg-gray-50 transition flex items-center justify-between text-left"
+            >
               <div className="flex items-center gap-2.5 flex-1 min-w-0">
                 <div className="w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center flex-shrink-0">
-                  {isPaid ? (
-                    <Icon className="w-4 h-4 text-indigo-600" />
-                  ) : (
-                    <Lock className="w-4 h-4 text-gray-400" />
-                  )}
+                  <Icon className="w-4 h-4 text-indigo-600" />
                 </div>
                 <div className="flex-1 min-w-0 text-left">
-                  <div className="text-sm font-medium text-gray-900">
+                  <div className="text-sm font-medium text-gray-900 truncate">
                     {SECTION_TITLES[section]}
                   </div>
                 </div>
               </div>
-            </div>
+            </button>
           )
         })}
       </div>
-    </button>
+    </div>
   )
 }
