@@ -1,48 +1,120 @@
 export const quizQuestions = [
   {
     id: 1,
-    question: 'What state will you primarily practice in?',
-    type: 'state_selector',
+    question: 'Are you a Board Certified Behavior Analyst (BCBA)?',
+    type: 'single',
+    qualifier: true,
+    options: [
+      { 
+        text: 'Yes, I\'m BCBA certified', 
+        subtext: 'You have your BCBA certification',
+        value: 'bcba_certified', 
+        scores: {},
+        routeTo: 'continue'
+      },
+      { 
+        text: 'Not yet, but I\'m studying for the exam', 
+        subtext: 'BCBA candidate in training',
+        value: 'bcba_candidate', 
+        scores: {},
+        routeTo: 'continue'
+      },
+      { 
+        text: 'No, I\'m not pursuing BCBA certification', 
+        subtext: 'Not on the BCBA certification path',
+        value: 'not_bcba', 
+        scores: {},
+        routeTo: 'community'
+      }
+    ]
   },
   {
     id: 2,
-    question: 'What stage is your business idea currently in?',
+    question: 'What best describes your current work situation?',
     type: 'single',
     options: [
       { 
-        text: 'No clear idea yet - need to find the right model', 
-        subtext: "You're in the early ideation phase",
-        value: 'exploring', 
-        scores: { PC: 1, EDU: 1, OBM: 1, TH: 1, SUP: 1, AS: 1 } 
+        text: 'Full-time employed (school, clinic, hospital, etc.)', 
+        subtext: 'Working full-time for an organization',
+        value: 'full_time_employed', 
+        scores: { PC: 1, EDU: 1, SUP: 1 } 
       },
       { 
-        text: 'Have an idea but haven\'t started', 
-        subtext: 'Evaluating your concept and market fit',
-        value: 'idea', 
+        text: 'Independent contractor/consultant', 
+        subtext: 'Working independently for multiple clients',
+        value: 'contractor', 
+        scores: { SUP: 2, PC: 2, EDU: 1 } 
+      },
+      { 
+        text: 'Running my own practice/business', 
+        subtext: 'Already have your own practice',
+        value: 'own_practice', 
+        scores: { OBM: 3, TH: 2, AS: 2 } 
+      },
+      { 
+        text: 'Between positions/career transition', 
+        subtext: 'Currently in transition',
+        value: 'transition', 
         scores: { PC: 2, EDU: 2, OBM: 1 } 
       },
       { 
-        text: 'Just starting to plan and research', 
-        subtext: 'Researching market opportunities',
-        value: 'planning', 
-        scores: { TH: 2, SUP: 2, AS: 2 } 
-      },
-      { 
-        text: 'Ready to launch soon', 
-        subtext: 'Working on your MVP or first offering',
-        value: 'launching', 
-        scores: { PC: 3, EDU: 3, OBM: 2 } 
-      },
-      { 
-        text: 'Already running, looking to grow', 
-        subtext: 'Actively serving clients and seeking scale',
-        value: 'growing', 
-        scores: { OBM: 3, TH: 3, SUP: 3 } 
+        text: 'Other', 
+        subtext: 'Different work arrangement',
+        value: 'other', 
+        scores: { PC: 1, EDU: 1, SUP: 1 } 
       }
     ]
   },
   {
     id: 3,
+    question: 'Where are you in your BCBA journey?',
+    type: 'single',
+    qualifier: true,
+    options: [
+      { 
+        text: 'Interested in exploring independent practice options', 
+        subtext: 'Want to learn about possibilities',
+        value: 'exploring_practice', 
+        scores: { PC: 1, EDU: 1, OBM: 1, TH: 1, SUP: 1, AS: 1 },
+        routeTo: 'continue'
+      },
+      { 
+        text: 'Planning to launch my own practice within 12 months', 
+        subtext: 'Actively preparing to start',
+        value: 'planning_launch', 
+        scores: { PC: 2, EDU: 2, OBM: 2, TH: 2, SUP: 2, AS: 2 },
+        routeTo: 'continue'
+      },
+      { 
+        text: 'Already running independent practice, want to grow/scale', 
+        subtext: 'Actively serving clients and seeking growth',
+        value: 'scaling_practice', 
+        scores: { OBM: 3, TH: 3, AS: 3 },
+        routeTo: 'continue'
+      },
+      { 
+        text: 'Still figuring out my career path', 
+        subtext: 'Exploring all options',
+        value: 'figuring_out', 
+        scores: { PC: 1, EDU: 1, SUP: 1 },
+        routeTo: 'continue'
+      },
+      { 
+        text: 'Happy in my current role, just want to connect with other BCBAs', 
+        subtext: 'Not interested in starting a practice',
+        value: 'community_only', 
+        scores: {},
+        routeTo: 'community'
+      }
+    ]
+  },
+  {
+    id: 4,
+    question: 'What state will you primarily practice in?',
+    type: 'state_selector',
+  },
+  {
+    id: 5,
     question: 'How many hours per week can you realistically commit to your BCBA business?',
     type: 'single',
     options: [
@@ -79,7 +151,7 @@ export const quizQuestions = [
     ]
   },
   {
-    id: 4,
+    id: 6,
     question: 'What is your starting budget for launching your BCBA business?',
     type: 'single',
     options: [
@@ -116,7 +188,7 @@ export const quizQuestions = [
     ]
   },
   {
-    id: 5,
+    id: 7,
     question: 'What is your primary income goal?',
     type: 'single',
     options: [
@@ -153,7 +225,7 @@ export const quizQuestions = [
     ]
   },
   {
-    id: 6,
+    id: 8,
     question: 'What business elements do NOT work for you?',
     subQuestion: 'Select up to 3 options that best apply.',
     type: 'multiple',
@@ -197,7 +269,7 @@ export const quizQuestions = [
     ]
   },
   {
-    id: 7,
+    id: 9,
     question: 'What are your top challenges?',
     subQuestion: 'Select up to 3 options that best apply.',
     type: 'multiple',
@@ -241,7 +313,7 @@ export const quizQuestions = [
     ]
   },
   {
-    id: 8,
+    id: 10,
     question: 'What best describes your ABA experience level?',
     type: 'single',
     options: [

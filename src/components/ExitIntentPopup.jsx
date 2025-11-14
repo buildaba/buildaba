@@ -4,32 +4,65 @@ import { X, Building2, CreditCard, Shield, FileText, Video, Calculator } from 'l
 
 export default function ExitIntentPopup() {
   const [isVisible, setIsVisible] = useState(false)
-  const [hasShown, setHasShown] = useState(false)
+  const [hasShown, setHasShown] = useState(() => {
+    return sessionStorage.getItem('exitIntentShown') === 'true'
+  })
+  const [canShow, setCanShow] = useState(false)
 
   useEffect(() => {
     if (hasShown) return
 
+    const delayTimer = setTimeout(() => {
+      setCanShow(true)
+    }, 10000)
+
+    return () => clearTimeout(delayTimer)
+  }, [hasShown])
+
+  useEffect(() => {
+    if (hasShown || !canShow) return
+
+    let lastMouseY = null
+    let lastMouseTime = null
+
     const exitIntentHandler = (e) => {
-      if (e.clientY <= 0 && !hasShown) {
-        setIsVisible(true)
-        setHasShown(true)
+      const currentTime = Date.now()
+      const currentY = e.clientY
+      
+      // Initialize tracking on first movement
+      if (lastMouseTime === null || lastMouseY === null) {
+        lastMouseY = currentY
+        lastMouseTime = currentTime
+        return
       }
+      
+      // Only trigger if cursor is near top AND moving upward quickly
+      if (currentY <= 10 && lastMouseY > currentY) {
+        const timeDiff = currentTime - lastMouseTime
+        const distanceDiff = lastMouseY - currentY
+        
+        if (timeDiff > 0 && timeDiff < 1000) { // Within last second
+          const velocity = distanceDiff / timeDiff
+          
+          // Require significant upward velocity (moving toward browser chrome)
+          if (velocity > 1.0 && !hasShown) {
+            setIsVisible(true)
+            setHasShown(true)
+            sessionStorage.setItem('exitIntentShown', 'true')
+          }
+        }
+      }
+      
+      lastMouseY = currentY
+      lastMouseTime = currentTime
     }
 
-    const timerHandler = setTimeout(() => {
-      if (!hasShown) {
-        setIsVisible(true)
-        setHasShown(true)
-      }
-    }, 15000)
-
-    document.addEventListener('mouseout', exitIntentHandler)
+    document.addEventListener('mousemove', exitIntentHandler)
 
     return () => {
-      document.removeEventListener('mouseout', exitIntentHandler)
-      clearTimeout(timerHandler)
+      document.removeEventListener('mousemove', exitIntentHandler)
     }
-  }, [hasShown])
+  }, [hasShown, canShow])
 
   if (!isVisible) return null
 
@@ -50,7 +83,7 @@ export default function ExitIntentPopup() {
             </h2>
             
             <p className="text-lg text-gray-600 mb-6">
-              Everything you need to explore launching your independent BCBA practice — completely free.
+              Fast-track your independent practice launch. Everything you need to get started — no guesswork, completely free.
             </p>
 
             <div className="grid sm:grid-cols-2 gap-3 mb-8">
@@ -106,6 +139,17 @@ export default function ExitIntentPopup() {
             
             <p className="text-center text-sm text-gray-500 mt-4">
               No credit card required. Instant access after signup.
+            </p>
+            
+            <p className="text-center text-sm text-gray-500 mt-3">
+              Not interested in starting a practice?{' '}
+              <Link 
+                to="/community" 
+                className="text-gray-700 underline hover:text-gray-900 font-medium"
+                onClick={() => setIsVisible(false)}
+              >
+                Join our free BCBA community instead →
+              </Link>
             </p>
           </div>
         </div>

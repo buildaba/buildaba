@@ -251,7 +251,7 @@ function NoQuizState() {
           Your Practice Launch Toolkit
         </h1>
         <p className="text-sm text-gray-600">
-          Everything you need to explore launching your independent BCBA practice
+          Fast-track your independent practice launch with essential guides and calculators — no guesswork
         </p>
       </div>
 

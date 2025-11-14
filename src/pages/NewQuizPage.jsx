@@ -36,6 +36,17 @@ export default function NewQuizPage() {
     }
     setAnswers(newAnswers)
 
+    // Check if this is a qualifier question that routes to community
+    // Note: We intentionally don't persist quiz data for disqualified users (non-BCBAs or community-only seekers)
+    // They're not our target audience, so we skip analytics tracking and route them directly to community
+    if (question.qualifier && option.routeTo === 'community') {
+      console.log('Qualifier question - routing to community')
+      setTimeout(() => {
+        navigate('/community')
+      }, 200)
+      return
+    }
+
     if (currentQuestion < questions.length - 1) {
       console.log('Advancing to next question')
       setTimeout(() => {

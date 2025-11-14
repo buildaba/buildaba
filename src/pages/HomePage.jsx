@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { tracks } from '../data/tracks'
-import { CheckCircle2, Clock, Users, Zap } from 'lucide-react'
+import { CheckCircle2, Clock, Zap } from 'lucide-react'
 import ExitIntentPopup from '../components/ExitIntentPopup'
 
 export default function HomePage() {
@@ -12,25 +12,29 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-3 leading-tight">
                 Find Your Path to Independent BCBA Practice
               </h1>
               
-              <div className="space-y-3 mb-8 text-lg text-gray-700">
+              <p className="text-lg text-gray-600 mb-6">
+                Take our 3-minute assessment to discover which practice model fits your goals, timeline, and budget.
+              </p>
+              
+              <div className="space-y-2 mb-8 text-base text-gray-700">
                 <p className="flex items-start gap-2">
-                  <span className="font-semibold text-gray-900 min-w-fit">Not sure if private practice is right for you</span>
-                  <span className="text-gray-500">→</span>
-                  <span>This helps you <strong>decide it.</strong></span>
+                  <span className="font-medium text-gray-900">Unsure if private practice is right for you?</span>
+                  <span className="text-gray-400">→</span>
+                  <span>This helps you <strong>decide</strong>.</span>
                 </p>
                 <p className="flex items-start gap-2">
-                  <span className="font-semibold text-gray-900 min-w-fit">Ready to launch your practice</span>
-                  <span className="text-gray-500">→</span>
-                  <span>This helps you <strong>plan it.</strong></span>
+                  <span className="font-medium text-gray-900">Have a practice model in mind?</span>
+                  <span className="text-gray-400">→</span>
+                  <span>This helps you <strong>launch</strong>.</span>
                 </p>
                 <p className="flex items-start gap-2">
-                  <span className="font-semibold text-gray-900 min-w-fit">Already running a practice</span>
-                  <span className="text-gray-500">→</span>
-                  <span>This helps you <strong>scale it.</strong></span>
+                  <span className="font-medium text-gray-900">Already running a business?</span>
+                  <span className="text-gray-400">→</span>
+                  <span>This helps you <strong>scale</strong>.</span>
                 </p>
               </div>
 
@@ -43,7 +47,7 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              <div className="flex flex-wrap gap-4 mb-6">
+              <div className="flex flex-wrap gap-4">
                 <div className="flex items-center gap-2 text-sm text-gray-600">
                   <CheckCircle2 className="w-4 h-4 text-green-600" />
                   <span className="font-medium">Free</span>
@@ -53,24 +57,10 @@ export default function HomePage() {
                   <span className="font-medium">Instant Results</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm text-gray-600">
-                  <Users className="w-4 h-4 text-blue-600" />
-                  <span className="font-medium">630+ BCBA Success Stories</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm text-gray-600">
                   <Clock className="w-4 h-4 text-purple-600" />
                   <span className="font-medium">Takes 3 Minutes</span>
                 </div>
               </div>
-
-              <p className="text-sm text-gray-500">
-                Not interested in starting a practice?{' '}
-                <Link 
-                  to="/community" 
-                  className="text-gray-700 underline hover:text-gray-900 font-medium"
-                >
-                  Join our free BCBA community instead →
-                </Link>
-              </p>
             </div>
 
             <div className="hidden md:block">
