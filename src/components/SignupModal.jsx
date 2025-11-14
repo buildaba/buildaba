@@ -16,41 +16,55 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
   if (!isOpen) return null
 
   // Calculate practice model scores from quiz answers
-  const calculateScores = (answers) => {
+  const calculateScores = (quizData) => {
     const scores = { PC: 0, EDU: 0, OBM: 0, TH: 0, SUP: 0, AS: 0 }
     
-    // Handle new quiz format (NewQuizPage)
-    if (answers && typeof answers === 'object' && answers.answers) {
-      const quizAnswers = answers.answers
+    // Handle new quiz format (NewQuizPage) - answers stored with string keys
+    if (quizData && typeof quizData === 'object' && quizData.answers) {
+      const answers = quizData.answers
       
-      Object.values(quizAnswers).forEach(answer => {
-        // Handle single select questions with scores
-        if (answer.scores) {
+      // Iterate through all question IDs (stored as strings)
+      Object.keys(answers).forEach(questionId => {
+        const answer = answers[questionId]
+        
+        // Handle single-select questions with scores property
+        if (answer && answer.scores) {
           Object.entries(answer.scores).forEach(([track, points]) => {
             scores[track] = (scores[track] || 0) + points
           })
         }
         
-        // Handle multi-select questions (constraints have negative impacts)
+        // Handle multi-select questions - normalize to array first
+        let items = []
         if (Array.isArray(answer)) {
-          answer.forEach(item => {
-            if (item.impacts) {
-              Object.entries(item.impacts).forEach(([track, points]) => {
-                scores[track] = (scores[track] || 0) + points
-              })
-            }
-            if (item.boosts) {
-              Object.entries(item.boosts).forEach(([track, points]) => {
-                scores[track] = (scores[track] || 0) + points
-              })
-            }
-          })
+          items = answer
+        } else if (answer && typeof answer === 'object' && !answer.scores) {
+          // Handle object format (convert to array)
+          items = Object.values(answer)
         }
+        
+        // Process items for impacts/boosts
+        items.forEach(item => {
+          if (!item) return
+          
+          // Constraints have negative impacts
+          if (item.impacts) {
+            Object.entries(item.impacts).forEach(([track, points]) => {
+              scores[track] = (scores[track] || 0) + points
+            })
+          }
+          // Challenges have positive boosts
+          if (item.boosts) {
+            Object.entries(item.boosts).forEach(([track, points]) => {
+              scores[track] = (scores[track] || 0) + points
+            })
+          }
+        })
       })
     }
     // Handle old quiz format (QuizPage - array of options)
-    else if (Array.isArray(answers)) {
-      answers.forEach(answer => {
+    else if (Array.isArray(quizData)) {
+      quizData.forEach(answer => {
         if (answer.value && typeof answer.value === 'object') {
           Object.entries(answer.value).forEach(([track, points]) => {
             scores[track] = (scores[track] || 0) + points
@@ -93,20 +107,35 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
       console.log('Quiz data from localStorage:', quizData)
 
       // Handle new quiz format (NewQuizPage with detailed questions)
+      // Answers are stored with string keys: '1', '2', '3', etc.
       if (quizData.answers && typeof quizData.answers === 'object') {
         const answers = quizData.answers
 
-        // Map quiz answers to database fields
+        // Helper to normalize multi-select answers (preserve full objects for scoring)
+        const normalizeMultiSelect = (answer) => {
+          if (!answer) return []
+          if (Array.isArray(answer)) {
+            // Preserve full option objects (with impacts/boosts) for later use
+            return answer
+          }
+          // Handle object format
+          if (typeof answer === 'object') {
+            return Object.values(answer)
+          }
+          return []
+        }
+
+        // Map quiz answers to database fields (using string keys)
         const quizResponses = {
           user_id: userId,
-          state: answers[1]?.value || null, // Question 1: state selector
-          business_stage: answers[2]?.value || null, // Question 2: business stage
-          hours_per_week: answers[3]?.value || null, // Question 3: hours per week
-          budget: answers[4]?.value || null, // Question 4: budget
-          income_goal: answers[5]?.value || null, // Question 5: income goal
-          constraints: answers[6] ? answers[6].map(item => item.value) : [], // Question 6: constraints
-          challenges: answers[7] ? answers[7].map(item => item.value) : [], // Question 7: challenges
-          experience_level: answers[8]?.value || null, // Question 8: experience level
+          state: answers['1']?.value || null, // Question 1: state selector
+          business_stage: answers['2']?.value || null, // Question 2: business stage
+          hours_per_week: answers['3']?.value || null, // Question 3: hours per week
+          budget: answers['4']?.value || null, // Question 4: budget
+          income_goal: answers['5']?.value || null, // Question 5: income goal
+          constraints: normalizeMultiSelect(answers['6']), // Question 6: full option objects
+          challenges: normalizeMultiSelect(answers['7']), // Question 7: full option objects
+          experience_level: answers['8']?.value || null, // Question 8: experience level
           updated_at: new Date().toISOString()
         }
 

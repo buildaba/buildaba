@@ -108,16 +108,18 @@ export function AuthProvider({ children }) {
     }
   }
 
-  async function signUpWithEmail(email, password, fullName) {
+  async function signUpWithEmail(email, password, fullName = null) {
     try {
+      const options = fullName ? {
+        data: {
+          full_name: fullName
+        }
+      } : {}
+
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: {
-          data: {
-            full_name: fullName
-          }
-        }
+        options
       })
 
       if (error) throw error
