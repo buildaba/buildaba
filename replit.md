@@ -14,9 +14,10 @@ Preferred communication style: Simple, everyday language.
 
 -   **Design:** Minimalist, Templates-page inspired design using Tailwind CSS with single accent yellow color (`#f8d481`) and Google Fonts (Inter). Typography: text-2xl (h1), text-base (h2), text-sm (body), no gradients, clean white cards with subtle gray borders.
 -   **Dashboard Structure (Nov 2024):** Nested routing with sidebar layout (20% sidebar + 80% main content) inspired by ideabrowser.com. Sidebar shows profile card with avatar, practice model, completion %, tier badge, and Edit Profile button. Main content displays stacked sections: Practice Toolkit (top 3 model cards with personalized justifications), Workspace (embedded widgets), Learning Path, Quick Links.
-    -   **Dashboard Workspace Optimization (Nov 2024):** Streamlined workspace section embeds MRRCalculator and CEUProgressWidget directly without redundant wrapper cards. Eliminates duplicate titles/descriptions, maximizes functional value, and maintains clean templates aesthetic (no gradients, simple borders, subtle shadows).
+    -   **Dashboard Workspace Optimization (Nov 2024):** Streamlined workspace section embeds MRRCalculator, CEUProgressWidget, and PracticeLaunchWidget directly without redundant wrapper cards. Eliminates duplicate titles/descriptions, maximizes functional value, and maintains clean templates aesthetic (no gradients, simple borders, subtle shadows).
     -   **Personalized Track Recommendations (Nov 2024):** Practice model cards display 2-3 personalized justifications explaining WHY each track was recommended based on quiz answers (e.g., "Perfect for your limited time availability", "Very low startup costs"). Uses generateTrackJustifications() to map quiz responses to track-specific benefits.
-    -   **Compliance Accordion Widgets (Nov 2024):** Replaced simple compliance cards with full ComplianceSystem and AuditDefenseToolkit accordion components showing all sections with preview bullets for locked content. Conversion-optimized design showcases value before paywall.
+    -   **Compliance Accordion Widgets (Nov 2024):** ComplianceSystem (4 sections) and AuditDefenseToolkit (6 sections) use collapsed accordions with single-open-at-a-time logic to reduce visual overwhelm. Sections show only titles by default; click to expand preview bullets for locked content. Practice Launch Assistant extracted as standalone free widget.
+    -   **CEU Tracker Preview Mode (Nov 2024):** CEUProgressWidget shows full preview with sample data (8/32 hours) when no certification cycle exists, with yellow disclaimer banner and "Get Started" CTA. Provides immediate value visualization before setup.
 -   **Component Structure:** Features practice model-based dashboards, interactive scoring widgets, deep-dive analysis pages, and reusable navigation with feature-gating modals.
 -   **Conversion Funnel:** Optimized signup flow - anonymous quiz → signup wall (email + password only) → auto-save quiz data → redirect to dashboard with pre-populated results. Zero duplicate questions, immediate value display.
 -   **Content Gating:** Implements a 3-tier content gating strategy: `free` (business fit widgets), `preview` (core scoring summaries), and `premium` (deep-dive analysis).
@@ -38,12 +39,14 @@ Preferred communication style: Simple, everyday language.
 -   **Practice Model Analysis Dashboard:** Core feature with individual practice model dashboards and deep-dive analysis pages.
 -   **LLM Optimization:** `/tools` directory is designed for LLM ranking with rich metadata and SEO enhancements.
 -   **Template Library:** Filterable gallery (`/templates`) with professional templates, preview modals, and access control.
--   **Practice Launch Assistant:** A freemium feature providing state-specific compliance checklists, affiliate partner recommendations, and progress tracking.
+-   **Practice Launch Assistant:** A standalone free widget on the dashboard providing state-specific compliance checklists, affiliate partner recommendations, and progress tracking.
     -   **Database Schema:** Uses `compliance_content`, `practice_setup_profile`, and `affiliate_tracking` tables.
     -   **Key Features:** State auto-sync from assessment, true toggle logic for checklist steps, graceful empty states, freemium gating, and affiliate tracking.
+    -   **Dashboard Display:** Appears as PracticeLaunchWidget card in Workspace section with "Free" badge, showing 3 preview features with checkmarks and CTA to dedicated launch assistant page.
 -   **Hierarchical Compliance System:** Two main systems:
-    -   **Compliance Operating System:** 5 sections (Practice Launch, Scope & Ethics, Client Agreements, HIPAA Kit, Records & Retention), with mixed free/paid access.
-    -   **Audit Defense Toolkit:** 6 sections (Payer & Credentialing, Medicaid Audit Prep, Clinical Documentation, Supervision Risk, Staff & RBT Compliance, Incident Response), entirely paid access.
+    -   **Compliance Operating System:** 4 sections (Scope & Ethics, Client Agreements, HIPAA Kit, Records & Retention), entirely paid access with collapsed accordion interface.
+    -   **Audit Defense Toolkit:** 6 sections (Payer & Credentialing, Medicaid Audit Prep, Clinical Documentation, Supervision Risk, Staff & RBT Compliance, Incident Response), entirely paid access with collapsed accordion interface.
+    -   **UI Pattern:** Both use single-open-at-a-time accordions - sections show only titles + icons by default, click to expand preview bullets for locked content.
     -   **Security:** Server-side RLS enforcement ensures content access based on user membership tier.
 -   **CEU Tracker (Freemium Feature - Nov 2024):** Comprehensive continuing education tracking for BACB recertification compliance.
     -   **Database Schema:** Uses `certification_cycles`, `ceu_entries`, and `ceu_certificates` tables with full RLS.
