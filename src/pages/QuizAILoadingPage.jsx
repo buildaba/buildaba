@@ -25,7 +25,7 @@ export default function QuizAILoadingPage() {
       // User just authenticated, show completion modal
       const pendingResultId = localStorage.getItem('pendingQuizResultId')
       if (pendingResultId) {
-        localStorage.removeItem('pendingQuizResultId')
+        // Don't remove pendingQuizResultId here - let CompletionModal handlers do it when user clicks a button
         setShowCompletionModal(true)
       }
     }
