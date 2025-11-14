@@ -37,7 +37,24 @@ export default function Dashboard() {
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
 
   useEffect(() => {
-    loadDashboardData()
+    async function loadData() {
+      if (!user) {
+        setLoading(false)
+        return
+      }
+
+      setLoading(true)
+      
+      try {
+        await loadDashboardData()
+      } catch (error) {
+        console.error('Error in useEffect loading dashboard:', error)
+      } finally {
+        setLoading(false)
+      }
+    }
+    
+    loadData()
   }, [user])
 
   useEffect(() => {
@@ -48,11 +65,6 @@ export default function Dashboard() {
   }, [trackScores, quizSummary])
 
   async function loadDashboardData() {
-    if (!user) {
-      setLoading(false)
-      return
-    }
-
     try {
       const storedScores = await getTrackScores(user.id)
       const storedResponses = await getQuizResponses(user.id)
@@ -120,8 +132,7 @@ export default function Dashboard() {
       }
     } catch (error) {
       console.error('Error loading dashboard data:', error)
-    } finally {
-      setLoading(false)
+      throw error
     }
   }
 
