@@ -3,7 +3,9 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
 import { assignArchetype, getQuizSummary, ARCHETYPES } from '../utils/archetypeMapping'
-import { ChevronLeft, ChevronRight, Rocket } from 'lucide-react'
+import { generateTrackJustifications } from '../utils/trackScoring'
+import { tracks } from '../data/tracks'
+import { ChevronLeft, ChevronRight, Rocket, ArrowRight, TrendingUp } from 'lucide-react'
 import SignupModal from '../components/SignupModal'
 import ShareButtons from '../components/ShareButtons'
 
@@ -15,6 +17,7 @@ export default function QuizResultsSlides() {
   const [quizData, setQuizData] = useState(null)
   const [archetype, setArchetype] = useState(null)
   const [summary, setSummary] = useState(null)
+  const [practiceModels, setPracticeModels] = useState([])
   const [showSignupModal, setShowSignupModal] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -46,7 +49,7 @@ export default function QuizResultsSlides() {
       }
 
       const answersObj = result.answers
-      const tracks = result.practice_model_scores
+      const practiceModelScores = result.practice_model_scores || {}
 
       // Get archetype data - handle null/undefined archetype_id
       let archetypeData = null
@@ -62,9 +65,40 @@ export default function QuizResultsSlides() {
       
       const quizSummary = getQuizSummary(answersObj)
 
-      setQuizData({ tracks, answers: answersObj })
+      // Create track lookup map from imported tracks data
+      const trackLookup = {}
+      tracks.forEach(track => {
+        trackLookup[track.code] = track
+      })
+
+      // Generate practice models with justifications
+      // First, hydrate all tracks with names and metadata from tracks.js
+      const allTracksWithData = Object.entries(practiceModelScores)
+        .map(([code, scoreData]) => {
+          const trackMetadata = trackLookup[code] || {}
+          return {
+            code,
+            name: trackMetadata.name || code,
+            slug: trackMetadata.slug || code.toLowerCase(),
+            score: scoreData.score || scoreData.normalizedScore || 0,
+            ...trackMetadata
+          }
+        })
+        .sort((a, b) => b.score - a.score)
+
+      // Generate justifications with FULL dataset before slicing
+      const justifications = generateTrackJustifications(allTracksWithData, quizSummary)
+      
+      // Now slice to top 3 and attach justifications
+      const modelsWithJustifications = allTracksWithData.slice(0, 3).map(track => ({
+        ...track,
+        justification: justifications[track.code] || 'Matches your overall profile and goals'
+      }))
+
+      setQuizData({ tracks: practiceModelScores, answers: answersObj })
       setArchetype(archetypeData)
       setSummary(quizSummary)
+      setPracticeModels(modelsWithJustifications)
       setLoading(false)
       
       // Clear pending quiz result ID now that we've successfully loaded
@@ -79,10 +113,10 @@ export default function QuizResultsSlides() {
           .eq('id', resultId)
 
         // Save to user profile
-        await saveToUserProfile(answersObj, tracks, result.archetype_id)
+        await saveToUserProfile(answersObj, practiceModelScores, result.archetype_id)
       } else if (user && result.user_id === user.id) {
         // Result already belongs to this user, just save to profile
-        await saveToUserProfile(answersObj, tracks, result.archetype_id)
+        await saveToUserProfile(answersObj, practiceModelScores, result.archetype_id)
       }
     } catch (err) {
       console.error('Error loading quiz results:', err)
@@ -91,7 +125,7 @@ export default function QuizResultsSlides() {
     }
   }
 
-  const saveToUserProfile = async (answers, tracks, archetypeId) => {
+  const saveToUserProfile = async (answers, practiceModelScores, archetypeId) => {
     try {
       // Save to quiz_responses and track_scores for dashboard
       const answersArray = Array.isArray(answers) ? answers : Object.values(answers)
@@ -108,16 +142,28 @@ export default function QuizResultsSlides() {
         experience_level: answersArray[8]?.text || null
       })
 
-      const topTracks = Object.entries(tracks)
-        .sort(([,a], [,b]) => b.score - a.score)
+      // Create track lookup for names
+      const trackLookup = {}
+      tracks.forEach(track => {
+        trackLookup[track.code] = track
+      })
+
+      // Sort tracks by score using normalized score
+      const topTracks = Object.entries(practiceModelScores || {})
+        .map(([code, scoreData]) => ({
+          code,
+          name: trackLookup[code]?.name || code,
+          score: scoreData.score || scoreData.normalizedScore || 0
+        }))
+        .sort((a, b) => b.score - a.score)
         .slice(0, 3)
       
       await supabase.from('track_scores').upsert({
         user_id: user.id,
-        top_track: topTracks[0]?.[1]?.name || null,
-        second_track: topTracks[1]?.[1]?.name || null,
-        third_track: topTracks[2]?.[1]?.name || null,
-        scores: tracks
+        top_track: topTracks[0]?.name || null,
+        second_track: topTracks[1]?.name || null,
+        third_track: topTracks[2]?.name || null,
+        scores: practiceModelScores
       })
 
       await supabase.from('user_activity').insert({
@@ -132,7 +178,7 @@ export default function QuizResultsSlides() {
     }
   }
 
-  const TOTAL_SLIDES = 6
+  const TOTAL_SLIDES = 7
 
   const nextSlide = () => {
     if (currentSlide < TOTAL_SLIDES - 1) {
@@ -146,7 +192,15 @@ export default function QuizResultsSlides() {
     }
   }
 
-  const handleCTAClick = () => {
+  const handleDashboardClick = () => {
+    if (user) {
+      navigate('/dashboard')
+    } else {
+      setShowSignupModal(true)
+    }
+  }
+
+  const handleCommunityClick = () => {
     if (user) {
       window.open('https://www.skool.com/build-aba', '_blank')
     } else {
@@ -214,11 +268,12 @@ export default function QuizResultsSlides() {
           {/* Slide Content */}
           <div className="p-6 md:p-8 min-h-[400px]">
             {currentSlide === 0 && <Slide1Welcome summary={summary} />}
-            {currentSlide === 1 && <Slide2Archetype archetype={archetype} />}
-            {currentSlide === 2 && <Slide3ActionSteps archetype={archetype} />}
-            {currentSlide === 3 && <Slide4Objections />}
-            {currentSlide === 4 && <Slide5Timeline />}
-            {currentSlide === 5 && <Slide6EnhancedActions archetype={archetype} handleCTAClick={handleCTAClick} />}
+            {currentSlide === 1 && <Slide2PracticeModels practiceModels={practiceModels} />}
+            {currentSlide === 2 && <Slide3Archetype archetype={archetype} />}
+            {currentSlide === 3 && <Slide4ActionSteps archetype={archetype} />}
+            {currentSlide === 4 && <Slide5Objections />}
+            {currentSlide === 5 && <Slide6Timeline />}
+            {currentSlide === 6 && <Slide7NextSteps handleDashboardClick={handleDashboardClick} handleCommunityClick={handleCommunityClick} user={user} />}
           </div>
 
           {/* Navigation & Progress */}
@@ -265,24 +320,30 @@ export default function QuizResultsSlides() {
         {/* Persistent CTA Box */}
         <div className="mt-6 bg-white border border-gray-200 rounded-lg shadow-md p-6">
           <div className="flex items-start gap-3 mb-4">
-            <Rocket className="w-6 h-6 flex-shrink-0 text-[#FF6B58] mt-0.5" />
+            <TrendingUp className="w-6 h-6 flex-shrink-0 text-[#FF6B58] mt-0.5" />
             <div className="flex-1">
-              <h3 className="text-base font-bold text-gray-900 mb-2">Ready to Build Your Independent Practice?</h3>
-              <p className="text-sm text-gray-600 mb-3">
-                Want support, accountability, and proven systems to launch your BCBA practice the right way?
-              </p>
-              <p className="text-sm text-gray-700">
-                Join <span className="font-bold">630+ BCBAs</span> building independent practices with compliance templates, business systems, and expert guidance.
+              <h3 className="text-base font-bold text-gray-900 mb-2">What's Next?</h3>
+              <p className="text-sm text-gray-600">
+                Your personalized practice recommendations are waiting in your dashboard, along with tools and resources to help you get started.
               </p>
             </div>
           </div>
-          <button
-            onClick={handleCTAClick}
-            className="w-full bg-[#FF6B58] hover:bg-[#FF5545] text-white text-sm font-semibold py-2.5 px-6 rounded-lg transition flex items-center justify-center gap-2"
-          >
-            Join Build ABA Community
-            <Rocket className="w-4 h-4" />
-          </button>
+          <div className="space-y-2">
+            <button
+              onClick={handleDashboardClick}
+              className="w-full bg-[#FF6B58] hover:bg-[#FF5545] text-white text-sm font-semibold py-2.5 px-6 rounded-lg transition flex items-center justify-center gap-2"
+            >
+              Go to Your Dashboard
+              <ArrowRight className="w-4 h-4" />
+            </button>
+            <button
+              onClick={handleCommunityClick}
+              className="w-full border border-gray-300 hover:bg-gray-50 text-gray-700 text-sm font-semibold py-2.5 px-6 rounded-lg transition flex items-center justify-center gap-2"
+            >
+              Join Build ABA Community
+              <Rocket className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
         {/* Share Section */}
@@ -339,7 +400,58 @@ function Slide1Welcome({ summary }) {
   )
 }
 
-function Slide2Archetype({ archetype }) {
+function Slide2PracticeModels({ practiceModels }) {
+  return (
+    <div>
+      <h2 className="text-2xl font-bold text-gray-900 mb-4">
+        Your Top 3 Practice Model Recommendations
+      </h2>
+      
+      <p className="text-sm text-gray-600 mb-6">
+        Based on your quiz responses, these are the practice models that best match your goals, constraints, and available resources:
+      </p>
+
+      <div className="space-y-4">
+        {practiceModels.map((model, index) => (
+          <div key={model.code} className="border border-gray-200 rounded-lg p-5 hover:border-[#FF6B58] transition">
+            <div className="flex items-start gap-3 mb-3">
+              <div className="w-10 h-10 bg-[#FF6B58] text-white rounded-full flex items-center justify-center text-lg font-bold flex-shrink-0">
+                {index + 1}
+              </div>
+              <div className="flex-1">
+                <h3 className="text-lg font-bold text-gray-900 mb-1">{model.name}</h3>
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="flex-1 bg-gray-200 rounded-full h-2">
+                    <div 
+                      className="bg-[#FF6B58] h-2 rounded-full transition-all duration-500"
+                      style={{ width: `${Math.min(100, (model.score / (practiceModels[0]?.score || 1)) * 100)}%` }}
+                    />
+                  </div>
+                  <span className="text-xs font-semibold text-gray-600">
+                    {Math.round((model.score / (practiceModels[0]?.score || 1)) * 100)}% fit
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div className="pl-13">
+              <p className="text-sm text-gray-700 mb-2">
+                <span className="font-semibold">Why this matches:</span> {model.justification}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-5 bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+        <p className="text-sm text-gray-700">
+          <strong>Next:</strong> Your dashboard has detailed guides, tools, and resources for each of these practice models. You'll be able to explore them in depth and bookmark your favorites.
+        </p>
+      </div>
+    </div>
+  )
+}
+
+function Slide3Archetype({ archetype }) {
   return (
     <div>
       <h2 className="text-2xl font-bold text-gray-900 mb-4">
@@ -396,7 +508,7 @@ function Slide2Archetype({ archetype }) {
   )
 }
 
-function Slide3ActionSteps({ archetype }) {
+function Slide4ActionSteps({ archetype }) {
   const actionSteps = [
     {
       title: '1. Complete State Registration & Liability Coverage',
@@ -456,7 +568,7 @@ function Slide3ActionSteps({ archetype }) {
   )
 }
 
-function Slide4Objections() {
+function Slide5Objections() {
   const objections = [
     {
       concern: "I don't have time to start a practice",
@@ -508,7 +620,7 @@ function Slide4Objections() {
   )
 }
 
-function Slide5Timeline() {
+function Slide6Timeline() {
   const months = [
     {
       month: "Month 1",
@@ -585,28 +697,61 @@ function Slide5Timeline() {
   )
 }
 
-function Slide6EnhancedActions({ archetype, handleCTAClick }) {
+function Slide7NextSteps({ handleDashboardClick, handleCommunityClick, user }) {
   return (
     <div>
       <h2 className="text-2xl font-bold text-gray-900 mb-4">
-        Ready to Get Started?
+        Your Roadmap is Ready - Here's What to Do Next
       </h2>
       
-      <p className="text-sm text-gray-600 mb-5">
-        Your personalized roadmap is ready. The next step is joining the Build ABA community to get support, accountability, and proven systems as you build your independent practice.
+      <p className="text-sm text-gray-600 mb-6">
+        You've got your personalized recommendations and a clear path forward. Now it's time to take action.
       </p>
 
-      <div className="bg-[#FF6B58]/5 border border-[#FF6B58]/20 rounded-lg p-6 text-center">
-        <h3 className="text-xl font-bold text-gray-900 mb-3">Join 630+ BCBAs Building Independent Practices</h3>
-        <p className="text-sm text-gray-700 mb-5">
-          Get access to compliance templates, business systems, peer support, and expert guidance to launch your practice the right way.
+      <div className="space-y-4 mb-6">
+        <div className="border-l-4 border-[#FF6B58] bg-gray-50 rounded-r-lg p-5">
+          <div className="flex items-start gap-3">
+            <TrendingUp className="w-6 h-6 text-[#FF6B58] flex-shrink-0 mt-0.5" />
+            <div className="flex-1">
+              <h3 className="text-base font-bold text-gray-900 mb-2">Step 1: Explore Your Dashboard</h3>
+              <p className="text-sm text-gray-700 mb-3">
+                Your personalized practice model recommendations are waiting in your dashboard, along with detailed guides, templates, and tools for each model.
+              </p>
+              <button
+                onClick={handleDashboardClick}
+                className="bg-[#FF6B58] hover:bg-[#FF5545] text-white text-sm font-semibold py-2.5 px-5 rounded-lg transition inline-flex items-center gap-2"
+              >
+                Go to Dashboard
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-l-4 border-gray-300 bg-gray-50 rounded-r-lg p-5">
+          <div className="flex items-start gap-3">
+            <Rocket className="w-6 h-6 text-gray-600 flex-shrink-0 mt-0.5" />
+            <div className="flex-1">
+              <h3 className="text-base font-bold text-gray-900 mb-2">Step 2: Join the Community (Optional)</h3>
+              <p className="text-sm text-gray-700 mb-3">
+                Want accountability and support? Join 630+ BCBAs building independent practices with compliance templates, business systems, and expert guidance.
+              </p>
+              <button
+                onClick={handleCommunityClick}
+                className="border border-gray-300 hover:bg-white text-gray-700 text-sm font-semibold py-2.5 px-5 rounded-lg transition inline-flex items-center gap-2"
+              >
+                Learn About Community
+                <Rocket className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+        <p className="text-sm text-gray-700">
+          <strong>Remember:</strong> The BCBAs who succeed don't wait for the perfect time - they start small, stay ethical, and build systematically. Your dashboard has everything you need to take your first step today.
         </p>
-        <button
-          onClick={handleCTAClick}
-          className="bg-[#FF6B58] hover:bg-[#FF5545] text-white text-sm font-semibold py-3 px-6 rounded-lg transition"
-        >
-          Join Build ABA Community
-        </button>
       </div>
     </div>
   )
