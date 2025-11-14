@@ -99,10 +99,10 @@ export default function DashboardHome() {
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-gray-900 mb-2">
-          Your Dashboard
+          Your Personalized Practice Roadmap
         </h1>
         <p className="text-sm text-gray-600">
-          Building your {trackScores.topTrack || 'BCBA'} practice
+          Based on your assessment results — Building your {trackScores.topTrack || 'BCBA'} practice
         </p>
       </div>
 
@@ -140,7 +140,7 @@ export default function DashboardHome() {
             onUpgradeClick={() => setShowUpgradeModal(true)}
           />
 
-          <CEUProgressWidget />
+          {isPaid && <CEUProgressWidget />}
 
           <PracticeLaunchWidget />
 
@@ -245,19 +245,70 @@ export default function DashboardHome() {
 // No Quiz State
 function NoQuizState() {
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
-      <Target className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-      <h2 className="text-base font-bold text-gray-900 mb-2">Get Your Personalized Blueprint</h2>
-      <p className="text-sm text-gray-600 mb-6 max-w-md mx-auto">
-        Take our 3-minute assessment to discover your ideal BCBA practice model and unlock your personalized dashboard
-      </p>
-      <Link
-        to="/quiz"
-        className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-gray-900 font-semibold rounded-lg hover:bg-yellow-400 transition shadow-sm hover:shadow-md text-sm"
-      >
-        Start Assessment
-        <ChevronRight className="w-4 h-4" />
-      </Link>
+    <div>
+      <div className="mb-8">
+        <h1 className="text-2xl font-bold text-gray-900 mb-2">
+          Your Practice Launch Toolkit
+        </h1>
+        <p className="text-sm text-gray-600">
+          Everything you need to explore launching your independent BCBA practice
+        </p>
+      </div>
+
+      <div className="bg-[#f8d481] border border-yellow-300 rounded-lg p-6 mb-8 shadow-sm">
+        <div className="flex items-start gap-4">
+          <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center flex-shrink-0">
+            <Target className="w-6 h-6 text-gray-900" />
+          </div>
+          <div className="flex-1">
+            <h2 className="text-lg font-bold text-gray-900 mb-2">
+              Complete Your 3-Minute Practice Model Assessment
+            </h2>
+            <p className="text-sm text-gray-800 mb-4">
+              Get personalized recommendations for your top 3 practice models based on your goals, experience, and constraints.
+            </p>
+            <Link
+              to="/quiz/start"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition shadow-sm hover:shadow-md text-sm"
+            >
+              Take Assessment Now
+              <ChevronRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <section className="mb-10">
+        <h2 className="text-base font-semibold text-gray-900 mb-2">Free Toolkit Resources</h2>
+        <p className="text-sm text-gray-600 mb-6">
+          Explore essential business setup guides and calculators
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <PracticeLaunchWidget />
+          
+          <MRRCalculator userTier="free" />
+
+          <div className="bg-white border border-gray-200 rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                <Users className="w-5 h-5 text-blue-600" />
+              </div>
+              <h3 className="font-semibold text-gray-900">Free BCBA Community</h3>
+            </div>
+            <p className="text-sm text-gray-600 mb-4">
+              Join 630+ independent BCBAs for peer support, networking, and shared insights.
+            </p>
+            <Link
+              to="/community"
+              className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-700"
+            >
+              Learn More
+              <ChevronRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }

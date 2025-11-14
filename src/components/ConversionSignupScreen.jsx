@@ -1,17 +1,20 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
 
 export default function ConversionSignupScreen() {
   const { signUpWithEmail } = useAuth()
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [fullName, setFullName] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
+  
+  const intent = searchParams.get('intent')
 
   const handleSignup = async (e) => {
     e.preventDefault()
@@ -79,7 +82,12 @@ export default function ConversionSignupScreen() {
       }
 
       setLoading(false)
-      navigate('/quiz/loading')
+      
+      if (intent === 'toolkit') {
+        navigate('/dashboard')
+      } else {
+        navigate('/quiz/loading')
+      }
     } catch (err) {
       console.error('Signup error:', err)
       setError(err.message || 'An error occurred during signup')

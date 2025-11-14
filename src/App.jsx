@@ -21,6 +21,7 @@ import ConversionSignupScreen from './components/ConversionSignupScreen'
 import JoinPage from './pages/JoinPage'
 import FeaturesPage from './pages/FeaturesPage'
 import CEUTrackerPage from './pages/CEUTrackerPage'
+import CommunityPage from './pages/CommunityPage'
 
 function App() {
   return (
@@ -52,6 +53,7 @@ function App() {
         <Route path="pricing" element={<PricingPage />} />
         <Route path="join" element={<JoinPage />} />
         <Route path="features" element={<FeaturesPage />} />
+        <Route path="community" element={<CommunityPage />} />
       </Route>
     </Routes>
   )
