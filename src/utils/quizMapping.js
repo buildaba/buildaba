@@ -65,9 +65,11 @@ export function calculateQuizResults(quizAnswers) {
   const scores = { PC: 0, EDU: 0, OBM: 0, TH: 0, SUP: 0, AS: 0 }
   
   quizAnswers.forEach(answer => {
-    Object.entries(answer.value).forEach(([track, points]) => {
-      scores[track] = (scores[track] || 0) + points
-    })
+    if (answer.scores && typeof answer.scores === 'object') {
+      Object.entries(answer.scores).forEach(([track, points]) => {
+        scores[track] = (scores[track] || 0) + points
+      })
+    }
   })
 
   const trackInfo = {
