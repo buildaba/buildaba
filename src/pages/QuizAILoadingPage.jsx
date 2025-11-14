@@ -7,12 +7,14 @@ import { calculateQuizResults } from '../utils/quizMapping'
 import { assignArchetype } from '../utils/archetypeMapping'
 import SignupModal from '../components/SignupModal'
 import SignInModal from '../components/SignInModal'
+import CompletionModal from '../components/CompletionModal'
 
 export default function QuizAILoadingPage() {
   const navigate = useNavigate()
   const { user } = useAuth()
   const [showSignupModal, setShowSignupModal] = useState(false)
   const [showSignInModal, setShowSignInModal] = useState(false)
+  const [showCompletionModal, setShowCompletionModal] = useState(false)
   const [quizResultId, setQuizResultId] = useState(null)
 
   useEffect(() => {
@@ -20,11 +22,11 @@ export default function QuizAILoadingPage() {
       // Initial run - save quiz results
       saveQuizResultsAndRedirect()
     } else if (user && quizResultId) {
-      // User just authenticated, redirect to results
+      // User just authenticated, show completion modal
       const pendingResultId = localStorage.getItem('pendingQuizResultId')
       if (pendingResultId) {
         localStorage.removeItem('pendingQuizResultId')
-        navigate(`/quiz/results/${pendingResultId}`, { replace: true })
+        setShowCompletionModal(true)
       }
     }
   }, [navigate, user, quizResultId])
@@ -92,8 +94,9 @@ export default function QuizAILoadingPage() {
         // Show signup modal
         setShowSignupModal(true)
       } else {
-        // User is authenticated, go directly to results
-        navigate(`/quiz/results/${quizResult.id}`, { replace: true })
+        // User is authenticated, clear any stale pending IDs and show completion modal
+        localStorage.removeItem('pendingQuizResultId')
+        setShowCompletionModal(true)
       }
     } catch (error) {
       console.error('Error in saveQuizResultsAndRedirect:', error)
@@ -185,6 +188,31 @@ export default function QuizAILoadingPage() {
         onSignUpClick={() => {
           setShowSignInModal(false)
           setShowSignupModal(true)
+        }}
+      />
+
+      {/* Completion Modal - shown after successful auth */}
+      <CompletionModal
+        isOpen={showCompletionModal}
+        onViewResults={() => {
+          setShowCompletionModal(false)
+          // Prefer fresh quizResultId over stale pendingQuizResultId
+          const resultId = quizResultId || localStorage.getItem('pendingQuizResultId')
+          if (resultId) {
+            localStorage.removeItem('pendingQuizResultId')
+            navigate(`/quiz/results/${resultId}`, { replace: true })
+          }
+        }}
+        onShare={() => {
+          setShowCompletionModal(false)
+          // Prefer fresh quizResultId over stale pendingQuizResultId
+          const resultId = quizResultId || localStorage.getItem('pendingQuizResultId')
+          if (resultId) {
+            const shareUrl = `${window.location.origin}/quiz/results/${resultId}`
+            navigator.clipboard.writeText(shareUrl)
+            localStorage.removeItem('pendingQuizResultId')
+            navigate(`/quiz/results/${resultId}`, { replace: true })
+          }
         }}
       />
     </>
