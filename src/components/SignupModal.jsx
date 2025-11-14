@@ -74,9 +74,9 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
 
       if (profileError) {
         console.error('Error creating profile:', profileError)
-        setError('Account created but profile setup failed. Please contact support.')
-        setLoading(false)
-        return
+        console.error('Profile error details:', JSON.stringify(profileError, null, 2))
+        // Don't block signup - let them complete profile in onboarding
+        console.warn('Profile creation failed, but continuing to onboarding...')
       }
 
       // Create membership
@@ -90,9 +90,13 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
 
       if (membershipError) {
         console.error('Error creating membership:', membershipError)
+        console.error('Membership error details:', JSON.stringify(membershipError, null, 2))
+        // Don't block signup - let them use app with free tier assumed
+        console.warn('Membership creation failed, but continuing to onboarding...')
       }
 
       // Success! Clear loading state, close modal, and navigate to onboarding
+      // Even if profile/membership creation failed, user is authenticated and can complete setup
       setLoading(false)
       onClose()
       navigate('/profile/onboarding')
