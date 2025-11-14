@@ -444,5 +444,33 @@ export const quizQuestions = [
         value: 'no_rush'
       }
     ]
+  },
+  {
+    id: 15,
+    question: 'Are you willing to complete insurance credentialing?',
+    subQuestion: 'Insurance credentialing typically takes 3-6 months before you can bill insurance companies. This significantly impacts your timeline to first revenue for clinical services.',
+    type: 'single',
+    options: [
+      { 
+        text: 'Yes - I understand this process takes time', 
+        subtext: 'Willing to wait 3-6 months to bill insurance',
+        value: 'yes'
+      },
+      { 
+        text: 'No - I need to start earning immediately', 
+        subtext: 'Cannot wait for credentialing approval',
+        value: 'no'
+      },
+      { 
+        text: 'I already have active insurance panels', 
+        subtext: 'Currently credentialed and can bill',
+        value: 'already_credentialed'
+      },
+      { 
+        text: 'Unsure - I need to learn more about this', 
+        subtext: 'Not familiar with credentialing requirements',
+        value: 'unsure'
+      }
+    ]
   }
 ]
