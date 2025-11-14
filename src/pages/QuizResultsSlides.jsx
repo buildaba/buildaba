@@ -4,8 +4,9 @@ import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
 import { assignArchetype, getQuizSummary, ARCHETYPES } from '../utils/archetypeMapping'
 import { generateTrackJustifications } from '../utils/trackScoring'
+import { calculateStrategicTrackScores } from '../utils/strategicScoring'
 import { tracks } from '../data/tracks'
-import { ChevronLeft, ChevronRight, Rocket, ArrowRight, TrendingUp } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Rocket, ArrowRight, TrendingUp, AlertTriangle, AlertCircle, Info } from 'lucide-react'
 import SignupModal from '../components/SignupModal'
 import ShareButtons from '../components/ShareButtons'
 
@@ -18,6 +19,7 @@ export default function QuizResultsSlides() {
   const [archetype, setArchetype] = useState(null)
   const [summary, setSummary] = useState(null)
   const [practiceModels, setPracticeModels] = useState([])
+  const [warnings, setWarnings] = useState([])
   const [showSignupModal, setShowSignupModal] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -106,13 +108,53 @@ export default function QuizResultsSlides() {
       // Now slice to top 3 and attach justifications
       const modelsWithJustifications = allTracksWithData.slice(0, 3).map(track => ({
         ...track,
-        justification: justifications[track.code] || 'Matches your overall profile and goals'
+        justification: justifications[track.slug] || justifications[track.code] || 'Matches your overall profile and goals'
       }))
+
+      // Calculate strategic scoring warnings
+      let calculatedWarnings = []
+      try {
+        // Convert answersObj to properly ordered array format for strategic scoring
+        let answersArray
+        if (Array.isArray(answersObj)) {
+          answersArray = answersObj
+        } else if (answersObj && typeof answersObj === 'object') {
+          // answersObj has string keys like "0", "1", "2"... - need to sort by numeric index
+          const keys = Object.keys(answersObj)
+          if (keys.length === 0) {
+            answersArray = []
+          } else {
+            const numericKeys = keys.map(k => parseInt(k, 10)).filter(k => !isNaN(k))
+            if (numericKeys.length === 0) {
+              answersArray = []
+            } else {
+              const maxIndex = Math.max(...numericKeys)
+              answersArray = Array(maxIndex + 1).fill(null)
+              Object.entries(answersObj).forEach(([key, value]) => {
+                const index = parseInt(key, 10)
+                if (!isNaN(index)) {
+                  answersArray[index] = value
+                }
+              })
+            }
+          }
+        } else {
+          answersArray = []
+        }
+        
+        if (answersArray.length > 0) {
+          const strategicResults = calculateStrategicTrackScores(answersArray)
+          calculatedWarnings = strategicResults.warnings || []
+        }
+      } catch (err) {
+        console.error('Error calculating warnings:', err)
+      }
 
       setQuizData({ tracks: practiceModelScores, answers: answersObj })
       setArchetype(archetypeData)
       setSummary(quizSummary)
       setPracticeModels(modelsWithJustifications)
+      setWarnings(calculatedWarnings)
       setLoading(false)
       
       // Clear pending quiz result ID now that we've successfully loaded
@@ -168,8 +210,8 @@ export default function QuizResultsSlides() {
         }
       })
 
-      // Sort tracks by score using normalized score
-      const topTracks = Object.entries(practiceModelScores || {})
+      // Sort tracks by score using normalized score and create allTracks array
+      const allTracksArray = Object.entries(practiceModelScores || {})
         .filter(([code]) => typeof code === 'string' && code.length > 0)
         .map(([code, scoreData]) => {
           // Try multiple lookup strategies
@@ -180,18 +222,19 @@ export default function QuizResultsSlides() {
           return {
             code,
             name: track?.name || code.replace(/-/g, ' ').replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
-            score: scoreData?.score || scoreData?.normalizedScore || 0
+            slug: track?.slug || code.toLowerCase(),
+            score: scoreData?.score || scoreData?.normalizedScore || 0,
+            ...track
           }
         })
         .sort((a, b) => b.score - a.score)
-        .slice(0, 3)
       
       await supabase.from('track_scores').upsert({
         user_id: user.id,
-        top_track: topTracks[0]?.name || null,
-        second_track: topTracks[1]?.name || null,
-        third_track: topTracks[2]?.name || null,
-        scores: practiceModelScores
+        top_track: allTracksArray[0]?.name || null,
+        second_track: allTracksArray[1]?.name || null,
+        third_track: allTracksArray[2]?.name || null,
+        scores: { allTracks: allTracksArray }
       })
 
       await supabase.from('user_activity').insert({
@@ -296,7 +339,7 @@ export default function QuizResultsSlides() {
           {/* Slide Content */}
           <div className="p-6 md:p-8 min-h-[400px]">
             {currentSlide === 0 && <Slide1Welcome summary={summary} />}
-            {currentSlide === 1 && <Slide2PracticeModels practiceModels={practiceModels} />}
+            {currentSlide === 1 && <Slide2PracticeModels practiceModels={practiceModels} warnings={warnings} />}
             {currentSlide === 2 && <Slide3Archetype archetype={archetype} />}
             {currentSlide === 3 && <Slide4ActionSteps archetype={archetype} />}
             {currentSlide === 4 && <Slide5Objections />}
@@ -431,7 +474,7 @@ function Slide1Welcome({ summary }) {
   )
 }
 
-function Slide2PracticeModels({ practiceModels }) {
+function Slide2PracticeModels({ practiceModels, warnings = [] }) {
   // Handle empty state for legacy records
   if (!practiceModels || practiceModels.length === 0) {
     return (
@@ -462,35 +505,98 @@ function Slide2PracticeModels({ practiceModels }) {
         Based on your quiz responses, these are the practice models that best match your goals, constraints, and available resources:
       </p>
 
-      <div className="space-y-4">
-        {practiceModels.map((model, index) => (
-          <div key={model.code} className="border border-gray-200 rounded-lg p-5 hover:border-[#FF6B58] transition">
-            <div className="flex items-start gap-3 mb-3">
-              <div className="w-10 h-10 bg-[#FF6B58] text-white rounded-full flex items-center justify-center text-lg font-bold flex-shrink-0">
-                {index + 1}
-              </div>
-              <div className="flex-1">
-                <h3 className="text-lg font-bold text-gray-900 mb-1">{model.name}</h3>
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="flex-1 bg-gray-200 rounded-full h-2">
-                    <div 
-                      className="bg-[#FF6B58] h-2 rounded-full transition-all duration-500"
-                      style={{ width: `${Math.min(100, (model.score / (practiceModels[0]?.score || 1)) * 100)}%` }}
-                    />
+      {/* Warnings Section */}
+      {warnings.length > 0 && (
+        <div className="mb-6 space-y-3">
+          {warnings.map((warning, index) => {
+            const severityConfig = {
+              high: {
+                icon: AlertTriangle,
+                bg: 'bg-red-50',
+                border: 'border-red-200',
+                iconColor: 'text-red-600',
+                textColor: 'text-red-800'
+              },
+              medium: {
+                icon: AlertCircle,
+                bg: 'bg-yellow-50',
+                border: 'border-yellow-200',
+                iconColor: 'text-yellow-600',
+                textColor: 'text-yellow-800'
+              },
+              low: {
+                icon: Info,
+                bg: 'bg-blue-50',
+                border: 'border-blue-200',
+                iconColor: 'text-blue-600',
+                textColor: 'text-blue-800'
+              }
+            }
+            
+            const config = severityConfig[warning.severity] || severityConfig.medium
+            const Icon = config.icon
+            
+            return (
+              <div key={index} className={`${config.bg} border ${config.border} rounded-lg p-4`}>
+                <div className="flex gap-3">
+                  <Icon className={`w-5 h-5 ${config.iconColor} flex-shrink-0 mt-0.5`} />
+                  <div className="flex-1">
+                    <p className={`text-sm font-medium ${config.textColor}`}>
+                      {warning.message}
+                    </p>
                   </div>
-                  <span className="text-xs font-semibold text-gray-600">
-                    {Math.round((model.score / (practiceModels[0]?.score || 1)) * 100)}% fit
-                  </span>
                 </div>
+              </div>
+            )
+          })}
+        </div>
+      )}
+
+      <div className="space-y-4">
+        {practiceModels.map((model, index) => {
+          // Location flexibility by track code
+          const locationInfo = {
+            'PC': ['In-home', 'Telehealth', 'Clinic'],
+            'TH': ['In-home', 'Clinic', 'Schools'],
+            'EDU': ['Schools', 'Telehealth', 'Conference centers'],
+            'OBM': ['Client sites', 'Telehealth', 'Office'],
+            'SUP': ['Telehealth', 'Office', 'Client sites'],
+            'AS': ['Clinic', 'Schools', 'Telehealth']
+          }
+          
+          const locations = locationInfo[model.code] || ['Flexible locations']
+          
+          return (
+            <div key={model.code} className="border border-gray-200 rounded-lg p-5 hover:border-[#FF6B58] transition">
+              <div className="flex items-start gap-3 mb-3">
+                <div className="w-10 h-10 bg-[#FF6B58] text-white rounded-full flex items-center justify-center text-lg font-bold flex-shrink-0">
+                  {index + 1}
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-lg font-bold text-gray-900 mb-1">{model.name}</h3>
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="flex-1 bg-gray-200 rounded-full h-2">
+                      <div 
+                        className="bg-[#FF6B58] h-2 rounded-full transition-all duration-500"
+                        style={{ width: `${Math.min(100, (model.score / (practiceModels[0]?.score || 1)) * 100)}%` }}
+                      />
+                    </div>
+                    <span className="text-xs font-semibold text-gray-600">
+                      {Math.round((model.score / (practiceModels[0]?.score || 1)) * 100)}% fit
+                    </span>
+                  </div>
               </div>
             </div>
             <div className="pl-13">
               <p className="text-sm text-gray-700 mb-2">
                 <span className="font-semibold">Why this matches:</span> {model.justification}
               </p>
+              <p className="text-xs text-gray-600 mt-2">
+                <span className="font-semibold">Work locations:</span> {locations.join(' • ')}
+              </p>
             </div>
           </div>
-        ))}
+        )})}
       </div>
 
       <div className="mt-5 bg-blue-50 border-l-4 border-blue-500 p-4 rounded">

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { getQuizResponses, getTrackScores } from '../lib/db/quiz'
-import { calculateTrackScores, generateTrackJustifications } from '../utils/trackScoring'
+import { generateTrackJustifications } from '../utils/trackScoring'
 import { 
   Target, 
   ChevronRight,
@@ -120,7 +120,7 @@ export default function DashboardHome() {
               track={track}
               rank={index + 1}
               isPaid={isPaid}
-              justification={trackJustifications[track.code]}
+              justification={trackJustifications[track.slug] || trackJustifications[track.code]}
               onUpgradeClick={() => setShowUpgradeModal(true)}
             />
           ))}
