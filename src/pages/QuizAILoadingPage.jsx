@@ -5,14 +5,29 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../contexts/AuthContext'
 import { calculateQuizResults } from '../utils/quizMapping'
 import { assignArchetype } from '../utils/archetypeMapping'
+import SignupModal from '../components/SignupModal'
+import SignInModal from '../components/SignInModal'
 
 export default function QuizAILoadingPage() {
   const navigate = useNavigate()
   const { user } = useAuth()
+  const [showSignupModal, setShowSignupModal] = useState(false)
+  const [showSignInModal, setShowSignInModal] = useState(false)
+  const [quizResultId, setQuizResultId] = useState(null)
 
   useEffect(() => {
-    saveQuizResultsAndRedirect()
-  }, [navigate, user])
+    if (!quizResultId) {
+      // Initial run - save quiz results
+      saveQuizResultsAndRedirect()
+    } else if (user && quizResultId) {
+      // User just authenticated, redirect to results
+      const pendingResultId = localStorage.getItem('pendingQuizResultId')
+      if (pendingResultId) {
+        localStorage.removeItem('pendingQuizResultId')
+        navigate(`/quiz/results/${pendingResultId}`, { replace: true })
+      }
+    }
+  }, [navigate, user, quizResultId])
 
   const saveQuizResultsAndRedirect = async () => {
     try {
@@ -67,8 +82,19 @@ export default function QuizAILoadingPage() {
       // Wait for animation to complete (3 seconds)
       await new Promise(resolve => setTimeout(resolve, 3000))
 
-      // Navigate to UUID-based results page
-      navigate(`/quiz/results/${quizResult.id}`, { replace: true })
+      // Store result ID
+      setQuizResultId(quizResult.id)
+
+      // Check if user is authenticated
+      if (!user) {
+        // Store result ID in localStorage for post-signup redirect
+        localStorage.setItem('pendingQuizResultId', quizResult.id)
+        // Show signup modal
+        setShowSignupModal(true)
+      } else {
+        // User is authenticated, go directly to results
+        navigate(`/quiz/results/${quizResult.id}`, { replace: true })
+      }
     } catch (error) {
       console.error('Error in saveQuizResultsAndRedirect:', error)
       alert(`An error occurred: ${error.message}. Please try again.`)
@@ -83,47 +109,85 @@ export default function QuizAILoadingPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center px-4">
-      <div className="max-w-2xl w-full">
-        <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-8 md:p-12">
-          {/* Loading Spinner */}
-          <div className="flex justify-center mb-8">
-            <div className="relative">
-              <div className="w-20 h-20 border-4 border-[#FF6B58]/20 rounded-full"></div>
-              <div className="w-20 h-20 border-4 border-[#FF6B58] border-t-transparent rounded-full animate-spin absolute top-0 left-0"></div>
+    <>
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center px-4">
+        <div className="max-w-2xl w-full">
+          <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-8 md:p-12">
+            {/* Loading Spinner */}
+            <div className="flex justify-center mb-8">
+              <div className="relative">
+                <div className="w-20 h-20 border-4 border-[#FF6B58]/20 rounded-full"></div>
+                <div className="w-20 h-20 border-4 border-[#FF6B58] border-t-transparent rounded-full animate-spin absolute top-0 left-0"></div>
+              </div>
+            </div>
+
+            {/* Main Heading */}
+            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-4">
+              Creating Your Personalized Roadmap
+            </h1>
+
+            <p className="text-lg text-gray-600 text-center mb-10">
+              Our AI is analyzing your responses to create a custom business strategy tailored specifically to your goals and situation.
+            </p>
+
+            {/* Progress Steps */}
+            <div className="space-y-4">
+              {steps.map((step, index) => (
+                <AnimatedStep 
+                  key={index}
+                  text={step.text}
+                  delay={step.delay}
+                  index={index}
+                />
+              ))}
             </div>
           </div>
 
-          {/* Main Heading */}
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-4">
-            Creating Your Personalized Roadmap
-          </h1>
-
-          <p className="text-lg text-gray-600 text-center mb-10">
-            Our AI is analyzing your responses to create a custom business strategy tailored specifically to your goals and situation.
-          </p>
-
-          {/* Progress Steps */}
-          <div className="space-y-4">
-            {steps.map((step, index) => (
-              <AnimatedStep 
-                key={index}
-                text={step.text}
-                delay={step.delay}
-                index={index}
-              />
-            ))}
+          {/* Trust Message */}
+          <div className="mt-6 text-center">
+            <p className="text-sm text-gray-500">
+              Your personalized roadmap will be ready in just a moment...
+            </p>
           </div>
         </div>
-
-        {/* Trust Message */}
-        <div className="mt-6 text-center">
-          <p className="text-sm text-gray-500">
-            Your personalized roadmap will be ready in just a moment...
-          </p>
-        </div>
       </div>
-    </div>
+
+      {/* Signup Modal - shown if user is not authenticated */}
+      <SignupModal
+        isOpen={showSignupModal}
+        onClose={() => {
+          setShowSignupModal(false)
+          // Clear pending result ID to prevent bypass
+          localStorage.removeItem('pendingQuizResultId')
+          // After closing without signup, go to quiz start
+          if (!user) {
+            navigate('/quiz/start', { replace: true })
+          }
+        }}
+        onSignInClick={() => {
+          setShowSignupModal(false)
+          setShowSignInModal(true)
+        }}
+      />
+
+      {/* Sign In Modal */}
+      <SignInModal
+        isOpen={showSignInModal}
+        onClose={() => {
+          setShowSignInModal(false)
+          // Clear pending result ID to prevent bypass
+          localStorage.removeItem('pendingQuizResultId')
+          // After closing without signin, go to quiz start
+          if (!user) {
+            navigate('/quiz/start', { replace: true })
+          }
+        }}
+        onSignUpClick={() => {
+          setShowSignInModal(false)
+          setShowSignupModal(true)
+        }}
+      />
+    </>
   )
 }
 

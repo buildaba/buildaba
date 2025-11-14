@@ -265,10 +265,21 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
       // Save quiz data to database
       await saveQuizData(userId)
 
-      // Success! Redirect to dashboard
+      // Check if there's a pending quiz result to redirect to
+      const pendingResultId = localStorage.getItem('pendingQuizResultId')
+      
+      // Success! Redirect appropriately
       setLoading(false)
       onClose()
-      navigate('/dashboard')
+      
+      if (pendingResultId) {
+        // Clear the pending ID and go to quiz results
+        localStorage.removeItem('pendingQuizResultId')
+        navigate(`/quiz/results/${pendingResultId}`)
+      } else {
+        // Normal signup flow, go to dashboard
+        navigate('/dashboard')
+      }
     } catch (err) {
       clearTimeout(timeoutId)
       console.error('Signup error:', err)
@@ -316,10 +327,12 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
 
         <div className="text-center mb-6">
           <h2 className="text-2xl font-bold text-gray-900 mb-2">
-            Create your free account
+            {localStorage.getItem('pendingQuizResultId') ? 'Unlock Your BCBA Roadmap' : 'Create your free account'}
           </h2>
           <p className="text-sm text-gray-600">
-            Access your personalized Practice Command Center
+            {localStorage.getItem('pendingQuizResultId') 
+              ? "We'll save your personalized roadmap so you can access it anytime."
+              : 'Access your personalized Practice Command Center'}
           </p>
         </div>
 

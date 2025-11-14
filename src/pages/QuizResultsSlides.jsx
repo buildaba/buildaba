@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabase'
 import { assignArchetype, getQuizSummary, ARCHETYPES } from '../utils/archetypeMapping'
 import { ChevronLeft, ChevronRight, Rocket } from 'lucide-react'
 import SignupModal from '../components/SignupModal'
+import ShareButtons from '../components/ShareButtons'
 
 export default function QuizResultsSlides() {
   const { user } = useAuth()
@@ -166,8 +167,18 @@ export default function QuizResultsSlides() {
         <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
           <h1 className="text-xl font-bold">Your Personalized Business Roadmap</h1>
           <div className="flex items-center gap-4">
-            <button className="text-sm hover:underline">Slides</button>
-            <button className="text-sm opacity-60">Report</button>
+            <div className="hidden md:block">
+              <ShareButtons 
+                shareUrl={window.location.href}
+                title="Check out my personalized BCBA practice roadmap from Build ABA!"
+              />
+            </div>
+            <button 
+              onClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })}
+              className="text-sm bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition"
+            >
+              Share
+            </button>
           </div>
         </div>
       </div>
@@ -246,11 +257,25 @@ export default function QuizResultsSlides() {
           </button>
         </div>
 
+        {/* Share Section */}
+        <div className="mt-8 bg-white rounded-2xl shadow-lg border border-gray-200 p-6">
+          <div className="text-center mb-4">
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">Share Your Roadmap</h3>
+            <p className="text-sm text-gray-600">Help other BCBAs discover their path to independent practice</p>
+          </div>
+          <div className="flex justify-center">
+            <ShareButtons 
+              shareUrl={window.location.href}
+              title="I just got my personalized BCBA practice roadmap from Build ABA - check it out!"
+            />
+          </div>
+        </div>
+
         {/* Footer Note */}
         <div className="mt-6 text-center text-sm text-gray-500">
           <p>This report was generated on {new Date().toLocaleDateString()}</p>
-          <p className="mt-1">
-            If you start today, you could have a cash-flowing business by {getTargetDate()}
+          <p className="mt-1 text-[#FF6B58] font-medium">
+            If you start today, you could launch your practice by {getTargetDate()}
           </p>
         </div>
       </div>
