@@ -37,9 +37,17 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
     setError(null)
     setLoading(true)
 
+    // Add timeout protection (30 seconds)
+    const timeoutId = setTimeout(() => {
+      setLoading(false)
+      setError('Signup is taking too long. Please check your internet connection and try again.')
+    }, 30000)
+
     try {
       // Sign up with Supabase
-      const { data, error: signupError } = await signUpWithEmail(email, password, fullName)
+      const { data, error: signupError} = await signUpWithEmail(email, password, fullName)
+      
+      clearTimeout(timeoutId)
       
       if (signupError) {
         setError(signupError.message)
@@ -89,6 +97,7 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
       onClose()
       navigate('/profile/onboarding')
     } catch (err) {
+      clearTimeout(timeoutId)
       console.error('Signup error:', err)
       setError(err.message || 'An error occurred during signup')
       setLoading(false)
