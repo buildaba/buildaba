@@ -24,12 +24,26 @@ export default function QuizAILoadingPage() {
       }
 
       const data = JSON.parse(quizAnswersJson)
+      console.log('Parsed quiz data:', data)
+      
       const answersObj = data.answers || data
+      console.log('Answers object:', answersObj)
+
+      // Ensure answersObj is properly formatted
+      if (!answersObj || typeof answersObj !== 'object') {
+        throw new Error('Invalid quiz answers format')
+      }
 
       // Calculate results
+      console.log('Calculating quiz results...')
       const answers = Array.isArray(answersObj) ? answersObj : Object.values(answersObj)
+      console.log('Answers array for calculation:', answers)
+      
       const tracks = calculateQuizResults(answers)
+      console.log('Track scores:', tracks)
+      
       const archetypeResult = assignArchetype(answersObj)
+      console.log('Archetype result:', archetypeResult)
 
       // Save to quiz_results table (shareable)
       const { data: quizResult, error } = await supabase
