@@ -90,7 +90,7 @@ export default function DashboardHome() {
           Your Dashboard
         </h1>
         <p className="text-sm text-gray-600">
-          Building your {trackScores.topTrack?.name || 'BCBA'} practice
+          Building your {trackScores.topTrack || 'BCBA'} practice
         </p>
       </div>
 
@@ -102,7 +102,7 @@ export default function DashboardHome() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {trackScores.allTracks.slice(0, 3).map((track, index) => (
+          {trackScores.allTracks.slice(0, 3).filter(track => track && track.slug).map((track, index) => (
             <PracticeModelCard
               key={track.slug}
               track={track}

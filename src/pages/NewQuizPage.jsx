@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { useAuth, intentManager } from '../contexts/AuthContext'
+import { useAuth } from '../contexts/AuthContext'
 import SignupModal from '../components/SignupModal'
 import StateSelector from '../components/StateSelector'
 
@@ -103,7 +102,6 @@ const questions = [
 
 export default function NewQuizPage() {
   const { user } = useAuth()
-  const navigate = useNavigate()
   const [currentQuestion, setCurrentQuestion] = useState(0)
   const [answers, setAnswers] = useState({})
   const [multiSelectAnswers, setMultiSelectAnswers] = useState([])
@@ -164,13 +162,8 @@ export default function NewQuizPage() {
     }
     localStorage.setItem('quizAnswers', JSON.stringify(quizData))
     
-    intentManager.setIntent('quiz_results')
-    
-    if (user) {
-      navigate('/quiz/loading')
-    } else {
-      navigate('/quiz/signup')
-    }
+    // Show signup modal to trigger auto-save and redirect to dashboard
+    setShowSignupModal(true)
   }
 
   const canContinue = question.type === 'multiple' ? multiSelectAnswers.length > 0 : false

@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
+import { tracks } from '../data/tracks'
 
 export default function SignupModal({ isOpen, onClose, featureName, onSignInClick }) {
   const { signUpWithEmail, signInWithGoogle } = useAuth()
@@ -19,7 +20,7 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
   const calculateScores = (quizData) => {
     const scores = { PC: 0, EDU: 0, OBM: 0, TH: 0, SUP: 0, AS: 0 }
     
-    // Handle new quiz format (NewQuizPage) - answers stored with string keys
+    // Quiz format (NewQuizPage) - answers stored with string keys
     if (quizData && typeof quizData === 'object' && quizData.answers) {
       const answers = quizData.answers
       
@@ -62,35 +63,28 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
         })
       })
     }
-    // Handle old quiz format (QuizPage - array of options)
-    else if (Array.isArray(quizData)) {
-      quizData.forEach(answer => {
-        if (answer.value && typeof answer.value === 'object') {
-          Object.entries(answer.value).forEach(([track, points]) => {
-            scores[track] = (scores[track] || 0) + points
-          })
-        }
-      })
-    }
 
-    const trackNames = {
-      PC: 'Parent/Caregiver Coaching',
-      EDU: 'Educator Professional Development',
-      OBM: 'OBM/Clinic Operations Consulting',
-      TH: 'Clinical Therapy',
-      SUP: 'Clinical Supervision',
-      AS: 'Assessment Services',
-    }
+    // Map track codes to full track data from tracks (normalized schema)
+    const trackCodeToData = {}
+    tracks.forEach(track => {
+      trackCodeToData[track.code] = {
+        ...track,
+      }
+    })
 
-    const sortedTracks = Object.entries(scores)
+    // Build allTracks array with full track data
+    const allTracks = Object.entries(scores)
       .sort(([, a], [, b]) => b - a)
-      .map(([code, score]) => ({ code, name: trackNames[code], score }))
+      .map(([code, score]) => ({
+        ...trackCodeToData[code],
+        score
+      }))
 
     return {
-      topTrack: sortedTracks[0]?.name || null,
-      secondTrack: sortedTracks[1]?.name || null,
-      thirdTrack: sortedTracks[2]?.name || null,
-      allScores: scores
+      topTrack: allTracks[0]?.name || null,
+      secondTrack: allTracks[1]?.name || null,
+      thirdTrack: allTracks[2]?.name || null,
+      allTracks
     }
   }
 
@@ -106,8 +100,7 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
       const quizData = JSON.parse(quizDataRaw)
       console.log('Quiz data from localStorage:', quizData)
 
-      // Handle new quiz format (NewQuizPage with detailed questions)
-      // Answers are stored with string keys: '1', '2', '3', etc.
+      // Quiz format: Answers are stored with string keys: '1', '2', '3', etc.
       if (quizData.answers && typeof quizData.answers === 'object') {
         const answers = quizData.answers
 
@@ -151,7 +144,7 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
         }
       }
 
-      // Calculate and save practice model scores (works for both quiz formats)
+      // Calculate and save practice model scores
       const scoreData = calculateScores(quizData)
       
       const trackScores = {
@@ -159,7 +152,7 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
         top_track: scoreData.topTrack,
         second_track: scoreData.secondTrack,
         third_track: scoreData.thirdTrack,
-        scores: scoreData.allScores,
+        scores: { allTracks: scoreData.allTracks },
         updated_at: new Date().toISOString()
       }
 

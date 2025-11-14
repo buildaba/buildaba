@@ -55,6 +55,23 @@ export function AuthProvider({ children }) {
         setUser(session.user)
         setIsAuthenticated(true)
         await fetchUserProfile(session.user.id)
+        
+        // Check for Google OAuth signup from quiz (auto-save quiz data)
+        if (event === 'SIGNED_IN' && localStorage.getItem('google_oauth_signup_from_quiz') === 'true') {
+          // Clear flag immediately to prevent multiple invocations
+          localStorage.removeItem('google_oauth_signup_from_quiz')
+          
+          // Import saveQuizDataToDatabase dynamically and await completion
+          import('../lib/db/quiz').then(async ({ saveQuizDataToDatabase }) => {
+            try {
+              await saveQuizDataToDatabase(session.user.id)
+            } catch (err) {
+              console.error('Error auto-saving quiz data after Google OAuth:', err)
+            }
+          }).catch(err => {
+            console.error('Error loading quiz data save module:', err)
+          })
+        }
       } else {
         setUser(null)
         setProfile(null)
@@ -145,6 +162,36 @@ export function AuthProvider({ children }) {
     }
   }
 
+  async function signInWithGoogle() {
+    try {
+      // Check if user is signing up from quiz (has quiz data in localStorage)
+      const hasQuizData = localStorage.getItem('quizAnswers')
+      if (hasQuizData) {
+        // Mark that this is a signup from quiz, so we can auto-save quiz data after OAuth redirect
+        localStorage.setItem('google_oauth_signup_from_quiz', 'true')
+      }
+      
+      const redirectUrl = `${window.location.origin}/dashboard`
+      
+      const { data, error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: redirectUrl,
+          queryParams: {
+            access_type: 'offline',
+            prompt: 'consent',
+          }
+        }
+      })
+
+      if (error) throw error
+      return { data, error: null }
+    } catch (error) {
+      console.error('Error signing in with Google:', error)
+      return { data: null, error }
+    }
+  }
+
   async function signOut() {
     try {
       const { error } = await supabase.auth.signOut()
@@ -203,6 +250,7 @@ export function AuthProvider({ children }) {
     authLoading: loading,
     signUpWithEmail,
     signInWithEmail,
+    signInWithGoogle,
     signOut,
     updateProfile,
     fetchUserProfile,
