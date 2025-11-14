@@ -174,6 +174,14 @@ export const featureCategories = [
         color: 'bg-blue-100'
       },
       {
+        id: 'ceu-tracker',
+        name: 'CEU Tracker & Audit Defense',
+        description: 'Track all 32 CEUs across your 2-year certification cycle with automatic ethics, supervision, and cultural responsiveness tracking. Free: unlimited entries + progress dashboard. Premium: certificate vault with 7-year archive + one-click audit packet generator.',
+        tier: 'mixed',
+        icon: '📚',
+        color: 'bg-purple-100'
+      },
+      {
         id: 'compliance-operating-system',
         name: 'Compliance Armor Dashboard',
         description: 'Navigate BACB ethics boundaries, dual relationship risks, informed consent, and documentation requirements across all practice types—clinical and non-clinical.',

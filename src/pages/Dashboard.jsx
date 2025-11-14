@@ -17,6 +17,7 @@ import MRRCalculator from '../components/MRRCalculator'
 import ComplianceSystem from '../components/ComplianceSystem'
 import AuditDefenseToolkit from '../components/AuditDefenseToolkit'
 import UpgradeModal from '../components/UpgradeModal'
+import CEUProgressWidget from '../components/CEUProgressWidget'
 
 export default function Dashboard() {
   const { user, userTier } = useAuth()
@@ -317,6 +318,9 @@ export default function Dashboard() {
                   />
                 </div>
               </div>
+
+              {/* CEU Tracker Widget */}
+              <CEUProgressWidget />
 
               {/* Compliance Operating System */}
               <ComplianceSystem />

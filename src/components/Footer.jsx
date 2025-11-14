@@ -29,12 +29,11 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold mb-4">Resources</h3>
             <ul className="space-y-2 text-sm">
-              <li><a href="#" className="text-gray-400 hover:text-white transition">Templates</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition">Case Studies</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition">Community</a></li>
+              <li><Link to="/ceu-tracker" className="text-gray-400 hover:text-white transition">CEU Tracker</Link></li>
+              <li><Link to="/templates" className="text-gray-400 hover:text-white transition">Templates</Link></li>
+              <li><Link to="/tools" className="text-gray-400 hover:text-white transition">Tools</Link></li>
             </ul>
           </div>
-
           <div>
             <h3 className="font-semibold mb-4">Legal</h3>
             <ul className="space-y-2 text-sm">

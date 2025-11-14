@@ -17,6 +17,7 @@ import AuditDefenseToolkitPage from './pages/AuditDefenseToolkitPage'
 import ConversionSignupScreen from './components/ConversionSignupScreen'
 import JoinPage from './pages/JoinPage'
 import FeaturesPage from './pages/FeaturesPage'
+import CEUTrackerPage from './pages/CEUTrackerPage'
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
         <Route path="dashboard/profile" element={<ProfilePage />} />
         <Route path="compliance-system" element={<ComplianceSystemPage />} />
         <Route path="audit-defense" element={<AuditDefenseToolkitPage />} />
+        <Route path="ceu-tracker" element={<CEUTrackerPage />} />
         <Route path="tracks" element={<TracksPage />} />
         <Route path="track/:trackSlug" element={<TrackDashboard />} />
         <Route path="templates" element={<TemplatesPage />} />

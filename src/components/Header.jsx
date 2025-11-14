@@ -35,6 +35,7 @@ export default function Header() {
 
   const publicLinks = [
     { label: 'Features', path: '/features' },
+    { label: 'CEU Tracker', path: '/ceu-tracker' },
     { label: 'Templates', path: '/templates' },
     { label: 'Tools', path: '/tools' }
   ]
