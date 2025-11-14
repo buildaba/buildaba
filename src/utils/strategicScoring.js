@@ -67,6 +67,7 @@ export function calculateStrategicTrackScores(quizAnswers) {
   const deliveryStyle = quizAnswers[12]?.value
   const hipaaComfort = quizAnswers[13]?.value
   const speedToRevenue = quizAnswers[14]?.value
+  const credentialingWilling = quizAnswers[15]?.value
   const experienceLevel = quizAnswers[10]?.value
   const hoursPerWeek = quizAnswers[5]?.value
   const budget = quizAnswers[6]?.value
@@ -114,10 +115,10 @@ export function calculateStrategicTrackScores(quizAnswers) {
   }
 
   // STEP 4: Add scoring from constraints/challenges (impacts/boosts)
-  // Skip strategic questions (11-14) to avoid double-counting
+  // Skip strategic questions (11-15) to avoid double-counting
   Object.entries(quizAnswers).forEach(([questionId, answer]) => {
     // Skip strategic questions - already handled in Steps 1-2
-    if (['11', '12', '13', '14'].includes(questionId)) return
+    if (['11', '12', '13', '14', '15'].includes(questionId)) return
     
     if (Array.isArray(answer)) {
       answer.forEach(option => {
@@ -170,6 +171,13 @@ export function calculateStrategicTrackScores(quizAnswers) {
     scores.TH -= 40
     scores.AS -= 40
     scores.OBM -= 40
+  }
+
+  // Credentialing Gate: Penalize insurance-dependent clinical tracks heavily if unwilling to credential AND needs fast revenue
+  // This is a HARD BARRIER - credentialing takes 3-6 months before billing insurance
+  if (credentialingWilling === 'no' && (speedToRevenue === 'asap' || speedToRevenue === 'ninety_days')) {
+    scores.TH -= 80  // Clinical Therapy heavily relies on insurance billing
+    scores.AS -= 60  // Assessment Services often uses insurance billing
   }
 
   // Ensure no negative scores before generating warnings
@@ -238,6 +246,21 @@ export function calculateStrategicTrackScores(quizAnswers) {
     }
   }
 
+  // Credentialing Barrier: Warn if unwilling to credential but clinical tracks remain in top 3
+  if (credentialingWilling === 'no' && (speedToRevenue === 'asap' || speedToRevenue === 'ninety_days')) {
+    const credentialingTracks = top3Codes.filter(code => ['TH', 'AS'].includes(code))
+    if (credentialingTracks.length > 0) {
+      const trackNames = { TH: 'Clinical Therapy', AS: 'Assessment Services' }
+      const trackList = credentialingTracks.map(code => trackNames[code]).join(', ')
+      warnings.push({
+        type: 'credentialing_barrier',
+        track: null,
+        severity: 'high',
+        message: `Your recommended tracks include ${trackList}, but you indicated you cannot wait for insurance credentialing (3-6 months). These clinical tracks typically require insurance billing to be financially viable. Consider: (1) Private-pay models for immediate revenue, or (2) Parent Coaching or Clinical Supervision which don't require insurance credentialing for fast launch.`
+      })
+    }
+  }
+
   return formatResults(scores, warnings)
 }
 
@@ -291,7 +314,8 @@ export function getQuizSummary(quizAnswers) {
       buyerPreference: null,
       deliveryStyle: null,
       hipaaComfort: null,
-      speedToRevenue: null
+      speedToRevenue: null,
+      credentialingWilling: null
     }
   }
 
@@ -306,7 +330,8 @@ export function getQuizSummary(quizAnswers) {
     buyerPreference: quizAnswers[11]?.value || null,
     deliveryStyle: quizAnswers[12]?.value || null,
     hipaaComfort: quizAnswers[13]?.value || null,
-    speedToRevenue: quizAnswers[14]?.value || null
+    speedToRevenue: quizAnswers[14]?.value || null,
+    credentialingWilling: quizAnswers[15]?.value || null
   }
 }
 

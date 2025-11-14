@@ -18,6 +18,7 @@ export async function saveQuizResponses(userId, responses) {
       delivery_style: responses.deliveryStyle || null,
       hipaa_comfort: responses.hipaaComfort || null,
       speed_to_revenue: responses.speedToRevenue || null,
+      credentialing_willing: responses.credentialingWilling || null,
       updated_at: new Date().toISOString()
     }, {
       onConflict: 'user_id'
@@ -188,6 +189,7 @@ export async function saveQuizDataToDatabase(userId) {
         delivery_style: answers['12']?.value || null,
         hipaa_comfort: answers['13']?.value || null,
         speed_to_revenue: answers['14']?.value || null,
+        credentialing_willing: answers['15']?.value || null,
         updated_at: new Date().toISOString()
       }
 
