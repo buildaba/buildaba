@@ -48,14 +48,27 @@ export default function QuizResultsSlides() {
       const answersObj = result.answers
       const tracks = result.practice_model_scores
 
-      // Get archetype data
-      const archetypeData = ARCHETYPES[result.archetype_id.toUpperCase()]
+      // Get archetype data - handle null/undefined archetype_id
+      let archetypeData = null
+      if (result.archetype_id) {
+        archetypeData = ARCHETYPES[result.archetype_id.toUpperCase()]
+      } else {
+        // Recompute archetype if missing
+        const archetypeResult = assignArchetype(answersObj)
+        if (archetypeResult && archetypeResult.archetypeId) {
+          archetypeData = ARCHETYPES[archetypeResult.archetypeId.toUpperCase()]
+        }
+      }
+      
       const quizSummary = getQuizSummary(answersObj)
 
       setQuizData({ tracks, answers: answersObj })
       setArchetype(archetypeData)
       setSummary(quizSummary)
       setLoading(false)
+      
+      // Clear pending quiz result ID now that we've successfully loaded
+      localStorage.removeItem('pendingQuizResultId')
 
       // If user is logged in and this result was anonymous (user_id is null), claim it and save to profile
       if (user && !result.user_id) {

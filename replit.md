@@ -16,7 +16,21 @@ The design is minimalist, inspired by templates, using Tailwind CSS with a singl
 
 ### Technical Implementations
 
-The frontend is built with React 19, Vite 7, and React Router DOM v7 for client-side routing. Authentication is handled by Supabase, utilizing Google SSO and email/password, with PKCE flow and robust Row-Level Security (RLS) for data protection and persistent session management. Data primarily uses static local JS files and Supabase for user-specific data. State management relies on React's built-in capabilities. The signup flow is optimized for conversion: anonymous quiz completion leads to a minimal signup (email + password), followed by automatic quiz data saving and redirection to a pre-populated dashboard. `localStorage` is used for intent management during the signup process.
+The frontend is built with React 19, Vite 7, and React Router DOM v7 for client-side routing. Authentication is handled by Supabase, utilizing Google SSO and email/password, with PKCE flow and robust Row-Level Security (RLS) for data protection and persistent session management. Data primarily uses static local JS files and Supabase for user-specific data. State management relies on React's built-in capabilities. 
+
+**Signup Flow (Quiz Context - Nov 14, 2025):** 
+1. Anonymous quiz completion creates `quiz_results` record with UUID stored as `pendingQuizResultId` in localStorage
+2. SignupModal appears with conversion-optimized UI: progress bar (92-100%), positioned as "final step to unlock roadmap"
+3. Progress bar animates from 92% → 95% (email filled) → 97% (password) → 99% (confirmed) → 100% (submitting)
+4. After successful signup, quiz data saved to `quiz_responses` and `track_scores` tables
+5. User redirected to `/quiz/results/{uuid}` (Results Slides) - NOT dashboard
+6. QuizResultsSlides displays 6-slide personalized roadmap with dashboard CTA at end
+7. `pendingQuizResultId` cleared only after successful results page load
+
+**Critical Bug Fixes (Nov 14, 2025):**
+- QuizResultsSlides now safely handles null `archetype_id` by recomputing via `assignArchetype(answers)` instead of crashing on `.toUpperCase()`
+- SignupModal no longer calls `onClose()` for quiz signups, preserving `pendingQuizResultId` until navigation completes
+- Results page clears `pendingQuizResultId` after successful load to prevent stale data
 
 ### Feature Specifications
 

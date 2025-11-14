@@ -1,5 +1,5 @@
 import { X } from 'lucide-react'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
@@ -13,6 +13,33 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
   const [confirmPassword, setConfirmPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
+  const [progress, setProgress] = useState(92)
+  
+  // Check if this is a quiz signup (has pendingQuizResultId)
+  const isQuizSignup = !!localStorage.getItem('pendingQuizResultId')
+  
+  // Animate progress bar as user fills form (quiz signup only)
+  useEffect(() => {
+    if (!isQuizSignup || !isOpen) return
+    
+    // Gradual progress increase as user fills form
+    if (email && progress < 95) {
+      const timer = setTimeout(() => setProgress(95), 300)
+      return () => clearTimeout(timer)
+    }
+    if (password && progress < 97) {
+      const timer = setTimeout(() => setProgress(97), 300)
+      return () => clearTimeout(timer)
+    }
+    if (confirmPassword && progress < 99) {
+      const timer = setTimeout(() => setProgress(99), 300)
+      return () => clearTimeout(timer)
+    }
+    if (loading && progress < 100) {
+      const timer = setTimeout(() => setProgress(100), 200)
+      return () => clearTimeout(timer)
+    }
+  }, [email, password, confirmPassword, loading, isQuizSignup, isOpen, progress])
   
   if (!isOpen) return null
 
@@ -270,14 +297,14 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
       
       // Success! Redirect appropriately
       setLoading(false)
-      onClose()
       
       if (pendingResultId) {
-        // Clear the pending ID and go to quiz results
-        localStorage.removeItem('pendingQuizResultId')
+        // DON'T clear pending ID yet - let it persist until navigation completes
+        // DON'T call onClose() - it clears the modal state prematurely
         navigate(`/quiz/results/${pendingResultId}`)
       } else {
         // Normal signup flow, go to dashboard
+        onClose()
         navigate('/dashboard')
       }
     } catch (err) {
@@ -325,13 +352,28 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
           <X className="w-5 h-5" />
         </button>
 
+        {isQuizSignup && (
+          <div className="mb-6">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs font-medium text-gray-600">Creating your personalized roadmap</span>
+              <span className="text-xs font-semibold text-gray-900">{progress}%</span>
+            </div>
+            <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+              <div 
+                className="h-full bg-green-500 rounded-full transition-all duration-500"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
+        )}
+
         <div className="text-center mb-6">
           <h2 className="text-2xl font-bold text-gray-900 mb-2">
-            {localStorage.getItem('pendingQuizResultId') ? 'Unlock Your BCBA Roadmap' : 'Create your free account'}
+            {isQuizSignup ? 'Almost There! Create Your Free Account' : 'Create your free account'}
           </h2>
           <p className="text-sm text-gray-600">
-            {localStorage.getItem('pendingQuizResultId') 
-              ? "We'll save your personalized roadmap so you can access it anytime."
+            {isQuizSignup 
+              ? "One final step to unlock your personalized practice roadmap."
               : 'Access your personalized Practice Command Center'}
           </p>
         </div>
