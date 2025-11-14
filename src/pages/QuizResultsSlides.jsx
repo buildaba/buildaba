@@ -65,22 +65,36 @@ export default function QuizResultsSlides() {
       
       const quizSummary = getQuizSummary(answersObj)
 
-      // Create track lookup map from imported tracks data
+      // Create track lookup map from imported tracks data (support both code and slug lookups)
       const trackLookup = {}
       tracks.forEach(track => {
-        trackLookup[track.code] = track
+        if (track.code) {
+          trackLookup[track.code] = track
+        }
+        if (track.slug) {
+          trackLookup[track.slug] = track
+          // Also normalize common slug variations
+          trackLookup[track.slug.replace(/-/g, '_')] = track
+          trackLookup[track.slug.replace(/-/g, '').toLowerCase()] = track
+        }
       })
 
       // Generate practice models with justifications
       // First, hydrate all tracks with names and metadata from tracks.js
       const allTracksWithData = Object.entries(practiceModelScores)
+        .filter(([code]) => typeof code === 'string' && code.length > 0)
         .map(([code, scoreData]) => {
-          const trackMetadata = trackLookup[code] || {}
+          // Try multiple lookup strategies
+          const trackMetadata = trackLookup[code] || 
+                                 trackLookup[code.toLowerCase()] || 
+                                 trackLookup[code.toUpperCase()] ||
+                                 trackLookup[code.replace(/_/g, '-')] ||
+                                 {}
           return {
             code,
-            name: trackMetadata.name || code,
+            name: trackMetadata.name || code.replace(/-/g, ' ').replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
             slug: trackMetadata.slug || code.toLowerCase(),
-            score: scoreData.score || scoreData.normalizedScore || 0,
+            score: scoreData?.score || scoreData?.normalizedScore || 0,
             ...trackMetadata
           }
         })
@@ -142,19 +156,33 @@ export default function QuizResultsSlides() {
         experience_level: answersArray[8]?.text || null
       })
 
-      // Create track lookup for names
+      // Create track lookup for names (support both code and slug lookups)
       const trackLookup = {}
       tracks.forEach(track => {
-        trackLookup[track.code] = track
+        if (track.code) {
+          trackLookup[track.code] = track
+        }
+        if (track.slug) {
+          trackLookup[track.slug] = track
+          trackLookup[track.slug.replace(/-/g, '_')] = track
+        }
       })
 
       // Sort tracks by score using normalized score
       const topTracks = Object.entries(practiceModelScores || {})
-        .map(([code, scoreData]) => ({
-          code,
-          name: trackLookup[code]?.name || code,
-          score: scoreData.score || scoreData.normalizedScore || 0
-        }))
+        .filter(([code]) => typeof code === 'string' && code.length > 0)
+        .map(([code, scoreData]) => {
+          // Try multiple lookup strategies
+          const track = trackLookup[code] || 
+                       trackLookup[code.toLowerCase()] || 
+                       trackLookup[code.toUpperCase()] ||
+                       trackLookup[code.replace(/_/g, '-')]
+          return {
+            code,
+            name: track?.name || code.replace(/-/g, ' ').replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
+            score: scoreData?.score || scoreData?.normalizedScore || 0
+          }
+        })
         .sort((a, b) => b.score - a.score)
         .slice(0, 3)
       
@@ -324,7 +352,10 @@ export default function QuizResultsSlides() {
             <div className="flex-1">
               <h3 className="text-base font-bold text-gray-900 mb-2">What's Next?</h3>
               <p className="text-sm text-gray-600">
-                Your personalized practice recommendations are waiting in your dashboard, along with tools and resources to help you get started.
+                {user 
+                  ? 'Your personalized practice recommendations are waiting in your dashboard, along with tools and resources to help you get started.'
+                  : 'Create a free account to save these results and access your personalized dashboard with tools and resources to help you get started.'
+                }
               </p>
             </div>
           </div>
@@ -333,7 +364,7 @@ export default function QuizResultsSlides() {
               onClick={handleDashboardClick}
               className="w-full bg-[#FF6B58] hover:bg-[#FF5545] text-white text-sm font-semibold py-2.5 px-6 rounded-lg transition flex items-center justify-center gap-2"
             >
-              Go to Your Dashboard
+              {user ? 'Go to Your Dashboard' : 'Sign Up & Access Dashboard'}
               <ArrowRight className="w-4 h-4" />
             </button>
             <button
@@ -401,6 +432,26 @@ function Slide1Welcome({ summary }) {
 }
 
 function Slide2PracticeModels({ practiceModels }) {
+  // Handle empty state for legacy records
+  if (!practiceModels || practiceModels.length === 0) {
+    return (
+      <div className="text-center py-8">
+        <div className="text-5xl mb-4">📋</div>
+        <h2 className="text-2xl font-bold text-gray-900 mb-3">
+          Practice Model Recommendations Unavailable
+        </h2>
+        <p className="text-sm text-gray-600 mb-6">
+          We couldn't load your practice model scores. This might be due to an older quiz format.
+        </p>
+        <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded inline-block text-left">
+          <p className="text-sm text-gray-700">
+            <strong>Tip:</strong> Retake the quiz to get personalized practice model recommendations, or continue to view your entrepreneurial profile and action steps.
+          </p>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div>
       <h2 className="text-2xl font-bold text-gray-900 mb-4">
@@ -713,15 +764,20 @@ function Slide7NextSteps({ handleDashboardClick, handleCommunityClick, user }) {
           <div className="flex items-start gap-3">
             <TrendingUp className="w-6 h-6 text-[#FF6B58] flex-shrink-0 mt-0.5" />
             <div className="flex-1">
-              <h3 className="text-base font-bold text-gray-900 mb-2">Step 1: Explore Your Dashboard</h3>
+              <h3 className="text-base font-bold text-gray-900 mb-2">
+                {user ? 'Step 1: Explore Your Dashboard' : 'Step 1: Create Your Free Account'}
+              </h3>
               <p className="text-sm text-gray-700 mb-3">
-                Your personalized practice model recommendations are waiting in your dashboard, along with detailed guides, templates, and tools for each model.
+                {user 
+                  ? 'Your personalized practice model recommendations are waiting in your dashboard, along with detailed guides, templates, and tools for each model.'
+                  : 'Create a free account to save these results and access your personalized dashboard with detailed guides, templates, and tools for each practice model.'
+                }
               </p>
               <button
                 onClick={handleDashboardClick}
                 className="bg-[#FF6B58] hover:bg-[#FF5545] text-white text-sm font-semibold py-2.5 px-5 rounded-lg transition inline-flex items-center gap-2"
               >
-                Go to Dashboard
+                {user ? 'Go to Dashboard' : 'Sign Up & Access Dashboard'}
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
