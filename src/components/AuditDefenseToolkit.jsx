@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Lock,
@@ -7,16 +7,11 @@ import {
   ClipboardList,
   Users,
   UserCheck,
-  AlertTriangle,
-  ChevronDown,
-  ChevronRight
+  AlertTriangle
 } from 'lucide-react'
-import {
-  getSystemContent,
-  getPracticeSetupProfile,
-  getSectionProgress
-} from '../lib/db/launchAssistant'
 import { useAuth } from '../contexts/AuthContext'
+import { AccordionSection } from './dashboard/WorkspaceFeatureCard'
+import PreviewRow from './dashboard/PreviewRow'
 
 const SECTION_ICONS = {
   payer_credentialing: CreditCard,
@@ -102,48 +97,25 @@ export default function AuditDefenseToolkit() {
             const isExpanded = expandedSection === section
 
             return (
-              <div key={section}>
-                <button
-                  onClick={(e) => toggleSection(e, section)}
-                  className="w-full px-4 py-3 hover:bg-gray-50 transition text-left"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
-                      <Lock className="w-4 h-4 text-gray-400" />
-                    </div>
-                    <div className="flex-1 min-w-0 text-left">
-                      <div className="text-sm font-medium text-gray-900 flex items-center gap-2">
-                        <span className="truncate">{SECTION_TITLES[section]}</span>
-                        <span className="text-xs px-2 py-0.5 bg-gray-100 text-gray-600 rounded-full flex-shrink-0">Premium</span>
-                      </div>
-                    </div>
-                    {previewBullets.length > 0 && (
-                      isExpanded ? (
-                        <ChevronDown className="w-4 h-4 text-gray-400 flex-shrink-0" />
-                      ) : (
-                        <ChevronRight className="w-4 h-4 text-gray-400 flex-shrink-0" />
-                      )
-                    )}
-                  </div>
-                </button>
-                
-                {/* Preview Bullets - Collapsible */}
-                {isExpanded && previewBullets.length > 0 && (
-                  <div className="px-4 pb-3 ml-10 space-y-1.5">
-                    {previewBullets.map((bullet, idx) => (
-                      <div key={idx} className="text-sm text-gray-700 font-medium flex items-start gap-2">
-                        <span className="text-green-600 flex-shrink-0">✓</span>
-                        <span className="line-clamp-2">{bullet}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <AccordionSection
+                key={section}
+                icon={Lock}
+                title={SECTION_TITLES[section]}
+                badge={{ text: 'Premium', className: 'bg-gray-100 text-gray-600' }}
+                isExpanded={isExpanded}
+                onToggle={(e) => toggleSection(e, section)}
+                isLocked={true}
+              >
+                {previewBullets.map((bullet, idx) => (
+                  <PreviewRow key={idx}>
+                    {bullet}
+                  </PreviewRow>
+                ))}
+              </AccordionSection>
             )
           })}
         </div>
         
-        {/* CTA Banner */}
         <button
           onClick={() => navigate('/audit-defense')}
           className="w-full bg-[#f8d481] border-t border-gray-200 px-4 py-3 text-center hover:bg-[#f5c961] transition"
