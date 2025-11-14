@@ -42,11 +42,12 @@ Preferred communication style: Simple, everyday language.
 -   **Practice Launch Assistant:** A standalone free widget on the dashboard providing state-specific compliance checklists, affiliate partner recommendations, and progress tracking.
     -   **Database Schema:** Uses `compliance_content`, `practice_setup_profile`, and `affiliate_tracking` tables.
     -   **Key Features:** State auto-sync from assessment, true toggle logic for checklist steps, graceful empty states, freemium gating, and affiliate tracking.
-    -   **Dashboard Display:** Appears as PracticeLaunchWidget card in Workspace section with "Free" badge, showing 3 preview features with checkmarks and CTA to dedicated launch assistant page.
+    -   **Dashboard Display:** Appears as PracticeLaunchWidget card in Workspace section with "Free" badge, using clean bordered PreviewRow components and CTA to dedicated launch assistant page.
 -   **Hierarchical Compliance System:** Two main systems:
     -   **Compliance Operating System:** 4 sections (Scope & Ethics, Client Agreements, HIPAA Kit, Records & Retention), entirely paid access with collapsed accordion interface.
     -   **Audit Defense Toolkit:** 6 sections (Payer & Credentialing, Medicaid Audit Prep, Clinical Documentation, Supervision Risk, Staff & RBT Compliance, Incident Response), entirely paid access with collapsed accordion interface.
-    -   **UI Pattern:** Both use single-open-at-a-time accordions - sections show only titles + icons by default, click to expand preview bullets for locked content.
+    -   **UI Pattern:** Both use single-open-at-a-time accordions - sections show only titles + icons by default, click to expand clean bordered PreviewRow components for locked content.
+    -   **Shared Components:** WorkspaceFeatureCard and PreviewRow components (in `src/components/dashboard/`) provide consistent card framing and clean row-based previews with CheckCircle2 icons across all workspace widgets.
     -   **Security:** Server-side RLS enforcement ensures content access based on user membership tier.
 -   **CEU Tracker (Freemium Feature - Nov 2024):** Comprehensive continuing education tracking for BACB recertification compliance.
     -   **Database Schema:** Uses `certification_cycles`, `ceu_entries`, and `ceu_certificates` tables with full RLS.
