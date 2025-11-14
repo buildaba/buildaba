@@ -1,0 +1,52 @@
+2. The "5x weight for buyer preference" is arbitrary
+Without A/B testing data, multipliers like "5x" are guesses. Instead:
+Use threshold-based scoring:
+IF buyer_preference = "Parents" AND delivery_style = "1:1 support"
+  → PC score = 100 (perfect match)
+  → TH score = 85 (good match)
+  → EDU score = 20 (weak match)
+This makes scoring transparent and debuggable.
+3. "Ensure top 3 aren't all clinical" is artificial
+What if someone genuinely should do TH, SUP, and AS? Forcing track diversity might give bad recommendations.
+Better rule:
+IF top 3 are all clinical
+  → Show warning: "These tracks share HIPAA compliance requirements"
+  → Suggest: "Consider adding a non-clinical track to diversify risk"
+  → But still show the honest top 3
+4. Missing behavioral intelligence
+The proposal doesn't address:
+
+Contradiction detection ("Fast revenue" + "Clinical Therapy" = flag mismatch)
+Overconfidence signals (New BCBA + "Very comfortable with complexity")
+Analysis paralysis detection (All answers = "medium/neutral")
+
+These patterns should trigger coaching nudges in the results.
+What's Still Missing from Both Analyses
+1. Question Sequence Strategy
+Not all questions are equal. Optimal order:
+1. Clinical vs Non-Clinical fork (HIPAA comfort) → Gates 50% of tracks immediately
+2. Experience level → Gates OBM
+3. Speed to revenue → Deprioritizes TH/AS if urgent
+4. Who do you want to help? → Primary match dimension
+5. Service delivery preference → Validates track fit
+6. Hours available → Feasibility check
+[Conditional Q7-8 based on above answers]
+2. Result Page Architecture
+The quiz output needs:
+Primary Results:
+
+✅ Top 3 tracks with match % and confidence level
+✅ Personalized 3-sentence "Why this matches you" per track
+✅ Timeline + complexity reality check per track
+
+Secondary Context:
+
+✅ "Why NOT the other 3 tracks" (builds authority)
+✅ Behavioral nudges if contradictions detected
+✅ Compliance guardrails if clinical tracks ranked high
+
+Conversion Elements:
+
+✅ "Get Your Complete BCBA Business Roadmap" → Email capture
+✅ CTA: "Join 500+ BCBAs in Build ABA Free Community"
+✅ Urgency: "Founding member pricing ends [date]"
