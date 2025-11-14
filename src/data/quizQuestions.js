@@ -121,32 +121,27 @@ export const quizQuestions = [
       { 
         text: 'Less than 5 hours/week', 
         subtext: 'Perfect for passive income strategies',
-        value: '<5', 
-        scores: { PC: 3, EDU: 3 } 
+        value: '<5'
       },
       { 
         text: '5-10 hours/week', 
         subtext: 'Ideal for side hustle development',
-        value: '5-10', 
-        scores: { PC: 2, EDU: 2, SUP: 1 } 
+        value: '5-10'
       },
       { 
         text: '10-20 hours/week', 
         subtext: 'Great for serious business building',
-        value: '10-20', 
-        scores: { SUP: 2, AS: 2, TH: 1 } 
+        value: '10-20'
       },
       { 
         text: '20-30 hours/week', 
         subtext: 'Nearly full-time dedication',
-        value: '20-30', 
-        scores: { TH: 3, AS: 3, OBM: 2 } 
+        value: '20-30'
       },
       { 
         text: '30+ hours/week', 
         subtext: 'Full-time entrepreneurial focus',
-        value: '30+', 
-        scores: { TH: 3, AS: 3, OBM: 3 } 
+        value: '30+'
       }
     ]
   },
@@ -158,32 +153,27 @@ export const quizQuestions = [
       { 
         text: 'Minimal ($0-$500)', 
         subtext: 'Bootstrap with what you have',
-        value: 'minimal', 
-        scores: { PC: 3, EDU: 3, SUP: 2 } 
+        value: 'minimal'
       },
       { 
         text: 'Low ($500-$2,000)', 
         subtext: 'Willing to invest a bit',
-        value: 'low', 
-        scores: { PC: 2, EDU: 2, OBM: 1 } 
+        value: 'low'
       },
       { 
         text: 'Moderate ($2,000-$5,000)', 
         subtext: 'Serious initial investment',
-        value: 'moderate', 
-        scores: { TH: 2, AS: 2, OBM: 2 } 
+        value: 'moderate'
       },
       { 
         text: 'Significant ($5,000-$15,000)', 
         subtext: 'Ready to invest properly',
-        value: 'significant', 
-        scores: { TH: 3, AS: 3, OBM: 3 } 
+        value: 'significant'
       },
       { 
         text: 'High ($15,000+)', 
         subtext: 'All-in commitment',
-        value: 'high', 
-        scores: { TH: 3, AS: 3, OBM: 3 } 
+        value: 'high'
       }
     ]
   },
@@ -195,32 +185,27 @@ export const quizQuestions = [
       { 
         text: '$1,000-$3,000/month extra income', 
         subtext: 'Supplement your current income',
-        value: 'extra', 
-        scores: { PC: 3, EDU: 3 } 
+        value: 'extra'
       },
       { 
         text: '$3,000-$6,000/month', 
         subtext: 'Meaningful supplemental revenue',
-        value: 'supplement', 
-        scores: { PC: 2, EDU: 2, SUP: 2 } 
+        value: 'supplement'
       },
       { 
         text: '$6,000-$10,000/month', 
         subtext: 'Replace your current salary',
-        value: 'replace', 
-        scores: { TH: 2, SUP: 3, AS: 2 } 
+        value: 'replace'
       },
       { 
         text: '$10,000-$20,000/month', 
         subtext: 'Achieve significant growth',
-        value: 'growth', 
-        scores: { TH: 3, AS: 3, OBM: 2 } 
+        value: 'growth'
       },
       { 
         text: '$20,000+/month', 
         subtext: 'Build substantial wealth',
-        value: 'substantial', 
-        scores: { OBM: 3, TH: 3, AS: 3 } 
+        value: 'substantial'
       }
     ]
   },
@@ -340,6 +325,123 @@ export const quizQuestions = [
         subtext: 'Extensive field expertise',
         value: 'veteran', 
         scores: { OBM: 3, SUP: 3, AS: 3 } 
+      }
+    ]
+  },
+  {
+    id: 11,
+    question: 'Who do you most want to help?',
+    subQuestion: 'This helps us match you with the right client type and business model.',
+    type: 'single',
+    options: [
+      { 
+        text: 'Parents & families', 
+        subtext: 'Direct consumer services to caregivers',
+        value: 'parents'
+      },
+      { 
+        text: 'Teachers & school leaders', 
+        subtext: 'Professional development and systems consulting',
+        value: 'educators'
+      },
+      { 
+        text: 'Practice owners & clinic leaders', 
+        subtext: 'Business operations and strategic consulting',
+        value: 'practice_owners'
+      },
+      { 
+        text: 'BCBA trainees & supervisees', 
+        subtext: 'Mentorship and professional development',
+        value: 'trainees'
+      },
+      { 
+        text: 'Multiple groups / flexible', 
+        subtext: 'Work across different client types',
+        value: 'multiple'
+      }
+    ]
+  },
+  {
+    id: 12,
+    question: 'What\'s your preferred way of working with clients?',
+    subQuestion: 'This helps us match the service delivery model to your natural strengths.',
+    type: 'single',
+    options: [
+      { 
+        text: 'Direct ongoing support (1-on-1 relationships)', 
+        subtext: 'Deep, individualized work over time',
+        value: 'one_on_one'
+      },
+      { 
+        text: 'Group training & education', 
+        subtext: 'Teaching many people at once',
+        value: 'group_training'
+      },
+      { 
+        text: 'Strategic consulting & advisory', 
+        subtext: 'Systems-level problem solving',
+        value: 'consulting'
+      },
+      { 
+        text: 'Project-based work', 
+        subtext: 'Defined scope with clear endpoints',
+        value: 'project_based'
+      }
+    ]
+  },
+  {
+    id: 13,
+    question: 'How comfortable are you handling Protected Health Information (PHI) with HIPAA compliance?',
+    subQuestion: 'This is a critical distinction between clinical and non-clinical practice paths.',
+    type: 'single',
+    options: [
+      { 
+        text: 'Very comfortable - I understand HIPAA requirements', 
+        subtext: 'Ready for clinical service delivery',
+        value: 'very_comfortable'
+      },
+      { 
+        text: 'Somewhat comfortable - willing to learn', 
+        subtext: 'Open to clinical tracks with training',
+        value: 'somewhat_comfortable'
+      },
+      { 
+        text: 'Not comfortable - prefer to avoid', 
+        subtext: 'Better suited for non-clinical paths',
+        value: 'not_comfortable'
+      },
+      { 
+        text: 'Unsure what this means', 
+        subtext: 'We\'ll help you understand the difference',
+        value: 'unsure'
+      }
+    ]
+  },
+  {
+    id: 14,
+    question: 'How quickly do you need to generate your first revenue?',
+    subQuestion: 'Different practice models have different launch timelines.',
+    type: 'single',
+    options: [
+      { 
+        text: 'ASAP - within 30-60 days', 
+        subtext: 'Need to start earning quickly',
+        value: 'asap'
+      },
+      { 
+        text: 'Within 90 days', 
+        subtext: 'Can invest time in proper setup',
+        value: 'ninety_days'
+      },
+      { 
+        text: 'Within 6 months', 
+        subtext: 'Willing to build foundation first',
+        value: 'six_months'
+      },
+      { 
+        text: 'No rush - focused on doing it right', 
+        subtext: 'Quality over speed',
+        value: 'no_rush'
       }
     ]
   }

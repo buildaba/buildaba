@@ -1,5 +1,6 @@
 import { supabase } from '../supabase'
 import { tracks } from '../../data/tracks'
+import { calculateStrategicTrackScores } from '../../utils/strategicScoring'
 
 export async function saveQuizResponses(userId, responses) {
   const { data, error} = await supabase
@@ -7,13 +8,16 @@ export async function saveQuizResponses(userId, responses) {
     .upsert({
       user_id: userId,
       state: responses.state || null,
-      business_stage: responses.businessStage,
       hours_per_week: responses.hoursPerWeek,
       budget: responses.budget,
       income_goal: responses.incomeGoal,
       experience_level: responses.experienceLevel,
       constraints: responses.constraints || [],
       challenges: responses.challenges || [],
+      buyer_preference: responses.buyerPreference || null,
+      delivery_style: responses.deliveryStyle || null,
+      hipaa_comfort: responses.hipaaComfort || null,
+      speed_to_revenue: responses.speedToRevenue || null,
       updated_at: new Date().toISOString()
     }, {
       onConflict: 'user_id'
@@ -143,68 +147,6 @@ export async function getProgress(userId) {
   return data
 }
 
-// Calculate practice model scores from quiz answers
-function calculateScores(quizData) {
-  const scores = { PC: 0, EDU: 0, OBM: 0, TH: 0, SUP: 0, AS: 0 }
-  
-  if (quizData && typeof quizData === 'object' && quizData.answers) {
-    const answers = quizData.answers
-    
-    Object.keys(answers).forEach(questionId => {
-      const answer = answers[questionId]
-      
-      if (answer && answer.scores) {
-        Object.entries(answer.scores).forEach(([track, points]) => {
-          scores[track] = (scores[track] || 0) + points
-        })
-      }
-      
-      let items = []
-      if (Array.isArray(answer)) {
-        items = answer
-      } else if (answer && typeof answer === 'object' && !answer.scores) {
-        items = Object.values(answer)
-      }
-      
-      items.forEach(item => {
-        if (!item) return
-        
-        if (item.impacts) {
-          Object.entries(item.impacts).forEach(([track, points]) => {
-            scores[track] = (scores[track] || 0) + points
-          })
-        }
-        if (item.boosts) {
-          Object.entries(item.boosts).forEach(([track, points]) => {
-            scores[track] = (scores[track] || 0) + points
-          })
-        }
-      })
-    })
-  }
-
-  const trackCodeToData = {}
-  tracks.forEach(track => {
-    trackCodeToData[track.code] = {
-      ...track,
-    }
-  })
-
-  const allTracks = Object.entries(scores)
-    .sort(([, a], [, b]) => b - a)
-    .map(([code, score]) => ({
-      ...trackCodeToData[code],
-      score
-    }))
-
-  return {
-    topTrack: allTracks[0]?.name || null,
-    secondTrack: allTracks[1]?.name || null,
-    thirdTrack: allTracks[2]?.name || null,
-    allTracks
-  }
-}
-
 // Save quiz data from localStorage to database after signup
 export async function saveQuizDataToDatabase(userId) {
   try {
@@ -235,14 +177,17 @@ export async function saveQuizDataToDatabase(userId) {
 
       const quizResponses = {
         user_id: userId,
-        state: answers['1']?.value || null,
-        business_stage: answers['2']?.value || null,
-        hours_per_week: answers['3']?.value || null,
-        budget: answers['4']?.value || null,
-        income_goal: answers['5']?.value || null,
-        constraints: normalizeMultiSelect(answers['6']),
-        challenges: normalizeMultiSelect(answers['7']),
-        experience_level: answers['8']?.value || null,
+        state: answers['4']?.value || null,
+        hours_per_week: answers['5']?.value || null,
+        budget: answers['6']?.value || null,
+        income_goal: answers['7']?.value || null,
+        constraints: normalizeMultiSelect(answers['8']),
+        challenges: normalizeMultiSelect(answers['9']),
+        experience_level: answers['10']?.value || null,
+        buyer_preference: answers['11']?.value || null,
+        delivery_style: answers['12']?.value || null,
+        hipaa_comfort: answers['13']?.value || null,
+        speed_to_revenue: answers['14']?.value || null,
         updated_at: new Date().toISOString()
       }
 
@@ -257,7 +202,18 @@ export async function saveQuizDataToDatabase(userId) {
       }
     }
 
-    const scoreData = calculateScores(quizData)
+    // Convert quizData to array format expected by strategicScoring
+    const quizAnswersArray = []
+    if (quizData.answers) {
+      // Convert object with string keys to array indexed by question ID
+      Object.keys(quizData.answers).forEach(qId => {
+        const questionIndex = parseInt(qId, 10)
+        quizAnswersArray[questionIndex] = quizData.answers[qId]
+      })
+    }
+    
+    // Use new strategic scoring instead of legacy calculateScores
+    const scoreData = calculateStrategicTrackScores(quizAnswersArray)
     
     const trackScores = {
       user_id: userId,
