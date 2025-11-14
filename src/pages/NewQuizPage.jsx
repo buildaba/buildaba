@@ -114,6 +114,13 @@ export default function NewQuizPage() {
   const progress = ((currentQuestion + 1) / questions.length) * 100
 
   const handleSingleAnswer = (option) => {
+    console.log('handleSingleAnswer called', { 
+      currentQuestion, 
+      questionId: question.id, 
+      option, 
+      totalQuestions: questions.length 
+    })
+    
     const newAnswers = {
       ...answers,
       [question.id]: option
@@ -121,12 +128,16 @@ export default function NewQuizPage() {
     setAnswers(newAnswers)
 
     if (currentQuestion < questions.length - 1) {
+      console.log('Advancing to next question')
       setTimeout(() => {
         setCurrentQuestion(currentQuestion + 1)
         setMultiSelectAnswers([])
       }, 200)
     } else {
-      finishQuiz(newAnswers)
+      console.log('Last question - calling finishQuiz')
+      setTimeout(() => {
+        finishQuiz(newAnswers)
+      }, 200)
     }
   }
 
@@ -158,27 +169,42 @@ export default function NewQuizPage() {
   }
 
   const finishQuiz = async (finalAnswers) => {
-    const quizData = {
-      answers: finalAnswers,
-      userId: user?.id || null,
-      timestamp: Date.now()
-    }
-    localStorage.setItem('quizAnswers', JSON.stringify(quizData))
-    
-    // Check if user is already authenticated
-    if (user) {
-      // User is logged in - save quiz data directly and redirect to dashboard
-      try {
-        await saveQuizDataToDatabase(user.id)
-        navigate('/dashboard', { replace: true })
-      } catch (error) {
-        console.error('Error saving quiz data:', error)
-        // Still navigate to dashboard even if save fails
-        navigate('/dashboard', { replace: true })
+    try {
+      console.log('finishQuiz called', { finalAnswers, user: user?.id })
+      
+      const quizData = {
+        answers: finalAnswers,
+        userId: user?.id || null,
+        timestamp: Date.now()
       }
-    } else {
-      // User not logged in - show signup modal
-      setShowSignupModal(true)
+      localStorage.setItem('quizAnswers', JSON.stringify(quizData))
+      console.log('Quiz data saved to localStorage')
+      
+      // Check if user is already authenticated
+      if (user) {
+        console.log('User is logged in, saving to database and redirecting')
+        // User is logged in - save quiz data directly and redirect to dashboard
+        try {
+          await saveQuizDataToDatabase(user.id)
+          navigate('/dashboard', { replace: true })
+        } catch (error) {
+          console.error('Error saving quiz data:', error)
+          // Still navigate to dashboard even if save fails
+          navigate('/dashboard', { replace: true })
+        }
+      } else {
+        console.log('User not logged in, showing signup modal')
+        // User not logged in - show signup modal
+        setShowSignupModal(true)
+      }
+    } catch (error) {
+      console.error('Error in finishQuiz:', error)
+      // Fallback: still show signup modal or navigate
+      if (user) {
+        navigate('/dashboard', { replace: true })
+      } else {
+        setShowSignupModal(true)
+      }
     }
   }
 
