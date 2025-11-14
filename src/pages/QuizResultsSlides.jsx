@@ -173,12 +173,12 @@ export default function QuizResultsSlides() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+    <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <div className="bg-[#FF6B58] text-white shadow-lg">
+      <div className="bg-white border-b border-gray-200">
         <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-          <h1 className="text-xl font-bold">Your Personalized Business Roadmap</h1>
-          <div className="flex items-center gap-4">
+          <h1 className="text-lg font-semibold text-gray-900">Your Personalized Business Roadmap</h1>
+          <div className="flex items-center gap-3">
             <div className="hidden md:block">
               <ShareButtons 
                 shareUrl={window.location.href}
@@ -187,7 +187,7 @@ export default function QuizResultsSlides() {
             </div>
             <button 
               onClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })}
-              className="text-sm bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition"
+              className="text-xs text-gray-600 hover:text-gray-900 px-3 py-1.5 border border-gray-200 rounded-lg hover:bg-gray-50 transition"
             >
               Share
             </button>
@@ -196,10 +196,10 @@ export default function QuizResultsSlides() {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-4xl mx-auto px-4 py-8 md:py-12">
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+      <div className="max-w-4xl mx-auto px-4 py-6 md:py-8">
+        <div className="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
           {/* Slide Content */}
-          <div className="p-8 md:p-12 min-h-[500px]">
+          <div className="p-6 md:p-8 min-h-[400px]">
             {currentSlide === 0 && <Slide1Welcome summary={summary} />}
             {currentSlide === 1 && <Slide2Archetype archetype={archetype} />}
             {currentSlide === 2 && <Slide3ActionSteps archetype={archetype} />}
@@ -209,26 +209,26 @@ export default function QuizResultsSlides() {
           </div>
 
           {/* Navigation & Progress */}
-          <div className="border-t border-gray-200 p-6 bg-gray-50">
-            <div className="flex items-center justify-between mb-4">
+          <div className="border-t border-gray-200 p-4 bg-gray-50">
+            <div className="flex items-center justify-between">
               <button
                 onClick={prevSlide}
                 disabled={currentSlide === 0}
-                className="flex items-center gap-2 px-4 py-2 border-2 border-gray-300 rounded-lg font-semibold hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                className="flex items-center gap-1.5 px-3 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition"
               >
-                <ChevronLeft className="w-5 h-5" />
+                <ChevronLeft className="w-4 h-4" />
                 Back
               </button>
 
               {/* Progress Dots */}
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 {Array.from({ length: TOTAL_SLIDES }).map((_, index) => (
                   <button
                     key={index}
                     onClick={() => setCurrentSlide(index)}
-                    className={`w-3 h-3 rounded-full transition-all ${
+                    className={`w-2.5 h-2.5 rounded-full transition-all ${
                       index === currentSlide
-                        ? 'bg-[#FF6B58] w-8'
+                        ? 'bg-[#FF6B58] w-7'
                         : index < currentSlide
                         ? 'bg-gray-900'
                         : 'bg-gray-300'
@@ -240,10 +240,10 @@ export default function QuizResultsSlides() {
               <button
                 onClick={nextSlide}
                 disabled={currentSlide === TOTAL_SLIDES - 1}
-                className="flex items-center gap-2 px-4 py-2 border-2 border-gray-300 rounded-lg font-semibold hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                className="flex items-center gap-1.5 px-3 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition"
               >
                 Next
-                <ChevronRight className="w-5 h-5" />
+                <ChevronRight className="w-4 h-4" />
               </button>
             </div>
           </div>
