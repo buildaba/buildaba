@@ -72,17 +72,17 @@ export function assignArchetype(quizAnswers) {
     solo_specialist: 0
   }
 
-  // Q2: Business Stage
-  const stage = quizAnswers[2]?.value || quizAnswers['2']?.value
-  if (stage === 'exploring' || stage === 'idea') {
+  // Q3: BCBA Journey / Practice Intent (replaces old "business stage")
+  const journey = quizAnswers[3]?.value || quizAnswers['3']?.value
+  if (journey === 'exploring_practice' || journey === 'figuring_out') {
     scores.clinical_builder += 2
     scores.solo_specialist += 1
-  } else if (stage === 'growing') {
+  } else if (journey === 'scaling_practice') {
     scores.practice_scaler += 3
   }
 
-  // Q3: Time Commitment
-  const time = quizAnswers[3]?.value || quizAnswers['3']?.value
+  // Q5: Time Commitment (hours per week)
+  const time = quizAnswers[5]?.value || quizAnswers['5']?.value
   if (time === '<5' || time === '5-10') {
     scores.solo_specialist += 3
     scores.clinical_builder += 2
@@ -90,8 +90,8 @@ export function assignArchetype(quizAnswers) {
     scores.practice_scaler += 3
   }
 
-  // Q4: Budget
-  const budget = quizAnswers[4]?.value || quizAnswers['4']?.value
+  // Q6: Budget
+  const budget = quizAnswers[6]?.value || quizAnswers['6']?.value
   if (budget === 'minimal' || budget === 'low') {
     scores.clinical_builder += 3
     scores.solo_specialist += 2
@@ -99,8 +99,8 @@ export function assignArchetype(quizAnswers) {
     scores.practice_scaler += 3
   }
 
-  // Q5: Income Goal
-  const income = quizAnswers[5]?.value || quizAnswers['5']?.value
+  // Q7: Income Goal
+  const income = quizAnswers[7]?.value || quizAnswers['7']?.value
   if (income === 'extra' || income === 'supplement') {
     scores.clinical_builder += 2
     scores.solo_specialist += 2
@@ -108,8 +108,8 @@ export function assignArchetype(quizAnswers) {
     scores.practice_scaler += 3
   }
 
-  // Q6: What doesn't work (constraints)
-  const constraints = quizAnswers[6] || quizAnswers['6'] || []
+  // Q8: What doesn't work (constraints)
+  const constraints = quizAnswers[8] || quizAnswers['8'] || []
   if (Array.isArray(constraints)) {
     constraints.forEach(constraint => {
       if (constraint?.value === 'employees') {
@@ -126,8 +126,8 @@ export function assignArchetype(quizAnswers) {
     })
   }
 
-  // Q7: Top Challenges
-  const challenges = quizAnswers[7] || quizAnswers['7'] || []
+  // Q9: Top Challenges
+  const challenges = quizAnswers[9] || quizAnswers['9'] || []
   if (Array.isArray(challenges)) {
     challenges.forEach(challenge => {
       if (challenge?.value === 'business_model' || challenge?.value === 'validation') {
@@ -142,8 +142,8 @@ export function assignArchetype(quizAnswers) {
     })
   }
 
-  // Q8: Experience Level
-  const experience = quizAnswers[8]?.value || quizAnswers['8']?.value
+  // Q10: Experience Level
+  const experience = quizAnswers[10]?.value || quizAnswers['10']?.value
   if (experience === 'new') {
     scores.clinical_builder += 2
     scores.solo_specialist += 1
@@ -188,13 +188,13 @@ export function getQuizSummary(quizAnswers) {
 
   // Extract key answers for display in results (handle both numeric and string keys)
   const summary = {
-    stage: quizAnswers[2]?.text || quizAnswers['2']?.text || 'Getting started',
-    timeCommitment: quizAnswers[3]?.text || quizAnswers['3']?.text || 'Limited time available',
-    budget: quizAnswers[4]?.text || quizAnswers['4']?.text || 'Bootstrap approach',
-    incomeGoal: quizAnswers[5]?.text || quizAnswers['5']?.text || 'Supplemental income',
-    constraints: (quizAnswers[6] || quizAnswers['6'] || []).map(c => c?.text).filter(Boolean),
-    challenges: (quizAnswers[7] || quizAnswers['7'] || []).map(c => c?.text).filter(Boolean),
-    experience: quizAnswers[8]?.text || quizAnswers['8']?.text || 'Building expertise'
+    stage: quizAnswers[3]?.text || quizAnswers['3']?.text || 'Getting started',
+    timeCommitment: quizAnswers[5]?.text || quizAnswers['5']?.text || 'Limited time available',
+    budget: quizAnswers[6]?.text || quizAnswers['6']?.text || 'Bootstrap approach',
+    incomeGoal: quizAnswers[7]?.text || quizAnswers['7']?.text || 'Supplemental income',
+    constraints: Array.isArray(quizAnswers[8] || quizAnswers['8']) ? (quizAnswers[8] || quizAnswers['8']).map(c => c?.text).filter(Boolean) : [],
+    challenges: Array.isArray(quizAnswers[9] || quizAnswers['9']) ? (quizAnswers[9] || quizAnswers['9']).map(c => c?.text).filter(Boolean) : [],
+    experience: quizAnswers[10]?.text || quizAnswers['10']?.text || 'Building expertise'
   }
 
   return summary
