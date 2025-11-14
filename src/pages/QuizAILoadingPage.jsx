@@ -160,8 +160,9 @@ export default function QuizAILoadingPage() {
         isOpen={showSignupModal}
         onClose={() => {
           setShowSignupModal(false)
-          // Clear pending result ID to prevent bypass
+          // Clear pending result ID and quiz answers to prevent bypass
           localStorage.removeItem('pendingQuizResultId')
+          localStorage.removeItem('quizAnswers')
           // After closing without signup, go to quiz start
           if (!user) {
             navigate('/quiz/start', { replace: true })
@@ -178,8 +179,9 @@ export default function QuizAILoadingPage() {
         isOpen={showSignInModal}
         onClose={() => {
           setShowSignInModal(false)
-          // Clear pending result ID to prevent bypass
+          // Clear pending result ID and quiz answers to prevent bypass
           localStorage.removeItem('pendingQuizResultId')
+          localStorage.removeItem('quizAnswers')
           // After closing without signin, go to quiz start
           if (!user) {
             navigate('/quiz/start', { replace: true })

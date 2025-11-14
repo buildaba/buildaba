@@ -57,8 +57,18 @@ export default function QuizResultsSlides() {
       setSummary(quizSummary)
       setLoading(false)
 
-      // Save to user profile tables if authenticated (for dashboard)
-      if (user && result.user_id === user.id) {
+      // If user is logged in and this result was anonymous (user_id is null), claim it and save to profile
+      if (user && !result.user_id) {
+        // Update quiz_results to associate with this user
+        await supabase
+          .from('quiz_results')
+          .update({ user_id: user.id })
+          .eq('id', resultId)
+
+        // Save to user profile
+        await saveToUserProfile(answersObj, tracks, result.archetype_id)
+      } else if (user && result.user_id === user.id) {
+        // Result already belongs to this user, just save to profile
         await saveToUserProfile(answersObj, tracks, result.archetype_id)
       }
     } catch (err) {
@@ -109,8 +119,10 @@ export default function QuizResultsSlides() {
     }
   }
 
+  const TOTAL_SLIDES = 6
+
   const nextSlide = () => {
-    if (currentSlide < 2) {
+    if (currentSlide < TOTAL_SLIDES - 1) {
       setCurrentSlide(currentSlide + 1)
     }
   }
@@ -191,6 +203,9 @@ export default function QuizResultsSlides() {
             {currentSlide === 0 && <Slide1Welcome summary={summary} />}
             {currentSlide === 1 && <Slide2Archetype archetype={archetype} />}
             {currentSlide === 2 && <Slide3ActionSteps archetype={archetype} />}
+            {currentSlide === 3 && <Slide4Objections />}
+            {currentSlide === 4 && <Slide5Timeline />}
+            {currentSlide === 5 && <Slide6EnhancedActions archetype={archetype} handleCTAClick={handleCTAClick} />}
           </div>
 
           {/* Navigation & Progress */}
@@ -207,7 +222,7 @@ export default function QuizResultsSlides() {
 
               {/* Progress Dots */}
               <div className="flex items-center gap-2">
-                {[0, 1, 2].map((index) => (
+                {Array.from({ length: TOTAL_SLIDES }).map((_, index) => (
                   <button
                     key={index}
                     onClick={() => setCurrentSlide(index)}
@@ -224,7 +239,7 @@ export default function QuizResultsSlides() {
 
               <button
                 onClick={nextSlide}
-                disabled={currentSlide === 2}
+                disabled={currentSlide === TOTAL_SLIDES - 1}
                 className="flex items-center gap-2 px-4 py-2 border-2 border-gray-300 rounded-lg font-semibold hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition"
               >
                 Next
@@ -239,12 +254,12 @@ export default function QuizResultsSlides() {
           <div className="flex items-start gap-4">
             <Rocket className="w-8 h-8 flex-shrink-0 mt-1" />
             <div className="flex-1">
-              <h3 className="text-2xl font-bold mb-2">Ready to Get Started?</h3>
+              <h3 className="text-2xl font-bold mb-2">Ready to Build Your Independent Practice?</h3>
               <p className="text-white/90 mb-4">
-                Want help building and growing your business?
+                Want support, accountability, and proven systems to launch your BCBA practice the right way?
               </p>
               <p className="text-white/90 mb-1">
-                Join <span className="font-bold">630+ founders</span> building profitable, cash-flowing internet businesses without fundraising.
+                Join <span className="font-bold">630+ BCBAs</span> building independent practices with compliance templates, business systems, and expert guidance.
               </p>
             </div>
           </div>
@@ -252,7 +267,7 @@ export default function QuizResultsSlides() {
             onClick={handleCTAClick}
             className="mt-6 w-full bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold py-4 px-8 rounded-lg transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
           >
-            Join Build ABA
+            Join Build ABA Community
             <Rocket className="w-5 h-5" />
           </button>
         </div>
@@ -371,39 +386,39 @@ function Slide2Archetype({ archetype }) {
 function Slide3ActionSteps({ archetype }) {
   const actionSteps = [
     {
-      title: '1. Pick Your Validation Niche',
-      action: 'Choose one specific group of people facing a problem you are curious about solving. Focus on problems you can research and understand quickly.',
-      quickWin: 'Spend 1 hour browsing Reddit communities, Discord servers, or Twitter conversations to identify 3 recurring complaints in your chosen niche.',
-      whyMatters: 'Without a focused niche, your limited time gets scattered across too many opportunities. Specificity helps you create targeted content that actually resonates.',
-      successMetric: 'Find 10+ people discussing the same core problem within 2 days of searching.'
+      title: '1. Complete State Registration & Liability Coverage',
+      action: 'Register your practice with your state board (DBA or LLC), obtain professional liability insurance (minimum $1M/$3M coverage), and verify BACB compliance requirements for your state.',
+      quickWin: 'Research your state\'s specific requirements today - most states need 2-4 weeks for LLC approval. Schedule a 15-minute call with a malpractice insurance provider to get a quote.',
+      whyMatters: 'You cannot legally take on private clients without proper registration and insurance. This is your foundation - skip it and you risk BACB sanctions, lawsuits, and losing your certification.',
+      successMetric: 'LLC registered, insurance policy active, and business bank account opened within 3 weeks.'
     },
     {
-      title: '2. Create Your First Lead Magnet',
-      action: 'Build a simple resource that solves one specific problem for your niche. Do the work upfront so they do not have to - create a template, checklist, or mini-guide.',
-      quickWin: 'Outline your lead magnet concept and validate the idea by asking 3 people in your network if they would want it.',
-      whyMatters: 'Lead magnets let you test demand while building an email list. It is your lowest-risk way to validate market interest and start capturing leads.',
-      successMetric: 'Get 25+ email signups within 2 weeks of launching your lead magnet.'
+      title: '2. Set Up HIPAA-Compliant Documentation Systems',
+      action: 'Implement secure client data storage (Google Workspace Business or similar), create baseline consent forms, service agreements, and intake paperwork. Use Build ABA templates to save 20+ hours of drafting.',
+      quickWin: 'Download 3 essential templates today: Client Service Agreement, HIPAA consent form, and Initial Assessment protocol. Customize them with your practice info in 90 minutes.',
+      whyMatters: 'HIPAA violations carry $50K+ fines per incident. Professional documentation protects you legally, builds parent trust, and streamlines your intake process from day one.',
+      successMetric: 'Complete intake packet ready for first client, stored in HIPAA-compliant cloud system with backup.'
     },
     {
-      title: '3. Build Your Simple Landing Page',
-      action: 'Create a basic landing page for your lead magnet using tools like bolt.new, lovable.dev, or Replit. Keep it simple - headline, problem description, solution preview, and email capture.',
-      quickWin: 'Write your headline and main copy in 30 minutes, focusing on the specific problem you are solving.',
-      whyMatters: 'A landing page gives you a professional way to capture leads and test messaging without complex setup or ongoing maintenance.',
-      successMetric: 'Achieve a 15%+ email signup rate from page visitors within the first week.'
+      title: '3. Secure Your First 2-3 Private Clients',
+      action: 'Reach out to your existing network (former colleagues, parents you\'ve worked with, local pediatricians) and offer initial consultations. Start with your current expertise - don\'t try to serve everyone.',
+      quickWin: 'Send 5 personalized messages this week to parents or professionals you know, offering free 30-minute consultations. Mention you\'re accepting 2-3 private clients to start.',
+      whyMatters: 'Your first clients provide immediate revenue proof ($400-800/client/month), validate your service delivery, and become your best referral sources. Start small to build systems that scale.',
+      successMetric: '2-3 active clients within 45 days, generating $1,200-2,400 monthly recurring revenue.'
     },
     {
-      title: '4. Document Your Journey Publicly',
-      action: 'Share your business-building process on Twitter/X or LinkedIn. Post about your niche research, lead magnet creation, and early results. Be authentic about the challenges and wins.',
-      quickWin: 'Post one update today about what you are building and why, then engage with 5 people who comment or share similar journeys.',
-      whyMatters: 'Public documentation serves as both audience building and validation. People following your journey become potential customers and provide real-time feedback.',
-      successMetric: 'Generate 50+ meaningful engagements (comments, shares, DMs) across your posts within 3 weeks.'
+      title: '4. Build Your Referral Network',
+      action: 'Introduce yourself to 5-10 local referral sources: pediatricians, school psychologists, speech therapists, and parent support groups. Offer to be their ABA resource for questions and consultations.',
+      quickWin: 'Draft a simple one-page "provider introduction" PDF today - who you are, services offered, contact info. Email it to 3 referral sources this week with a brief personalized note.',
+      whyMatters: 'Referrals from trusted professionals convert 3-5x higher than cold marketing and cost nothing. One strong referral relationship can generate 12-24 client leads per year.',
+      successMetric: 'Established relationships with 3+ active referral sources generating at least 2 inquiries per month.'
     },
     {
-      title: '5. Validate Through Your Network',
-      action: 'Reach out to 20 people in your existing network who might fit your target audience. Share your lead magnet and ask for honest feedback on the concept and execution.',
-      quickWin: 'Send 3 messages today to friends, colleagues, or acquaintances who might benefit from your solution.',
-      whyMatters: 'Your network provides the fastest, cheapest validation. These people are most likely to give honest feedback and become your first customers if the solution resonates.',
-      successMetric: 'Get 10+ detailed feedback responses and 3+ people asking when they can buy the full solution.'
+      title: '5. Establish Your Service Delivery & Billing Systems',
+      action: 'Define your service packages (assessment-only, parent training, ongoing treatment), set your hourly/package rates, and set up invoicing through Wave, QuickBooks, or Stripe. Create clear cancellation and payment policies.',
+      quickWin: 'Research competitive BCBA rates in your area (check BACB salary surveys + local Facebook groups). Write out 3 service tiers with pricing you feel confident charging.',
+      whyMatters: 'Clear pricing and policies prevent scope creep, unpaid sessions, and awkward money conversations. BCBAs who don\'t set boundaries end up working for $40/hour instead of $100+/hour.',
+      successMetric: 'Published service menu with rates, automated invoicing system, and 95%+ on-time payment rate from clients.'
     }
   ]
 
@@ -423,6 +438,162 @@ function Slide3ActionSteps({ archetype }) {
             <p className="text-[#FF6B58] font-semibold"><strong>Success Metric:</strong> {step.successMetric}</p>
           </div>
         ))}
+      </div>
+    </div>
+  )
+}
+
+function Slide4Objections() {
+  const objections = [
+    {
+      concern: "I don't have time to start a practice",
+      response: "You don't need to quit your job tomorrow. Most BCBAs start by taking on 1-2 private clients on weekends or evenings. Your current clinical work is actually your biggest asset - it gives you credibility, connections, and a steady income while you build. The key is starting small and specific, not going all-in immediately."
+    },
+    {
+      concern: "What about BACB ethics and compliance?",
+      response: "Building an independent practice doesn't mean cutting corners - it means following the same ethical standards you already practice every day, but with better systems. The compliance frameworks in Build ABA (HIPAA Kit, Scope & Ethics guides, Documentation templates) are designed specifically for BACB requirements. You're not learning a new set of rules; you're implementing what you already know in a private practice context."
+    },
+    {
+      concern: "I'm overwhelmed with clinical work already",
+      response: "That overwhelm is exactly why you need this. The BCBAs making $200K+ aren't working twice as many hours - they've set up systems that let them work smarter. Independent practice gives you control over your caseload, your rates, and your schedule. Many BCBAs find they actually work fewer billable hours once they can charge appropriate rates and eliminate administrative overhead from agencies."
+    },
+    {
+      concern: "I need a stable paycheck to pay my bills",
+      response: "Smart transition doesn't mean financial risk. You can start building a client base while keeping your current job, using evenings and weekends. Once you have 5-10 consistent private clients, your side income often exceeds what you'd lose by going part-time at your agency. The Build ABA community has dozens of BCBAs who made this exact transition - they started with one client, not a full caseload."
+    }
+  ]
+
+  return (
+    <div>
+      <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+        Can We Be Honest?
+      </h2>
+      
+      <p className="text-lg text-gray-600 mb-8">
+        You probably have some concerns about starting an independent practice. Let's address them directly:
+      </p>
+
+      <div className="space-y-6">
+        {objections.map((obj, idx) => (
+          <div key={idx} className="border-l-4 border-[#FF6B58] bg-gray-50 rounded-r-lg p-6">
+            <h4 className="text-lg font-bold text-gray-900 mb-3">
+              "{obj.concern}"
+            </h4>
+            <p className="text-gray-700 leading-relaxed">
+              {obj.response}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-8 bg-blue-50 border-l-4 border-blue-500 p-6 rounded">
+        <p className="text-gray-700 font-medium">
+          <strong>Bottom line:</strong> The BCBAs who wait for the "perfect time" never start. The ones who succeed start small, stay ethical, and build systematically. That's exactly what this roadmap is designed to help you do.
+        </p>
+      </div>
+    </div>
+  )
+}
+
+function Slide5Timeline() {
+  const months = [
+    {
+      month: "Month 1",
+      title: "Foundation & Setup",
+      milestones: [
+        "Complete state registration and liability insurance",
+        "Set up HIPAA-compliant documentation system",
+        "Create initial service agreements and consent forms",
+        "Identify 3-5 target client referral sources"
+      ]
+    },
+    {
+      month: "Month 2",
+      title: "Client Acquisition",
+      milestones: [
+        "Secure first 2-3 private clients",
+        "Establish baseline data collection protocols",
+        "Set up billing and invoicing systems",
+        "Build referral network with pediatricians and schools"
+      ]
+    },
+    {
+      month: "Month 3",
+      title: "Launch & Scale",
+      milestones: [
+        "Reach $3K-$5K monthly revenue",
+        "Implement quality assurance processes",
+        "Create standardized onboarding workflow",
+        "Make transition decision (part-time or full-time independent)"
+      ]
+    }
+  ]
+
+  return (
+    <div>
+      <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+        Your 90-Day Launch Timeline
+      </h2>
+
+      <p className="text-lg text-gray-600 mb-8">
+        Here's what a realistic path to independent practice looks like:
+      </p>
+
+      <div className="space-y-6">
+        {months.map((month, idx) => (
+          <div key={idx} className="bg-white border-2 border-gray-200 rounded-xl p-6">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 bg-[#f8d481] rounded-full flex items-center justify-center font-bold text-gray-900">
+                {idx + 1}
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold text-gray-500 uppercase">{month.month}</h3>
+                <h4 className="text-xl font-bold text-gray-900">{month.title}</h4>
+              </div>
+            </div>
+            <div className="space-y-2">
+              {month.milestones.map((milestone, mIdx) => (
+                <div key={mIdx} className="flex gap-3">
+                  <div className="text-green-600 flex-shrink-0 mt-1">✓</div>
+                  <p className="text-gray-700">{milestone}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-6 text-center text-sm text-gray-500">
+        <p className="text-[#FF6B58] font-semibold text-lg">
+          If you start today, you could be running your own practice by {getTargetDate()}
+        </p>
+      </div>
+    </div>
+  )
+}
+
+function Slide6EnhancedActions({ archetype, handleCTAClick }) {
+  return (
+    <div>
+      <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+        Ready to Get Started?
+      </h2>
+      
+      <p className="text-lg text-gray-600 mb-8">
+        Your personalized roadmap is ready. The next step is joining the Build ABA community to get support, accountability, and proven systems as you build your independent practice.
+      </p>
+
+      <div className="bg-gradient-to-br from-[#FF6B58]/10 to-[#FF6B58]/5 border-2 border-[#FF6B58]/30 rounded-xl p-8 text-center">
+        <h3 className="text-2xl font-bold text-gray-900 mb-4">Join 630+ BCBAs Building Independent Practices</h3>
+        <p className="text-gray-700 mb-6">
+          Get access to compliance templates, business systems, peer support, and expert guidance to launch your practice the right way.
+        </p>
+        <button
+          onClick={handleCTAClick}
+          className="bg-[#FF6B58] hover:bg-[#FF5545] text-white font-bold py-4 px-8 rounded-lg transition-all shadow-md hover:shadow-lg"
+        >
+          Join Build ABA Community
+        </button>
       </div>
     </div>
   )

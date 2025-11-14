@@ -4,6 +4,18 @@
 
 Build ABA is a business education platform for Board Certified Behavior Analysts (BCBAs) transitioning to independent practice. It features dashboards for six practice models, offering scoring, business fit analysis, and strategic guidance based on user experience and objectives. The platform aims to provide a comprehensive conversion funnel from an assessment to signup, with robust authentication, consistent design, and optimized content for discoverability and personalized recommendations.
 
+## Recent Changes
+
+### Quiz Conversion Funnel Optimization (Nov 2024)
+- **UUID-Based Shareable Results**: Quiz results stored in quiz_results table with UUID primary keys for shareable URLs, enabling viral distribution via social media
+- **Signup Gate**: Anonymous users see signup modal after AI processing before viewing results; authenticated users see completion modal immediately
+- **Completion Modal**: "Your Roadmap is Ready!" screen with "View Roadmap" and "Share Results" CTAs, appears after successful auth
+- **Share Functionality**: Copy link, Twitter, and LinkedIn sharing buttons in results header and dedicated share section
+- **6-Slide Results Experience**: Expanded from 3 to 6 slides with BCBA-specific content (Welcome → Archetype → Action Steps → Objections → Timeline → CTA)
+- **Public Results Model**: Quiz results publicly viewable via UUID for viral sharing; signup enforced during initial quiz completion flow. LocalStorage cleanup prevents bypass during quiz journey.
+- **BCBA-Specific Messaging**: All CTA copy updated from generic "founders...internet businesses" to "630+ BCBAs building independent practices"
+- **Urgency Messaging**: Date-based urgency ("If you start today, you could launch by [90 days from now]") in footer and timeline
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
