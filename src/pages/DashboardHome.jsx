@@ -17,6 +17,8 @@ import {
 } from 'lucide-react'
 import MRRCalculator from '../components/MRRCalculator'
 import CEUProgressWidget from '../components/CEUProgressWidget'
+import ComplianceSystem from '../components/ComplianceSystem'
+import AuditDefenseToolkit from '../components/AuditDefenseToolkit'
 import UpgradeModal from '../components/UpgradeModal'
 
 export default function DashboardHome() {
@@ -24,6 +26,7 @@ export default function DashboardHome() {
   const [loading, setLoading] = useState(true)
   const [trackScores, setTrackScores] = useState(null)
   const [quizSummary, setQuizSummary] = useState(null)
+  const [trackJustifications, setTrackJustifications] = useState({})
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
 
   useEffect(() => {
@@ -52,13 +55,21 @@ export default function DashboardHome() {
       }
 
       if (storedResponses) {
-        setQuizSummary({
+        const summary = {
           businessStage: storedResponses.business_stage,
           hoursPerWeek: storedResponses.hours_per_week,
           budget: storedResponses.budget,
           incomeGoal: storedResponses.income_goal,
-          experienceLevel: storedResponses.experience_level
-        })
+          experienceLevel: storedResponses.experience_level,
+          constraints: storedResponses.constraints || []
+        }
+        setQuizSummary(summary)
+        
+        // Generate personalized justifications for why each track was recommended
+        if (storedScores?.scores?.allTracks) {
+          const justifications = generateTrackJustifications(storedScores.scores.allTracks, summary)
+          setTrackJustifications(justifications)
+        }
       }
     } catch (error) {
       console.error('Error loading dashboard data:', error)
@@ -108,6 +119,7 @@ export default function DashboardHome() {
               track={track}
               rank={index + 1}
               isPaid={isPaid}
+              justification={trackJustifications[track.code]}
               onUpgradeClick={() => setShowUpgradeModal(true)}
             />
           ))}
@@ -122,50 +134,16 @@ export default function DashboardHome() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <WorkspaceCard
-            icon={DollarSign}
-            title="MRR Calculator"
-            description="Calculate your monthly recurring revenue potential"
-            buttonText="Calculate"
-            buttonVariant="primary"
-            isPaid={false}
-          >
-            <MRRCalculator />
-          </WorkspaceCard>
-
-          <WorkspaceCard
-            icon={GraduationCap}
-            title="CEU Tracker"
-            description="Track continuing education units for BACB compliance"
-            buttonText="View Tracker"
-            buttonVariant="secondary"
-            link="/ceu-tracker"
-            isPaid={false}
+          <MRRCalculator 
+            userTier={userTier}
+            onUpgradeClick={() => setShowUpgradeModal(true)}
           />
 
-          <WorkspaceCard
-            icon={Shield}
-            title="Compliance Armor"
-            description="5 core compliance systems to protect your practice"
-            buttonText={isPaid ? "Open Dashboard" : "Upgrade"}
-            buttonVariant={isPaid ? "primary" : "upgrade"}
-            link={isPaid ? "/compliance-system" : undefined}
-            onUpgrade={isPaid ? undefined : () => setShowUpgradeModal(true)}
-            isPaid={isPaid}
-            locked={!isPaid}
-          />
+          <CEUProgressWidget />
 
-          <WorkspaceCard
-            icon={FileText}
-            title="Audit Defense Vault"
-            description="6-system toolkit for payer audits and Medicaid prep"
-            buttonText={isPaid ? "Open Toolkit" : "Upgrade"}
-            buttonVariant={isPaid ? "primary" : "upgrade"}
-            link={isPaid ? "/audit-defense" : undefined}
-            onUpgrade={isPaid ? undefined : () => setShowUpgradeModal(true)}
-            isPaid={isPaid}
-            locked={!isPaid}
-          />
+          <ComplianceSystem />
+
+          <AuditDefenseToolkit />
         </div>
       </section>
 
@@ -282,11 +260,14 @@ function NoQuizState() {
 }
 
 // Practice Model Card
-function PracticeModelCard({ track, rank, isPaid, onUpgradeClick }) {
+function PracticeModelCard({ track, rank, isPaid, justification, onUpgradeClick }) {
   const canView = isPaid || rank === 1
 
   const Component = canView ? Link : 'div'
   const componentProps = canView ? { to: `/track/${track.slug}` } : { onClick: onUpgradeClick, role: "button", tabIndex: 0 }
+
+  // Parse justification into individual reasons
+  const reasons = justification ? justification.split(' • ').filter(r => r.trim()) : []
 
   return (
     <Component
@@ -307,9 +288,21 @@ function PracticeModelCard({ track, rank, isPaid, onUpgradeClick }) {
       </div>
 
       <h3 className="font-semibold text-gray-900 mb-2">{track.name}</h3>
-      <p className="text-sm text-gray-600 mb-4 line-clamp-2">
+      <p className="text-sm text-gray-600 mb-3">
         {track.description}
       </p>
+
+      {/* Personalized Justifications */}
+      {reasons.length > 0 && (
+        <div className="mb-4 space-y-1.5 border-t border-gray-100 pt-3">
+          {reasons.slice(0, 3).map((reason, idx) => (
+            <div key={idx} className="flex items-start gap-2 text-sm text-gray-700">
+              <span className="text-green-600 mt-0.5">✓</span>
+              <span>{reason}</span>
+            </div>
+          ))}
+        </div>
+      )}
 
       <div className="flex items-center text-sm text-blue-600 font-medium">
         {canView ? 'View Details' : 'Unlock with Paid'}

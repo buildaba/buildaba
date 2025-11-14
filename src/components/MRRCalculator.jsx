@@ -152,68 +152,25 @@ export default function MRRCalculator({
         </div>
 
         {/* MRR Display */}
-        <div className="bg-gradient-to-br from-green-50 to-emerald-50 border-2 border-green-200 rounded-xl p-6">
+        <div className="bg-green-50 border border-gray-200 rounded-lg p-6">
           <div className="flex items-center gap-2 mb-2">
             <TrendingUp className="w-5 h-5 text-green-600" />
-            <span className="text-sm font-semibold text-green-900">Estimated Monthly Revenue</span>
+            <span className="text-sm font-semibold text-gray-900">Estimated Monthly Revenue</span>
           </div>
-          <div className="text-3xl font-bold text-green-900 mb-1">
+          <div className="text-3xl font-bold text-gray-900 mb-1">
             {formatCurrency(mrrMin)} - {formatCurrency(mrrMax)}
           </div>
-          <p className="text-sm text-green-700">
+          <p className="text-sm text-gray-600">
             Based on {Math.round(billableHoursPerMonth)} billable hours/month × {formatCurrency(rates.min)}-{formatCurrency(rates.max)}/hr
           </p>
-          <div className="mt-4 pt-4 border-t border-green-200">
-            <div className="flex items-center gap-2 text-sm text-green-800">
+          <div className="mt-4 pt-4 border-t border-gray-200">
+            <div className="flex items-center gap-2 text-sm text-gray-700">
               <Clock className="w-4 h-4" />
               <span>Annual projection: <span className="font-bold">{formatCurrency(mrrMin * 12)} - {formatCurrency(mrrMax * 12)}</span></span>
             </div>
           </div>
         </div>
 
-        {/* Premium Features Teaser */}
-        {userTier === 'free' && (
-          <div className="space-y-2">
-            <button
-              onClick={onUpgradeClick}
-              className="w-full flex items-center justify-between px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg hover:bg-gray-100 transition group"
-            >
-              <div className="flex items-center gap-3">
-                <Lock className="w-4 h-4 text-gray-400 group-hover:text-gray-600" />
-                <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900">
-                  View Multi-Track Revenue Scenarios
-                </span>
-              </div>
-              <span className="text-xs bg-accent px-2 py-1 rounded font-semibold">PRO</span>
-            </button>
-            
-            <button
-              onClick={onUpgradeClick}
-              className="w-full flex items-center justify-between px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg hover:bg-gray-100 transition group"
-            >
-              <div className="flex items-center gap-3">
-                <Lock className="w-4 h-4 text-gray-400 group-hover:text-gray-600" />
-                <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900">
-                  See 12-Month Growth Projection
-                </span>
-              </div>
-              <span className="text-xs bg-accent px-2 py-1 rounded font-semibold">PRO</span>
-            </button>
-
-            <button
-              onClick={onUpgradeClick}
-              className="w-full flex items-center justify-between px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg hover:bg-gray-100 transition group"
-            >
-              <div className="flex items-center gap-3">
-                <Lock className="w-4 h-4 text-gray-400 group-hover:text-gray-600" />
-                <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900">
-                  Regional Rate Adjustments
-                </span>
-              </div>
-              <span className="text-xs bg-accent px-2 py-1 rounded font-semibold">PRO</span>
-            </button>
-          </div>
-        )}
       </div>
     </div>
   )
