@@ -1,0 +1,110 @@
+import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { CheckCircle2 } from 'lucide-react'
+
+export default function QuizAILoadingPage() {
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    // After 3 seconds, navigate to results
+    const timer = setTimeout(() => {
+      navigate('/quiz/results', { replace: true })
+    }, 3000)
+
+    return () => clearTimeout(timer)
+  }, [navigate])
+
+  const steps = [
+    { text: 'Analyzing your business stage and goals', delay: 0 },
+    { text: 'Identifying optimal strategies for your situation', delay: 800 },
+    { text: 'Generating your personalized action plan', delay: 1600 }
+  ]
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center px-4">
+      <div className="max-w-2xl w-full">
+        <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-8 md:p-12">
+          {/* Loading Spinner */}
+          <div className="flex justify-center mb-8">
+            <div className="relative">
+              <div className="w-20 h-20 border-4 border-[#FF6B58]/20 rounded-full"></div>
+              <div className="w-20 h-20 border-4 border-[#FF6B58] border-t-transparent rounded-full animate-spin absolute top-0 left-0"></div>
+            </div>
+          </div>
+
+          {/* Main Heading */}
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-4">
+            Creating Your Personalized Roadmap
+          </h1>
+
+          <p className="text-lg text-gray-600 text-center mb-10">
+            Our AI is analyzing your responses to create a custom business strategy tailored specifically to your goals and situation.
+          </p>
+
+          {/* Progress Steps */}
+          <div className="space-y-4">
+            {steps.map((step, index) => (
+              <AnimatedStep 
+                key={index}
+                text={step.text}
+                delay={step.delay}
+                index={index}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Trust Message */}
+        <div className="mt-6 text-center">
+          <p className="text-sm text-gray-500">
+            Your personalized roadmap will be ready in just a moment...
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function AnimatedStep({ text, delay, index }) {
+  const [isVisible, setIsVisible] = useState(false)
+  const [isComplete, setIsComplete] = useState(false)
+
+  useEffect(() => {
+    const visibleTimer = setTimeout(() => {
+      setIsVisible(true)
+    }, delay)
+
+    const completeTimer = setTimeout(() => {
+      setIsComplete(true)
+    }, delay + 1200)
+
+    return () => {
+      clearTimeout(visibleTimer)
+      clearTimeout(completeTimer)
+    }
+  }, [delay])
+
+  if (!isVisible) {
+    return (
+      <div className="flex items-center gap-3 opacity-0">
+        <div className="w-6 h-6" />
+        <span className="text-gray-600">{text}</span>
+      </div>
+    )
+  }
+
+  return (
+    <div className={`flex items-center gap-3 transition-opacity duration-500 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
+      {isComplete ? (
+        <CheckCircle2 className="w-6 h-6 text-[#FF6B58] flex-shrink-0" />
+      ) : (
+        <div className="w-6 h-6 border-2 border-gray-300 rounded-full flex items-center justify-center flex-shrink-0">
+          <div className="w-3 h-3 bg-[#FF6B58] rounded-full animate-pulse" />
+        </div>
+      )}
+      <span className={`text-base ${isComplete ? 'text-gray-900 font-medium' : 'text-gray-600'}`}>
+        {text}
+      </span>
+    </div>
+  )
+}

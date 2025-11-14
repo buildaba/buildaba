@@ -6,9 +6,12 @@ import TracksPage from './pages/TracksPage'
 import TrackDashboard from './pages/TrackDashboard'
 import TemplatesPage from './pages/TemplatesPage'
 import ToolsPage from './pages/ToolsPage'
+import QuizLandingPage from './pages/QuizLandingPage'
 import NewQuizPage from './pages/NewQuizPage'
+import QuizAILoadingPage from './pages/QuizAILoadingPage'
 import QuizLoadingPage from './pages/QuizLoadingPage'
 import QuizResults from './pages/QuizResults'
+import QuizResultsSlides from './pages/QuizResultsSlides'
 import PricingPage from './pages/PricingPage'
 import DashboardHome from './pages/DashboardHome'
 import ProfilePage from './pages/ProfilePage'
@@ -22,6 +25,16 @@ import CEUTrackerPage from './pages/CEUTrackerPage'
 function App() {
   return (
     <Routes>
+      {/* Quiz Flow - No Layout (contained experience) */}
+      <Route path="/quiz/start" element={<QuizLandingPage />} />
+      <Route path="/quiz" element={<NewQuizPage />} />
+      <Route path="/quiz/processing" element={<QuizAILoadingPage />} />
+      <Route path="/quiz/loading" element={<QuizLoadingPage />} />
+      <Route path="/quiz/signup" element={<ConversionSignupScreen />} />
+      <Route path="/quiz/results" element={<QuizResultsSlides />} />
+      <Route path="/quiz/results-old" element={<QuizResults />} />
+      
+      {/* Main App with Layout */}
       <Route path="/" element={<Layout />}>
         <Route index element={<HomePage />} />
         {/* Nested Dashboard Routes */}
@@ -36,10 +49,6 @@ function App() {
         <Route path="track/:trackSlug" element={<TrackDashboard />} />
         <Route path="templates" element={<TemplatesPage />} />
         <Route path="tools" element={<ToolsPage />} />
-        <Route path="quiz" element={<NewQuizPage />} />
-        <Route path="quiz/loading" element={<QuizLoadingPage />} />
-        <Route path="quiz/signup" element={<ConversionSignupScreen />} />
-        <Route path="quiz/results" element={<QuizResults />} />
         <Route path="pricing" element={<PricingPage />} />
         <Route path="join" element={<JoinPage />} />
         <Route path="features" element={<FeaturesPage />} />

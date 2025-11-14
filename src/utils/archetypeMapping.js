@@ -1,0 +1,181 @@
+// BCBA Practice Archetypes based on quiz responses
+
+export const ARCHETYPES = {
+  CLINICAL_BUILDER: {
+    id: 'clinical_builder',
+    name: 'The Clinical Builder',
+    tagline: 'The Hands-On Practitioner',
+    description: 'You thrive on direct clinical work and building sustainable, client-focused practices with strong foundations.',
+    icon: '🏗️',
+    advantages: [
+      'Your time constraints force you to focus only on what actually moves the needle. No time for perfectionism or overthinking - just pure execution on validated ideas.',
+      'Customer acquisition will be your biggest challenge. With limited time and budget, you cannot rely on paid ads or complex funnels. You will need to build audience and validate simultaneously through organic content and network leverage.'
+    ],
+    limitations: [
+      'Limited time and budget mean you will need to prioritize ruthlessly',
+      'Growth will be methodical rather than explosive'
+    ],
+    frameworkPreview: 'Start with audience-first validation by documenting your business journey publicly.',
+    nextMove: 'Pick your niche today and start documenting your journey on social media this week. Do not wait for perfect clarity - start with curious exploration and let the market guide you.'
+  },
+  
+  PRACTICE_SCALER: {
+    id: 'practice_scaler',
+    name: 'The Practice Scaler',
+    tagline: 'The Systems & Growth Expert',
+    description: 'You are focused on building scalable systems, processes, and teams to create sustainable growth and impact.',
+    icon: '📈',
+    advantages: [
+      'You have the resources and experience to build systems that scale beyond just your time',
+      'Your focus on processes and documentation creates defensible competitive advantages',
+      'You can leverage both your expertise and your network for accelerated growth'
+    ],
+    limitations: [
+      'Complexity can become a barrier if not managed carefully',
+      'Hiring and team management adds operational overhead'
+    ],
+    frameworkPreview: 'Build robust systems and leverage your network for sustainable scaling.',
+    nextMove: 'Choose one specific group of people facing a problem you are curious about solving. Focus on problems you can research and understand quickly, then build a simple lead magnet to validate demand through your existing network and social media.'
+  },
+  
+  SOLO_SPECIALIST: {
+    id: 'solo_specialist',
+    name: 'The Solo Specialist',
+    tagline: 'The Expert Consultant',
+    description: 'You excel at high-value consulting, coaching, and knowledge work that leverages your deep expertise without scaling complexity.',
+    icon: '⭐',
+    advantages: [
+      'Low overhead and complexity means faster iteration and validation',
+      'High-value services command premium pricing without large teams',
+      'Flexibility to pivot quickly based on market feedback'
+    ],
+    limitations: [
+      'Revenue is directly tied to your available time',
+      'May need to develop new skills outside clinical expertise (marketing, sales)'
+    ],
+    frameworkPreview: 'Leverage your expertise for high-impact, low-complexity service delivery.',
+    nextMove: 'Outline your lead magnet concept and validate the idea by asking 3 people in your network if they would want it. Do not wait for perfect clarity on your niche - you can always pivot based on actual feedback, but you cannot pivot based on analysis alone.'
+  }
+}
+
+export function assignArchetype(quizAnswers) {
+  // Initialize archetype scores
+  const scores = {
+    clinical_builder: 0,
+    practice_scaler: 0,
+    solo_specialist: 0
+  }
+
+  // Q2: Business Stage
+  const stage = quizAnswers[2]?.value
+  if (stage === 'exploring' || stage === 'idea') {
+    scores.clinical_builder += 2
+    scores.solo_specialist += 1
+  } else if (stage === 'growing') {
+    scores.practice_scaler += 3
+  }
+
+  // Q3: Time Commitment
+  const time = quizAnswers[3]?.value
+  if (time === '<5' || time === '5-10') {
+    scores.solo_specialist += 3
+    scores.clinical_builder += 2
+  } else if (time === '30+') {
+    scores.practice_scaler += 3
+  }
+
+  // Q4: Budget
+  const budget = quizAnswers[4]?.value
+  if (budget === 'minimal' || budget === 'low') {
+    scores.clinical_builder += 3
+    scores.solo_specialist += 2
+  } else if (budget === 'significant' || budget === 'high') {
+    scores.practice_scaler += 3
+  }
+
+  // Q5: Income Goal
+  const income = quizAnswers[5]?.value
+  if (income === 'extra' || income === 'supplement') {
+    scores.clinical_builder += 2
+    scores.solo_specialist += 2
+  } else if (income === 'substantial') {
+    scores.practice_scaler += 3
+  }
+
+  // Q6: What doesn't work (constraints)
+  const constraints = quizAnswers[6] || []
+  if (Array.isArray(constraints)) {
+    constraints.forEach(constraint => {
+      if (constraint.value === 'employees') {
+        scores.solo_specialist += 2
+        scores.clinical_builder += 1
+      }
+      if (constraint.value === 'investment') {
+        scores.clinical_builder += 2
+        scores.solo_specialist += 1
+      }
+      if (constraint.value === 'marketing') {
+        scores.practice_scaler += 1
+      }
+    })
+  }
+
+  // Q7: Top Challenges
+  const challenges = quizAnswers[7] || []
+  if (Array.isArray(challenges)) {
+    challenges.forEach(challenge => {
+      if (challenge.value === 'business_model' || challenge.value === 'validation') {
+        scores.clinical_builder += 1
+      }
+      if (challenge.value === 'scaling' || challenge.value === 'systems') {
+        scores.practice_scaler += 2
+      }
+      if (challenge.value === 'time_management' || challenge.value === 'first_clients') {
+        scores.solo_specialist += 1
+      }
+    })
+  }
+
+  // Q8: Experience Level
+  const experience = quizAnswers[8]?.value
+  if (experience === 'new') {
+    scores.clinical_builder += 2
+    scores.solo_specialist += 1
+  } else if (experience === 'veteran' || experience === 'senior') {
+    scores.practice_scaler += 2
+    scores.solo_specialist += 1
+  }
+
+  // Find highest scoring archetype
+  let assignedArchetype = 'clinical_builder'
+  let maxScore = scores.clinical_builder
+
+  if (scores.practice_scaler > maxScore) {
+    assignedArchetype = 'practice_scaler'
+    maxScore = scores.practice_scaler
+  }
+  if (scores.solo_specialist > maxScore) {
+    assignedArchetype = 'solo_specialist'
+  }
+
+  return {
+    archetypeId: assignedArchetype,
+    archetype: ARCHETYPES[assignedArchetype.toUpperCase()],
+    scores
+  }
+}
+
+export function getQuizSummary(quizAnswers) {
+  // Extract key answers for display in results
+  const summary = {
+    stage: quizAnswers[2]?.text || 'Getting started',
+    timeCommitment: quizAnswers[3]?.text || 'Limited time available',
+    budget: quizAnswers[4]?.text || 'Bootstrap approach',
+    incomeGoal: quizAnswers[5]?.text || 'Supplemental income',
+    constraints: (quizAnswers[6] || []).map(c => c.text),
+    challenges: (quizAnswers[7] || []).map(c => c.text),
+    experience: quizAnswers[8]?.text || 'Building expertise'
+  }
+
+  return summary
+}
