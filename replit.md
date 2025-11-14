@@ -31,6 +31,7 @@ The frontend is built with React 19, Vite 7, and React Router DOM v7 for client-
 - QuizResultsSlides now safely handles null `archetype_id` by recomputing via `assignArchetype(answers)` instead of crashing on `.toUpperCase()`
 - SignupModal no longer calls `onClose()` for quiz signups, preserving `pendingQuizResultId` until navigation completes
 - Results page clears `pendingQuizResultId` after successful load to prevent stale data
+- QuizAILoadingPage now uses optional chaining (`archetypeResult?.archetypeId`) to prevent crash when archetype assignment returns null
 
 ### Feature Specifications
 

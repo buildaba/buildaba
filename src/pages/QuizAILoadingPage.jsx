@@ -68,7 +68,7 @@ export default function QuizAILoadingPage() {
         .insert({
           user_id: user?.id || null,
           answers: answersObj,
-          archetype_id: archetypeResult.archetypeId,
+          archetype_id: archetypeResult?.archetypeId || null,
           practice_model_scores: tracks
         })
         .select('id')
