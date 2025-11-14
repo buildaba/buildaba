@@ -160,48 +160,44 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-16 h-16 border-4 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading your profile...</p>
-        </div>
+      <div className="flex items-center justify-center py-12">
+        <div className="w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin"></div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12 px-4">
-      <div className="max-w-3xl mx-auto">
-        {/* Header */}
-        <div className="mb-8">
-          <Link 
-            to="/dashboard" 
-            className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4 transition-colors"
-          >
-            <ChevronLeft className="w-5 h-5" />
-            Back to Dashboard
-          </Link>
-          <h1 className="text-3xl font-bold text-gray-900">Business Profile</h1>
-          <p className="text-gray-600 mt-2">Update your business preferences to get better track recommendations.</p>
+    <div>
+      {/* Header */}
+      <div className="mb-8">
+        <Link 
+          to="/dashboard" 
+          className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 mb-4 transition-colors"
+        >
+          <ChevronLeft className="w-4 h-4" />
+          Back to Dashboard
+        </Link>
+        <h1 className="text-2xl font-bold text-gray-900 mb-2">Business Profile</h1>
+        <p className="text-sm text-gray-600">Set your business profile to get personalized idea recommendations.</p>
+      </div>
+
+      {/* Success Message */}
+      {saved && (
+        <div className="mb-6 bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg flex items-center gap-2">
+          <Check className="w-5 h-5" />
+          <span className="font-medium">Your preferences have been saved!</span>
         </div>
+      )}
 
-        {/* Success Message */}
-        {saved && (
-          <div className="mb-6 bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg flex items-center gap-2">
-            <Check className="w-5 h-5" />
-            <span className="font-medium">Your preferences have been saved!</span>
-          </div>
-        )}
-
-        <form onSubmit={handleSave} className="space-y-8">
+      <form onSubmit={handleSave} className="space-y-6">
           {/* Business Stage */}
-          <div className="bg-white border border-gray-200 rounded-lg p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Business Stage</h2>
-            <p className="text-sm text-gray-600 mb-4">What stage is your business idea currently in?</p>
+          <div className="bg-white border border-gray-200 rounded-xl p-6">
+            <h2 className="text-base font-semibold text-gray-900 mb-2">Business Stage</h2>
+            <p className="text-sm text-gray-600 mb-4">Your technical skills and professional background to match you with suitable business ideas.</p>
             <select
               value={businessStage}
               onChange={(e) => setBusinessStage(e.target.value)}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
+              className="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
               required
             >
               <option value="">Select your business stage</option>
@@ -214,8 +210,9 @@ export default function ProfilePage() {
           </div>
 
           {/* Time & Resources */}
-          <div className="bg-white border border-gray-200 rounded-lg p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Time & Resources</h2>
+          <div className="bg-white border border-gray-200 rounded-xl p-6">
+            <h2 className="text-base font-semibold text-gray-900 mb-2">Business Preferences</h2>
+            <p className="text-sm text-gray-600 mb-4">Your budget, time commitment, and constraints that match your situation.</p>
             
             <div className="space-y-4">
               <div>
@@ -225,7 +222,7 @@ export default function ProfilePage() {
                 <select
                   value={hoursPerWeek}
                   onChange={(e) => setHoursPerWeek(e.target.value)}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
+                  className="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
                   required
                 >
                   <option value="">Select hours per week</option>
@@ -244,7 +241,7 @@ export default function ProfilePage() {
                 <select
                   value={budget}
                   onChange={(e) => setBudget(e.target.value)}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
+                  className="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
                   required
                 >
                   <option value="">Select your budget</option>
@@ -259,13 +256,13 @@ export default function ProfilePage() {
           </div>
 
           {/* Goals */}
-          <div className="bg-white border border-gray-200 rounded-lg p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Income Goal</h2>
-            <p className="text-sm text-gray-600 mb-4">What is your primary income goal?</p>
+          <div className="bg-white border border-gray-200 rounded-xl p-6">
+            <h2 className="text-base font-semibold text-gray-900 mb-2">Business Goals</h2>
+            <p className="text-sm text-gray-600 mb-4">What do you want to achieve with your business? (e.g., financial freedom, solve a problem, build a legacy).</p>
             <select
               value={incomeGoal}
               onChange={(e) => setIncomeGoal(e.target.value)}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
+              className="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
               required
             >
               <option value="">Select your income goal</option>
@@ -278,13 +275,13 @@ export default function ProfilePage() {
           </div>
 
           {/* Experience */}
-          <div className="bg-white border border-gray-200 rounded-lg p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">ABA Experience</h2>
-            <p className="text-sm text-gray-600 mb-4">What best describes your ABA experience level?</p>
+          <div className="bg-white border border-gray-200 rounded-xl p-6">
+            <h2 className="text-base font-semibold text-gray-900 mb-2">Industry Interests</h2>
+            <p className="text-sm text-gray-600 mb-4">Select the industries and markets you're most interested in watching.</p>
             <select
               value={experienceLevel}
               onChange={(e) => setExperienceLevel(e.target.value)}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
+              className="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
               required
             >
               <option value="">Select your experience level</option>
@@ -297,8 +294,8 @@ export default function ProfilePage() {
           </div>
 
           {/* Constraints */}
-          <div className="bg-white border border-gray-200 rounded-lg p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Business Constraints</h2>
+          <div className="bg-white border border-gray-200 rounded-xl p-6">
+            <h2 className="text-base font-semibold text-gray-900 mb-2">Business Constraints</h2>
             <p className="text-sm text-gray-600 mb-4">What business elements do NOT work for you? (Select up to 3)</p>
             <div className="space-y-2">
               {constraintOptions.map(option => (
@@ -326,8 +323,8 @@ export default function ProfilePage() {
           </div>
 
           {/* Challenges */}
-          <div className="bg-white border border-gray-200 rounded-lg p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Top Challenges</h2>
+          <div className="bg-white border border-gray-200 rounded-xl p-6">
+            <h2 className="text-base font-semibold text-gray-900 mb-2">Top Challenges</h2>
             <p className="text-sm text-gray-600 mb-4">What are your top challenges? (Select up to 3)</p>
             <div className="space-y-2">
               {challengeOptions.map(option => (
@@ -354,34 +351,33 @@ export default function ProfilePage() {
             </p>
           </div>
 
-          {/* Save Button */}
-          <div className="flex items-center justify-between pt-4">
-            <Link
-              to="/dashboard"
-              className="px-6 py-3 text-gray-700 hover:text-gray-900 transition-colors"
-            >
-              Cancel
-            </Link>
-            <button
-              type="submit"
-              disabled={saving}
-              className="flex items-center gap-2 px-6 py-3 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {saving ? (
-                <>
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                  Saving...
-                </>
-              ) : (
-                <>
-                  <Save className="w-4 h-4" />
-                  Save Changes
-                </>
-              )}
-            </button>
-          </div>
-        </form>
-      </div>
+        {/* Save Button */}
+        <div className="flex items-center justify-between pt-4">
+          <Link
+            to="/dashboard"
+            className="px-6 py-3 text-sm text-gray-700 hover:text-gray-900 transition-colors"
+          >
+            Cancel
+          </Link>
+          <button
+            type="submit"
+            disabled={saving}
+            className="flex items-center gap-2 px-6 py-3 bg-gray-900 text-white text-sm rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {saving ? (
+              <>
+                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                Saving...
+              </>
+            ) : (
+              <>
+                <Save className="w-4 h-4" />
+                Save Changes
+              </>
+            )}
+          </button>
+        </div>
+      </form>
     </div>
   )
 }

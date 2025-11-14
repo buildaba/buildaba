@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
+import DashboardLayout from './components/DashboardLayout'
 import HomePage from './pages/HomePage'
 import TracksPage from './pages/TracksPage'
 import TrackDashboard from './pages/TrackDashboard'
@@ -10,7 +11,7 @@ import QuizLoadingPage from './pages/QuizLoadingPage'
 import QuizResults from './pages/QuizResults'
 import PricingPage from './pages/PricingPage'
 import ProfileOnboarding from './pages/ProfileOnboarding'
-import Dashboard from './pages/Dashboard'
+import DashboardHome from './pages/DashboardHome'
 import ProfilePage from './pages/ProfilePage'
 import ComplianceSystemPage from './pages/ComplianceSystemPage'
 import AuditDefenseToolkitPage from './pages/AuditDefenseToolkitPage'
@@ -25,8 +26,11 @@ function App() {
       <Route path="/profile/onboarding" element={<ProfileOnboarding />} />
       <Route path="/" element={<Layout />}>
         <Route index element={<HomePage />} />
-        <Route path="dashboard" element={<Dashboard />} />
-        <Route path="dashboard/profile" element={<ProfilePage />} />
+        {/* Nested Dashboard Routes */}
+        <Route path="dashboard" element={<DashboardLayout />}>
+          <Route index element={<DashboardHome />} />
+          <Route path="profile" element={<ProfilePage />} />
+        </Route>
         <Route path="compliance-system" element={<ComplianceSystemPage />} />
         <Route path="audit-defense" element={<AuditDefenseToolkitPage />} />
         <Route path="ceu-tracker" element={<CEUTrackerPage />} />
