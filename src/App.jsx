@@ -10,7 +10,6 @@ import NewQuizPage from './pages/NewQuizPage'
 import QuizLoadingPage from './pages/QuizLoadingPage'
 import QuizResults from './pages/QuizResults'
 import PricingPage from './pages/PricingPage'
-import ProfileOnboarding from './pages/ProfileOnboarding'
 import DashboardHome from './pages/DashboardHome'
 import ProfilePage from './pages/ProfilePage'
 import ComplianceSystemPage from './pages/ComplianceSystemPage'
@@ -23,7 +22,6 @@ import CEUTrackerPage from './pages/CEUTrackerPage'
 function App() {
   return (
     <Routes>
-      <Route path="/profile/onboarding" element={<ProfileOnboarding />} />
       <Route path="/" element={<Layout />}>
         <Route index element={<HomePage />} />
         {/* Nested Dashboard Routes */}
