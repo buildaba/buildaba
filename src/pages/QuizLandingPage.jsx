@@ -5,21 +5,21 @@ export default function QuizLandingPage() {
   const navigate = useNavigate()
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center px-4 py-12">
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-12">
       <div className="max-w-2xl w-full">
         {/* Logo/Brand */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-6">
           <div className="inline-block">
-            <h1 className="text-4xl font-bold text-gray-900 mb-2">
+            <h1 className="text-2xl font-bold text-gray-900 mb-2">
               Get Your Personalized <span className="text-[#FF6B58]">Practice Roadmap</span>
             </h1>
           </div>
         </div>
 
         {/* Main Card */}
-        <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-8 md:p-12">
+        <div className="bg-white rounded-lg shadow-md hover:shadow-lg border border-gray-200 p-6 md:p-8 transition">
           {/* Journey Visual */}
-          <div className="mb-8">
+          <div className="mb-6">
             <svg className="w-full h-24" viewBox="0 0 600 100" fill="none">
               <defs>
                 <linearGradient id="pathGradient" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -55,41 +55,41 @@ export default function QuizLandingPage() {
             </svg>
           </div>
 
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-4">
+          <h2 className="text-xl md:text-2xl font-bold text-gray-900 text-center mb-3">
             Discover Your Ideal BCBA Practice Model
           </h2>
           
-          <p className="text-lg text-gray-600 text-center mb-8">
+          <p className="text-sm text-gray-600 text-center mb-6">
             Take our 8-question assessment to get a step-by-step plan tailored to your goals, 
             skills, and situation.
           </p>
 
           {/* Value Props */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-            <div className="flex items-center gap-3 justify-center md:justify-start">
-              <div className="w-10 h-10 rounded-full bg-[#FF6B58]/10 flex items-center justify-center flex-shrink-0">
-                <Clock className="w-5 h-5 text-[#FF6B58]" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+            <div className="flex items-center gap-2 justify-center md:justify-start">
+              <div className="w-8 h-8 rounded-full bg-[#FF6B58]/10 flex items-center justify-center flex-shrink-0">
+                <Clock className="w-4 h-4 text-[#FF6B58]" />
               </div>
               <div>
-                <div className="font-semibold text-gray-900">Takes 3-5 minutes</div>
+                <div className="text-sm font-medium text-gray-900">Takes 3-5 minutes</div>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 justify-center md:justify-start">
-              <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
-                <CheckCircle className="w-5 h-5 text-green-600" />
+            <div className="flex items-center gap-2 justify-center md:justify-start">
+              <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                <CheckCircle className="w-4 h-4 text-green-600" />
               </div>
               <div>
-                <div className="font-semibold text-gray-900">Free</div>
+                <div className="text-sm font-medium text-gray-900">Free</div>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 justify-center md:justify-start">
-              <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
-                <Zap className="w-5 h-5 text-blue-600" />
+            <div className="flex items-center gap-2 justify-center md:justify-start">
+              <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+                <Zap className="w-4 h-4 text-blue-600" />
               </div>
               <div>
-                <div className="font-semibold text-gray-900">Instant Results</div>
+                <div className="text-sm font-medium text-gray-900">Instant Results</div>
               </div>
             </div>
           </div>
@@ -97,7 +97,7 @@ export default function QuizLandingPage() {
           {/* CTA */}
           <button
             onClick={() => navigate('/quiz')}
-            className="w-full bg-[#FF6B58] hover:bg-[#FF5544] text-white font-semibold py-4 px-8 rounded-lg transition-all transform hover:scale-[1.02] shadow-md hover:shadow-lg flex items-center justify-center gap-2 group"
+            className="w-full bg-[#FF6B58] hover:bg-[#FF5544] text-white text-sm font-semibold py-3 px-6 rounded-lg transition flex items-center justify-center gap-2 group"
           >
             Start Your Assessment
             <svg 
