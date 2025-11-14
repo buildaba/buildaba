@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
+import { saveQuizDataToDatabase } from '../lib/db/quiz'
 import SignupModal from '../components/SignupModal'
 import StateSelector from '../components/StateSelector'
 
@@ -102,6 +104,7 @@ const questions = [
 
 export default function NewQuizPage() {
   const { user } = useAuth()
+  const navigate = useNavigate()
   const [currentQuestion, setCurrentQuestion] = useState(0)
   const [answers, setAnswers] = useState({})
   const [multiSelectAnswers, setMultiSelectAnswers] = useState([])
@@ -154,7 +157,7 @@ export default function NewQuizPage() {
     }
   }
 
-  const finishQuiz = (finalAnswers) => {
+  const finishQuiz = async (finalAnswers) => {
     const quizData = {
       answers: finalAnswers,
       userId: user?.id || null,
@@ -162,8 +165,21 @@ export default function NewQuizPage() {
     }
     localStorage.setItem('quizAnswers', JSON.stringify(quizData))
     
-    // Show signup modal to trigger auto-save and redirect to dashboard
-    setShowSignupModal(true)
+    // Check if user is already authenticated
+    if (user) {
+      // User is logged in - save quiz data directly and redirect to dashboard
+      try {
+        await saveQuizDataToDatabase(user.id)
+        navigate('/dashboard', { replace: true })
+      } catch (error) {
+        console.error('Error saving quiz data:', error)
+        // Still navigate to dashboard even if save fails
+        navigate('/dashboard', { replace: true })
+      }
+    } else {
+      // User not logged in - show signup modal
+      setShowSignupModal(true)
+    }
   }
 
   const canContinue = question.type === 'multiple' ? multiSelectAnswers.length > 0 : false
