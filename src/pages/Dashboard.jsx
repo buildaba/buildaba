@@ -37,24 +37,41 @@ export default function Dashboard() {
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
 
   useEffect(() => {
+    let isMounted = true
+    let timeoutId = null
+
     async function loadData() {
       if (!user) {
-        setLoading(false)
+        if (isMounted) setLoading(false)
         return
       }
 
-      setLoading(true)
+      if (isMounted) setLoading(true)
+      
+      // Set a timeout to prevent infinite loading (10 seconds max)
+      timeoutId = setTimeout(() => {
+        if (isMounted) {
+          console.warn('Dashboard loading timeout - forcing completion')
+          setLoading(false)
+        }
+      }, 10000)
       
       try {
         await loadDashboardData()
       } catch (error) {
         console.error('Error in useEffect loading dashboard:', error)
       } finally {
-        setLoading(false)
+        if (timeoutId) clearTimeout(timeoutId)
+        if (isMounted) setLoading(false)
       }
     }
     
     loadData()
+
+    return () => {
+      isMounted = false
+      if (timeoutId) clearTimeout(timeoutId)
+    }
   }, [user])
 
   useEffect(() => {
@@ -231,6 +248,7 @@ export default function Dashboard() {
               </div>
 
               <div className="p-6 min-h-[500px]">
+                {/* Lazy load tabs - only render active tab to prevent unnecessary DB calls */}
                 {activeTab === 'overview' && (
                   <OverviewTab
                     trackScores={trackScores}
