@@ -113,28 +113,28 @@ export default function QuizAILoadingPage() {
 
   return (
     <>
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center px-4">
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
         <div className="max-w-2xl w-full">
-          <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-8 md:p-12">
+          <div className="bg-white rounded-lg shadow-md border border-gray-200 p-6 md:p-8">
             {/* Loading Spinner */}
-            <div className="flex justify-center mb-8">
+            <div className="flex justify-center mb-6">
               <div className="relative">
-                <div className="w-20 h-20 border-4 border-[#FF6B58]/20 rounded-full"></div>
-                <div className="w-20 h-20 border-4 border-[#FF6B58] border-t-transparent rounded-full animate-spin absolute top-0 left-0"></div>
+                <div className="w-16 h-16 border-4 border-[#FF6B58]/20 rounded-full"></div>
+                <div className="w-16 h-16 border-4 border-[#FF6B58] border-t-transparent rounded-full animate-spin absolute top-0 left-0"></div>
               </div>
             </div>
 
             {/* Main Heading */}
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-4">
+            <h1 className="text-2xl font-bold text-gray-900 text-center mb-3">
               Creating Your Personalized Roadmap
             </h1>
 
-            <p className="text-lg text-gray-600 text-center mb-10">
+            <p className="text-sm text-gray-600 text-center mb-8">
               Our AI is analyzing your responses to create a custom business strategy tailored specifically to your goals and situation.
             </p>
 
             {/* Progress Steps */}
-            <div className="space-y-4">
+            <div className="space-y-3">
               {steps.map((step, index) => (
                 <AnimatedStep 
                   key={index}
@@ -147,8 +147,8 @@ export default function QuizAILoadingPage() {
           </div>
 
           {/* Trust Message */}
-          <div className="mt-6 text-center">
-            <p className="text-sm text-gray-500">
+          <div className="mt-4 text-center">
+            <p className="text-xs text-gray-500">
               Your personalized roadmap will be ready in just a moment...
             </p>
           </div>
@@ -242,23 +242,23 @@ function AnimatedStep({ text, delay, index }) {
 
   if (!isVisible) {
     return (
-      <div className="flex items-center gap-3 opacity-0">
-        <div className="w-6 h-6" />
-        <span className="text-gray-600">{text}</span>
+      <div className="flex items-center gap-2.5 opacity-0">
+        <div className="w-5 h-5" />
+        <span className="text-sm text-gray-600">{text}</span>
       </div>
     )
   }
 
   return (
-    <div className={`flex items-center gap-3 transition-opacity duration-500 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
+    <div className={`flex items-center gap-2.5 transition-opacity duration-500 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
       {isComplete ? (
-        <CheckCircle2 className="w-6 h-6 text-[#FF6B58] flex-shrink-0" />
+        <CheckCircle2 className="w-5 h-5 text-[#FF6B58] flex-shrink-0" />
       ) : (
-        <div className="w-6 h-6 border-2 border-gray-300 rounded-full flex items-center justify-center flex-shrink-0">
-          <div className="w-3 h-3 bg-[#FF6B58] rounded-full animate-pulse" />
+        <div className="w-5 h-5 border-2 border-gray-300 rounded-full flex items-center justify-center flex-shrink-0">
+          <div className="w-2.5 h-2.5 bg-[#FF6B58] rounded-full animate-pulse" />
         </div>
       )}
-      <span className={`text-base ${isComplete ? 'text-gray-900 font-medium' : 'text-gray-600'}`}>
+      <span className={`text-sm ${isComplete ? 'text-gray-900 font-medium' : 'text-gray-600'}`}>
         {text}
       </span>
     </div>
