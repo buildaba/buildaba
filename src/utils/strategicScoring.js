@@ -155,15 +155,6 @@ export function calculateStrategicTrackScores(quizAnswers) {
     scores.TH -= penalty
     scores.SUP -= penalty
     scores.AS -= penalty
-    
-    if (hipaaComfort === 'not_comfortable') {
-      warnings.push({
-        type: 'compliance_preference',
-        track: null,
-        severity: 'medium',
-        message: 'You indicated discomfort with HIPAA/PHI compliance. Clinical tracks (Therapy, Supervision, Assessment) require extensive compliance management. Non-clinical tracks (PC, EDU, OBM) may be better suited to your preferences.'
-      })
-    }
   }
 
   // Speed to Revenue Gate: Penalize slow-launch tracks if urgent
@@ -175,9 +166,11 @@ export function calculateStrategicTrackScores(quizAnswers) {
 
   // Credentialing Gate: Penalize insurance-dependent clinical tracks heavily if unwilling to credential AND needs fast revenue
   // This is a HARD BARRIER - credentialing takes 3-6 months before billing insurance
+  let credentialingPenaltyApplied = false
   if (credentialingWilling === 'no' && (speedToRevenue === 'asap' || speedToRevenue === 'ninety_days')) {
     scores.TH -= 80  // Clinical Therapy heavily relies on insurance billing
     scores.AS -= 60  // Assessment Services often uses insurance billing
+    credentialingPenaltyApplied = true
   }
 
   // Ensure no negative scores before generating warnings
@@ -185,11 +178,11 @@ export function calculateStrategicTrackScores(quizAnswers) {
     scores[track] = Math.max(0, scores[track])
   })
 
-  // STEP 6: Generate contradiction warnings based on final ranked scores
+  // STEP 6: Generate contradiction warnings
+  // Hybrid approach: Check both user inputs (hard barriers) AND final rankings (soft contradictions)
   const rankedTracks = Object.entries(scores)
     .map(([code, score]) => ({ code, score }))
     .sort((a, b) => b.score - a.score)
-  
   const top3Codes = rankedTracks.slice(0, 3).map(t => t.code)
 
   // OBM Experience Warning: Fire if OBM is in top 3 for non-senior BCBAs
@@ -202,7 +195,18 @@ export function calculateStrategicTrackScores(quizAnswers) {
     })
   }
 
-  // Fast Revenue Contradiction: Warn if any top 3 includes slow-launch tracks
+  // Credentialing Barrier: ALWAYS warn if penalty was applied (hard barrier)
+  // This shows even if TH/AS were knocked out of top 3 - user needs to understand WHY
+  if (credentialingPenaltyApplied) {
+    warnings.push({
+      type: 'credentialing_barrier',
+      track: null,
+      severity: 'high',
+      message: `Clinical Therapy and Assessment Services require insurance credentialing (3-6 months) to be financially viable. Since you need revenue within 30-90 days and indicated you cannot wait for credentialing, we've prioritized faster-launch options like Parent Coaching and Clinical Supervision that don't require insurance billing.`
+    })
+  }
+
+  // Fast Revenue Contradiction: Warn if slow-launch tracks appear in top 3 despite ASAP preference
   if (speedToRevenue === 'asap') {
     const slowLaunchTracks = ['TH', 'AS', 'OBM']
     const slowTracksInTop3 = top3Codes.filter(code => slowLaunchTracks.includes(code))
@@ -212,8 +216,8 @@ export function calculateStrategicTrackScores(quizAnswers) {
       warnings.push({
         type: 'timeline_contradiction',
         track: null,
-        severity: 'high',
-        message: `You need revenue ASAP (30-60 days), but your recommended tracks include ${trackList} which typically take 90-180 days to launch due to compliance setup and credentialing. Consider Parent Coaching or Clinical Supervision for 30-60 day launch timelines.`
+        severity: 'medium',
+        message: `You need revenue ASAP (30-60 days), but your recommended tracks include ${trackList} which typically take 90-180 days to launch. For faster revenue, prioritize Parent Coaching or Clinical Supervision which can start immediately with minimal overhead.`
       })
     }
   }
@@ -231,34 +235,15 @@ export function calculateStrategicTrackScores(quizAnswers) {
     }
   }
 
-  // HIPAA Discomfort: Warn if clinical tracks remain in top 3 despite preference
+  // HIPAA Discomfort: ALWAYS warn if user is uncomfortable (hard barrier)
+  // Show even if clinical tracks were knocked out - user needs to understand WHY
   if (hipaaComfort === 'not_comfortable') {
-    const clinicalTracks = top3Codes.filter(code => ['TH', 'SUP', 'AS'].includes(code))
-    if (clinicalTracks.length > 0) {
-      const trackNames = { TH: 'Clinical Therapy', SUP: 'Clinical Supervision', AS: 'Assessment Services' }
-      const trackList = clinicalTracks.map(code => trackNames[code]).join(', ')
-      warnings.push({
-        type: 'hipaa_contradiction',
-        track: null,
-        severity: 'high',
-        message: `You indicated discomfort with HIPAA/PHI compliance, but your recommended tracks include ${trackList}. These clinical tracks require extensive healthcare compliance management, ongoing HIPAA training, and secure systems for Protected Health Information. Consider PC, EDU, or OBM for non-clinical practice paths.`
-      })
-    }
-  }
-
-  // Credentialing Barrier: Warn if unwilling to credential but clinical tracks remain in top 3
-  if (credentialingWilling === 'no' && (speedToRevenue === 'asap' || speedToRevenue === 'ninety_days')) {
-    const credentialingTracks = top3Codes.filter(code => ['TH', 'AS'].includes(code))
-    if (credentialingTracks.length > 0) {
-      const trackNames = { TH: 'Clinical Therapy', AS: 'Assessment Services' }
-      const trackList = credentialingTracks.map(code => trackNames[code]).join(', ')
-      warnings.push({
-        type: 'credentialing_barrier',
-        track: null,
-        severity: 'high',
-        message: `Your recommended tracks include ${trackList}, but you indicated you cannot wait for insurance credentialing (3-6 months). These clinical tracks typically require insurance billing to be financially viable. Consider: (1) Private-pay models for immediate revenue, or (2) Parent Coaching or Clinical Supervision which don't require insurance credentialing for fast launch.`
-      })
-    }
+    warnings.push({
+      type: 'hipaa_contradiction',
+      track: null,
+      severity: 'high',
+      message: `You indicated discomfort with HIPAA/PHI compliance. Clinical tracks (Therapy, Supervision, Assessments) require extensive healthcare compliance management, ongoing HIPAA training, and secure systems for Protected Health Information. We've prioritized non-clinical options like Parent Coaching, Education Consulting, or OBM which have minimal HIPAA requirements.`
+    })
   }
 
   return formatResults(scores, warnings)
