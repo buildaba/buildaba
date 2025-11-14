@@ -11,7 +11,10 @@ import {
   ChevronRight,
   CheckCircle2,
   Lock,
-  Edit2
+  Edit2,
+  BookOpen,
+  Shield,
+  FileText
 } from 'lucide-react'
 import MRRCalculator from '../components/MRRCalculator'
 import ComplianceSystem from '../components/ComplianceSystem'
@@ -27,6 +30,7 @@ export default function Dashboard() {
   const [progress, setProgress] = useState({ progressPercentage: 0, completedMilestones: [] })
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
   const [justifications, setJustifications] = useState({})
+  const [activeTab, setActiveTab] = useState('ceu')
 
   useEffect(() => {
     loadDashboardData()
@@ -133,26 +137,46 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Hero Section */}
-      <div className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">
-            Your BCBA Blueprint
-          </h1>
-          {hasQuizData && trackScores.topTrack && (
-            <p className="text-lg text-gray-600">
-              You're on the <span className="font-semibold text-gray-900">{trackScores.topTrack.name}</span> path
-            </p>
-          )}
-          {!hasQuizData && (
-            <p className="text-lg text-gray-600">
-              Take the quiz to get your personalized business roadmap
-            </p>
-          )}
+      {/* Hero Section - Enhanced with more breathing room */}
+      <div className="bg-gradient-to-b from-white to-gray-50 border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+          <div className="max-w-3xl">
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">
+              Your BCBA Blueprint
+            </h1>
+            {hasQuizData && trackScores.topTrack && (
+              <>
+                <p className="text-xl text-gray-600 mb-6">
+                  You're on the <span className="font-semibold text-gray-900">{trackScores.topTrack.name}</span> path
+                </p>
+                <Link
+                  to={`/track/${trackScores.topTrack.slug}`}
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-gray-900 font-semibold rounded-lg hover:bg-yellow-400 transition shadow-sm hover:shadow-md"
+                >
+                  View Your Roadmap
+                  <ChevronRight className="w-5 h-5" />
+                </Link>
+              </>
+            )}
+            {!hasQuizData && (
+              <>
+                <p className="text-xl text-gray-600 mb-6">
+                  Take the quiz to get your personalized business roadmap
+                </p>
+                <Link
+                  to="/quiz"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-gray-900 font-semibold rounded-lg hover:bg-yellow-400 transition shadow-sm hover:shadow-md"
+                >
+                  Start Quiz
+                  <ChevronRight className="w-5 h-5" />
+                </Link>
+              </>
+            )}
+          </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
         {!hasQuizData ? (
           <div className="bg-white border border-gray-200 rounded-lg p-12 text-center">
             <Target className="w-12 h-12 text-gray-400 mx-auto mb-4" />
@@ -169,18 +193,19 @@ export default function Dashboard() {
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Main Content - Left 2 columns */}
-            <div className="lg:col-span-2 space-y-8">
-              {/* Track Recommendations */}
-              <div className="bg-white border border-gray-200 rounded-lg p-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Your Top Track Matches</h2>
-                <div className="space-y-3">
+          <>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+              {/* Main Content - Left 2 columns */}
+              <div className="lg:col-span-2 space-y-10">
+                {/* Track Recommendations */}
+                <div className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-8">
+                  <h2 className="text-2xl font-bold text-gray-900 mb-6">Your Top Track Matches</h2>
+                  <div className="space-y-4">
                   {topThreeTracks.map((track, index) => (
                     <Link
                       key={track.code}
                       to={`/track/${track.slug}`}
-                      className="block border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition group"
+                      className="block border border-gray-200 rounded-xl p-5 hover:border-gray-300 hover:shadow-sm transition-all group"
                     >
                       <div className="flex items-center gap-4">
                         <div className="flex-shrink-0">
@@ -227,9 +252,9 @@ export default function Dashboard() {
               />
 
               {/* 90-Day Action Plan */}
-              <div className="bg-white border border-gray-200 rounded-lg p-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Your 90-Day Action Plan</h2>
-                <div className="space-y-4">
+              <div className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-8">
+                <h2 className="text-2xl font-bold text-gray-900 mb-6">Your 90-Day Action Plan</h2>
+                <div className="space-y-5">
                   <ActionPhase 
                     phase="Days 1-30: Foundation"
                     items={[
@@ -273,13 +298,13 @@ export default function Dashboard() {
               </div>
             </div>
 
-            {/* Sidebar - Right column */}
-            <div className="space-y-6">
-              {/* Quick Stats */}
+            {/* Sidebar - Right column - Simplified to 3 essential widgets */}
+            <div className="space-y-8">
+              {/* Your Profile */}
               {quizSummary && (
-                <div className="bg-white border border-gray-200 rounded-lg p-6">
-                  <h3 className="font-semibold text-gray-900 mb-4">Your Profile</h3>
-                  <div className="space-y-3">
+                <div className="bg-white rounded-xl shadow-sm p-6">
+                  <h3 className="text-lg font-bold text-gray-900 mb-5">Your Profile</h3>
+                  <div className="space-y-4">
                     {quizSummary.hoursPerWeek && (
                       <QuickStat icon={Clock} label="Time Available" value={getHoursPerWeekLabel(quizSummary.hoursPerWeek)} />
                     )}
@@ -292,7 +317,7 @@ export default function Dashboard() {
                   </div>
                   <Link
                     to="/dashboard/profile"
-                    className="mt-4 w-full flex items-center justify-center gap-2 px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50 transition"
+                    className="mt-5 w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm border border-gray-200 rounded-lg hover:bg-gray-50 hover:border-gray-300 transition-all"
                   >
                     <Edit2 className="w-4 h-4" />
                     Update Preferences
@@ -300,35 +325,99 @@ export default function Dashboard() {
                 </div>
               )}
 
-              {/* Quick Launch Tools */}
-              <div className="bg-white border border-gray-200 rounded-lg p-6">
-                <h3 className="font-semibold text-gray-900 mb-4">Quick Launch Tools</h3>
-                <div className="space-y-2">
-                  <QuickTool 
-                    label="Template Library"
-                    to="/templates"
-                  />
-                  <QuickTool 
-                    label="Tools Directory"
-                    to="/tools"
-                  />
-                  <QuickTool 
-                    label="Track Explorer"
-                    to="/tracks"
-                  />
+              {/* Your Progress */}
+              <div className="bg-white rounded-xl shadow-sm p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-5">Your Progress</h3>
+                <div className="space-y-4">
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-sm font-medium text-gray-700">Overall Completion</span>
+                      <span className="text-sm font-bold text-gray-900">{progress.progressPercentage}%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-3">
+                      <div 
+                        className="h-full bg-gradient-to-r from-green-500 to-green-600 rounded-full transition-all duration-500"
+                        style={{ width: `${progress.progressPercentage}%` }}
+                      />
+                    </div>
+                  </div>
+                  <div className="pt-2 border-t border-gray-100">
+                    <p className="text-xs text-gray-500 mb-2">Milestones Completed</p>
+                    <p className="text-2xl font-bold text-gray-900">{progress.completedMilestones?.length || 0} <span className="text-sm font-normal text-gray-500">/ 10</span></p>
+                  </div>
                 </div>
               </div>
 
-              {/* CEU Tracker Widget */}
-              <CEUProgressWidget />
-
-              {/* Compliance Operating System */}
-              <ComplianceSystem />
-
-              {/* Audit Defense Toolkit */}
-              <AuditDefenseToolkit />
+              {/* Quick Action - Primary CTA */}
+              <div className="bg-accent rounded-xl shadow-sm p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">Ready to Build?</h3>
+                <p className="text-sm text-gray-700 mb-4">
+                  Access templates, tools, and resources to launch your practice.
+                </p>
+                <Link
+                  to="/templates"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition shadow-sm"
+                >
+                  Browse Templates
+                  <ChevronRight className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
           </div>
+
+          {/* Secondary Features - Tabbed Interface Below Fold */}
+          <div className="mt-12 bg-white rounded-xl shadow-sm p-8">
+            <div className="border-b border-gray-200 mb-6">
+              <nav className="flex gap-8">
+                <button
+                  onClick={() => setActiveTab('ceu')}
+                  className={`pb-3 border-b-2 font-medium text-sm transition-colors ${
+                    activeTab === 'ceu'
+                      ? 'border-accent text-gray-900'
+                      : 'border-transparent text-gray-500 hover:text-gray-700'
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <BookOpen className="w-4 h-4" />
+                    CEU Tracker
+                  </div>
+                </button>
+                <button
+                  onClick={() => setActiveTab('compliance')}
+                  className={`pb-3 border-b-2 font-medium text-sm transition-colors ${
+                    activeTab === 'compliance'
+                      ? 'border-accent text-gray-900'
+                      : 'border-transparent text-gray-500 hover:text-gray-700'
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <Shield className="w-4 h-4" />
+                    Compliance System
+                  </div>
+                </button>
+                <button
+                  onClick={() => setActiveTab('audit')}
+                  className={`pb-3 border-b-2 font-medium text-sm transition-colors ${
+                    activeTab === 'audit'
+                      ? 'border-accent text-gray-900'
+                      : 'border-transparent text-gray-500 hover:text-gray-700'
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <FileText className="w-4 h-4" />
+                    Audit Defense
+                  </div>
+                </button>
+              </nav>
+            </div>
+
+            <div className="min-h-[300px]">
+              {activeTab === 'ceu' && <CEUProgressWidget />}
+              {activeTab === 'compliance' && <ComplianceSystem />}
+              {activeTab === 'audit' && <AuditDefenseToolkit />}
+            </div>
+          </div>
+          </>
         )}
       </div>
 
