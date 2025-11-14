@@ -56,8 +56,21 @@ export default function QuizAILoadingPage() {
       const answers = Array.isArray(answersObj) ? answersObj : Object.values(answersObj)
       console.log('Answers array for calculation:', answers)
       
-      const tracks = calculateQuizResults(answers)
-      console.log('Track scores:', tracks)
+      const tracksArray = calculateQuizResults(answers)
+      console.log('Track scores array:', tracksArray)
+      
+      // Convert tracks array to object format for database storage
+      const practiceModelScores = {}
+      tracksArray.forEach(track => {
+        practiceModelScores[track.code] = {
+          score: track.score,
+          normalizedScore: track.percentage,
+          name: track.name,
+          slug: track.slug,
+          category: track.category
+        }
+      })
+      console.log('Practice model scores object:', practiceModelScores)
       
       const archetypeResult = assignArchetype(answersObj)
       console.log('Archetype result:', archetypeResult)
@@ -69,7 +82,7 @@ export default function QuizAILoadingPage() {
           user_id: user?.id || null,
           answers: answersObj,
           archetype_id: archetypeResult?.archetypeId || null,
-          practice_model_scores: tracks
+          practice_model_scores: practiceModelScores
         })
         .select('id')
         .single()
