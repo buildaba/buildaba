@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
-import { assignArchetype, getQuizSummary, ARCHETYPES } from '../utils/archetypeMapping'
+import { getQuizSummary } from '../utils/archetypeMapping'
 import { generateTrackJustifications } from '../utils/trackScoring'
 import { calculateStrategicTrackScores } from '../utils/strategicScoring'
 import { tracks } from '../data/tracks'
@@ -16,7 +16,6 @@ export default function QuizResultsSlides() {
   const { resultId } = useParams()
   const [currentSlide, setCurrentSlide] = useState(0)
   const [quizData, setQuizData] = useState(null)
-  const [archetype, setArchetype] = useState(null)
   const [summary, setSummary] = useState(null)
   const [practiceModels, setPracticeModels] = useState([])
   const [warnings, setWarnings] = useState([])
@@ -52,19 +51,6 @@ export default function QuizResultsSlides() {
 
       const answersObj = result.answers
       const practiceModelScores = result.practice_model_scores || {}
-
-      // Get archetype data - handle null/undefined archetype_id
-      let archetypeData = null
-      if (result.archetype_id) {
-        archetypeData = ARCHETYPES[result.archetype_id.toUpperCase()]
-      } else {
-        // Recompute archetype if missing
-        const archetypeResult = assignArchetype(answersObj)
-        if (archetypeResult && archetypeResult.archetypeId) {
-          archetypeData = ARCHETYPES[archetypeResult.archetypeId.toUpperCase()]
-        }
-      }
-      
       const quizSummary = getQuizSummary(answersObj)
 
       // Create track lookup map from imported tracks data (support both code and slug lookups)
@@ -151,7 +137,6 @@ export default function QuizResultsSlides() {
       }
 
       setQuizData({ tracks: practiceModelScores, answers: answersObj })
-      setArchetype(archetypeData)
       setSummary(quizSummary)
       setPracticeModels(modelsWithJustifications)
       setWarnings(calculatedWarnings)
@@ -249,7 +234,7 @@ export default function QuizResultsSlides() {
     }
   }
 
-  const TOTAL_SLIDES = 7
+  const TOTAL_SLIDES = 5
 
   const nextSlide = () => {
     if (currentSlide < TOTAL_SLIDES - 1) {
@@ -338,13 +323,11 @@ export default function QuizResultsSlides() {
         <div className="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
           {/* Slide Content */}
           <div className="p-6 md:p-8 min-h-[400px]">
-            {currentSlide === 0 && <Slide1Welcome summary={summary} />}
-            {currentSlide === 1 && <Slide2PracticeModels practiceModels={practiceModels} warnings={warnings} />}
-            {currentSlide === 2 && <Slide3Archetype archetype={archetype} />}
-            {currentSlide === 3 && <Slide4ActionSteps archetype={archetype} />}
-            {currentSlide === 4 && <Slide5Objections />}
-            {currentSlide === 5 && <Slide6Timeline />}
-            {currentSlide === 6 && <Slide7NextSteps handleDashboardClick={handleDashboardClick} handleCommunityClick={handleCommunityClick} user={user} />}
+            {currentSlide === 0 && <Slide1PracticeModels practiceModels={practiceModels} warnings={warnings} />}
+            {currentSlide === 1 && <Slide2Objections />}
+            {currentSlide === 2 && <Slide3Timeline />}
+            {currentSlide === 3 && <Slide4Community />}
+            {currentSlide === 4 && <Slide5NextSteps handleDashboardClick={handleDashboardClick} handleCommunityClick={handleCommunityClick} user={user} />}
           </div>
 
           {/* Navigation & Progress */}
@@ -452,29 +435,7 @@ export default function QuizResultsSlides() {
   )
 }
 
-function Slide1Welcome({ summary }) {
-  return (
-    <div>
-      <h2 className="text-2xl font-bold text-gray-900 mb-3">
-        Welcome to Your Business Roadmap
-      </h2>
-      
-      <p className="text-sm text-gray-600 mb-5">
-        Hi there,
-      </p>
-
-      <p className="text-sm text-gray-700 leading-relaxed mb-4">
-        You are at the starting line with <span className="font-semibold">{summary.timeCommitment.toLowerCase()}</span> and <span className="font-semibold">{summary.budget.toLowerCase()}</span> - but that is actually forcing you into the exact constraints that create successful businesses.
-      </p>
-
-      <p className="text-sm text-gray-700 leading-relaxed">
-        The biggest challenge is not your time or money; it is the analysis paralysis of finding your niche and getting that first validation. Let us cut through the noise and get you moving.
-      </p>
-    </div>
-  )
-}
-
-function Slide2PracticeModels({ practiceModels, warnings = [] }) {
+function Slide1PracticeModels({ practiceModels, warnings = [] }) {
   // Handle empty state for legacy records
   if (!practiceModels || practiceModels.length === 0) {
     return (
@@ -608,124 +569,7 @@ function Slide2PracticeModels({ practiceModels, warnings = [] }) {
   )
 }
 
-function Slide3Archetype({ archetype }) {
-  return (
-    <div>
-      <h2 className="text-2xl font-bold text-gray-900 mb-4">
-        Your Entrepreneurial Snapshot
-      </h2>
-
-      {/* Archetype Card */}
-      <div className="bg-[#FF6B58]/5 border border-[#FF6B58]/20 rounded-lg p-5 mb-5">
-        <div className="flex items-center gap-3 mb-3">
-          <div className="text-4xl">{archetype.icon}</div>
-          <div>
-            <div className="text-xs font-semibold text-[#FF6B58] uppercase tracking-wide mb-0.5">
-              Based on your quiz responses, you are
-            </div>
-            <h3 className="text-xl font-bold text-gray-900">{archetype.name}</h3>
-            <p className="text-sm text-gray-600 font-medium">{archetype.tagline}</p>
-          </div>
-        </div>
-        <p className="text-sm text-gray-700">{archetype.description}</p>
-      </div>
-
-      {/* Advantages */}
-      <div className="mb-5">
-        <h4 className="text-base font-bold text-gray-900 mb-2">Your biggest advantage:</h4>
-        <div className="space-y-2">
-          {archetype.advantages.map((adv, idx) => (
-            <div key={idx} className="flex gap-2">
-              <div className="text-green-600 flex-shrink-0 text-sm mt-0.5">✓</div>
-              <p className="text-sm text-gray-700">{adv}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Limitations */}
-      <div className="mb-5">
-        <h4 className="text-base font-bold text-gray-900 mb-2">Your primary limitation:</h4>
-        <div className="space-y-2">
-          {archetype.limitations.map((lim, idx) => (
-            <div key={idx} className="flex gap-2">
-              <div className="text-gray-400 flex-shrink-0 text-sm">•</div>
-              <p className="text-sm text-gray-700">{lim}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Next Move */}
-      <div className="bg-blue-50 border-l-4 border-blue-500 p-3 rounded">
-        <h4 className="text-sm font-bold text-gray-900 mb-1">Your next move:</h4>
-        <p className="text-sm text-gray-700">{archetype.nextMove}</p>
-      </div>
-    </div>
-  )
-}
-
-function Slide4ActionSteps({ archetype }) {
-  const actionSteps = [
-    {
-      title: '1. Complete State Registration & Liability Coverage',
-      action: 'Register your practice with your state board (DBA or LLC), obtain professional liability insurance (minimum $1M/$3M coverage), and verify BACB compliance requirements for your state.',
-      quickWin: 'Research your state\'s specific requirements today - most states need 2-4 weeks for LLC approval. Schedule a 15-minute call with a malpractice insurance provider to get a quote.',
-      whyMatters: 'You cannot legally take on private clients without proper registration and insurance. This is your foundation - skip it and you risk BACB sanctions, lawsuits, and losing your certification.',
-      successMetric: 'LLC registered, insurance policy active, and business bank account opened within 3 weeks.'
-    },
-    {
-      title: '2. Set Up HIPAA-Compliant Documentation Systems',
-      action: 'Implement secure client data storage (Google Workspace Business or similar), create baseline consent forms, service agreements, and intake paperwork. Use Build ABA templates to save 20+ hours of drafting.',
-      quickWin: 'Download 3 essential templates today: Client Service Agreement, HIPAA consent form, and Initial Assessment protocol. Customize them with your practice info in 90 minutes.',
-      whyMatters: 'HIPAA violations carry $50K+ fines per incident. Professional documentation protects you legally, builds parent trust, and streamlines your intake process from day one.',
-      successMetric: 'Complete intake packet ready for first client, stored in HIPAA-compliant cloud system with backup.'
-    },
-    {
-      title: '3. Secure Your First 2-3 Private Clients',
-      action: 'Reach out to your existing network (former colleagues, parents you\'ve worked with, local pediatricians) and offer initial consultations. Start with your current expertise - don\'t try to serve everyone.',
-      quickWin: 'Send 5 personalized messages this week to parents or professionals you know, offering free 30-minute consultations. Mention you\'re accepting 2-3 private clients to start.',
-      whyMatters: 'Your first clients provide immediate revenue proof ($400-800/client/month), validate your service delivery, and become your best referral sources. Start small to build systems that scale.',
-      successMetric: '2-3 active clients within 45 days, generating $1,200-2,400 monthly recurring revenue.'
-    },
-    {
-      title: '4. Build Your Referral Network',
-      action: 'Introduce yourself to 5-10 local referral sources: pediatricians, school psychologists, speech therapists, and parent support groups. Offer to be their ABA resource for questions and consultations.',
-      quickWin: 'Draft a simple one-page "provider introduction" PDF today - who you are, services offered, contact info. Email it to 3 referral sources this week with a brief personalized note.',
-      whyMatters: 'Referrals from trusted professionals convert 3-5x higher than cold marketing and cost nothing. One strong referral relationship can generate 12-24 client leads per year.',
-      successMetric: 'Established relationships with 3+ active referral sources generating at least 2 inquiries per month.'
-    },
-    {
-      title: '5. Establish Your Service Delivery & Billing Systems',
-      action: 'Define your service packages (assessment-only, parent training, ongoing treatment), set your hourly/package rates, and set up invoicing through Wave, QuickBooks, or Stripe. Create clear cancellation and payment policies.',
-      quickWin: 'Research competitive BCBA rates in your area (check BACB salary surveys + local Facebook groups). Write out 3 service tiers with pricing you feel confident charging.',
-      whyMatters: 'Clear pricing and policies prevent scope creep, unpaid sessions, and awkward money conversations. BCBAs who don\'t set boundaries end up working for $40/hour instead of $100+/hour.',
-      successMetric: 'Published service menu with rates, automated invoicing system, and 95%+ on-time payment rate from clients.'
-    }
-  ]
-
-  return (
-    <div>
-      <h2 className="text-2xl font-bold text-gray-900 mb-4">
-        Your 5 Priority Action Steps
-      </h2>
-
-      <div className="space-y-4">
-        {actionSteps.map((step, idx) => (
-          <div key={idx} className="border-l-4 border-[#FF6B58] pl-4 py-1.5">
-            <h4 className="text-base font-bold text-gray-900 mb-1.5">{step.title}</h4>
-            <p className="text-sm text-gray-700 mb-2"><strong>Action:</strong> {step.action}</p>
-            <p className="text-sm text-green-700 mb-1.5"><strong>Quick win:</strong> {step.quickWin}</p>
-            <p className="text-sm text-blue-700 mb-1.5"><strong>Why this matters:</strong> {step.whyMatters}</p>
-            <p className="text-sm text-[#FF6B58] font-semibold"><strong>Success Metric:</strong> {step.successMetric}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function Slide5Objections() {
+function Slide2Objections() {
   const objections = [
     {
       concern: "I don't have time to start a practice",
@@ -777,7 +621,7 @@ function Slide5Objections() {
   )
 }
 
-function Slide6Timeline() {
+function Slide3Timeline() {
   const months = [
     {
       month: "Month 1",
@@ -854,7 +698,51 @@ function Slide6Timeline() {
   )
 }
 
-function Slide7NextSteps({ handleDashboardClick, handleCommunityClick, user }) {
+function Slide4Community() {
+  return (
+    <div>
+      <h2 className="text-2xl font-bold text-gray-900 mb-4">
+        Join 630+ BCBAs Building Independent Practices
+      </h2>
+      
+      <p className="text-sm text-gray-600 mb-6">
+        You don't have to do this alone. Our community provides the templates, systems, and support you need to launch ethically and sustainably.
+      </p>
+
+      <div className="space-y-4 mb-6">
+        <div className="bg-gray-50 rounded-lg p-5 border border-gray-200">
+          <h3 className="text-base font-semibold text-gray-900 mb-3">What's included:</h3>
+          <div className="space-y-2">
+            <div className="flex gap-2">
+              <div className="text-green-600 flex-shrink-0 mt-0.5">✓</div>
+              <p className="text-sm text-gray-700">Practice model-specific compliance checklists</p>
+            </div>
+            <div className="flex gap-2">
+              <div className="text-green-600 flex-shrink-0 mt-0.5">✓</div>
+              <p className="text-sm text-gray-700">Client agreement templates and business systems</p>
+            </div>
+            <div className="flex gap-2">
+              <div className="text-green-600 flex-shrink-0 mt-0.5">✓</div>
+              <p className="text-sm text-gray-700">Live Q&A sessions with experienced BCBAs</p>
+            </div>
+            <div className="flex gap-2">
+              <div className="text-green-600 flex-shrink-0 mt-0.5">✓</div>
+              <p className="text-sm text-gray-700">Monthly workshops on billing, marketing, and compliance</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+          <p className="text-sm text-gray-700">
+            <strong>Success pattern:</strong> BCBAs who join a community launch 2-3x faster than those who go it alone. Having templates and accountability removes the guesswork.
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function Slide5NextSteps({ handleDashboardClick, handleCommunityClick, user }) {
   return (
     <div>
       <h2 className="text-2xl font-bold text-gray-900 mb-4">
