@@ -66,16 +66,19 @@ The frontend is built with React 19, Vite 7, and React Router DOM v7 for client-
 - **Design Decision:** Track recommendations live ONLY on quiz results page (`/quiz/results/{uuid}`), not duplicated on dashboard
 - **Rationale:** Reduce sync complexity, keep dashboard focused on practical tools vs. repeating quiz analysis
 - **Dashboard Layout (final - Nov 15 evening):**
-  1. **Hero:** Practice Launch Toolkit (full-width, primary free value)
-  2. **Continue Learning:** Foundations Course card (Skool link)
-  3. **Premium Section (free users only):** 3 locked feature cards (CEU Tracker, Compliance OS, Audit Defense) with upgrade CTAs
-  4. **Premium Users:** Show actual toolkit widgets instead of locked previews
-  5. **Learning Path:** 6-month course roadmap
-  6. **Quick Links:** Templates, tracks, community, profile
+  - **Row 1:** Practice Launch Toolkit Preview (2/3 width) + Foundations Course card (1/3 width)
+  - **Row 2:** Premium Features grid (CEU Tracker, Compliance OS, Audit Defense) - 3 columns
+  - **Row 3:** 6-Month Learning Path - 3 columns (Month 1-6 courses)
+  - **Row 4:** Quick Links - 4 columns (Templates, Practice Models, Community, Profile)
+- **Toolkit Split (Nov 15 late evening):**
+  - Dashboard shows compact ToolkitPreviewCard (progress, next 2-3 steps, CTA)
+  - Full toolkit moved to dedicated `/toolkit` page (unlimited vertical space for all accordions)
+  - Eliminates vertical scroll UX issue on dashboard while preserving full toolkit functionality
 - **Component Renames:** PracticeLaunchWidget → PracticeLaunchToolkit (Nov 15)
 - **Removed Features:** Revenue Potential Calculator (trust risk - speculative numbers could damage authority)
 - **Sidebar Updates:** Removed practice model display (no longer duplicated), kept profile completion %, tier badge, edit profile button
 - **Code Cleanup:** Removed unused components (PracticeModelCard, WorkspaceCard, MRRCalculator), removed dead imports/state (trackJustifications, generateTrackJustifications, getQuizResponses), kept only actively used icons (ChevronRight, Lock still used in QuickLink/CourseCard components)
+- **Layout Optimization (Nov 15 late evening):** Reorganized dashboard into 4 compact rows (toolkit+foundations, premium features, learning path, quick links) to eliminate dead space and create balanced grid layout
 
 ### Feature Specifications
 
