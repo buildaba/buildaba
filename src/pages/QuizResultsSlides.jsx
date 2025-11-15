@@ -205,8 +205,8 @@ export default function QuizResultsSlides() {
       })
       
       // Build top 3 practice models from STRATEGIC SCORES (source of truth)
-      // Guard: If strategic scoring failed (< 3 tracks), use legacy scores for display only
-      const useStrategicScoring = strategicTrackResults && strategicTrackResults.length >= 3
+      // Guard: If strategic scoring failed (< 3 tracks) or feature flag disabled, use legacy scores for display only
+      const useStrategicScoring = ENABLE_STRATEGIC_SCORING && strategicTrackResults && strategicTrackResults.length >= 3
       
       let modelsWithJustifications
       if (useStrategicScoring) {
