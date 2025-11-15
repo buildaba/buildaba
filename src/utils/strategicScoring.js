@@ -84,6 +84,12 @@ export function calculateStrategicTrackScores(quizAnswers) {
 
   const matchFactors = initializeMatchFactors()
   const warnings = []
+  
+  // Defensive guard: ensure match factors initialized properly
+  if (!matchFactors || typeof matchFactors !== 'object') {
+    console.error('matchFactors initialization failed')
+    return formatResults(scores, warnings, {})
+  }
 
   if (!quizAnswers || Object.keys(quizAnswers).length === 0) {
     return formatResults(scores, warnings, matchFactors)
@@ -174,6 +180,11 @@ export function calculateStrategicTrackScores(quizAnswers) {
 
   if (!credentialingWilling) {
     tracks.forEach(track => {
+      // Defensive guard: ensure track metadata exists
+      if (!TRACK_METADATA || !TRACK_METADATA[track]) {
+        console.error(`TRACK_METADATA missing for track: ${track}`)
+        return
+      }
       const isClinical = TRACK_METADATA[track].isClinical
       matchFactors[track].credentialing = {
         matched: false,
@@ -334,6 +345,11 @@ export function calculateStrategicTrackScores(quizAnswers) {
   
   // Revenue Timeline Matching: Compare speed preference to track launch times
   ['PC', 'EDU', 'OBM', 'TH', 'SUP', 'AS'].forEach(track => {
+    // Defensive guard: ensure track metadata exists
+    if (!TRACK_METADATA || !TRACK_METADATA[track]) {
+      console.error(`TRACK_METADATA missing for track: ${track}`)
+      return
+    }
     const launchTime = TRACK_METADATA[track].launchTime
     let timelineMatched = false
     let timelineStrength = null
@@ -374,6 +390,11 @@ export function calculateStrategicTrackScores(quizAnswers) {
   
   // Credentialing Matching: Always provide informational context
   ['PC', 'EDU', 'OBM', 'TH', 'SUP', 'AS'].forEach(track => {
+    // Defensive guard: ensure track metadata exists
+    if (!TRACK_METADATA || !TRACK_METADATA[track]) {
+      console.error(`TRACK_METADATA missing for track: ${track}`)
+      return
+    }
     const isClinical = TRACK_METADATA[track].isClinical
     
     if (credentialingWilling === 'no') {
@@ -517,12 +538,30 @@ export function calculateStrategicTrackScores(quizAnswers) {
 }
 
 function formatResults(scores, warnings, matchFactors = {}) {
+  // Defensive guard: ensure track constants are defined
+  if (!TRACK_CODES || !TRACK_NAMES || !TRACK_METADATA) {
+    console.error('Track constants (TRACK_CODES, TRACK_NAMES, TRACK_METADATA) are undefined')
+    // Return minimal valid results to prevent complete failure
+    return {
+      topTrack: null,
+      secondTrack: null,
+      thirdTrack: null,
+      allTracks: [],
+      scores,
+      warnings: [...warnings, {
+        type: 'system_error',
+        severity: 'high',
+        message: 'Strategic scoring system encountered an error. Please refresh the page and try again.'
+      }]
+    }
+  }
+
   const trackArray = Object.entries(scores).map(([code, score]) => ({
     code,
-    slug: TRACK_CODES[code],
-    name: TRACK_NAMES[code],
+    slug: TRACK_CODES[code] || code.toLowerCase(),
+    name: TRACK_NAMES[code] || code,
     score: Math.max(0, score),
-    metadata: TRACK_METADATA[code],
+    metadata: TRACK_METADATA[code] || { isClinical: false, launchTime: 90, complexity: 'moderate' },
     matchFactors: matchFactors[code] || {}
   }))
 
@@ -531,7 +570,7 @@ function formatResults(scores, warnings, matchFactors = {}) {
 
   // Check for all-clinical top 3
   const top3 = sortedTracks.slice(0, 3)
-  const allClinical = top3.every(track => track.metadata.isClinical)
+  const allClinical = top3.every(track => track.metadata?.isClinical)
   if (allClinical) {
     warnings.push({
       type: 'track_diversity',
