@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { tracks } from '../data/tracks'
 import { CheckCircle2, Clock, Zap } from 'lucide-react'
 import ExitIntentPopup from '../components/ExitIntentPopup'
+import heroImage from '@assets/images/hero-roadmap.png'
 
 export default function HomePage() {
   return (
@@ -64,11 +65,12 @@ export default function HomePage() {
             </div>
 
             <div className="hidden md:block">
-              <div className="bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg aspect-square flex items-center justify-center">
-                <div className="text-center p-8">
-                  <p className="text-gray-400 text-lg font-medium mb-2">Placeholder for Hero Image</p>
-                  <p className="text-gray-400 text-sm">Replace with Canva visual showing Practice Roadmap</p>
-                </div>
+              <div className="rounded-lg overflow-hidden shadow-lg">
+                <img 
+                  src={heroImage} 
+                  alt="BCBA Practice Development Roadmap: Journey from Idea to Revenue" 
+                  className="w-full h-auto"
+                />
               </div>
             </div>
           </div>

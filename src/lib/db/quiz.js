@@ -3,149 +3,278 @@ import { tracks } from '../../data/tracks'
 import { calculateStrategicTrackScores } from '../../utils/strategicScoring'
 
 export async function saveQuizResponses(userId, responses) {
-  const { data, error} = await supabase
-    .from('quiz_responses')
-    .upsert({
-      user_id: userId,
-      state: responses.state || null,
-      hours_per_week: responses.hoursPerWeek,
-      budget: responses.budget,
-      income_goal: responses.incomeGoal,
-      experience_level: responses.experienceLevel,
-      constraints: responses.constraints || [],
-      challenges: responses.challenges || [],
-      buyer_preference: responses.buyerPreference || null,
-      delivery_style: responses.deliveryStyle || null,
-      hipaa_comfort: responses.hipaaComfort || null,
-      speed_to_revenue: responses.speedToRevenue || null,
-      credentialing_willing: responses.credentialingWilling || null,
-      updated_at: new Date().toISOString()
-    }, {
-      onConflict: 'user_id'
-    })
-    .select()
-    .single()
-
-  if (error) {
-    console.error('Error saving quiz responses:', error)
+  if (!userId) {
+    const error = new Error('User ID is required to save quiz responses')
+    console.error('Validation error:', error.message)
     throw error
   }
 
-  return data
+  if (!responses || typeof responses !== 'object') {
+    const error = new Error('Invalid responses object provided')
+    console.error('Validation error:', error.message)
+    throw error
+  }
+
+  try {
+    const { data, error } = await supabase
+      .from('quiz_responses')
+      .upsert({
+        user_id: userId,
+        state: responses.state || null,
+        hours_per_week: responses.hoursPerWeek || null,
+        budget: responses.budget || null,
+        income_goal: responses.incomeGoal || null,
+        experience_level: responses.experienceLevel || null,
+        constraints: Array.isArray(responses.constraints) ? responses.constraints : [],
+        challenges: Array.isArray(responses.challenges) ? responses.challenges : [],
+        buyer_preference: responses.buyerPreference || null,
+        delivery_style: responses.deliveryStyle || null,
+        hipaa_comfort: responses.hipaaComfort || null,
+        speed_to_revenue: responses.speedToRevenue || null,
+        credentialing_willing: responses.credentialingWilling || null,
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: 'user_id'
+      })
+      .select()
+      .single()
+
+    if (error) {
+      console.error('Database error saving quiz responses:', {
+        userId,
+        errorCode: error.code,
+        errorMessage: error.message,
+        errorDetails: error.details
+      })
+      throw new Error(`Failed to save quiz responses: ${error.message}`)
+    }
+
+    return data
+  } catch (error) {
+    if (error.message?.includes('Failed to save')) {
+      throw error
+    }
+    console.error('Unexpected error saving quiz responses:', error)
+    throw new Error('An unexpected error occurred while saving quiz responses')
+  }
 }
 
 export async function getQuizResponses(userId) {
-  const { data, error } = await supabase
-    .from('quiz_responses')
-    .select('*')
-    .eq('user_id', userId)
-    .single()
-
-  if (error && error.code !== 'PGRST116') {
-    console.error('Error fetching quiz responses:', error)
+  if (!userId) {
+    const error = new Error('User ID is required to fetch quiz responses')
+    console.error('Validation error:', error.message)
     throw error
   }
 
-  return data
+  try {
+    const { data, error } = await supabase
+      .from('quiz_responses')
+      .select('*')
+      .eq('user_id', userId)
+      .single()
+
+    if (error && error.code !== 'PGRST116') {
+      console.error('Database error fetching quiz responses:', {
+        userId,
+        errorCode: error.code,
+        errorMessage: error.message
+      })
+      throw new Error(`Failed to fetch quiz responses: ${error.message}`)
+    }
+
+    return data
+  } catch (error) {
+    if (error.message?.includes('Failed to fetch')) {
+      throw error
+    }
+    console.error('Unexpected error fetching quiz responses:', error)
+    throw new Error('An unexpected error occurred while fetching quiz responses')
+  }
 }
 
 export async function saveTrackScores(userId, scores) {
-  const { data, error } = await supabase
-    .from('track_scores')
-    .upsert({
-      user_id: userId,
-      top_track: scores.topTrack,
-      second_track: scores.secondTrack,
-      third_track: scores.thirdTrack,
-      scores: { allTracks: scores.allTracks || [] },
-      updated_at: new Date().toISOString()
-    }, {
-      onConflict: 'user_id'
-    })
-    .select()
-    .single()
-
-  if (error) {
-    console.error('Error saving track scores:', error)
+  if (!userId) {
+    const error = new Error('User ID is required to save track scores')
+    console.error('Validation error:', error.message)
     throw error
   }
 
-  return data
+  if (!scores || typeof scores !== 'object') {
+    const error = new Error('Invalid scores object provided')
+    console.error('Validation error:', error.message)
+    throw error
+  }
+
+  try {
+    const { data, error } = await supabase
+      .from('track_scores')
+      .upsert({
+        user_id: userId,
+        top_track: scores.topTrack || null,
+        second_track: scores.secondTrack || null,
+        third_track: scores.thirdTrack || null,
+        scores: { allTracks: Array.isArray(scores.allTracks) ? scores.allTracks : [] },
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: 'user_id'
+      })
+      .select()
+      .single()
+
+    if (error) {
+      console.error('Database error saving track scores:', {
+        userId,
+        errorCode: error.code,
+        errorMessage: error.message,
+        errorDetails: error.details
+      })
+      throw new Error(`Failed to save track scores: ${error.message}`)
+    }
+
+    return data
+  } catch (error) {
+    if (error.message?.includes('Failed to save')) {
+      throw error
+    }
+    console.error('Unexpected error saving track scores:', error)
+    throw new Error('An unexpected error occurred while saving track scores')
+  }
 }
 
 export async function getTrackScores(userId) {
-  const { data, error } = await supabase
-    .from('track_scores')
-    .select('*')
-    .eq('user_id', userId)
-    .single()
-
-  if (error && error.code !== 'PGRST116') {
-    console.error('Error fetching track scores:', error)
+  if (!userId) {
+    const error = new Error('User ID is required to fetch track scores')
+    console.error('Validation error:', error.message)
     throw error
   }
 
-  // Compatibility layer: transform legacy data format to new format
-  if (data && data.scores) {
-    // Check if this is legacy format (has allScores object instead of allTracks array)
-    if (data.scores.allScores && !data.scores.allTracks) {
-      console.log('Converting legacy track scores format')
-      
-      // Build allTracks array from legacy allScores object
-      const trackCodeToData = {}
-      tracks.forEach(track => {
-        trackCodeToData[track.code] = { ...track }
+  try {
+    const { data, error } = await supabase
+      .from('track_scores')
+      .select('*')
+      .eq('user_id', userId)
+      .single()
+
+    if (error && error.code !== 'PGRST116') {
+      console.error('Database error fetching track scores:', {
+        userId,
+        errorCode: error.code,
+        errorMessage: error.message
       })
-
-      const allTracks = Object.entries(data.scores.allScores)
-        .sort(([, a], [, b]) => b - a)
-        .map(([code, score]) => ({
-          ...trackCodeToData[code],
-          score
-        }))
-
-      data.scores = { allTracks }
+      throw new Error(`Failed to fetch track scores: ${error.message}`)
     }
-  }
 
-  return data
+    // Compatibility layer: transform legacy data format to new format
+    if (data && data.scores) {
+      // Check if this is legacy format (has allScores object instead of allTracks array)
+      if (data.scores.allScores && !data.scores.allTracks) {
+        console.log('Converting legacy track scores format')
+        
+        // Build allTracks array from legacy allScores object
+        const trackCodeToData = {}
+        tracks.forEach(track => {
+          trackCodeToData[track.code] = { ...track }
+        })
+
+        const allTracks = Object.entries(data.scores.allScores)
+          .sort(([, a], [, b]) => b - a)
+          .map(([code, score]) => ({
+            ...trackCodeToData[code],
+            score
+          }))
+
+        data.scores = { allTracks }
+      }
+    }
+
+    return data
+  } catch (error) {
+    if (error.message?.includes('Failed to fetch')) {
+      throw error
+    }
+    console.error('Unexpected error fetching track scores:', error)
+    throw new Error('An unexpected error occurred while fetching track scores')
+  }
 }
 
 export async function saveProgress(userId, progress) {
-  const { data, error} = await supabase
-    .from('progress_states')
-    .upsert({
-      user_id: userId,
-      completed_milestones: progress.completedMilestones || [],
-      progress_percentage: progress.progressPercentage || 0,
-      updated_at: new Date().toISOString()
-    }, {
-      onConflict: 'user_id'
-    })
-    .select()
-    .single()
-
-  if (error) {
-    console.error('Error saving progress:', error)
+  if (!userId) {
+    const error = new Error('User ID is required to save progress')
+    console.error('Validation error:', error.message)
     throw error
   }
 
-  return data
+  if (!progress || typeof progress !== 'object') {
+    const error = new Error('Invalid progress object provided')
+    console.error('Validation error:', error.message)
+    throw error
+  }
+
+  try {
+    const { data, error } = await supabase
+      .from('progress_states')
+      .upsert({
+        user_id: userId,
+        completed_milestones: Array.isArray(progress.completedMilestones) ? progress.completedMilestones : [],
+        progress_percentage: typeof progress.progressPercentage === 'number' ? progress.progressPercentage : 0,
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: 'user_id'
+      })
+      .select()
+      .single()
+
+    if (error) {
+      console.error('Database error saving progress:', {
+        userId,
+        errorCode: error.code,
+        errorMessage: error.message,
+        errorDetails: error.details
+      })
+      throw new Error(`Failed to save progress: ${error.message}`)
+    }
+
+    return data
+  } catch (error) {
+    if (error.message?.includes('Failed to save')) {
+      throw error
+    }
+    console.error('Unexpected error saving progress:', error)
+    throw new Error('An unexpected error occurred while saving progress')
+  }
 }
 
 export async function getProgress(userId) {
-  const { data, error } = await supabase
-    .from('progress_states')
-    .select('*')
-    .eq('user_id', userId)
-    .single()
-
-  if (error && error.code !== 'PGRST116') {
-    console.error('Error fetching progress:', error)
+  if (!userId) {
+    const error = new Error('User ID is required to fetch progress')
+    console.error('Validation error:', error.message)
     throw error
   }
 
-  return data
+  try {
+    const { data, error } = await supabase
+      .from('progress_states')
+      .select('*')
+      .eq('user_id', userId)
+      .single()
+
+    if (error && error.code !== 'PGRST116') {
+      console.error('Database error fetching progress:', {
+        userId,
+        errorCode: error.code,
+        errorMessage: error.message
+      })
+      throw new Error(`Failed to fetch progress: ${error.message}`)
+    }
+
+    return data
+  } catch (error) {
+    if (error.message?.includes('Failed to fetch')) {
+      throw error
+    }
+    console.error('Unexpected error fetching progress:', error)
+    throw new Error('An unexpected error occurred while fetching progress')
+  }
 }
 
 // Save quiz data from localStorage to database after signup
