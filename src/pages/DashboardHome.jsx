@@ -13,7 +13,8 @@ import {
   GraduationCap,
   FileText,
   ExternalLink,
-  TrendingUp
+  TrendingUp,
+  Users
 } from 'lucide-react'
 import MRRCalculator from '../components/MRRCalculator'
 import CEUProgressWidget from '../components/CEUProgressWidget'

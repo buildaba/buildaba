@@ -170,6 +170,15 @@ export function calculateStrategicTrackScores(quizAnswers) {
         label: strength === 'weak' ? 'Requires more time than available' : hoursLabel 
       }
     })
+  } else {
+    // Neutral state for unanswered time question
+    ['PC', 'EDU', 'OBM', 'TH', 'SUP', 'AS'].forEach(track => {
+      matchFactors[track].timeCommitment = {
+        matched: false,
+        strength: null,
+        label: 'Time availability not specified'
+      }
+    })
   }
 
   // Budget influences track fit
@@ -185,6 +194,15 @@ export function calculateStrategicTrackScores(quizAnswers) {
         matched: strength !== 'weak', 
         strength, 
         label: strength === 'weak' ? 'Requires higher startup investment' : budgetLabel 
+      }
+    })
+  } else {
+    // Neutral state for unanswered budget question
+    ['PC', 'EDU', 'OBM', 'TH', 'SUP', 'AS'].forEach(track => {
+      matchFactors[track].budget = {
+        matched: false,
+        strength: null,
+        label: 'Startup budget not specified'
       }
     })
   }
@@ -229,66 +247,83 @@ export function calculateStrategicTrackScores(quizAnswers) {
   // STEP 5: Apply soft gates (penalties, not hard blocks) + populate match factors
   
   // Revenue Timeline Matching: Compare speed preference to track launch times
-  if (speedToRevenue) {
-    ['PC', 'EDU', 'OBM', 'TH', 'SUP', 'AS'].forEach(track => {
-      const launchTime = TRACK_METADATA[track].launchTime
-      let timelineMatched = true
-      let timelineLabel = ''
-      
-      if (speedToRevenue === 'asap') {
-        if (launchTime <= 60) {
-          timelineLabel = 'Can launch in 30-60 days'
-        } else {
-          timelineLabel = 'Typically takes 90-180 days to launch'
-          timelineMatched = false
-        }
-      } else if (speedToRevenue === 'ninety_days') {
-        if (launchTime <= 90) {
-          timelineLabel = 'Can launch within 90 days'
-        } else {
-          timelineLabel = 'May take longer than 90 days'
-          timelineMatched = false
-        }
+  ['PC', 'EDU', 'OBM', 'TH', 'SUP', 'AS'].forEach(track => {
+    const launchTime = TRACK_METADATA[track].launchTime
+    let timelineMatched = false
+    let timelineStrength = null
+    let timelineLabel = 'Revenue timeline not specified'
+    
+    if (speedToRevenue === 'asap') {
+      if (launchTime <= 60) {
+        timelineLabel = 'Can launch in 30-60 days'
+        timelineMatched = true
+        timelineStrength = 'perfect'
       } else {
-        timelineLabel = 'Flexible timeline works'
+        timelineLabel = 'Typically takes 90-180 days to launch'
+        timelineMatched = false
+        timelineStrength = 'weak'
       }
-      
-      matchFactors[track].revenueTimeline = { 
-        matched: timelineMatched, 
-        strength: timelineMatched ? 'perfect' : 'weak',
-        label: timelineLabel 
+    } else if (speedToRevenue === 'ninety_days') {
+      if (launchTime <= 90) {
+        timelineLabel = 'Can launch within 90 days'
+        timelineMatched = true
+        timelineStrength = 'perfect'
+      } else {
+        timelineLabel = 'May take longer than 90 days'
+        timelineMatched = false
+        timelineStrength = 'weak'
       }
-    })
-  }
+    } else if (speedToRevenue === 'six_months' || speedToRevenue === 'flexible') {
+      timelineLabel = 'Flexible timeline works'
+      timelineMatched = true
+      timelineStrength = 'perfect'
+    }
+    
+    matchFactors[track].revenueTimeline = { 
+      matched: timelineMatched, 
+      strength: timelineStrength,
+      label: timelineLabel 
+    }
+  })
   
-  // Credentialing Matching: Flip clinical penalty into positive for non-clinical
-  if (credentialingWilling) {
-    ['PC', 'EDU', 'OBM', 'TH', 'SUP', 'AS'].forEach(track => {
-      const isClinical = TRACK_METADATA[track].isClinical
-      
-      if (credentialingWilling === 'no') {
-        if (isClinical) {
-          matchFactors[track].credentialing = {
-            matched: false,
-            strength: 'weak',
-            label: 'Requires insurance credentialing (3-6 months)'
-          }
-        } else {
-          matchFactors[track].credentialing = {
-            matched: true,
-            strength: 'perfect',
-            label: 'No credentialing required'
-          }
+  // Credentialing Matching: Always provide informational context
+  ['PC', 'EDU', 'OBM', 'TH', 'SUP', 'AS'].forEach(track => {
+    const isClinical = TRACK_METADATA[track].isClinical
+    
+    if (credentialingWilling === 'no') {
+      // User is unwilling to credential - this is a differentiator
+      if (isClinical) {
+        matchFactors[track].credentialing = {
+          matched: false,
+          strength: 'weak',
+          label: 'Requires insurance credentialing (3-6 months)'
         }
       } else {
         matchFactors[track].credentialing = {
           matched: true,
           strength: 'perfect',
-          label: isClinical ? 'Credentialing pathway available' : 'No credentialing needed'
+          label: 'No credentialing required'
         }
       }
-    })
-  }
+    } else {
+      // Willing or unanswered - provide neutral informational context
+      if (isClinical) {
+        matchFactors[track].credentialing = {
+          matched: false,
+          strength: null,
+          label: credentialingWilling === 'yes' 
+            ? 'Requires credentialing (you indicated willingness)' 
+            : 'Requires insurance credentialing (3-6 months)'
+        }
+      } else {
+        matchFactors[track].credentialing = {
+          matched: false,
+          strength: null,
+          label: 'No credentialing required'
+        }
+      }
+    }
+  })
   
   // OBM Experience Gate: Reduce score heavily for new/experienced BCBAs
   if (experienceLevel === 'new' || experienceLevel === 'experienced') {
