@@ -197,6 +197,41 @@ export async function getTrackScores(userId) {
   }
 }
 
+export async function getQuizResultId(userId) {
+  if (!userId) {
+    const error = new Error('User ID is required to fetch quiz result ID')
+    console.error('Validation error:', error.message)
+    throw error
+  }
+
+  try {
+    const { data, error } = await supabase
+      .from('quiz_results')
+      .select('id')
+      .eq('user_id', userId)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .single()
+
+    if (error && error.code !== 'PGRST116') {
+      console.error('Database error fetching quiz result ID:', {
+        userId,
+        errorCode: error.code,
+        errorMessage: error.message
+      })
+      throw new Error(`Failed to fetch quiz result ID: ${error.message}`)
+    }
+
+    return data?.id || null
+  } catch (error) {
+    if (error.message?.includes('Failed to fetch')) {
+      throw error
+    }
+    console.error('Unexpected error fetching quiz result ID:', error)
+    return null
+  }
+}
+
 export async function saveProgress(userId, progress) {
   if (!userId) {
     const error = new Error('User ID is required to save progress')

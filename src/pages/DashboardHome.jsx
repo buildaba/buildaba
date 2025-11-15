@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
-import { getTrackScores } from '../lib/db/quiz'
+import { getTrackScores, getQuizResultId } from '../lib/db/quiz'
 import { 
   Target, 
   Shield,
@@ -12,7 +12,8 @@ import {
   ExternalLink,
   Users,
   ChevronRight,
-  Lock
+  Lock,
+  TrendingUp
 } from 'lucide-react'
 import CEUProgressWidget from '../components/CEUProgressWidget'
 import ComplianceSystem from '../components/ComplianceSystem'
@@ -26,6 +27,7 @@ export default function DashboardHome() {
   const { user, userTier } = useAuth()
   const [loading, setLoading] = useState(true)
   const [trackScores, setTrackScores] = useState(null)
+  const [quizResultId, setQuizResultId] = useState(null)
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
 
   useEffect(() => {
@@ -39,7 +41,10 @@ export default function DashboardHome() {
     }
 
     try {
-      const storedScores = await getTrackScores(user.id)
+      const [storedScores, resultId] = await Promise.all([
+        getTrackScores(user.id),
+        getQuizResultId(user.id)
+      ])
 
       if (storedScores) {
         setTrackScores({
@@ -48,6 +53,10 @@ export default function DashboardHome() {
           thirdTrack: storedScores.third_track,
           allTracks: storedScores.scores?.allTracks || []
         })
+      }
+
+      if (resultId) {
+        setQuizResultId(resultId)
       }
     } catch (error) {
       console.error('Error loading dashboard data:', error)
@@ -82,6 +91,31 @@ export default function DashboardHome() {
           Based on your assessment results — Building your {trackScores.topTrack || 'BCBA'} practice
         </p>
       </div>
+
+      {/* Quiz Results Banner */}
+      {quizResultId && (
+        <Link
+          to={`/quiz/results/${quizResultId}`}
+          className="block mb-8 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-5 hover:shadow-md transition-all group"
+        >
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+                <TrendingUp className="w-6 h-6 text-blue-600" />
+              </div>
+              <div>
+                <h3 className="text-base font-semibold text-gray-900 mb-1">
+                  View Your Practice Model Recommendations
+                </h3>
+                <p className="text-sm text-gray-600">
+                  See your personalized top 3 practice models with detailed analysis
+                </p>
+              </div>
+            </div>
+            <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-gray-600 transition-colors" />
+          </div>
+        </Link>
+      )}
 
       {/* Main Toolkit + Premium */}
       <section className="mb-12">
