@@ -519,16 +519,18 @@ function QuickLink({ title, description, link, icon: Icon, external }) {
   return (
     <Component
       {...linkProps}
-      className="bg-white border border-gray-200 rounded-xl p-5 hover:shadow-md transition flex items-center gap-4"
+      className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition flex items-start justify-between gap-4 group"
     >
-      <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
-        <Icon className="w-5 h-5 text-gray-600" />
+      <div className="flex items-start gap-4 flex-1 min-w-0">
+        <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
+          <Icon className="w-5 h-5 text-gray-600" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <h3 className="font-semibold text-gray-900 text-sm mb-1">{title}</h3>
+          <p className="text-xs text-gray-600 leading-relaxed">{description}</p>
+        </div>
       </div>
-      <div className="flex-1">
-        <h3 className="font-semibold text-gray-900 text-sm mb-1">{title}</h3>
-        <p className="text-xs text-gray-600">{description}</p>
-      </div>
-      <ChevronRight className="w-5 h-5 text-gray-400 flex-shrink-0" />
+      <ChevronRight className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5 group-hover:text-gray-600 transition-colors" />
     </Component>
   )
 }
