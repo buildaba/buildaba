@@ -44,12 +44,6 @@ const PRACTICE_LAUNCH_CATEGORY_TITLES = {
 }
 
 const SECTION_CONFIG = {
-  practice_launch: {
-    icon: Building2,
-    title: 'Practice Launch',
-    description: 'LLC, banking, insurance, licensing, telehealth',
-    tier: 'free'
-  },
   scope_ethics: {
     icon: Scale,
     title: 'Scope & Ethics',
@@ -76,7 +70,7 @@ const SECTION_CONFIG = {
   }
 }
 
-const SECTION_ORDER = ['practice_launch', 'scope_ethics', 'client_agreements', 'hipaa_kit', 'records_retention']
+const SECTION_ORDER = ['scope_ethics', 'client_agreements', 'hipaa_kit', 'records_retention']
 
 export default function ComplianceSystemPage() {
   const { user, profile, userTier } = useAuth()
@@ -87,7 +81,7 @@ export default function ComplianceSystemPage() {
   const [sectionProgress, setSectionProgress] = useState({})
   const [loadingSections, setLoadingSections] = useState({})
   const [loadedSections, setLoadedSections] = useState(new Set())
-  const [expandedSections, setExpandedSections] = useState(['practice_launch'])
+  const [expandedSections, setExpandedSections] = useState([])
   const [expandedCategories, setExpandedCategories] = useState({})
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
 
@@ -107,10 +101,6 @@ export default function ComplianceSystemPage() {
         if (user) {
           const profileData = await getPracticeSetupProfile(user.id)
           setSetupProfile(profileData)
-        }
-
-        if (expandedSections.includes('practice_launch')) {
-          await loadSectionData('practice_launch', true)
         }
       } catch (error) {
         console.error('Error loading initial data:', error)
@@ -246,7 +236,7 @@ export default function ComplianceSystemPage() {
             Compliance Operating System
           </h1>
           <p className="text-gray-600">
-            Comprehensive {userState} practice compliance framework - 5 essential systems
+            Comprehensive {userState} practice compliance framework - 4 essential systems
           </p>
         </div>
 
@@ -343,143 +333,6 @@ export default function ComplianceSystemPage() {
                       <div className="py-8 text-center">
                         <div className="w-8 h-8 border-4 border-yellow-500 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
                         <p className="text-sm text-gray-500">Loading section content...</p>
-                      </div>
-                    ) : sectionKey === 'practice_launch' ? (
-                      <div className="space-y-4 mt-4">
-                        {categories.map((category) => {
-                          const CategoryIcon = PRACTICE_LAUNCH_CATEGORY_ICONS[category.category] || Building2
-                          const steps = category?.content_json?.steps || []
-                          const affiliateLinks = category?.affiliate_links || {}
-                          const categoryKey = `${sectionKey}_${category.category}`
-                          const isCategoryExpanded = expandedCategories[categoryKey]
-                          const categoryCompleted = steps.filter(s => isStepCompleted(s.id)).length
-
-                          return (
-                            <div key={category.id} className="bg-gray-50 rounded-lg border border-gray-200">
-                              <button
-                                onClick={() => toggleCategory(categoryKey)}
-                                className="w-full px-4 py-3 flex items-center justify-between hover:bg-gray-100 transition-colors"
-                              >
-                                <div className="flex items-center gap-3">
-                                  <div className="w-8 h-8 rounded-lg bg-yellow-100 flex items-center justify-center">
-                                    <CategoryIcon className="w-4 h-4 text-yellow-600" />
-                                  </div>
-                                  <div className="text-left">
-                                    <h4 className="font-medium text-gray-900">
-                                      {PRACTICE_LAUNCH_CATEGORY_TITLES[category.category] || category.category}
-                                    </h4>
-                                    <p className="text-xs text-gray-500">
-                                      {categoryCompleted} of {steps.length} completed
-                                    </p>
-                                  </div>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                  <span className="text-xs font-medium text-gray-600">
-                                    {steps.length > 0 ? Math.round((categoryCompleted / steps.length) * 100) : 0}%
-                                  </span>
-                                  {isCategoryExpanded ? (
-                                    <ChevronUp className="w-4 h-4 text-gray-400" />
-                                  ) : (
-                                    <ChevronDown className="w-4 h-4 text-gray-400" />
-                                  )}
-                                </div>
-                              </button>
-
-                              {isCategoryExpanded && (
-                                <div className="px-4 pb-4 space-y-3">
-                                  {steps.map((step) => {
-                                    const completed = isStepCompleted(step.id)
-                                    const isPremium = step.affiliate_option && !isPaid
-
-                                    return (
-                                      <div
-                                        key={step.id}
-                                        className={`p-3 rounded border ${
-                                          completed
-                                            ? 'border-green-200 bg-green-50'
-                                            : 'border-gray-200 bg-white'
-                                        }`}
-                                      >
-                                        <div className="flex items-start gap-2">
-                                          <button
-                                            onClick={() => handleStepToggle(step.id)}
-                                            className="mt-0.5 flex-shrink-0"
-                                          >
-                                            {completed ? (
-                                              <CheckCircle2 className="w-4 h-4 text-green-600" />
-                                            ) : (
-                                              <Circle className="w-4 h-4 text-gray-400 hover:text-gray-600" />
-                                            )}
-                                          </button>
-                                          <div className="flex-1 min-w-0">
-                                            <h5 className="text-sm font-medium text-gray-900 flex items-center gap-1">
-                                              {step.title}
-                                              {isPremium && <Lock className="w-3 h-3 text-gray-400" />}
-                                            </h5>
-                                            <p className="text-xs text-gray-600 mt-0.5">
-                                              {step.description}
-                                            </p>
-                                            {(step.estimated_time || step.cost || step.coverage) && (
-                                              <div className="flex flex-wrap gap-2 text-xs text-gray-500 mt-1">
-                                                {step.estimated_time && <span>⏱️ {step.estimated_time}</span>}
-                                                {step.cost && <span>💵 {step.cost}</span>}
-                                                {step.coverage && <span>📋 {step.coverage}</span>}
-                                              </div>
-                                            )}
-                                            {step.url && (
-                                              <a
-                                                href={step.url}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="inline-flex items-center gap-1 mt-1.5 text-xs text-blue-600 hover:text-blue-700"
-                                              >
-                                                Official Resource
-                                                <ExternalLink className="w-3 h-3" />
-                                              </a>
-                                            )}
-                                          </div>
-                                        </div>
-
-                                        {step.affiliate_option &&
-                                          Object.keys(affiliateLinks).length > 0 && (
-                                            <div className="mt-2 ml-6 p-2 bg-yellow-50 rounded border border-yellow-200">
-                                              <p className="text-xs font-medium text-gray-700 mb-1">
-                                                Recommended Partners:
-                                              </p>
-                                              <div className="space-y-1">
-                                                {Object.entries(affiliateLinks).map(([provider, link]) => (
-                                                  <button
-                                                    key={provider}
-                                                    onClick={() => {
-                                                      if (isPremium) {
-                                                        setShowUpgradeModal(true)
-                                                      } else {
-                                                        handleAffiliateClick(category.category, provider, link.url)
-                                                      }
-                                                    }}
-                                                    className="w-full text-left p-1.5 rounded hover:bg-yellow-100 transition-colors group flex items-center justify-between"
-                                                  >
-                                                    <div>
-                                                      <div className="text-xs font-medium text-gray-900 capitalize flex items-center gap-1">
-                                                        {provider.replace('_', ' ')}
-                                                        {isPremium && <Lock className="w-3 h-3 text-gray-400" />}
-                                                      </div>
-                                                      <div className="text-xs text-gray-500">{link.description}</div>
-                                                    </div>
-                                                    <ExternalLink className="w-3 h-3 text-gray-400 group-hover:text-gray-600" />
-                                                  </button>
-                                                ))}
-                                              </div>
-                                            </div>
-                                          )}
-                                      </div>
-                                    )
-                                  })}
-                                </div>
-                              )}
-                            </div>
-                          )
-                        })}
                       </div>
                     ) : (
                       <div className="space-y-6 mt-4">
