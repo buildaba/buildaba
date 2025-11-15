@@ -131,11 +131,11 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
       if (quizData.answers && typeof quizData.answers === 'object') {
         const answers = quizData.answers
 
-        // Helper to normalize multi-select answers (preserve full objects for scoring)
+        // Helper to normalize multi-select answers to match database schema (jsonb arrays)
         const normalizeMultiSelect = (answer) => {
           if (!answer) return []
           if (Array.isArray(answer)) {
-            // Preserve full option objects (with impacts/boosts) for later use
+            // Return full option objects for jsonb storage
             return answer
           }
           // Handle object format
@@ -148,14 +148,19 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
         // Map quiz answers to database fields (using string keys)
         const quizResponses = {
           user_id: userId,
-          state: answers['1']?.value || null, // Question 1: state selector
-          business_stage: answers['2']?.value || null, // Question 2: business stage
-          hours_per_week: answers['3']?.value || null, // Question 3: hours per week
-          budget: answers['4']?.value || null, // Question 4: budget
-          income_goal: answers['5']?.value || null, // Question 5: income goal
-          constraints: normalizeMultiSelect(answers['6']), // Question 6: full option objects
-          challenges: normalizeMultiSelect(answers['7']), // Question 7: full option objects
-          experience_level: answers['8']?.value || null, // Question 8: experience level
+          state: answers['1']?.value || null,
+          business_stage: answers['2']?.value || null,
+          hours_per_week: answers['3']?.value || null,
+          budget: answers['4']?.value || null,
+          income_goal: answers['5']?.value || null,
+          constraints: normalizeMultiSelect(answers['6']),
+          challenges: normalizeMultiSelect(answers['7']),
+          experience_level: answers['8']?.value || null,
+          buyer_preference: answers['11']?.value || null,
+          delivery_style: answers['12']?.value || null,
+          hipaa_comfort: answers['13']?.value || null,
+          speed_to_revenue: answers['14']?.value || null,
+          credentialing_willing: answers['15']?.value || null,
           updated_at: new Date().toISOString()
         }
 
@@ -265,25 +270,26 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
       const userId = data.user.id
 
       // Create profile (email only - no full_name required)
+      // Use upsert to handle case where Supabase trigger already created the profile
       const { error: profileError } = await supabase
         .from('profiles')
-        .insert({
+        .upsert({
           id: userId,
           email: email
-        })
+        }, { onConflict: 'id' })
 
       if (profileError) {
         console.error('Error creating profile:', profileError)
       }
 
-      // Create membership
+      // Create membership (use upsert to avoid duplicates)
       const { error: membershipError } = await supabase
         .from('memberships')
-        .insert({
+        .upsert({
           user_id: userId,
           tier: 'free',
           status: 'active'
-        })
+        }, { onConflict: 'user_id' })
 
       if (membershipError) {
         console.error('Error creating membership:', membershipError)

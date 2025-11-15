@@ -310,21 +310,30 @@ export function calculateStrategicTrackScores(quizAnswers) {
     
     if (Array.isArray(answer)) {
       answer.forEach(option => {
-        if (option.impacts) {
+        // Guard: Skip null/undefined options (e.g., "None of the above" entries)
+        if (!option || typeof option !== 'object') return
+        
+        if (option.impacts && typeof option.impacts === 'object') {
           Object.entries(option.impacts).forEach(([track, impact]) => {
-            scores[track] = (scores[track] || 0) + impact
+            if (scores[track] !== undefined) {
+              scores[track] = (scores[track] || 0) + impact
+            }
           })
         }
-        if (option.boosts) {
+        if (option.boosts && typeof option.boosts === 'object') {
           Object.entries(option.boosts).forEach(([track, boost]) => {
-            scores[track] = (scores[track] || 0) + boost
+            if (scores[track] !== undefined) {
+              scores[track] = (scores[track] || 0) + boost
+            }
           })
         }
       })
     } else if (answer && typeof answer === 'object') {
-      if (answer.scores) {
+      if (answer.scores && typeof answer.scores === 'object') {
         Object.entries(answer.scores).forEach(([track, points]) => {
-          scores[track] = (scores[track] || 0) + points
+          if (scores[track] !== undefined) {
+            scores[track] = (scores[track] || 0) + points
+          }
         })
       }
     }
@@ -334,6 +343,12 @@ export function calculateStrategicTrackScores(quizAnswers) {
   
   // Revenue Timeline Matching: Compare speed preference to track launch times
   ['PC', 'EDU', 'OBM', 'TH', 'SUP', 'AS'].forEach(track => {
+    // Guard: Skip if track metadata is missing (defensive)
+    if (!TRACK_METADATA[track]) {
+      console.warn(`Missing TRACK_METADATA for track: ${track}`)
+      return
+    }
+    
     const launchTime = TRACK_METADATA[track].launchTime
     let timelineMatched = false
     let timelineStrength = null
@@ -374,6 +389,12 @@ export function calculateStrategicTrackScores(quizAnswers) {
   
   // Credentialing Matching: Always provide informational context
   ['PC', 'EDU', 'OBM', 'TH', 'SUP', 'AS'].forEach(track => {
+    // Guard: Skip if track metadata is missing (defensive)
+    if (!TRACK_METADATA[track]) {
+      console.warn(`Missing TRACK_METADATA for track: ${track}`)
+      return
+    }
+    
     const isClinical = TRACK_METADATA[track].isClinical
     
     if (credentialingWilling === 'no') {
