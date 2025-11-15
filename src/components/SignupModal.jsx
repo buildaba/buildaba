@@ -146,16 +146,17 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
         }
 
         // Map quiz answers to database fields (using string keys)
+        // Note: Quiz has 3 qualifier questions (0-2), then core questions start at 3
         const quizResponses = {
           user_id: userId,
-          state: answers['1']?.value || null,
-          business_stage: answers['2']?.value || null,
-          hours_per_week: answers['3']?.value || null,
-          budget: answers['4']?.value || null,
-          income_goal: answers['5']?.value || null,
-          constraints: normalizeMultiSelect(answers['6']),
-          challenges: normalizeMultiSelect(answers['7']),
-          experience_level: answers['8']?.value || null,
+          state: answers['4']?.value || null,              // Shifted by 3 qualifier questions
+          business_stage: answers['2']?.value || null,      // Qualifier question
+          hours_per_week: answers['5']?.value || null,
+          budget: answers['6']?.value || null,
+          income_goal: answers['7']?.value || null,
+          constraints: normalizeMultiSelect(answers['8']),
+          challenges: normalizeMultiSelect(answers['9']),
+          experience_level: answers['10']?.value || null,
           buyer_preference: answers['11']?.value || null,
           delivery_style: answers['12']?.value || null,
           hipaa_comfort: answers['13']?.value || null,

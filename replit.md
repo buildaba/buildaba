@@ -27,13 +27,14 @@ The frontend is built with React 19, Vite 7, and React Router DOM v7 for client-
 6. QuizResultsSlides displays 6-slide personalized roadmap with dashboard CTA at end
 7. `pendingQuizResultId` cleared only after successful results page load
 
-**Critical Bug Fixes (Nov 14, 2025):**
+**Critical Bug Fixes (Nov 14-15, 2025):**
 - QuizResultsSlides now safely handles null `archetype_id` by recomputing via `assignArchetype(answers)` instead of crashing on `.toUpperCase()`
 - SignupModal no longer calls `onClose()` for quiz signups, preserving `pendingQuizResultId` until navigation completes
 - Results page clears `pendingQuizResultId` after successful load to prevent stale data
 - QuizAILoadingPage now uses optional chaining (`archetypeResult?.archetypeId`) to prevent crash when archetype assignment returns null
-- Fixed question index mapping in `assignArchetype()` and `getQuizSummary()` after adding 3 qualifier questions (Q1-Q3) that shifted all subsequent question indices
+- Fixed question index mapping in `assignArchetype()`, `getQuizSummary()`, `QuizResultsSlides.jsx`, and `SignupModal.jsx` after adding 3 qualifier questions (Q0-Q2) that shifted all subsequent question indices
 - Added Array.isArray() guards to prevent ".map is not a function" errors on constraints/challenges fields
+- SignupModal now correctly maps quiz answers to database fields using shifted indices (Nov 15)
 
 **Database Schema Cleanup (Nov 15, 2025):**
 - Removed 4 unused tables that were never referenced in the codebase:
