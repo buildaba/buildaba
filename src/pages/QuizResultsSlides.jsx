@@ -245,7 +245,7 @@ export default function QuizResultsSlides() {
         
         return {
           ...track,
-          justification: justifications[track.slug] || justifications[track.code] || 'Matches your overall profile and goals',
+          justification: justifications[track.code] || justifications[normalizedCode] || justifications[track.slug] || 'Matches your overall profile and goals',
           matchFactors: strategicData.matchFactors || null,
           percentage
         }
@@ -268,11 +268,11 @@ export default function QuizResultsSlides() {
           .update({ user_id: user.id })
           .eq('id', resultId)
 
-        // Save to user profile
-        await saveToUserProfile(answersObj, practiceModelScores, result.archetype_id)
+        // Save to user profile using strategic scores
+        await saveToUserProfile(answersObj, strategicTrackResults, result.archetype_id)
       } else if (user && result.user_id === user.id) {
-        // Result already belongs to this user, just save to profile
-        await saveToUserProfile(answersObj, practiceModelScores, result.archetype_id)
+        // Result already belongs to this user, just save to profile using strategic scores
+        await saveToUserProfile(answersObj, strategicTrackResults, result.archetype_id)
       }
     } catch (err) {
       console.error('Error loading quiz results:', err)
@@ -281,7 +281,7 @@ export default function QuizResultsSlides() {
     }
   }
 
-  const saveToUserProfile = async (answers, practiceModelScores, archetypeId) => {
+  const saveToUserProfile = async (answers, strategicScores, archetypeId) => {
     try {
       // Save to quiz_responses and track_scores for dashboard
       const answersArray = Array.isArray(answers) ? answers : Object.values(answers)
@@ -310,24 +310,21 @@ export default function QuizResultsSlides() {
         }
       })
 
-      // Sort tracks by score using normalized score and create allTracks array
-      const allTracksArray = Object.entries(practiceModelScores || {})
-        .filter(([code]) => typeof code === 'string' && code.length > 0)
-        .map(([code, scoreData]) => {
-          // Try multiple lookup strategies
-          const track = trackLookup[code] || 
-                       trackLookup[code.toLowerCase()] || 
-                       trackLookup[code.toUpperCase()] ||
-                       trackLookup[code.replace(/_/g, '-')]
-          return {
-            code,
-            name: track?.name || code.replace(/-/g, ' ').replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
-            slug: track?.slug || code.toLowerCase(),
-            score: scoreData?.score || scoreData?.normalizedScore || 0,
-            ...track
-          }
-        })
-        .sort((a, b) => b.score - a.score)
+      // Use strategic scores directly (already sorted and formatted)
+      const allTracksArray = (strategicScores || []).map(strategicTrack => {
+        // Strategic tracks already have code, slug, name from calculateStrategicTrackScores
+        const track = trackLookup[strategicTrack.code] || 
+                     trackLookup[strategicTrack.slug] ||
+                     {}
+        return {
+          code: strategicTrack.code,
+          name: strategicTrack.name || track.name || strategicTrack.code,
+          slug: strategicTrack.slug || track.slug || strategicTrack.code.toLowerCase(),
+          score: strategicTrack.score || 0,
+          percentage: strategicTrack.percentage,
+          ...track
+        }
+      })
       
       await supabase.from('track_scores').upsert({
         user_id: user.id,
