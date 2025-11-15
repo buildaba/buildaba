@@ -253,6 +253,8 @@ export default function DashboardHome() {
 
 // No Quiz State
 function NoQuizState() {
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false)
+
   return (
     <div>
       <div className="mb-8">
@@ -287,35 +289,79 @@ function NoQuizState() {
         </div>
       </div>
 
-      <section className="mb-10">
+      <section className="mb-12">
         <h2 className="text-base font-semibold text-gray-900 mb-2">Free Toolkit Resources</h2>
         <p className="text-sm text-gray-600 mb-6">
           Explore essential business setup guides and calculators
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <PracticeLaunchToolkit />
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Left: Practice Launch Toolkit (spans 2 columns, full height) */}
+          <div className="lg:col-span-2">
+            <PracticeLaunchToolkit />
+          </div>
 
-          <div className="bg-white border border-gray-200 rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
-                <Users className="w-5 h-5 text-blue-600" />
+          {/* Right: Community + Premium Cards (stacked, spans 1 column) */}
+          <div className="space-y-6">
+            <div className="bg-white border border-gray-200 rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                  <Users className="w-5 h-5 text-blue-600" />
+                </div>
+                <h3 className="font-semibold text-gray-900">Free BCBA Community</h3>
               </div>
-              <h3 className="font-semibold text-gray-900">Free BCBA Community</h3>
+              <p className="text-sm text-gray-600 mb-4">
+                Join 630+ independent BCBAs for peer support, networking, and shared insights.
+              </p>
+              <Link
+                to="/community"
+                className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-700"
+              >
+                Learn More
+                <ChevronRight className="w-4 h-4" />
+              </Link>
             </div>
-            <p className="text-sm text-gray-600 mb-4">
-              Join 630+ independent BCBAs for peer support, networking, and shared insights.
-            </p>
-            <Link
-              to="/community"
-              className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-700"
-            >
-              Learn More
-              <ChevronRight className="w-4 h-4" />
-            </Link>
+
+            <LockedFeatureCard
+              title="CEU Tracker"
+              description="Never miss a BACB recertification deadline"
+              features={[
+                'Track 32 CEU hours across 4 categories',
+                'Auto-generate BACB audit packets',
+                'Certificate vault with secure storage'
+              ]}
+              onUpgrade={() => setShowUpgradeModal(true)}
+            />
+
+            <LockedFeatureCard
+              title="Compliance Operating System"
+              description="4 essential frameworks to protect your practice"
+              features={[
+                'HIPAA-ready operations kit',
+                'Ethics guardrails with BACB scenarios',
+                'Client agreements & money systems'
+              ]}
+              onUpgrade={() => setShowUpgradeModal(true)}
+            />
+
+            <LockedFeatureCard
+              title="Audit Defense Toolkit"
+              description="Stay audit-ready with documentation systems"
+              features={[
+                'Medicaid audit prep & triggers',
+                'Payer credentialing shortcuts',
+                'Clinical documentation templates'
+              ]}
+              onUpgrade={() => setShowUpgradeModal(true)}
+            />
           </div>
         </div>
       </section>
+
+      {/* Upgrade Modal */}
+      {showUpgradeModal && (
+        <UpgradeModal onClose={() => setShowUpgradeModal(false)} />
+      )}
     </div>
   )
 }
