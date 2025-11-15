@@ -20,6 +20,8 @@ import ComplianceSystem from '../components/ComplianceSystem'
 import AuditDefenseToolkit from '../components/AuditDefenseToolkit'
 import PracticeLaunchWidget from '../components/PracticeLaunchWidget'
 import UpgradeModal from '../components/UpgradeModal'
+import LockedFeatureCard from '../components/LockedFeatureCard'
+import FoundationsCourseCard from '../components/FoundationsCourseCard'
 
 export default function DashboardHome() {
   const { user, userTier } = useAuth()
@@ -82,38 +84,105 @@ export default function DashboardHome() {
         </p>
       </div>
 
-      {/* Practice Launch Toolkit */}
-      <section className="mb-10">
-        <h2 className="text-base font-semibold text-gray-900 mb-2">Practice Launch Toolkit</h2>
+      {/* Hero: Start Here */}
+      <section className="mb-12">
+        <h2 className="text-base font-semibold text-gray-900 mb-2">Your Next Step</h2>
         <p className="text-sm text-gray-600 mb-6">
           State-specific compliance guides and essential startup tools
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-          <PracticeLaunchWidget />
-          
-          <ComplianceSystem />
-
-          <AuditDefenseToolkit />
-        </div>
+        <PracticeLaunchWidget />
       </section>
 
-      {/* CEU Tracker & Workspace */}
-      <section className="mb-10">
-        <h2 className="text-base font-semibold text-gray-900 mb-2">Your Workspace</h2>
-        <p className="text-sm text-gray-600 mb-6">
-          Track your BACB compliance and plan your practice finances
-        </p>
+      {/* Free Quick Wins */}
+      <section className="mb-12">
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h2 className="text-base font-semibold text-gray-900 mb-1">Free Quick Wins</h2>
+            <p className="text-sm text-gray-600">
+              Start building your practice today with these free tools
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">
+            FREE ACCESS
+          </span>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {isPaid && <CEUProgressWidget />}
-
           <MRRCalculator 
             userTier={userTier}
             onUpgradeClick={() => setShowUpgradeModal(true)}
           />
+          
+          <FoundationsCourseCard />
         </div>
       </section>
+
+      {/* Premium: Skip the Line */}
+      {!isPaid && (
+        <section className="mb-12">
+          <div className="mb-6">
+            <div className="flex items-center gap-3 mb-2">
+              <h2 className="text-base font-semibold text-gray-900">Skip the Line</h2>
+              <span className="text-sm text-gray-600">→ Fast-track with expert guidance</span>
+            </div>
+            <p className="text-sm text-gray-600">
+              Join 200+ BCBAs who are building independent practices with complete systems
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <LockedFeatureCard
+              title="CEU Tracker"
+              description="Never miss a BACB recertification deadline"
+              features={[
+                'Track 32 CEU hours across 4 categories',
+                'Auto-generate BACB audit packets',
+                'Certificate vault with secure storage'
+              ]}
+              onUpgrade={() => setShowUpgradeModal(true)}
+            />
+
+            <LockedFeatureCard
+              title="Compliance Operating System"
+              description="4 essential frameworks to protect your practice"
+              features={[
+                'HIPAA-ready operations kit',
+                'Ethics guardrails with BACB scenarios',
+                'Client agreements & money systems'
+              ]}
+              onUpgrade={() => setShowUpgradeModal(true)}
+            />
+
+            <LockedFeatureCard
+              title="Audit Defense Toolkit"
+              description="Stay audit-ready with documentation systems"
+              features={[
+                'Medicaid audit prep & triggers',
+                'Payer credentialing shortcuts',
+                'Clinical documentation templates'
+              ]}
+              onUpgrade={() => setShowUpgradeModal(true)}
+            />
+          </div>
+        </section>
+      )}
+
+      {/* Paid Users: Show actual tools */}
+      {isPaid && (
+        <section className="mb-12">
+          <h2 className="text-base font-semibold text-gray-900 mb-2">Your Premium Toolkit</h2>
+          <p className="text-sm text-gray-600 mb-6">
+            Complete compliance and audit-readiness systems
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <CEUProgressWidget />
+            <ComplianceSystem />
+            <AuditDefenseToolkit />
+          </div>
+        </section>
+      )}
 
       {/* Learning Path */}
       <section className="mb-10">
