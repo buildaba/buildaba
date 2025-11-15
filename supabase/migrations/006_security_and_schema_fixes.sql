@@ -16,17 +16,20 @@
 
 -- Fix profile_specializations policies
 DROP POLICY IF EXISTS "Users can manage their own specializations" ON profile_specializations;
+DROP POLICY IF EXISTS "Users can insert their own specializations" ON profile_specializations;
 CREATE POLICY "Users can insert their own specializations"
   ON profile_specializations FOR INSERT
   TO authenticated
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can update their own specializations" ON profile_specializations;
 CREATE POLICY "Users can update their own specializations"
   ON profile_specializations FOR UPDATE
   TO authenticated
   USING (auth.uid() = user_id)
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can delete their own specializations" ON profile_specializations;
 CREATE POLICY "Users can delete their own specializations"
   ON profile_specializations FOR DELETE
   TO authenticated
@@ -34,17 +37,20 @@ CREATE POLICY "Users can delete their own specializations"
 
 -- Fix profile_preferences policies
 DROP POLICY IF EXISTS "Users can manage their own preferences" ON profile_preferences;
+DROP POLICY IF EXISTS "Users can insert their own preferences" ON profile_preferences;
 CREATE POLICY "Users can insert their own preferences"
   ON profile_preferences FOR INSERT
   TO authenticated
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can update their own preferences" ON profile_preferences;
 CREATE POLICY "Users can update their own preferences"
   ON profile_preferences FOR UPDATE
   TO authenticated
   USING (auth.uid() = user_id)
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can delete their own preferences" ON profile_preferences;
 CREATE POLICY "Users can delete their own preferences"
   ON profile_preferences FOR DELETE
   TO authenticated
@@ -52,17 +58,20 @@ CREATE POLICY "Users can delete their own preferences"
 
 -- Fix profile_constraints policies
 DROP POLICY IF EXISTS "Users can manage their own constraints" ON profile_constraints;
+DROP POLICY IF EXISTS "Users can insert their own constraints" ON profile_constraints;
 CREATE POLICY "Users can insert their own constraints"
   ON profile_constraints FOR INSERT
   TO authenticated
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can update their own constraints" ON profile_constraints;
 CREATE POLICY "Users can update their own constraints"
   ON profile_constraints FOR UPDATE
   TO authenticated
   USING (auth.uid() = user_id)
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can delete their own constraints" ON profile_constraints;
 CREATE POLICY "Users can delete their own constraints"
   ON profile_constraints FOR DELETE
   TO authenticated
@@ -70,17 +79,20 @@ CREATE POLICY "Users can delete their own constraints"
 
 -- Fix certification_cycles policies
 DROP POLICY IF EXISTS "Users can manage their own certification cycles" ON certification_cycles;
+DROP POLICY IF EXISTS "Users can insert their own certification cycles" ON certification_cycles;
 CREATE POLICY "Users can insert their own certification cycles"
   ON certification_cycles FOR INSERT
   TO authenticated
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can update their own certification cycles" ON certification_cycles;
 CREATE POLICY "Users can update their own certification cycles"
   ON certification_cycles FOR UPDATE
   TO authenticated
   USING (auth.uid() = user_id)
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can delete their own certification cycles" ON certification_cycles;
 CREATE POLICY "Users can delete their own certification cycles"
   ON certification_cycles FOR DELETE
   TO authenticated
@@ -88,17 +100,20 @@ CREATE POLICY "Users can delete their own certification cycles"
 
 -- Fix ceu_entries policies
 DROP POLICY IF EXISTS "Users can manage their own CEU entries" ON ceu_entries;
+DROP POLICY IF EXISTS "Users can insert their own CEU entries" ON ceu_entries;
 CREATE POLICY "Users can insert their own CEU entries"
   ON ceu_entries FOR INSERT
   TO authenticated
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can update their own CEU entries" ON ceu_entries;
 CREATE POLICY "Users can update their own CEU entries"
   ON ceu_entries FOR UPDATE
   TO authenticated
   USING (auth.uid() = user_id)
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can delete their own CEU entries" ON ceu_entries;
 CREATE POLICY "Users can delete their own CEU entries"
   ON ceu_entries FOR DELETE
   TO authenticated
@@ -106,17 +121,20 @@ CREATE POLICY "Users can delete their own CEU entries"
 
 -- Fix ceu_certificates policies
 DROP POLICY IF EXISTS "Users can manage their own certificates" ON ceu_certificates;
+DROP POLICY IF EXISTS "Users can insert their own certificates" ON ceu_certificates;
 CREATE POLICY "Users can insert their own certificates"
   ON ceu_certificates FOR INSERT
   TO authenticated
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can update their own certificates" ON ceu_certificates;
 CREATE POLICY "Users can update their own certificates"
   ON ceu_certificates FOR UPDATE
   TO authenticated
   USING (auth.uid() = user_id)
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can delete their own certificates" ON ceu_certificates;
 CREATE POLICY "Users can delete their own certificates"
   ON ceu_certificates FOR DELETE
   TO authenticated
@@ -177,25 +195,29 @@ CREATE TABLE IF NOT EXISTS quiz_results (
 ALTER TABLE quiz_results ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies for quiz_results
+DROP POLICY IF EXISTS "Users can view their own quiz results" ON quiz_results;
 CREATE POLICY "Users can view their own quiz results"
   ON quiz_results FOR SELECT
   TO authenticated
   USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can insert their own quiz results" ON quiz_results;
 CREATE POLICY "Users can insert their own quiz results"
   ON quiz_results FOR INSERT
   TO authenticated
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Anonymous users can insert quiz results" ON quiz_results;
 CREATE POLICY "Anonymous users can insert quiz results"
   ON quiz_results FOR INSERT
   TO anon
   WITH CHECK (user_id IS NULL);
 
-CREATE POLICY "Anonymous users can view their quiz results by ID"
+DROP POLICY IF EXISTS "Anonymous users can view unattached quiz results" ON quiz_results;
+CREATE POLICY "Anonymous users can view unattached quiz results"
   ON quiz_results FOR SELECT
   TO anon
-  USING (true);
+  USING (user_id IS NULL);
 
 -- Indexes for quiz_results
 CREATE INDEX IF NOT EXISTS idx_quiz_results_user_id ON quiz_results(user_id);
@@ -220,28 +242,33 @@ CREATE TABLE IF NOT EXISTS practice_setup_profile (
 ALTER TABLE practice_setup_profile ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies for practice_setup_profile
+DROP POLICY IF EXISTS "Users can view their own practice setup" ON practice_setup_profile;
 CREATE POLICY "Users can view their own practice setup"
   ON practice_setup_profile FOR SELECT
   TO authenticated
   USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can insert their own practice setup" ON practice_setup_profile;
 CREATE POLICY "Users can insert their own practice setup"
   ON practice_setup_profile FOR INSERT
   TO authenticated
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can update their own practice setup" ON practice_setup_profile;
 CREATE POLICY "Users can update their own practice setup"
   ON practice_setup_profile FOR UPDATE
   TO authenticated
   USING (auth.uid() = user_id)
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can delete their own practice setup" ON practice_setup_profile;
 CREATE POLICY "Users can delete their own practice setup"
   ON practice_setup_profile FOR DELETE
   TO authenticated
   USING (auth.uid() = user_id);
 
 -- Trigger for updated_at
+DROP TRIGGER IF EXISTS update_practice_setup_profile_updated_at ON practice_setup_profile;
 CREATE TRIGGER update_practice_setup_profile_updated_at
   BEFORE UPDATE ON practice_setup_profile
   FOR EACH ROW
@@ -267,11 +294,13 @@ CREATE TABLE IF NOT EXISTS affiliate_tracking (
 ALTER TABLE affiliate_tracking ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies for affiliate_tracking (users can view their own, admins manage all)
+DROP POLICY IF EXISTS "Users can view their own affiliate tracking" ON affiliate_tracking;
 CREATE POLICY "Users can view their own affiliate tracking"
   ON affiliate_tracking FOR SELECT
   TO authenticated
   USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Service role can manage all affiliate tracking" ON affiliate_tracking;
 CREATE POLICY "Service role can manage all affiliate tracking"
   ON affiliate_tracking FOR ALL
   TO service_role
@@ -306,10 +335,15 @@ CREATE TABLE IF NOT EXISTS compliance_content (
 ALTER TABLE compliance_content ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies for compliance_content
+-- NOTE: This table contains public educational content (state regulations, compliance guides)
+-- All active content is intentionally publicly readable (similar to documentation/blog)
+-- Only service role (admins) can write/modify content
+DROP POLICY IF EXISTS "Anyone can view active compliance content" ON compliance_content;
 CREATE POLICY "Anyone can view active compliance content"
   ON compliance_content FOR SELECT
   USING (status = 'active');
 
+DROP POLICY IF EXISTS "Service role can manage compliance content" ON compliance_content;
 CREATE POLICY "Service role can manage compliance content"
   ON compliance_content FOR ALL
   TO service_role
@@ -317,6 +351,7 @@ CREATE POLICY "Service role can manage compliance content"
   WITH CHECK (true);
 
 -- Trigger for updated_at
+DROP TRIGGER IF EXISTS update_compliance_content_updated_at ON compliance_content;
 CREATE TRIGGER update_compliance_content_updated_at
   BEFORE UPDATE ON compliance_content
   FOR EACH ROW
