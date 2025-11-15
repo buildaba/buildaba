@@ -18,7 +18,7 @@ import {
 import CEUProgressWidget from '../components/CEUProgressWidget'
 import ComplianceSystem from '../components/ComplianceSystem'
 import AuditDefenseToolkit from '../components/AuditDefenseToolkit'
-import PracticeLaunchToolkit from '../components/PracticeLaunchToolkit'
+import ToolkitPreviewCard from '../components/ToolkitPreviewCard'
 import UpgradeModal from '../components/UpgradeModal'
 import LockedFeatureCard from '../components/LockedFeatureCard'
 import FoundationsCourseCard from '../components/FoundationsCourseCard'
@@ -132,9 +132,9 @@ export default function DashboardHome() {
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Left: Practice Launch Toolkit (spans 2 columns, full height) */}
+          {/* Left: Practice Launch Toolkit Preview (spans 2 columns) */}
           <div className="lg:col-span-2">
-            <PracticeLaunchToolkit />
+            <ToolkitPreviewCard />
           </div>
 
           {/* Right: Premium Cards (stacked, spans 1 column) */}
@@ -330,9 +330,9 @@ function NoQuizState() {
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Left: Practice Launch Toolkit (spans 2 columns, full height) */}
+          {/* Left: Practice Launch Toolkit Preview (spans 2 columns) */}
           <div className="lg:col-span-2">
-            <PracticeLaunchToolkit />
+            <ToolkitPreviewCard />
           </div>
 
           {/* Right: Community + Premium Cards (stacked, spans 1 column) */}

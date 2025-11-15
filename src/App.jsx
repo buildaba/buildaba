@@ -17,6 +17,7 @@ import DashboardHome from './pages/DashboardHome'
 import ProfilePage from './pages/ProfilePage'
 import ComplianceSystemPage from './pages/ComplianceSystemPage'
 import AuditDefenseToolkitPage from './pages/AuditDefenseToolkitPage'
+import ToolkitPage from './pages/ToolkitPage'
 import ConversionSignupScreen from './components/ConversionSignupScreen'
 import JoinPage from './pages/JoinPage'
 import FeaturesPage from './pages/FeaturesPage'
@@ -46,6 +47,7 @@ function App() {
         <Route path="compliance-system" element={<ComplianceSystemPage />} />
         <Route path="audit-defense" element={<AuditDefenseToolkitPage />} />
         <Route path="ceu-tracker" element={<CEUTrackerPage />} />
+        <Route path="toolkit" element={<ToolkitPage />} />
         <Route path="tracks" element={<TracksPage />} />
         <Route path="track/:trackSlug" element={<TrackDashboard />} />
         <Route path="templates" element={<TemplatesPage />} />
