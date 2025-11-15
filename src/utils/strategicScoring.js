@@ -72,6 +72,39 @@ const DELIVERY_MATCHES = {
 }
 
 export function calculateStrategicTrackScores(quizAnswers) {
+  // DEBUG: Log constants state at function entry
+  console.log('[Strategic Scoring] Function called', {
+    TRACK_METADATA_exists: typeof TRACK_METADATA !== 'undefined',
+    TRACK_CODES_exists: typeof TRACK_CODES !== 'undefined',
+    TRACK_NAMES_exists: typeof TRACK_NAMES !== 'undefined',
+    TRACK_METADATA_value: TRACK_METADATA,
+    quizAnswers_length: Array.isArray(quizAnswers) ? quizAnswers.length : Object.keys(quizAnswers || {}).length
+  })
+  
+  // CRITICAL: Validate track constants exist BEFORE any processing
+  // If these are undefined, the entire scoring system will crash
+  if (!TRACK_METADATA || !TRACK_CODES || !TRACK_NAMES) {
+    console.error('CRITICAL: Track constants are undefined', {
+      TRACK_METADATA: typeof TRACK_METADATA,
+      TRACK_CODES: typeof TRACK_CODES,
+      TRACK_NAMES: typeof TRACK_NAMES
+    })
+    
+    // Return minimal valid results to prevent crash
+    return {
+      topTrack: null,
+      secondTrack: null,
+      thirdTrack: null,
+      allTracks: [],
+      scores: { PC: 0, EDU: 0, OBM: 0, TH: 0, SUP: 0, AS: 0 },
+      warnings: [{
+        type: 'system_error',
+        severity: 'high',
+        message: 'Strategic scoring system encountered a critical error. Please refresh the page and try again.'
+      }]
+    }
+  }
+
   // Initialize scores and match factors
   const scores = {
     PC: 0,
@@ -84,12 +117,6 @@ export function calculateStrategicTrackScores(quizAnswers) {
 
   const matchFactors = initializeMatchFactors()
   const warnings = []
-  
-  // Defensive guard: ensure match factors initialized properly
-  if (!matchFactors || typeof matchFactors !== 'object') {
-    console.error('matchFactors initialization failed')
-    return formatResults(scores, warnings, {})
-  }
 
   if (!quizAnswers || Object.keys(quizAnswers).length === 0) {
     return formatResults(scores, warnings, matchFactors)
@@ -180,11 +207,6 @@ export function calculateStrategicTrackScores(quizAnswers) {
 
   if (!credentialingWilling) {
     tracks.forEach(track => {
-      // Defensive guard: ensure track metadata exists
-      if (!TRACK_METADATA || !TRACK_METADATA[track]) {
-        console.error(`TRACK_METADATA missing for track: ${track}`)
-        return
-      }
       const isClinical = TRACK_METADATA[track].isClinical
       matchFactors[track].credentialing = {
         matched: false,
@@ -345,11 +367,6 @@ export function calculateStrategicTrackScores(quizAnswers) {
   
   // Revenue Timeline Matching: Compare speed preference to track launch times
   ['PC', 'EDU', 'OBM', 'TH', 'SUP', 'AS'].forEach(track => {
-    // Defensive guard: ensure track metadata exists
-    if (!TRACK_METADATA || !TRACK_METADATA[track]) {
-      console.error(`TRACK_METADATA missing for track: ${track}`)
-      return
-    }
     const launchTime = TRACK_METADATA[track].launchTime
     let timelineMatched = false
     let timelineStrength = null
@@ -390,11 +407,6 @@ export function calculateStrategicTrackScores(quizAnswers) {
   
   // Credentialing Matching: Always provide informational context
   ['PC', 'EDU', 'OBM', 'TH', 'SUP', 'AS'].forEach(track => {
-    // Defensive guard: ensure track metadata exists
-    if (!TRACK_METADATA || !TRACK_METADATA[track]) {
-      console.error(`TRACK_METADATA missing for track: ${track}`)
-      return
-    }
     const isClinical = TRACK_METADATA[track].isClinical
     
     if (credentialingWilling === 'no') {
@@ -538,30 +550,12 @@ export function calculateStrategicTrackScores(quizAnswers) {
 }
 
 function formatResults(scores, warnings, matchFactors = {}) {
-  // Defensive guard: ensure track constants are defined
-  if (!TRACK_CODES || !TRACK_NAMES || !TRACK_METADATA) {
-    console.error('Track constants (TRACK_CODES, TRACK_NAMES, TRACK_METADATA) are undefined')
-    // Return minimal valid results to prevent complete failure
-    return {
-      topTrack: null,
-      secondTrack: null,
-      thirdTrack: null,
-      allTracks: [],
-      scores,
-      warnings: [...warnings, {
-        type: 'system_error',
-        severity: 'high',
-        message: 'Strategic scoring system encountered an error. Please refresh the page and try again.'
-      }]
-    }
-  }
-
   const trackArray = Object.entries(scores).map(([code, score]) => ({
     code,
-    slug: TRACK_CODES[code] || code.toLowerCase(),
-    name: TRACK_NAMES[code] || code,
+    slug: TRACK_CODES[code],
+    name: TRACK_NAMES[code],
     score: Math.max(0, score),
-    metadata: TRACK_METADATA[code] || { isClinical: false, launchTime: 90, complexity: 'moderate' },
+    metadata: TRACK_METADATA[code],
     matchFactors: matchFactors[code] || {}
   }))
 
