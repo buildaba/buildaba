@@ -99,6 +99,92 @@ export function calculateStrategicTrackScores(quizAnswers) {
   const hoursPerWeek = quizAnswers[5]?.value
   const budget = quizAnswers[6]?.value
 
+  // Count how many strategic dimensions have data
+  const strategicAnswerCount = [
+    buyerPreference, 
+    deliveryStyle, 
+    hoursPerWeek, 
+    budget,
+    speedToRevenue, 
+    credentialingWilling
+  ].filter(v => v !== undefined && v !== null).length
+
+  // Warn if missing strategic questions (legacy quiz data)
+  if (strategicAnswerCount < 6) {
+    warnings.push({
+      type: 'incomplete_strategic_data',
+      severity: 'info',
+      message: `Limited strategic matching available. ${6 - strategicAnswerCount} question(s) were not answered. For best results, retake the quiz to get personalized match factors.`
+    })
+  }
+
+  // Set default "Not answered" labels for all missing strategic dimensions
+  // These are defensive defaults applied BEFORE scoring logic to ensure consistent UI
+  const tracks = ['PC', 'EDU', 'OBM', 'TH', 'SUP', 'AS']
+  
+  if (!buyerPreference) {
+    tracks.forEach(track => {
+      matchFactors[track].buyerPreference = { 
+        matched: false, 
+        strength: null, 
+        label: 'Target buyer preference not specified' 
+      }
+    })
+  }
+
+  if (!deliveryStyle) {
+    tracks.forEach(track => {
+      matchFactors[track].deliveryStyle = { 
+        matched: false, 
+        strength: null, 
+        label: 'Delivery style preference not specified' 
+      }
+    })
+  }
+
+  if (!hoursPerWeek) {
+    tracks.forEach(track => {
+      matchFactors[track].timeCommitment = {
+        matched: false,
+        strength: null,
+        label: 'Time availability not specified'
+      }
+    })
+  }
+
+  if (!budget) {
+    tracks.forEach(track => {
+      matchFactors[track].budget = {
+        matched: false,
+        strength: null,
+        label: 'Startup budget not specified'
+      }
+    })
+  }
+
+  if (!speedToRevenue) {
+    tracks.forEach(track => {
+      matchFactors[track].revenueTimeline = {
+        matched: false,
+        strength: null,
+        label: 'Revenue timeline not specified'
+      }
+    })
+  }
+
+  if (!credentialingWilling) {
+    tracks.forEach(track => {
+      const isClinical = TRACK_METADATA[track].isClinical
+      matchFactors[track].credentialing = {
+        matched: false,
+        strength: null,
+        label: isClinical 
+          ? 'Requires insurance credentialing (3-6 months)' 
+          : 'No credentialing required'
+      }
+    })
+  }
+
   // Buyer preference labels for plain language
   const buyerLabels = {
     'parents': 'Serves parents seeking behavior guidance',

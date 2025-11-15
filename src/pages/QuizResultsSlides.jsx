@@ -98,6 +98,7 @@ export default function QuizResultsSlides() {
       let strategicTrackResults = []
       try {
         // Convert answersObj to properly ordered array format for strategic scoring
+        // Pad through index 15 to ensure strategic questions (Q5, Q6, Q10-15) have slots
         let answersArray
         if (Array.isArray(answersObj)) {
           answersArray = answersObj
@@ -111,7 +112,8 @@ export default function QuizResultsSlides() {
             if (numericKeys.length === 0) {
               answersArray = []
             } else {
-              const maxIndex = Math.max(...numericKeys)
+              // Ensure array is padded through index 15 for strategic questions
+              const maxIndex = Math.max(...numericKeys, 15)
               answersArray = Array(maxIndex + 1).fill(null)
               Object.entries(answersObj).forEach(([key, value]) => {
                 const index = parseInt(key, 10)
@@ -123,6 +125,15 @@ export default function QuizResultsSlides() {
           }
         } else {
           answersArray = []
+        }
+        
+        // Log warning if legacy quiz data detected (missing strategic questions)
+        if (answersArray.length > 0 && answersArray.length < 16) {
+          console.warn('[Quiz Data] Legacy quiz detected - answers array shorter than expected:', {
+            length: answersArray.length,
+            expected: 16,
+            strategicQuestionsAvailable: answersArray.slice(11, 16).filter(a => a).length
+          })
         }
         
         if (answersArray.length > 0) {
