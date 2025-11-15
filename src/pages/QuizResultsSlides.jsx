@@ -9,6 +9,8 @@ import { tracks } from '../data/tracks'
 import { ChevronLeft, ChevronRight, Rocket, ArrowRight, TrendingUp, AlertTriangle, AlertCircle, Info } from 'lucide-react'
 import SignupModal from '../components/SignupModal'
 import ShareButtons from '../components/ShareButtons'
+import StrategicFitBadge from '../components/StrategicFitBadge'
+import MatchFactorsAccordion from '../components/MatchFactorsAccordion'
 
 export default function QuizResultsSlides() {
   const { user } = useAuth()
@@ -90,15 +92,10 @@ export default function QuizResultsSlides() {
 
       // Generate justifications with FULL dataset before slicing
       const justifications = generateTrackJustifications(allTracksWithData, quizSummary)
-      
-      // Now slice to top 3 and attach justifications
-      const modelsWithJustifications = allTracksWithData.slice(0, 3).map(track => ({
-        ...track,
-        justification: justifications[track.slug] || justifications[track.code] || 'Matches your overall profile and goals'
-      }))
 
-      // Calculate strategic scoring warnings
+      // Calculate strategic scoring to get warnings AND matchFactors
       let calculatedWarnings = []
+      let strategicTrackResults = []
       try {
         // Convert answersObj to properly ordered array format for strategic scoring
         let answersArray
@@ -131,10 +128,117 @@ export default function QuizResultsSlides() {
         if (answersArray.length > 0) {
           const strategicResults = calculateStrategicTrackScores(answersArray)
           calculatedWarnings = strategicResults.warnings || []
+          strategicTrackResults = strategicResults.tracks || []
         }
       } catch (err) {
-        console.error('Error calculating warnings:', err)
+        console.error('Error calculating strategic scores:', err)
       }
+
+      // Create comprehensive lookup for strategic track results (matchFactors)
+      // Map all possible code variations to strategic data
+      const strategicLookup = {}
+      const codeMapping = {
+        // Official track slugs from tracksData.js
+        'parent-coaching': 'PC',
+        'educator-pd': 'EDU',
+        'obm-consulting': 'OBM',
+        'supervision': 'SUP',
+        'clinical-therapy': 'TH',
+        'assessment': 'AS',
+        // Common variations with underscores
+        'parent_coaching': 'PC',
+        'educator_pd': 'EDU',
+        'obm_consulting': 'OBM',
+        'clinical_therapy': 'TH',
+        // Common variations without separators
+        'parentcoaching': 'PC',
+        'educatorpd': 'EDU',
+        'obmconsulting': 'OBM',
+        'clinicaltherapy': 'TH',
+        // Alternative names
+        'education': 'EDU',
+        'edu': 'EDU',
+        'obm': 'OBM',
+        'therapy': 'TH',
+        'sup': 'SUP',
+        // Legacy names
+        'clinic-operations': 'OBM',
+        'clinic_operations': 'OBM',
+        'supervision-training': 'SUP',
+        'supervision_training': 'SUP',
+        'specialized-assessments': 'AS',
+        'specialized_assessments': 'AS',
+        // Additional variations
+        'educator-development': 'EDU',
+        'educator_development': 'EDU',
+        'assessment-services': 'AS',
+        'assessment_services': 'AS'
+      }
+      
+      strategicTrackResults.forEach(track => {
+        if (track.code) {
+          // Index by code (e.g., 'PC')
+          strategicLookup[track.code] = track
+          strategicLookup[track.code.toLowerCase()] = track
+          
+          // Index by slug variations if available
+          if (track.slug) {
+            strategicLookup[track.slug] = track
+            strategicLookup[track.slug.replace(/-/g, '_')] = track
+            strategicLookup[track.slug.replace(/-/g, '')] = track
+          }
+        }
+      })
+      
+      // Now slice to top 3 and attach justifications + matchFactors
+      const modelsWithJustifications = allTracksWithData.slice(0, 3).map((track, index) => {
+        // Normalize the track code to match strategic scoring codes (PC, EDU, OBM, TH, SUP, AS)
+        let normalizedCode = track.code?.toUpperCase()
+        if (!normalizedCode || normalizedCode.length > 3) {
+          // Try mapping from slug/code variations
+          normalizedCode = codeMapping[track.code?.toLowerCase()] || 
+                          codeMapping[track.slug?.toLowerCase()] ||
+                          track.code?.toUpperCase()
+        }
+        
+        // Try lookup with normalized code, original code, and slug
+        const strategicData = strategicLookup[normalizedCode] || 
+                              strategicLookup[track.code] || 
+                              strategicLookup[track.slug] ||
+                              {}
+        
+        // Verify lookup succeeded (development debugging)
+        if (!strategicData.percentage && !strategicData.score) {
+          console.warn(`[Strategic Scoring] Lookup failed for track:`, {
+            trackCode: track.code,
+            trackSlug: track.slug,
+            normalizedCode,
+            availableKeys: Object.keys(strategicLookup)
+          })
+        }
+        
+        // Use strategic percentage if available, otherwise calculate from strategic scores
+        let percentage
+        if (strategicData.percentage !== undefined && strategicData.percentage !== null) {
+          percentage = strategicData.percentage
+          console.log(`[Strategic Scoring] Using pre-calculated percentage for ${track.name}: ${percentage}%`)
+        } else if (strategicData.score && strategicTrackResults[0]?.score) {
+          // Fallback: calculate from strategic scores (not absolute practice model scores)
+          percentage = Math.round((strategicData.score / strategicTrackResults[0].score) * 100)
+          console.log(`[Strategic Scoring] Calculated percentage for ${track.name}: ${percentage}%`)
+        } else {
+          // Last resort: use 100% for #1, decrement by 5% for each position
+          percentage = 100 - (index * 5)
+          console.warn(`[Strategic Scoring] Using position-based fallback for ${track.name}: ${percentage}%`)
+        }
+        
+        return {
+          ...track,
+          justification: justifications[track.slug] || justifications[track.code] || 'Matches your overall profile and goals',
+          matchFactors: strategicData.matchFactors || null,
+          percentage
+        }
+      })
 
       setQuizData({ tracks: practiceModelScores, answers: answersObj })
       setSummary(quizSummary)
@@ -534,30 +638,26 @@ function Slide1PracticeModels({ practiceModels, warnings = [] }) {
                   {index + 1}
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-lg font-bold text-gray-900 mb-1">{model.name}</h3>
-                  <div className="flex items-center gap-2 mb-2">
-                    <div className="flex-1 bg-gray-200 rounded-full h-2">
-                      <div 
-                        className="bg-[#FF6B58] h-2 rounded-full transition-all duration-500"
-                        style={{ width: `${Math.min(100, (model.score / (practiceModels[0]?.score || 1)) * 100)}%` }}
-                      />
-                    </div>
-                    <span className="text-xs font-semibold text-gray-600">
-                      {Math.round((model.score / (practiceModels[0]?.score || 1)) * 100)}% fit
-                    </span>
+                  <div className="flex items-center gap-2 mb-1">
+                    <h3 className="text-lg font-bold text-gray-900">{model.name}</h3>
+                    <StrategicFitBadge percentage={model.percentage} />
                   </div>
+                </div>
+              </div>
+              <div className="pl-13">
+                <p className="text-sm text-gray-700 mb-3">
+                  <span className="font-semibold">Why this matches:</span> {model.justification}
+                </p>
+                <p className="text-xs text-gray-600 mb-3">
+                  <span className="font-semibold">Work locations:</span> {locations.join(' • ')}
+                </p>
+                {model.matchFactors && (
+                  <MatchFactorsAccordion matchFactors={model.matchFactors} trackName={model.name} />
+                )}
               </div>
             </div>
-            <div className="pl-13">
-              <p className="text-sm text-gray-700 mb-2">
-                <span className="font-semibold">Why this matches:</span> {model.justification}
-              </p>
-              <p className="text-xs text-gray-600 mt-2">
-                <span className="font-semibold">Work locations:</span> {locations.join(' • ')}
-              </p>
-            </div>
-          </div>
-        )})}
+          )
+        })}
       </div>
 
       <div className="mt-5 bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
