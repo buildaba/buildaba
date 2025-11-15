@@ -35,6 +35,15 @@ The frontend is built with React 19, Vite 7, and React Router DOM v7 for client-
 - Fixed question index mapping in `assignArchetype()` and `getQuizSummary()` after adding 3 qualifier questions (Q1-Q3) that shifted all subsequent question indices
 - Added Array.isArray() guards to prevent ".map is not a function" errors on constraints/challenges fields
 
+**Database Schema Cleanup (Nov 15, 2025):**
+- Removed 4 unused tables that were never referenced in the codebase:
+  - `ceu_certificates` (CEU certificate storage - feature not implemented)
+  - `profile_specializations` (BCBA specializations - never queried)
+  - `profile_preferences` (revenue goals, time availability - never used)
+  - `profile_constraints` (constraint tracking - never queried)
+- Migration 008 includes verification queries to confirm successful cleanup and check RLS policy coverage
+- Active database tables: `profiles`, `memberships`, `quiz_responses`, `quiz_results`, `track_scores`, `progress_states`, `certification_cycles`, `ceu_entries`, `compliance_content`, `practice_setup_profile`, `affiliate_tracking`, `user_activity`
+
 ### Feature Specifications
 
 Key features include an 8-question Practice Model Assessment at `/quiz` which captures user data, stores responses, and recommends top 3 practice models. This assessment is part of an optimized conversion funnel, incorporating a quiz landing page, enhanced UX, an AI processing screen, archetype assignment, and a slides-based results page. The Practice Command Center Dashboard (`/dashboard`) provides a personalized experience based on quiz results. Core functionalities include Practice Model Analysis, an LLM-optimized `/tools` directory, and a filterable Template Library (`/templates`). The Practice Launch Assistant is a standalone widget offering state-specific compliance checklists and affiliate recommendations. The platform also includes a Hierarchical Compliance System (Compliance Operating System and Audit Defense Toolkit) with paid access, and a Freemium CEU Tracker for BACB recertification compliance, offering both free tracking features and premium services like certificate vaults and audit packet generation. Product and feature naming prioritize clarity and professional trust, using terms like "Practice Model" and "Assessment" to resonate with BCBAs.
