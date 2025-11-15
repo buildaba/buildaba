@@ -65,7 +65,7 @@ const SECTION_ORDER = [
   'telehealth_setup'
 ]
 
-export default function PracticeLaunchWidget() {
+export default function PracticeLaunchToolkit() {
   const navigate = useNavigate()
   const [expandedSection, setExpandedSection] = useState(null)
 
@@ -81,7 +81,7 @@ export default function PracticeLaunchWidget() {
         className="w-full p-6 border-b border-gray-200 hover:bg-gray-50 transition text-left"
       >
         <div className="flex items-center justify-between mb-2">
-          <h3 className="text-lg font-bold text-gray-900">Practice Launch Assistant</h3>
+          <h3 className="text-lg font-bold text-gray-900">Practice Launch Toolkit</h3>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">
             FREE
           </span>

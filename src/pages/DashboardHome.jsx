@@ -14,11 +14,10 @@ import {
   ChevronRight,
   Lock
 } from 'lucide-react'
-import MRRCalculator from '../components/MRRCalculator'
 import CEUProgressWidget from '../components/CEUProgressWidget'
 import ComplianceSystem from '../components/ComplianceSystem'
 import AuditDefenseToolkit from '../components/AuditDefenseToolkit'
-import PracticeLaunchWidget from '../components/PracticeLaunchWidget'
+import PracticeLaunchToolkit from '../components/PracticeLaunchToolkit'
 import UpgradeModal from '../components/UpgradeModal'
 import LockedFeatureCard from '../components/LockedFeatureCard'
 import FoundationsCourseCard from '../components/FoundationsCourseCard'
@@ -84,36 +83,24 @@ export default function DashboardHome() {
         </p>
       </div>
 
-      {/* Hero: Start Here */}
+      {/* Hero: Practice Launch Toolkit */}
       <section className="mb-12">
-        <h2 className="text-base font-semibold text-gray-900 mb-2">Your Next Step</h2>
+        <h2 className="text-base font-semibold text-gray-900 mb-2">Your Practice Launch Toolkit</h2>
         <p className="text-sm text-gray-600 mb-6">
-          State-specific compliance guides and essential startup tools
+          Everything you need to launch your independent BCBA practice — completely free
         </p>
 
-        <PracticeLaunchWidget />
+        <PracticeLaunchToolkit />
       </section>
 
-      {/* Free Quick Wins */}
+      {/* Continue Learning */}
       <section className="mb-12">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h2 className="text-base font-semibold text-gray-900 mb-1">Free Quick Wins</h2>
-            <p className="text-sm text-gray-600">
-              Start building your practice today with these free tools
-            </p>
-          </div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">
-            FREE ACCESS
-          </span>
-        </div>
+        <h2 className="text-base font-semibold text-gray-900 mb-2">Continue Learning</h2>
+        <p className="text-sm text-gray-600 mb-6">
+          Free foundational course to understand practice models
+        </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <MRRCalculator 
-            userTier={userTier}
-            onUpgradeClick={() => setShowUpgradeModal(true)}
-          />
-          
+        <div className="max-w-xl">
           <FoundationsCourseCard />
         </div>
       </section>
@@ -319,9 +306,7 @@ function NoQuizState() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <PracticeLaunchWidget />
-          
-          <MRRCalculator userTier="free" />
+          <PracticeLaunchToolkit />
 
           <div className="bg-white border border-gray-200 rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-center gap-3 mb-4">
