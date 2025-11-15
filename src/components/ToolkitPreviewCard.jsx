@@ -16,12 +16,16 @@ export default function ToolkitPreviewCard() {
   }, [user?.id])
 
   async function loadUserProgress() {
+    if (!user) {
+      setLoading(false)
+      setSetupProfile(null)
+      return
+    }
+
     setLoading(true)
     try {
-      if (user) {
-        const profileData = await getPracticeSetupProfile(user.id)
-        setSetupProfile(profileData)
-      }
+      const profileData = await getPracticeSetupProfile(user.id)
+      setSetupProfile(profileData)
     } catch (error) {
       console.error('Error loading user progress:', error)
     } finally {
