@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
 import { tracks } from '../data/tracks'
+import { calculatePracticeModelRecommendations } from '../utils/simpleScoring'
 
 export default function SignupModal({ isOpen, onClose, featureName, onSignInClick }) {
   const { signUpWithEmail, signInWithGoogle } = useAuth()
@@ -43,75 +44,35 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
   
   if (!isOpen) return null
 
-  // Calculate practice model scores from quiz answers
+  // Calculate practice model scores using the same simple scorer as results page
   const calculateScores = (quizData) => {
-    const scores = { PC: 0, EDU: 0, OBM: 0, TH: 0, SUP: 0, AS: 0 }
-    
-    // Quiz format (NewQuizPage) - answers stored with string keys
-    if (quizData && typeof quizData === 'object' && quizData.answers) {
-      const answers = quizData.answers
-      
-      // Iterate through all question IDs (stored as strings)
-      Object.keys(answers).forEach(questionId => {
-        const answer = answers[questionId]
-        
-        // Handle single-select questions with scores property
-        if (answer && answer.scores) {
-          Object.entries(answer.scores).forEach(([track, points]) => {
-            scores[track] = (scores[track] || 0) + points
-          })
-        }
-        
-        // Handle multi-select questions - normalize to array first
-        let items = []
-        if (Array.isArray(answer)) {
-          items = answer
-        } else if (answer && typeof answer === 'object' && !answer.scores) {
-          // Handle object format (convert to array)
-          items = Object.values(answer)
-        }
-        
-        // Process items for impacts/boosts
-        items.forEach(item => {
-          if (!item) return
-          
-          // Constraints have negative impacts
-          if (item.impacts) {
-            Object.entries(item.impacts).forEach(([track, points]) => {
-              scores[track] = (scores[track] || 0) + points
-            })
-          }
-          // Challenges have positive boosts
-          if (item.boosts) {
-            Object.entries(item.boosts).forEach(([track, points]) => {
-              scores[track] = (scores[track] || 0) + points
-            })
-          }
-        })
-      })
+    if (!quizData || !quizData.answers) {
+      return {
+        topTrack: null,
+        secondTrack: null,
+        thirdTrack: null,
+        allTracks: []
+      }
     }
 
-    // Map track codes to full track data from tracks (normalized schema)
-    const trackCodeToData = {}
-    tracks.forEach(track => {
-      trackCodeToData[track.code] = {
-        ...track,
-      }
+    // Convert answers object to array format while preserving indices
+    // (Quiz answers are stored with string keys: '0', '1', '2', etc.)
+    const answers = quizData.answers
+    const maxIndex = Math.max(...Object.keys(answers).map(k => parseInt(k)))
+    const answersArray = new Array(maxIndex + 1)
+    
+    Object.entries(answers).forEach(([key, value]) => {
+      answersArray[parseInt(key)] = value
     })
-
-    // Build allTracks array with full track data
-    const allTracks = Object.entries(scores)
-      .sort(([, a], [, b]) => b - a)
-      .map(([code, score]) => ({
-        ...trackCodeToData[code],
-        score
-      }))
-
+    
+    // Use the same scorer as QuizResultsSlides
+    const scoringResults = calculatePracticeModelRecommendations(answersArray)
+    
     return {
-      topTrack: allTracks[0]?.name || null,
-      secondTrack: allTracks[1]?.name || null,
-      thirdTrack: allTracks[2]?.name || null,
-      allTracks
+      topTrack: scoringResults.topTrack,
+      secondTrack: scoringResults.secondTrack,
+      thirdTrack: scoringResults.thirdTrack,
+      allTracks: scoringResults.allTracks
     }
   }
 
