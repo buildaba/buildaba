@@ -55,6 +55,9 @@ The frontend is built with React 19, Vite 7, and React Router DOM v7 for client-
   - `getValue()` helper now handles all primitive types: arrays, strings, numbers, booleans
   - Prevents null overwrites - only saves track_scores when ≥3 recommendations exist
   - Correctly preserves multi-select answers (constraints, challenges arrays)
+  - Saves complete `allTracks` array to `scores.allTracks` for dashboard sync
+  - Uses nullish coalescing (`??`) to safely handle null/undefined scores
+- Dashboard sync: Quiz results and dashboard now show identical recommendations in same order
 - Strategic scoring code remains in codebase but is no longer used
 - MatchFactors temporarily removed from UI (simple scorer doesn't generate them yet)
 
