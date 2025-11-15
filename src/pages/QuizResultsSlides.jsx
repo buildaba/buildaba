@@ -201,55 +201,58 @@ export default function QuizResultsSlides() {
         }
       })
       
-      // Now slice to top 3 and attach justifications + matchFactors
-      const modelsWithJustifications = allTracksWithData.slice(0, 3).map((track, index) => {
-        // Normalize the track code to match strategic scoring codes (PC, EDU, OBM, TH, SUP, AS)
-        let normalizedCode = track.code?.toUpperCase()
-        if (!normalizedCode || normalizedCode.length > 3) {
-          // Try mapping from slug/code variations
-          normalizedCode = codeMapping[track.code?.toLowerCase()] || 
-                          codeMapping[track.slug?.toLowerCase()] ||
-                          track.code?.toUpperCase()
+      // Build top 3 practice models from STRATEGIC SCORES (source of truth)
+      // Guard: If strategic scoring failed (< 3 tracks), use legacy scores for display only
+      const useStrategicScoring = strategicTrackResults && strategicTrackResults.length >= 3
+      
+      let modelsWithJustifications
+      if (useStrategicScoring) {
+        console.log('[Strategic Scoring] Building top 3 from strategic scores')
+        modelsWithJustifications = strategicTrackResults.slice(0, 3).map((strategicTrack) => {
+          // Hydrate with full track metadata from tracksData.js
+          const trackMetadata = trackLookup[strategicTrack.code] || 
+                               trackLookup[strategicTrack.slug] ||
+                               {}
+          
+          return {
+            code: strategicTrack.code,
+            slug: strategicTrack.slug || trackMetadata.slug || strategicTrack.code.toLowerCase(),
+            name: strategicTrack.name || trackMetadata.name || strategicTrack.code,
+            score: strategicTrack.score,
+            percentage: strategicTrack.percentage,
+            justification: justifications[strategicTrack.code] || 'Matches your overall profile and goals',
+            matchFactors: strategicTrack.matchFactors || null,
+            ...trackMetadata
+          }
+        })
+      } else {
+        // Fallback to legacy practice model scores for DISPLAY ONLY (do NOT save to profile)
+        console.error('[Strategic Scoring] Strategic scoring failed - using legacy scores for display only')
+        calculatedWarnings.push({
+          type: 'scoring_error',
+          severity: 'high',
+          message: 'We encountered an issue calculating your strategic match. These recommendations are based on legacy scoring. Please retake the quiz for accurate strategic recommendations.'
+        })
+        
+        // Create placeholder matchFactors so accordion renders with fallback message
+        const fallbackMatchFactors = {
+          buyerPreference: { matched: false, strength: null, label: 'Strategic matching unavailable' },
+          deliveryStyle: { matched: false, strength: null, label: 'Strategic matching unavailable' },
+          timeCommitment: { matched: false, strength: null, label: 'Strategic matching unavailable' },
+          budget: { matched: false, strength: null, label: 'Strategic matching unavailable' },
+          revenueTimeline: { matched: false, strength: null, label: 'Strategic matching unavailable' },
+          credentialing: { matched: false, strength: null, label: 'Strategic matching unavailable' }
         }
         
-        // Try lookup with normalized code, original code, and slug
-        const strategicData = strategicLookup[normalizedCode] || 
-                              strategicLookup[track.code] || 
-                              strategicLookup[track.slug] ||
-                              {}
-        
-        // Verify lookup succeeded (development debugging)
-        if (!strategicData.percentage && !strategicData.score) {
-          console.warn(`[Strategic Scoring] Lookup failed for track:`, {
-            trackCode: track.code,
-            trackSlug: track.slug,
-            normalizedCode,
-            availableKeys: Object.keys(strategicLookup)
-          })
-        }
-        
-        // Use strategic percentage if available, otherwise calculate from strategic scores
-        let percentage
-        if (strategicData.percentage !== undefined && strategicData.percentage !== null) {
-          percentage = strategicData.percentage
-          console.log(`[Strategic Scoring] Using pre-calculated percentage for ${track.name}: ${percentage}%`)
-        } else if (strategicData.score && strategicTrackResults[0]?.score) {
-          // Fallback: calculate from strategic scores (not absolute practice model scores)
-          percentage = Math.round((strategicData.score / strategicTrackResults[0].score) * 100)
-          console.log(`[Strategic Scoring] Calculated percentage for ${track.name}: ${percentage}%`)
-        } else {
-          // Last resort: use 100% for #1, decrement by 5% for each position
-          percentage = 100 - (index * 5)
-          console.warn(`[Strategic Scoring] Using position-based fallback for ${track.name}: ${percentage}%`)
-        }
-        
-        return {
-          ...track,
-          justification: justifications[track.code] || justifications[normalizedCode] || justifications[track.slug] || 'Matches your overall profile and goals',
-          matchFactors: strategicData.matchFactors || null,
-          percentage
-        }
-      })
+        modelsWithJustifications = allTracksWithData.slice(0, 3).map((track, index) => {
+          return {
+            ...track,
+            percentage: null, // Don't show fabricated percentages in fallback mode
+            justification: justifications[track.code] || 'Matches your overall profile and goals',
+            matchFactors: fallbackMatchFactors
+          }
+        })
+      }
 
       setQuizData({ tracks: practiceModelScores, answers: answersObj })
       setSummary(quizSummary)
@@ -268,11 +271,19 @@ export default function QuizResultsSlides() {
           .update({ user_id: user.id })
           .eq('id', resultId)
 
-        // Save to user profile using strategic scores
-        await saveToUserProfile(answersObj, strategicTrackResults, result.archetype_id)
+        // Save to user profile using strategic scores (only if strategic scoring succeeded)
+        if (useStrategicScoring) {
+          await saveToUserProfile(answersObj, strategicTrackResults, result.archetype_id)
+        } else {
+          console.warn('[Strategic Scoring] Skipping profile save - strategic scoring failed')
+        }
       } else if (user && result.user_id === user.id) {
-        // Result already belongs to this user, just save to profile using strategic scores
-        await saveToUserProfile(answersObj, strategicTrackResults, result.archetype_id)
+        // Result already belongs to this user, just save to profile using strategic scores (only if strategic scoring succeeded)
+        if (useStrategicScoring) {
+          await saveToUserProfile(answersObj, strategicTrackResults, result.archetype_id)
+        } else {
+          console.warn('[Strategic Scoring] Skipping profile save - strategic scoring failed')
+        }
       }
     } catch (err) {
       console.error('Error loading quiz results:', err)

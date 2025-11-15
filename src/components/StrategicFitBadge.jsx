@@ -1,4 +1,9 @@
 export default function StrategicFitBadge({ percentage }) {
+  // Don't render badge if percentage is null/undefined (fallback mode)
+  if (percentage === null || percentage === undefined) {
+    return null
+  }
+
   const getColorClasses = (pct) => {
     if (pct >= 85) {
       return {

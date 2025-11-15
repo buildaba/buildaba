@@ -121,7 +121,7 @@ export default function DashboardHome() {
               track={track}
               rank={index + 1}
               isPaid={isPaid}
-              justification={trackJustifications[track.slug] || trackJustifications[track.code]}
+              justification={trackJustifications[track.code] || trackJustifications[track.slug]}
               onUpgradeClick={() => setShowUpgradeModal(true)}
             />
           ))}
