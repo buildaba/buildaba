@@ -44,6 +44,20 @@ The frontend is built with React 19, Vite 7, and React Router DOM v7 for client-
 - Migration 008 includes verification queries to confirm successful cleanup and check RLS policy coverage
 - Active database tables: `profiles`, `memberships`, `quiz_responses`, `quiz_results`, `track_scores`, `progress_states`, `certification_cycles`, `ceu_entries`, `compliance_content`, `practice_setup_profile`, `affiliate_tracking`, `user_activity`
 
+**Scoring System Refactor (Nov 15, 2025):**
+- Replaced complex strategic scoring system with simple, reliable lookup-table scoring (`src/utils/simpleScoring.js`)
+- Strategic scoring crashed when reading persisted data from database due to nested metadata expectations
+- New simple scorer uses flat quiz fields from `quiz_responses` table (buyer_preference, delivery_style, hours, budget, etc.)
+- Core functions:
+  - `normalizeQuizAnswers(answersArray)` - Extracts quiz fields from database format into flat object
+  - `calculatePracticeModelRecommendations(answersArray)` - Returns top 3 practice models using direct lookup tables
+- Data persistence fixes in `saveToUserProfile()`:
+  - `getValue()` helper now handles all primitive types: arrays, strings, numbers, booleans
+  - Prevents null overwrites - only saves track_scores when ≥3 recommendations exist
+  - Correctly preserves multi-select answers (constraints, challenges arrays)
+- Strategic scoring code remains in codebase but is no longer used
+- MatchFactors temporarily removed from UI (simple scorer doesn't generate them yet)
+
 ### Feature Specifications
 
 Key features include an 8-question Practice Model Assessment at `/quiz` which captures user data, stores responses, and recommends top 3 practice models. This assessment is part of an optimized conversion funnel, incorporating a quiz landing page, enhanced UX, an AI processing screen, archetype assignment, and a slides-based results page. The Practice Command Center Dashboard (`/dashboard`) provides a personalized experience based on quiz results. Core functionalities include Practice Model Analysis, an LLM-optimized `/tools` directory, and a filterable Template Library (`/templates`). The Practice Launch Assistant is a standalone widget offering state-specific compliance checklists and affiliate recommendations. The platform also includes a Hierarchical Compliance System (Compliance Operating System and Audit Defense Toolkit) with paid access, and a Freemium CEU Tracker for BACB recertification compliance, offering both free tracking features and premium services like certificate vaults and audit packet generation. Product and feature naming prioritize clarity and professional trust, using terms like "Practice Model" and "Assessment" to resonate with BCBAs.
