@@ -117,7 +117,7 @@ export default function DashboardHome() {
         </Link>
       )}
 
-      {/* Main Section: Toolkit + Resources */}
+      {/* Main Toolkit + Premium */}
       <section className="mb-12">
         {!isPaid && (
           <div className="mb-6">
@@ -131,24 +131,15 @@ export default function DashboardHome() {
           </div>
         )}
 
-        {/* Row 1: Toolkit + Continue Learning */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-          {/* Toolkit Preview */}
+          {/* Left: Practice Launch Toolkit Preview (spans 2 columns) */}
           <div className="lg:col-span-2">
             <ToolkitPreviewCard />
           </div>
 
-          {/* Continue Learning (Foundations) */}
-          <div>
-            <FoundationsCourseCard />
-          </div>
-        </div>
-
-        {/* Row 2: Premium Features Grid */}
-        {!isPaid ? (
-          <div>
-            <h3 className="text-sm font-semibold text-gray-900 mb-4">Premium Features</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+          {/* Right: Premium Cards (stacked, spans 1 column) */}
+          {!isPaid && (
+            <div className="space-y-6">
               <LockedFeatureCard
                 title="CEU Tracker"
                 description="Never miss a BACB recertification deadline"
@@ -182,90 +173,107 @@ export default function DashboardHome() {
                 onUpgrade={() => setShowUpgradeModal(true)}
               />
             </div>
-          </div>
-        ) : (
-          <div>
-            <h3 className="text-sm font-semibold text-gray-900 mb-4">Your Premium Toolkit</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-              <CEUProgressWidget />
-              <ComplianceSystem />
-              <AuditDefenseToolkit />
-            </div>
-          </div>
-        )}
-
-        {/* Row 3: Learning Path */}
-        <div className="mb-6">
-          <h3 className="text-sm font-semibold text-gray-900 mb-4">6-Month Learning Path</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <CourseCard
-              title="Month 1: Setup"
-              description="Legal entity, EIN, business bank account"
-              isFree={false}
-              isPaid={isPaid}
-              onUpgrade={() => setShowUpgradeModal(true)}
-            />
-            <CourseCard
-              title="Month 2: Compliance"
-              description="HIPAA, liability insurance, client agreements"
-              isFree={false}
-              isPaid={isPaid}
-              onUpgrade={() => setShowUpgradeModal(true)}
-            />
-            <CourseCard
-              title="Month 3: Systems"
-              description="EMR setup, billing systems, workflows"
-              isFree={false}
-              isPaid={isPaid}
-              onUpgrade={() => setShowUpgradeModal(true)}
-            />
-            <CourseCard
-              title="Month 4: Marketing"
-              description="Website, referral sources, outreach"
-              isFree={false}
-              isPaid={isPaid}
-              onUpgrade={() => setShowUpgradeModal(true)}
-            />
-            <CourseCard
-              title="Month 5-6: Launch"
-              description="First clients, service delivery, scaling"
-              isFree={false}
-              isPaid={isPaid}
-              onUpgrade={() => setShowUpgradeModal(true)}
-            />
-          </div>
+          )}
         </div>
+      </section>
 
-        {/* Row 4: Quick Links */}
-        <div>
-          <h3 className="text-sm font-semibold text-gray-900 mb-4">Quick Links</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <QuickLink
-              title="Template Library"
-              description="Client-ready documents and business templates"
-              link="/templates"
-              icon={FileText}
-            />
-            <QuickLink
-              title="Practice Models Guide"
-              description="Deep-dive analysis of all 6 practice models"
-              link="/tracks"
-              icon={Target}
-            />
-            <QuickLink
-              title="Community"
-              description="Join BCBAs building independent practices"
-              link="https://www.skool.com/aba"
-              icon={GraduationCap}
-              external={true}
-            />
-            <QuickLink
-              title="Update Profile"
-              description="Manage your profile and quiz preferences"
-              link="/dashboard/profile"
-              icon={Shield}
-            />
+      {/* Paid Users: Show actual tools */}
+      {isPaid && (
+        <section className="mb-12">
+          <h2 className="text-base font-semibold text-gray-900 mb-2">Your Premium Toolkit</h2>
+          <p className="text-sm text-gray-600 mb-6">
+            Complete compliance and audit-readiness systems
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <CEUProgressWidget />
+            <ComplianceSystem />
+            <AuditDefenseToolkit />
           </div>
+        </section>
+      )}
+
+      {/* Learning Path */}
+      <section className="mb-10">
+        <h2 className="text-base font-semibold text-gray-900 mb-2">Learning Path</h2>
+        <p className="text-sm text-gray-600 mb-6">
+          Launch your independent practice in 6 months
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <CourseCard
+            title="Foundations"
+            description="BCBA business basics and practice models"
+            isFree={true}
+            link="https://www.skool.com/aba/classroom"
+          />
+          <CourseCard
+            title="Month 1: Setup"
+            description="Legal entity, EIN, business bank account"
+            isFree={false}
+            isPaid={isPaid}
+            onUpgrade={() => setShowUpgradeModal(true)}
+          />
+          <CourseCard
+            title="Month 2: Compliance"
+            description="HIPAA, liability insurance, client agreements"
+            isFree={false}
+            isPaid={isPaid}
+            onUpgrade={() => setShowUpgradeModal(true)}
+          />
+          <CourseCard
+            title="Month 3: Systems"
+            description="EMR setup, billing systems, workflows"
+            isFree={false}
+            isPaid={isPaid}
+            onUpgrade={() => setShowUpgradeModal(true)}
+          />
+          <CourseCard
+            title="Month 4: Marketing"
+            description="Website, referral sources, outreach"
+            isFree={false}
+            isPaid={isPaid}
+            onUpgrade={() => setShowUpgradeModal(true)}
+          />
+          <CourseCard
+            title="Month 5-6: Launch"
+            description="First clients, service delivery, scaling"
+            isFree={false}
+            isPaid={isPaid}
+            onUpgrade={() => setShowUpgradeModal(true)}
+          />
+        </div>
+      </section>
+
+      {/* Quick Links */}
+      <section className="mb-10">
+        <h2 className="text-base font-semibold text-gray-900 mb-2">Quick Links</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <QuickLink
+            title="Template Library"
+            description="Client-ready documents and business templates"
+            link="/templates"
+            icon={FileText}
+          />
+          <QuickLink
+            title="Practice Models Guide"
+            description="Deep-dive analysis of all 6 practice models"
+            link="/tracks"
+            icon={Target}
+          />
+          <QuickLink
+            title="Community"
+            description="Join BCBAs building independent practices"
+            link="https://www.skool.com/aba"
+            icon={GraduationCap}
+            external={true}
+          />
+          <QuickLink
+            title="Update Profile"
+            description="Manage your profile and quiz preferences"
+            link="/dashboard/profile"
+            icon={Shield}
+          />
         </div>
       </section>
 
@@ -321,21 +329,14 @@ function NoQuizState() {
           Explore essential business setup guides and calculators
         </p>
 
-        {/* Row 1: Toolkit + Foundations Course */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+          {/* Left: Practice Launch Toolkit Preview (spans 2 columns) */}
           <div className="lg:col-span-2">
             <ToolkitPreviewCard />
           </div>
 
-          <div>
-            <FoundationsCourseCard />
-          </div>
-        </div>
-
-        {/* Row 2: Premium Features */}
-        <div className="mb-6">
-          <h3 className="text-sm font-semibold text-gray-900 mb-4">Premium Features</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Right: Premium Cards (stacked, spans 1 column) */}
+          <div className="space-y-6">
             <LockedFeatureCard
               title="CEU Tracker"
               description="Never miss a BACB recertification deadline"
@@ -370,37 +371,89 @@ function NoQuizState() {
             />
           </div>
         </div>
+      </section>
 
-        {/* Row 3: Quick Links */}
-        <div>
-          <h3 className="text-sm font-semibold text-gray-900 mb-4">Quick Links</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <QuickLink
-              title="Template Library"
-              description="Client-ready documents and business templates"
-              link="/templates"
-              icon={FileText}
-            />
-            <QuickLink
-              title="Practice Models Guide"
-              description="Deep-dive analysis of all 6 practice models"
-              link="/tracks"
-              icon={Target}
-            />
-            <QuickLink
-              title="Community"
-              description="Join BCBAs building independent practices"
-              link="https://www.skool.com/aba"
-              icon={GraduationCap}
-              external={true}
-            />
-            <QuickLink
-              title="Update Profile"
-              description="Manage your profile and quiz preferences"
-              link="/dashboard/profile"
-              icon={Shield}
-            />
-          </div>
+      {/* Learning Path */}
+      <section className="mb-10">
+        <h2 className="text-base font-semibold text-gray-900 mb-2">Learning Path</h2>
+        <p className="text-sm text-gray-600 mb-6">
+          Launch your independent practice in 6 months
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <CourseCard
+            title="Foundations"
+            description="BCBA business basics and practice models"
+            isFree={true}
+            link="https://www.skool.com/aba/classroom"
+          />
+          <CourseCard
+            title="Month 1: Setup"
+            description="Legal entity, EIN, business bank account"
+            isFree={false}
+            isPaid={false}
+            onUpgrade={() => setShowUpgradeModal(true)}
+          />
+          <CourseCard
+            title="Month 2: Compliance"
+            description="HIPAA, liability insurance, client agreements"
+            isFree={false}
+            isPaid={false}
+            onUpgrade={() => setShowUpgradeModal(true)}
+          />
+          <CourseCard
+            title="Month 3: Systems"
+            description="EMR setup, billing systems, workflows"
+            isFree={false}
+            isPaid={false}
+            onUpgrade={() => setShowUpgradeModal(true)}
+          />
+          <CourseCard
+            title="Month 4: Marketing"
+            description="Website, referral sources, outreach"
+            isFree={false}
+            isPaid={false}
+            onUpgrade={() => setShowUpgradeModal(true)}
+          />
+          <CourseCard
+            title="Month 5-6: Launch"
+            description="First clients, service delivery, scaling"
+            isFree={false}
+            isPaid={false}
+            onUpgrade={() => setShowUpgradeModal(true)}
+          />
+        </div>
+      </section>
+
+      {/* Quick Links */}
+      <section className="mb-10">
+        <h2 className="text-base font-semibold text-gray-900 mb-2">Quick Links</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <QuickLink
+            title="Template Library"
+            description="Client-ready documents and business templates"
+            link="/templates"
+            icon={FileText}
+          />
+          <QuickLink
+            title="Practice Models Guide"
+            description="Deep-dive analysis of all 6 practice models"
+            link="/tracks"
+            icon={Target}
+          />
+          <QuickLink
+            title="Community"
+            description="Join BCBAs building independent practices"
+            link="https://www.skool.com/aba"
+            icon={GraduationCap}
+            external={true}
+          />
+          <QuickLink
+            title="Update Profile"
+            description="Manage your profile and quiz preferences"
+            link="/dashboard/profile"
+            icon={Shield}
+          />
         </div>
       </section>
 
