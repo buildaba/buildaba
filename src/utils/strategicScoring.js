@@ -3,7 +3,7 @@
 
 // Feature flag: Disable strategic scoring temporarily to unblock signup flow
 // Set to true to enable strategic scoring (with proper validation)
-const ENABLE_STRATEGIC_SCORING = false
+export const ENABLE_STRATEGIC_SCORING = false
 
 // Initialize empty match factors for all tracks
 function initializeMatchFactors() {
