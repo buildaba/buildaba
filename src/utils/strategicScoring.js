@@ -72,39 +72,6 @@ const DELIVERY_MATCHES = {
 }
 
 export function calculateStrategicTrackScores(quizAnswers) {
-  // DEBUG: Log constants state at function entry
-  console.log('[Strategic Scoring] Function called', {
-    TRACK_METADATA_exists: typeof TRACK_METADATA !== 'undefined',
-    TRACK_CODES_exists: typeof TRACK_CODES !== 'undefined',
-    TRACK_NAMES_exists: typeof TRACK_NAMES !== 'undefined',
-    TRACK_METADATA_value: TRACK_METADATA,
-    quizAnswers_length: Array.isArray(quizAnswers) ? quizAnswers.length : Object.keys(quizAnswers || {}).length
-  })
-  
-  // CRITICAL: Validate track constants exist BEFORE any processing
-  // If these are undefined, the entire scoring system will crash
-  if (!TRACK_METADATA || !TRACK_CODES || !TRACK_NAMES) {
-    console.error('CRITICAL: Track constants are undefined', {
-      TRACK_METADATA: typeof TRACK_METADATA,
-      TRACK_CODES: typeof TRACK_CODES,
-      TRACK_NAMES: typeof TRACK_NAMES
-    })
-    
-    // Return minimal valid results to prevent crash
-    return {
-      topTrack: null,
-      secondTrack: null,
-      thirdTrack: null,
-      allTracks: [],
-      scores: { PC: 0, EDU: 0, OBM: 0, TH: 0, SUP: 0, AS: 0 },
-      warnings: [{
-        type: 'system_error',
-        severity: 'high',
-        message: 'Strategic scoring system encountered a critical error. Please refresh the page and try again.'
-      }]
-    }
-  }
-
   // Initialize scores and match factors
   const scores = {
     PC: 0,
@@ -564,7 +531,7 @@ function formatResults(scores, warnings, matchFactors = {}) {
 
   // Check for all-clinical top 3
   const top3 = sortedTracks.slice(0, 3)
-  const allClinical = top3.every(track => track.metadata?.isClinical)
+  const allClinical = top3.every(track => track.metadata.isClinical)
   if (allClinical) {
     warnings.push({
       type: 'track_diversity',

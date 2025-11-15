@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
-import { calculateStrategicTrackScores } from '../utils/strategicScoring'
+import { tracks } from '../data/tracks'
 
 export default function SignupModal({ isOpen, onClose, featureName, onSignInClick }) {
   const { signUpWithEmail, signInWithGoogle } = useAuth()
@@ -43,6 +43,78 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
   
   if (!isOpen) return null
 
+  // Calculate practice model scores from quiz answers
+  const calculateScores = (quizData) => {
+    const scores = { PC: 0, EDU: 0, OBM: 0, TH: 0, SUP: 0, AS: 0 }
+    
+    // Quiz format (NewQuizPage) - answers stored with string keys
+    if (quizData && typeof quizData === 'object' && quizData.answers) {
+      const answers = quizData.answers
+      
+      // Iterate through all question IDs (stored as strings)
+      Object.keys(answers).forEach(questionId => {
+        const answer = answers[questionId]
+        
+        // Handle single-select questions with scores property
+        if (answer && answer.scores) {
+          Object.entries(answer.scores).forEach(([track, points]) => {
+            scores[track] = (scores[track] || 0) + points
+          })
+        }
+        
+        // Handle multi-select questions - normalize to array first
+        let items = []
+        if (Array.isArray(answer)) {
+          items = answer
+        } else if (answer && typeof answer === 'object' && !answer.scores) {
+          // Handle object format (convert to array)
+          items = Object.values(answer)
+        }
+        
+        // Process items for impacts/boosts
+        items.forEach(item => {
+          if (!item) return
+          
+          // Constraints have negative impacts
+          if (item.impacts) {
+            Object.entries(item.impacts).forEach(([track, points]) => {
+              scores[track] = (scores[track] || 0) + points
+            })
+          }
+          // Challenges have positive boosts
+          if (item.boosts) {
+            Object.entries(item.boosts).forEach(([track, points]) => {
+              scores[track] = (scores[track] || 0) + points
+            })
+          }
+        })
+      })
+    }
+
+    // Map track codes to full track data from tracks (normalized schema)
+    const trackCodeToData = {}
+    tracks.forEach(track => {
+      trackCodeToData[track.code] = {
+        ...track,
+      }
+    })
+
+    // Build allTracks array with full track data
+    const allTracks = Object.entries(scores)
+      .sort(([, a], [, b]) => b - a)
+      .map(([code, score]) => ({
+        ...trackCodeToData[code],
+        score
+      }))
+
+    return {
+      topTrack: allTracks[0]?.name || null,
+      secondTrack: allTracks[1]?.name || null,
+      thirdTrack: allTracks[2]?.name || null,
+      allTracks
+    }
+  }
+
   // Save quiz data to database after successful signup
   const saveQuizData = async (userId) => {
     try {
@@ -74,21 +146,16 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
         }
 
         // Map quiz answers to database fields (using string keys)
-        // NOTE: Quiz has 3 qualifier questions (Q1-Q3), then main questions start at Q4
         const quizResponses = {
           user_id: userId,
-          state: answers['4']?.value || null, // Question 4: state selector
-          hours_per_week: answers['5']?.value || null, // Question 5: hours per week
-          budget: answers['6']?.value || null, // Question 6: budget
-          income_goal: answers['7']?.value || null, // Question 7: income goal
-          constraints: normalizeMultiSelect(answers['8']), // Question 8: constraints
-          challenges: normalizeMultiSelect(answers['9']), // Question 9: challenges
-          experience_level: answers['10']?.value || null, // Question 10: experience level
-          buyer_preference: answers['11']?.value || null, // Question 11: target buyer (strategic)
-          delivery_style: answers['12']?.value || null, // Question 12: delivery format (strategic)
-          hipaa_comfort: answers['13']?.value || null, // Question 13: HIPAA comfort (strategic)
-          speed_to_revenue: answers['14']?.value || null, // Question 14: revenue timeline (strategic)
-          credentialing_willing: answers['15']?.value || null, // Question 15: insurance credentialing (strategic)
+          state: answers['1']?.value || null, // Question 1: state selector
+          business_stage: answers['2']?.value || null, // Question 2: business stage
+          hours_per_week: answers['3']?.value || null, // Question 3: hours per week
+          budget: answers['4']?.value || null, // Question 4: budget
+          income_goal: answers['5']?.value || null, // Question 5: income goal
+          constraints: normalizeMultiSelect(answers['6']), // Question 6: full option objects
+          challenges: normalizeMultiSelect(answers['7']), // Question 7: full option objects
+          experience_level: answers['8']?.value || null, // Question 8: experience level
           updated_at: new Date().toISOString()
         }
 
@@ -104,48 +171,8 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
         }
       }
 
-      // Calculate and save practice model scores using strategic scoring
-      // Convert quizData to array format expected by strategicScoring
-      const quizAnswersArray = []
-      if (quizData.answers && typeof quizData.answers === 'object') {
-        // Convert object with string keys to array indexed by question ID
-        Object.keys(quizData.answers).forEach(qId => {
-          const questionIndex = parseInt(qId, 10)
-          if (!isNaN(questionIndex)) {
-            quizAnswersArray[questionIndex] = quizData.answers[qId]
-          }
-        })
-      }
-      
-      // Use strategic scoring instead of legacy calculateScores
-      // Guard against empty or malformed answers array
-      const validAnswersCount = quizAnswersArray.filter(a => a !== null && a !== undefined).length
-      if (validAnswersCount === 0) {
-        console.error('No valid quiz answers found for strategic scoring - localStorage may be corrupted')
-        // Skip scoring but continue with profile/membership creation
-        return
-      }
-      
-      // Log warning if data appears incomplete (strategic questions need Q4-Q15 minimum)
-      if (validAnswersCount < 12) {
-        console.warn(`Incomplete quiz data detected: only ${validAnswersCount} valid answers found. Strategic matching may be limited.`)
-      }
-      
-      // Wrap strategic scoring in try-catch to handle any unexpected data corruption
-      let scoreData
-      try {
-        scoreData = calculateStrategicTrackScores(quizAnswersArray)
-      } catch (scoringError) {
-        console.error('Strategic scoring failed - data may be corrupted:', scoringError)
-        console.error('Quiz answers array:', JSON.stringify(quizAnswersArray.filter(Boolean)))
-        // Skip scoring but allow signup to continue - user can retake quiz later
-        return
-      }
-      
-      if (!scoreData || !scoreData.allTracks || scoreData.allTracks.length === 0) {
-        console.error('Strategic scoring returned invalid data - skipping track scores save')
-        return
-      }
+      // Calculate and save practice model scores
+      const scoreData = calculateScores(quizData)
       
       const trackScores = {
         user_id: userId,
