@@ -4,7 +4,7 @@ import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
 import { getQuizSummary } from '../utils/archetypeMapping'
 import { generateTrackJustifications } from '../utils/trackScoring'
-import { calculateStrategicTrackScores, ENABLE_STRATEGIC_SCORING } from '../utils/strategicScoring'
+import { calculatePracticeModelRecommendations } from '../utils/simpleScoring'
 import { tracks } from '../data/tracks'
 import { ChevronLeft, ChevronRight, Rocket, ArrowRight, TrendingUp, AlertTriangle, AlertCircle, Info } from 'lucide-react'
 import SignupModal from '../components/SignupModal'
@@ -90,184 +90,56 @@ export default function QuizResultsSlides() {
         })
         .sort((a, b) => b.score - a.score)
 
-      // Generate justifications with FULL dataset before slicing
-      const justifications = generateTrackJustifications(allTracksWithData, quizSummary)
-
-      // Calculate strategic scoring to get warnings AND matchFactors
-      let calculatedWarnings = []
-      let strategicTrackResults = []
-      try {
-        // Convert answersObj to properly ordered array format for strategic scoring
-        // Pad through index 15 to ensure strategic questions (Q5, Q6, Q10-15) have slots
-        let answersArray
-        if (Array.isArray(answersObj)) {
-          answersArray = answersObj
-        } else if (answersObj && typeof answersObj === 'object') {
-          // answersObj has string keys like "0", "1", "2"... - need to sort by numeric index
-          const keys = Object.keys(answersObj)
-          if (keys.length === 0) {
-            answersArray = []
-          } else {
-            const numericKeys = keys.map(k => parseInt(k, 10)).filter(k => !isNaN(k))
-            if (numericKeys.length === 0) {
-              answersArray = []
-            } else {
-              // Ensure array is padded through index 15 for strategic questions
-              const maxIndex = Math.max(...numericKeys, 15)
-              answersArray = Array(maxIndex + 1).fill(null)
-              Object.entries(answersObj).forEach(([key, value]) => {
-                const index = parseInt(key, 10)
-                if (!isNaN(index)) {
-                  answersArray[index] = value
-                }
-              })
-            }
-          }
-        } else {
+      // Use simple scoring to calculate recommendations
+      // Convert answersObj to array format
+      let answersArray
+      if (Array.isArray(answersObj)) {
+        answersArray = answersObj
+      } else if (answersObj && typeof answersObj === 'object') {
+        // answersObj has string keys like "0", "1", "2"... - convert to array
+        const keys = Object.keys(answersObj)
+        if (keys.length === 0) {
           answersArray = []
+        } else {
+          const numericKeys = keys.map(k => parseInt(k, 10)).filter(k => !isNaN(k))
+          if (numericKeys.length > 0) {
+            const maxIndex = Math.max(...numericKeys, 15)
+            answersArray = Array(maxIndex + 1).fill(null)
+            Object.entries(answersObj).forEach(([key, value]) => {
+              const index = parseInt(key, 10)
+              if (!isNaN(index)) {
+                answersArray[index] = value
+              }
+            })
+          } else {
+            answersArray = []
+          }
         }
-        
-        // Log warning if legacy quiz data detected (missing strategic questions)
-        if (answersArray.length > 0 && answersArray.length < 16) {
-          console.warn('[Quiz Data] Legacy quiz detected - answers array shorter than expected:', {
-            length: answersArray.length,
-            expected: 16,
-            strategicQuestionsAvailable: answersArray.slice(11, 16).filter(a => a).length
-          })
-        }
-        
-        // Check feature flag before attempting strategic scoring
-        if (ENABLE_STRATEGIC_SCORING && answersArray.length > 0) {
-          const strategicResults = calculateStrategicTrackScores(answersArray)
-          calculatedWarnings = strategicResults.warnings || []
-          strategicTrackResults = strategicResults.tracks || []
-        } else if (!ENABLE_STRATEGIC_SCORING) {
-          console.log('[Strategic Scoring] Feature flag disabled - skipping strategic scoring')
-        }
-      } catch (err) {
-        console.error('Error calculating strategic scores:', err)
+      } else {
+        answersArray = []
       }
 
-      // Create comprehensive lookup for strategic track results (matchFactors)
-      // Map all possible code variations to strategic data
-      const strategicLookup = {}
-      const codeMapping = {
-        // Official track slugs from tracksData.js
-        'parent-coaching': 'PC',
-        'educator-pd': 'EDU',
-        'obm-consulting': 'OBM',
-        'supervision': 'SUP',
-        'clinical-therapy': 'TH',
-        'assessment': 'AS',
-        // Common variations with underscores
-        'parent_coaching': 'PC',
-        'educator_pd': 'EDU',
-        'obm_consulting': 'OBM',
-        'clinical_therapy': 'TH',
-        // Common variations without separators
-        'parentcoaching': 'PC',
-        'educatorpd': 'EDU',
-        'obmconsulting': 'OBM',
-        'clinicaltherapy': 'TH',
-        // Alternative names
-        'education': 'EDU',
-        'edu': 'EDU',
-        'obm': 'OBM',
-        'therapy': 'TH',
-        'sup': 'SUP',
-        // Legacy names
-        'clinic-operations': 'OBM',
-        'clinic_operations': 'OBM',
-        'supervision-training': 'SUP',
-        'supervision_training': 'SUP',
-        'specialized-assessments': 'AS',
-        'specialized_assessments': 'AS',
-        // Additional variations
-        'educator-development': 'EDU',
-        'educator_development': 'EDU',
-        'assessment-services': 'AS',
-        'assessment_services': 'AS'
-      }
+      // Calculate recommendations with simple scorer
+      console.log('[Simple Scoring] Calculating practice model recommendations')
+      const scoringResults = calculatePracticeModelRecommendations(answersArray)
       
-      strategicTrackResults.forEach(track => {
-        if (track.code) {
-          // Index by code (e.g., 'PC')
-          strategicLookup[track.code] = track
-          strategicLookup[track.code.toLowerCase()] = track
-          
-          // Index by slug variations if available
-          if (track.slug) {
-            strategicLookup[track.slug] = track
-            strategicLookup[track.slug.replace(/-/g, '_')] = track
-            strategicLookup[track.slug.replace(/-/g, '')] = track
-          }
+      // Hydrate recommendations with full track metadata
+      const modelsWithJustifications = scoringResults.recommendations.map(track => {
+        const trackMetadata = trackLookup[track.code] || 
+                             trackLookup[track.slug] ||
+                             {}
+        
+        return {
+          ...track,
+          ...trackMetadata,
+          percentage: track.percentage
         }
       })
-      
-      // Build top 3 practice models from STRATEGIC SCORES (source of truth)
-      // Guard: If strategic scoring failed (< 3 tracks) or feature flag disabled, use legacy scores for display only
-      const useStrategicScoring = ENABLE_STRATEGIC_SCORING && strategicTrackResults && strategicTrackResults.length >= 3
-      
-      let modelsWithJustifications
-      if (useStrategicScoring) {
-        console.log('[Strategic Scoring] Building top 3 from strategic scores')
-        modelsWithJustifications = strategicTrackResults.slice(0, 3).map((strategicTrack) => {
-          // Hydrate with full track metadata from tracksData.js
-          const trackMetadata = trackLookup[strategicTrack.code] || 
-                               trackLookup[strategicTrack.slug] ||
-                               {}
-          
-          return {
-            code: strategicTrack.code,
-            slug: strategicTrack.slug || trackMetadata.slug || strategicTrack.code.toLowerCase(),
-            name: strategicTrack.name || trackMetadata.name || strategicTrack.code,
-            score: strategicTrack.score,
-            percentage: strategicTrack.percentage,
-            justification: justifications[strategicTrack.code] || 'Matches your overall profile and goals',
-            matchFactors: strategicTrack.matchFactors || null,
-            ...trackMetadata
-          }
-        })
-      } else {
-        // Fallback to legacy practice model scores for DISPLAY ONLY (do NOT save to profile)
-        // Check if this is intentional (feature flag off) or an actual error
-        if (ENABLE_STRATEGIC_SCORING) {
-          // Strategic scoring enabled but failed - this is an error
-          console.error('[Strategic Scoring] Strategic scoring failed - using legacy scores for display only')
-          calculatedWarnings.push({
-            type: 'scoring_error',
-            severity: 'high',
-            message: 'We encountered an issue calculating your strategic match. These recommendations are based on legacy scoring. Please retake the quiz for accurate strategic recommendations.'
-          })
-        } else {
-          // Strategic scoring intentionally disabled - no error
-          console.log('[Strategic Scoring] Feature flag disabled - displaying basic recommendations')
-        }
-        
-        // Create placeholder matchFactors so accordion renders with fallback message
-        const fallbackMatchFactors = {
-          buyerPreference: { matched: false, strength: null, label: 'Strategic matching unavailable' },
-          deliveryStyle: { matched: false, strength: null, label: 'Strategic matching unavailable' },
-          timeCommitment: { matched: false, strength: null, label: 'Strategic matching unavailable' },
-          budget: { matched: false, strength: null, label: 'Strategic matching unavailable' },
-          revenueTimeline: { matched: false, strength: null, label: 'Strategic matching unavailable' },
-          credentialing: { matched: false, strength: null, label: 'Strategic matching unavailable' }
-        }
-        
-        modelsWithJustifications = allTracksWithData.slice(0, 3).map((track, index) => {
-          return {
-            ...track,
-            percentage: null, // Don't show fabricated percentages in fallback mode
-            justification: justifications[track.code] || 'Matches your overall profile and goals',
-            matchFactors: fallbackMatchFactors
-          }
-        })
-      }
 
       setQuizData({ tracks: practiceModelScores, answers: answersObj })
       setSummary(quizSummary)
       setPracticeModels(modelsWithJustifications)
-      setWarnings(calculatedWarnings)
+      setWarnings(scoringResults.warnings || [])
       setLoading(false)
       
       // Clear pending quiz result ID now that we've successfully loaded
@@ -281,19 +153,11 @@ export default function QuizResultsSlides() {
           .update({ user_id: user.id })
           .eq('id', resultId)
 
-        // Save to user profile using strategic scores (only if strategic scoring succeeded)
-        if (useStrategicScoring) {
-          await saveToUserProfile(answersObj, strategicTrackResults, result.archetype_id)
-        } else {
-          console.warn('[Strategic Scoring] Skipping profile save - strategic scoring failed')
-        }
+        // Save to user profile with recommendations
+        await saveToUserProfile(answersObj, scoringResults, result.archetype_id)
       } else if (user && result.user_id === user.id) {
-        // Result already belongs to this user, just save to profile using strategic scores (only if strategic scoring succeeded)
-        if (useStrategicScoring) {
-          await saveToUserProfile(answersObj, strategicTrackResults, result.archetype_id)
-        } else {
-          console.warn('[Strategic Scoring] Skipping profile save - strategic scoring failed')
-        }
+        // Result already belongs to this user, save to profile
+        await saveToUserProfile(answersObj, scoringResults, result.archetype_id)
       }
     } catch (err) {
       console.error('Error loading quiz results:', err)
@@ -302,58 +166,55 @@ export default function QuizResultsSlides() {
     }
   }
 
-  const saveToUserProfile = async (answers, strategicScores, archetypeId) => {
+  const saveToUserProfile = async (answers, scoringResults, archetypeId) => {
     try {
       // Save to quiz_responses and track_scores for dashboard
       const answersArray = Array.isArray(answers) ? answers : Object.values(answers)
       
+      // Get values from answers array (adjust indices for quiz structure)
+      const getValue = (idx) => {
+        const answer = answersArray[idx]
+        if (!answer && answer !== false && answer !== 0) return null
+        // Handle arrays directly (constraints, challenges are multi-select)
+        if (Array.isArray(answer)) return answer
+        // Handle primitives (strings, numbers, booleans)
+        if (typeof answer === 'string' || typeof answer === 'number' || typeof answer === 'boolean') return answer
+        // Handle objects with value or text properties
+        return answer.value || answer.text || null
+      }
+      
       await supabase.from('quiz_responses').upsert({
         user_id: user.id,
-        state: answersArray[1]?.text || null,
-        business_stage: answersArray[2]?.text || null,
-        hours_per_week: answersArray[3]?.text || null,
-        budget: answersArray[4]?.text || null,
-        income_goal: answersArray[5]?.text || null,
-        constraints: answersArray[6] || [],
-        challenges: answersArray[7] || [],
-        experience_level: answersArray[8]?.text || null
+        state: getValue(4),
+        business_stage: getValue(2),
+        hours_per_week: getValue(5),
+        budget: getValue(6),
+        income_goal: getValue(7),
+        constraints: getValue(8) || [],
+        challenges: getValue(9) || [],
+        experience_level: getValue(10),
+        buyer_preference: getValue(11),
+        delivery_style: getValue(12),
+        hipaa_comfort: getValue(13),
+        speed_to_revenue: getValue(14),
+        credentialing_willing: getValue(15)
       })
 
-      // Create track lookup for names (support both code and slug lookups)
-      const trackLookup = {}
-      tracks.forEach(track => {
-        if (track.code) {
-          trackLookup[track.code] = track
-        }
-        if (track.slug) {
-          trackLookup[track.slug] = track
-          trackLookup[track.slug.replace(/-/g, '_')] = track
-        }
-      })
-
-      // Use strategic scores directly (already sorted and formatted)
-      const allTracksArray = (strategicScores || []).map(strategicTrack => {
-        // Strategic tracks already have code, slug, name from calculateStrategicTrackScores
-        const track = trackLookup[strategicTrack.code] || 
-                     trackLookup[strategicTrack.slug] ||
-                     {}
-        return {
-          code: strategicTrack.code,
-          name: strategicTrack.name || track.name || strategicTrack.code,
-          slug: strategicTrack.slug || track.slug || strategicTrack.code.toLowerCase(),
-          score: strategicTrack.score || 0,
-          percentage: strategicTrack.percentage,
-          ...track
-        }
-      })
+      // Use scoring results (allTracks has all 6 sorted by score)
+      const allTracksArray = scoringResults.allTracks || []
       
-      await supabase.from('track_scores').upsert({
-        user_id: user.id,
-        top_track: allTracksArray[0]?.name || null,
-        second_track: allTracksArray[1]?.name || null,
-        third_track: allTracksArray[2]?.name || null,
-        scores: { allTracks: allTracksArray }
-      })
+      // Only save if we have valid recommendations (prevent overwriting with nulls)
+      if (allTracksArray.length >= 3) {
+        await supabase.from('track_scores').upsert({
+          user_id: user.id,
+          top_track: scoringResults.topTrack || allTracksArray[0]?.name || null,
+          second_track: scoringResults.secondTrack || allTracksArray[1]?.name || null,
+          third_track: scoringResults.thirdTrack || allTracksArray[2]?.name || null,
+          scores: scoringResults.scores || {}
+        })
+      } else {
+        console.warn('[Profile Save] Skipping track_scores save - insufficient recommendations')
+      }
 
       await supabase.from('user_activity').insert({
         user_id: user.id,
