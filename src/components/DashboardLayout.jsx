@@ -82,14 +82,6 @@ export default function DashboardLayout() {
                 </p>
               </div>
 
-              {/* Practice Model */}
-              {practiceModel && (
-                <div className="mb-6 pb-6 border-b border-gray-200">
-                  <p className="text-xs text-gray-500 mb-1">Practice Model</p>
-                  <p className="text-sm font-medium text-gray-900">{practiceModel}</p>
-                </div>
-              )}
-
               {/* Profile Completion */}
               <div className="mb-6">
                 <div className="flex items-center justify-between mb-2">
