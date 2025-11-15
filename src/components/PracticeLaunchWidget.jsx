@@ -75,13 +75,18 @@ export default function PracticeLaunchWidget() {
   }
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 shadow-sm w-full h-full flex flex-col">
+    <div className="bg-white rounded-xl border-2 border-gray-200 shadow-sm w-full hover:border-gray-300 transition-all">
       <button
         onClick={() => navigate('/compliance-system')}
-        className="w-full p-4 border-b border-gray-200 hover:bg-gray-50 transition text-left flex-shrink-0"
+        className="w-full p-6 border-b border-gray-200 hover:bg-gray-50 transition text-left"
       >
-        <h3 className="font-semibold text-gray-900 mb-1 truncate">Practice Launch Assistant</h3>
-        <p className="text-xs text-gray-500">5 essential setup categories for launching your practice</p>
+        <div className="flex items-center justify-between mb-2">
+          <h3 className="text-lg font-bold text-gray-900">Practice Launch Assistant</h3>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">
+            FREE
+          </span>
+        </div>
+        <p className="text-sm text-gray-600">5 essential setup categories for launching your practice — start here</p>
       </button>
 
       <div className="divide-y divide-gray-100 flex-1">
@@ -117,10 +122,10 @@ export default function PracticeLaunchWidget() {
       
       <button
         onClick={() => navigate('/compliance-system')}
-        className="w-full bg-[#f8d481] border-t border-gray-200 px-4 py-3 text-center hover:bg-[#f5c961] transition flex-shrink-0"
+        className="w-full bg-gray-900 border-t border-gray-200 px-6 py-4 text-center hover:bg-gray-800 transition"
       >
-        <p className="text-sm font-medium text-gray-900">
-          Get Started
+        <p className="text-sm font-semibold text-white">
+          Get Started Free →
         </p>
       </button>
     </div>

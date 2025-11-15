@@ -73,15 +73,20 @@ export default function MRRCalculator({
   }
 
   return (
-    <div className="bg-white border border-gray-100 rounded-xl shadow-sm p-6">
-      <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-          <DollarSign className="w-5 h-5 text-green-600" />
+    <div className="bg-white border-2 border-gray-200 rounded-xl shadow-sm p-6 hover:border-green-300 transition-all">
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+            <DollarSign className="w-5 h-5 text-green-600" />
+          </div>
+          <div>
+            <h2 className="text-lg font-bold text-gray-900">Revenue Potential Calculator</h2>
+            <p className="text-sm text-gray-600">Estimate your monthly recurring revenue</p>
+          </div>
         </div>
-        <div>
-          <h2 className="text-xl font-bold text-gray-900">Revenue Potential Calculator</h2>
-          <p className="text-sm text-gray-600">Estimate your monthly recurring revenue</p>
-        </div>
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full flex-shrink-0">
+          FREE
+        </span>
       </div>
 
       <div className="space-y-6">
