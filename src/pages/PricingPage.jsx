@@ -109,7 +109,7 @@ export default function PricingPage() {
           annual: 'Complete + Updates' 
         },
         { 
-          name: 'Launch Assistant Progress Tracking', 
+          name: 'Launch Toolkit Progress Tracking', 
           free: false, 
           premium: true, 
           annual: true 
