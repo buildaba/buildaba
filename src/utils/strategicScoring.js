@@ -1,6 +1,32 @@
 // Strategic Track Scoring with Threshold-Based Logic
 // This implements soft gates and behavioral intelligence per the strategic framework
 
+// Initialize empty match factors for all tracks
+function initializeMatchFactors() {
+  const tracks = ['PC', 'EDU', 'OBM', 'TH', 'SUP', 'AS']
+  const factors = {}
+  
+  tracks.forEach(track => {
+    factors[track] = {
+      buyerPreference: { matched: false, strength: null, label: '' },
+      deliveryStyle: { matched: false, strength: null, label: '' },
+      timeCommitment: { matched: false, strength: null, label: '' },
+      budget: { matched: false, strength: null, label: '' },
+      revenueTimeline: { matched: false, strength: null, label: '' },
+      credentialing: { matched: false, strength: null, label: '' }
+    }
+  })
+  
+  return factors
+}
+
+// Helper to convert feasibility scores to strength tiers
+function getStrengthTier(points) {
+  if (points >= 8) return 'perfect'
+  if (points >= 5) return 'good'
+  return 'weak'
+}
+
 const TRACK_CODES = {
   PC: 'parent-coaching',
   EDU: 'educator-development',
@@ -46,7 +72,7 @@ const DELIVERY_MATCHES = {
 }
 
 export function calculateStrategicTrackScores(quizAnswers) {
-  // Initialize scores
+  // Initialize scores and match factors
   const scores = {
     PC: 0,
     EDU: 0,
@@ -56,10 +82,11 @@ export function calculateStrategicTrackScores(quizAnswers) {
     AS: 0
   }
 
+  const matchFactors = initializeMatchFactors()
   const warnings = []
 
   if (!quizAnswers || Object.keys(quizAnswers).length === 0) {
-    return formatResults(scores, warnings)
+    return formatResults(scores, warnings, matchFactors)
   }
 
   // Extract strategic answers
@@ -72,20 +99,59 @@ export function calculateStrategicTrackScores(quizAnswers) {
   const hoursPerWeek = quizAnswers[5]?.value
   const budget = quizAnswers[6]?.value
 
+  // Buyer preference labels for plain language
+  const buyerLabels = {
+    'parents': 'Serves parents seeking behavior guidance',
+    'educators': 'Serves educators needing ABA training',
+    'practice_owners': 'Serves practice owners needing operational support',
+    'trainees': 'Serves BCBAs/BCaBAs needing supervision',
+    'multiple': 'Serves diverse client types'
+  }
+
   // STEP 1: Apply buyer preference matching (threshold-based)
   if (buyerPreference && BUYER_MATCHES[buyerPreference]) {
     const matches = BUYER_MATCHES[buyerPreference]
-    matches.perfect.forEach(track => scores[track] += 100)
-    matches.good.forEach(track => scores[track] += 60)
-    matches.weak.forEach(track => scores[track] += 20)
+    const label = buyerLabels[buyerPreference] || 'Matches your target buyer'
+    
+    matches.perfect.forEach(track => {
+      scores[track] += 100
+      matchFactors[track].buyerPreference = { matched: true, strength: 'perfect', label }
+    })
+    matches.good.forEach(track => {
+      scores[track] += 60
+      matchFactors[track].buyerPreference = { matched: true, strength: 'good', label }
+    })
+    matches.weak.forEach(track => {
+      scores[track] += 20
+      matchFactors[track].buyerPreference = { matched: true, strength: 'weak', label: 'Less aligned with your target buyer' }
+    })
+  }
+
+  // Delivery style labels for plain language
+  const deliveryLabels = {
+    'one_on_one': 'Direct 1-on-1 client work',
+    'group_training': 'Group training or workshop format',
+    'consulting': 'Systems/operations consulting',
+    'project_based': 'Project-based assessment work'
   }
 
   // STEP 2: Apply delivery style matching (threshold-based)
   if (deliveryStyle && DELIVERY_MATCHES[deliveryStyle]) {
     const matches = DELIVERY_MATCHES[deliveryStyle]
-    matches.perfect.forEach(track => scores[track] += 80)
-    matches.good.forEach(track => scores[track] += 40)
-    matches.weak.forEach(track => scores[track] += 0)
+    const label = deliveryLabels[deliveryStyle] || 'Matches your delivery preference'
+    
+    matches.perfect.forEach(track => {
+      scores[track] += 80
+      matchFactors[track].deliveryStyle = { matched: true, strength: 'perfect', label }
+    })
+    matches.good.forEach(track => {
+      scores[track] += 40
+      matchFactors[track].deliveryStyle = { matched: true, strength: 'good', label }
+    })
+    matches.weak.forEach(track => {
+      scores[track] += 0
+      matchFactors[track].deliveryStyle = { matched: true, strength: 'weak', label: 'Less aligned with your delivery preference' }
+    })
   }
 
   // STEP 3: Add feasibility scoring from resource questions
@@ -94,6 +160,15 @@ export function calculateStrategicTrackScores(quizAnswers) {
     const hourScores = getHoursScores(hoursPerWeek)
     Object.entries(hourScores).forEach(([track, points]) => {
       scores[track] += points
+      const strength = getStrengthTier(points)
+      const hoursLabel = hoursPerWeek === '<5' || hoursPerWeek === '5-10' 
+        ? 'Works with limited availability' 
+        : 'Matches your time commitment'
+      matchFactors[track].timeCommitment = { 
+        matched: strength !== 'weak', 
+        strength, 
+        label: strength === 'weak' ? 'Requires more time than available' : hoursLabel 
+      }
     })
   }
 
@@ -102,10 +177,19 @@ export function calculateStrategicTrackScores(quizAnswers) {
     const budgetScores = getBudgetScores(budget)
     Object.entries(budgetScores).forEach(([track, points]) => {
       scores[track] += points
+      const strength = getStrengthTier(points)
+      const budgetLabel = budget === 'minimal' || budget === 'low'
+        ? 'Low startup cost'
+        : 'Matches your budget level'
+      matchFactors[track].budget = { 
+        matched: strength !== 'weak', 
+        strength, 
+        label: strength === 'weak' ? 'Requires higher startup investment' : budgetLabel 
+      }
     })
   }
 
-  // Income goal influences track fit
+  // Income goal influences track fit (used for revenue timeline matching)
   const incomeGoal = quizAnswers[7]?.value
   if (incomeGoal) {
     const incomeScores = getIncomeGoalScores(incomeGoal)
@@ -142,7 +226,69 @@ export function calculateStrategicTrackScores(quizAnswers) {
     }
   })
 
-  // STEP 5: Apply soft gates (penalties, not hard blocks)
+  // STEP 5: Apply soft gates (penalties, not hard blocks) + populate match factors
+  
+  // Revenue Timeline Matching: Compare speed preference to track launch times
+  if (speedToRevenue) {
+    ['PC', 'EDU', 'OBM', 'TH', 'SUP', 'AS'].forEach(track => {
+      const launchTime = TRACK_METADATA[track].launchTime
+      let timelineMatched = true
+      let timelineLabel = ''
+      
+      if (speedToRevenue === 'asap') {
+        if (launchTime <= 60) {
+          timelineLabel = 'Can launch in 30-60 days'
+        } else {
+          timelineLabel = 'Typically takes 90-180 days to launch'
+          timelineMatched = false
+        }
+      } else if (speedToRevenue === 'ninety_days') {
+        if (launchTime <= 90) {
+          timelineLabel = 'Can launch within 90 days'
+        } else {
+          timelineLabel = 'May take longer than 90 days'
+          timelineMatched = false
+        }
+      } else {
+        timelineLabel = 'Flexible timeline works'
+      }
+      
+      matchFactors[track].revenueTimeline = { 
+        matched: timelineMatched, 
+        strength: timelineMatched ? 'perfect' : 'weak',
+        label: timelineLabel 
+      }
+    })
+  }
+  
+  // Credentialing Matching: Flip clinical penalty into positive for non-clinical
+  if (credentialingWilling) {
+    ['PC', 'EDU', 'OBM', 'TH', 'SUP', 'AS'].forEach(track => {
+      const isClinical = TRACK_METADATA[track].isClinical
+      
+      if (credentialingWilling === 'no') {
+        if (isClinical) {
+          matchFactors[track].credentialing = {
+            matched: false,
+            strength: 'weak',
+            label: 'Requires insurance credentialing (3-6 months)'
+          }
+        } else {
+          matchFactors[track].credentialing = {
+            matched: true,
+            strength: 'perfect',
+            label: 'No credentialing required'
+          }
+        }
+      } else {
+        matchFactors[track].credentialing = {
+          matched: true,
+          strength: 'perfect',
+          label: isClinical ? 'Credentialing pathway available' : 'No credentialing needed'
+        }
+      }
+    })
+  }
   
   // OBM Experience Gate: Reduce score heavily for new/experienced BCBAs
   if (experienceLevel === 'new' || experienceLevel === 'experienced') {
@@ -246,16 +392,17 @@ export function calculateStrategicTrackScores(quizAnswers) {
     })
   }
 
-  return formatResults(scores, warnings)
+  return formatResults(scores, warnings, matchFactors)
 }
 
-function formatResults(scores, warnings) {
+function formatResults(scores, warnings, matchFactors = {}) {
   const trackArray = Object.entries(scores).map(([code, score]) => ({
     code,
     slug: TRACK_CODES[code],
     name: TRACK_NAMES[code],
     score: Math.max(0, score),
-    metadata: TRACK_METADATA[code]
+    metadata: TRACK_METADATA[code],
+    matchFactors: matchFactors[code] || {}
   }))
 
   const sortedTracks = [...trackArray].sort((a, b) => b.score - a.score)
