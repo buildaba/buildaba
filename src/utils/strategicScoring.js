@@ -273,14 +273,37 @@ function formatResults(scores, warnings) {
     })
   }
 
+  // Tie-aware percentage calculation: Only the first track gets 100%, tied followers get decremented
+  // This creates visual differentiation even when underlying scores are identical
+  let lastScore = null
+  let tieCount = 0
+
   return {
     topTrack: sortedTracks[0]?.name || null,
     secondTrack: sortedTracks[1]?.name || null,
     thirdTrack: sortedTracks[2]?.name || null,
-    allTracks: sortedTracks.map(track => ({
-      ...track,
-      percentage: maxScore > 0 ? Math.round((track.score / maxScore) * 100) : 0
-    })),
+    allTracks: sortedTracks.map((track, index) => {
+      // Reset tie counter when score changes
+      if (track.score !== lastScore) {
+        tieCount = 0
+        lastScore = track.score
+      } else {
+        tieCount++
+      }
+
+      // Calculate base percentage
+      let percentage = maxScore > 0 ? (track.score / maxScore) * 100 : 0
+
+      // Apply tie-breaking decrement: 2% per tied position (only for non-first positions)
+      if (index > 0 && tieCount > 0) {
+        percentage = percentage - (tieCount * 2)
+      }
+
+      return {
+        ...track,
+        percentage: Math.max(0, Math.round(percentage))
+      }
+    }),
     scores,
     warnings
   }
