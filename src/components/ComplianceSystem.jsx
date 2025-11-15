@@ -61,16 +61,16 @@ export default function ComplianceSystem() {
   }
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 shadow-sm w-full">
+    <div className="bg-white rounded-lg border border-gray-200 shadow-sm w-full h-full flex flex-col">
       <button
         onClick={() => navigate('/compliance-system')}
-        className="w-full p-4 border-b border-gray-200 hover:bg-gray-50 transition text-left"
+        className="w-full p-4 border-b border-gray-200 hover:bg-gray-50 transition text-left flex-shrink-0"
       >
         <h3 className="font-semibold text-gray-900 mb-1 truncate">Compliance Operating System</h3>
         <p className="text-xs text-gray-500">4 essential compliance frameworks for your practice</p>
       </button>
 
-      <div className="divide-y divide-gray-100">
+      <div className="divide-y divide-gray-100 flex-1">
         {SECTION_ORDER.map((section) => {
           const Icon = SECTION_ICONS[section]
           const isLocked = isSectionLocked(section)
@@ -100,7 +100,7 @@ export default function ComplianceSystem() {
       {SECTION_ORDER.some(section => isSectionLocked(section)) && (
         <button
           onClick={() => navigate('/compliance-system')}
-          className="w-full bg-[#f8d481] border-t border-gray-200 px-4 py-3 text-center hover:bg-[#f5c961] transition"
+          className="w-full bg-[#f8d481] border-t border-gray-200 px-4 py-3 text-center hover:bg-[#f5c961] transition flex-shrink-0"
         >
           <p className="text-sm font-medium text-gray-900">
             Join 200+ BCBAs securing their practices inside

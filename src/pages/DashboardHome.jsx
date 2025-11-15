@@ -89,7 +89,7 @@ export default function DashboardHome() {
           State-specific compliance guides and essential startup tools
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           <PracticeLaunchWidget />
           
           <ComplianceSystem />
