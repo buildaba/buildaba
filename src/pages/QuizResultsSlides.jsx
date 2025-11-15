@@ -136,10 +136,13 @@ export default function QuizResultsSlides() {
           })
         }
         
-        if (answersArray.length > 0) {
+        // Check feature flag before attempting strategic scoring
+        if (ENABLE_STRATEGIC_SCORING && answersArray.length > 0) {
           const strategicResults = calculateStrategicTrackScores(answersArray)
           calculatedWarnings = strategicResults.warnings || []
           strategicTrackResults = strategicResults.tracks || []
+        } else if (!ENABLE_STRATEGIC_SCORING) {
+          console.log('[Strategic Scoring] Feature flag disabled - skipping strategic scoring')
         }
       } catch (err) {
         console.error('Error calculating strategic scores:', err)
@@ -227,12 +230,19 @@ export default function QuizResultsSlides() {
         })
       } else {
         // Fallback to legacy practice model scores for DISPLAY ONLY (do NOT save to profile)
-        console.error('[Strategic Scoring] Strategic scoring failed - using legacy scores for display only')
-        calculatedWarnings.push({
-          type: 'scoring_error',
-          severity: 'high',
-          message: 'We encountered an issue calculating your strategic match. These recommendations are based on legacy scoring. Please retake the quiz for accurate strategic recommendations.'
-        })
+        // Check if this is intentional (feature flag off) or an actual error
+        if (ENABLE_STRATEGIC_SCORING) {
+          // Strategic scoring enabled but failed - this is an error
+          console.error('[Strategic Scoring] Strategic scoring failed - using legacy scores for display only')
+          calculatedWarnings.push({
+            type: 'scoring_error',
+            severity: 'high',
+            message: 'We encountered an issue calculating your strategic match. These recommendations are based on legacy scoring. Please retake the quiz for accurate strategic recommendations.'
+          })
+        } else {
+          // Strategic scoring intentionally disabled - no error
+          console.log('[Strategic Scoring] Feature flag disabled - displaying basic recommendations')
+        }
         
         // Create placeholder matchFactors so accordion renders with fallback message
         const fallbackMatchFactors = {
