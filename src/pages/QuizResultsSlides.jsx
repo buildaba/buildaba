@@ -210,7 +210,10 @@ export default function QuizResultsSlides() {
           top_track: scoringResults.topTrack || allTracksArray[0]?.name || null,
           second_track: scoringResults.secondTrack || allTracksArray[1]?.name || null,
           third_track: scoringResults.thirdTrack || allTracksArray[2]?.name || null,
-          scores: scoringResults.scores || {}
+          scores: {
+            ...(scoringResults.scores ?? {}),
+            allTracks: scoringResults.allTracks
+          }
         })
       } else {
         console.warn('[Profile Save] Skipping track_scores save - insufficient recommendations')
