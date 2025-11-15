@@ -75,10 +75,10 @@ export default function PracticeLaunchToolkit() {
   }
 
   return (
-    <div className="bg-white rounded-xl border-2 border-gray-200 shadow-sm w-full hover:border-gray-300 transition-all">
+    <div className="bg-white rounded-xl border-2 border-gray-200 shadow-sm w-full h-full hover:border-gray-300 transition-all flex flex-col">
       <button
         onClick={() => navigate('/compliance-system')}
-        className="w-full p-6 border-b border-gray-200 hover:bg-gray-50 transition text-left"
+        className="w-full p-6 border-b border-gray-200 hover:bg-gray-50 transition text-left flex-shrink-0"
       >
         <div className="flex items-center justify-between mb-2">
           <h3 className="text-lg font-bold text-gray-900">Practice Launch Toolkit</h3>

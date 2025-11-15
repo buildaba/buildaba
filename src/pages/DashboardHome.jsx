@@ -83,31 +83,9 @@ export default function DashboardHome() {
         </p>
       </div>
 
-      {/* Hero: Practice Launch Toolkit */}
+      {/* Main Toolkit + Premium */}
       <section className="mb-12">
-        <h2 className="text-base font-semibold text-gray-900 mb-2">Your Practice Launch Toolkit</h2>
-        <p className="text-sm text-gray-600 mb-6">
-          Everything you need to launch your independent BCBA practice — completely free
-        </p>
-
-        <PracticeLaunchToolkit />
-      </section>
-
-      {/* Continue Learning */}
-      <section className="mb-12">
-        <h2 className="text-base font-semibold text-gray-900 mb-2">Continue Learning</h2>
-        <p className="text-sm text-gray-600 mb-6">
-          Free foundational course to understand practice models
-        </p>
-
-        <div className="max-w-xl">
-          <FoundationsCourseCard />
-        </div>
-      </section>
-
-      {/* Premium: Skip the Line */}
-      {!isPaid && (
-        <section className="mb-12">
+        {!isPaid && (
           <div className="mb-6">
             <div className="flex items-center gap-3 mb-2">
               <h2 className="text-base font-semibold text-gray-900">Skip the Line</h2>
@@ -117,43 +95,53 @@ export default function DashboardHome() {
               Join 200+ BCBAs who are building independent practices with complete systems
             </p>
           </div>
+        )}
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <LockedFeatureCard
-              title="CEU Tracker"
-              description="Never miss a BACB recertification deadline"
-              features={[
-                'Track 32 CEU hours across 4 categories',
-                'Auto-generate BACB audit packets',
-                'Certificate vault with secure storage'
-              ]}
-              onUpgrade={() => setShowUpgradeModal(true)}
-            />
-
-            <LockedFeatureCard
-              title="Compliance Operating System"
-              description="4 essential frameworks to protect your practice"
-              features={[
-                'HIPAA-ready operations kit',
-                'Ethics guardrails with BACB scenarios',
-                'Client agreements & money systems'
-              ]}
-              onUpgrade={() => setShowUpgradeModal(true)}
-            />
-
-            <LockedFeatureCard
-              title="Audit Defense Toolkit"
-              description="Stay audit-ready with documentation systems"
-              features={[
-                'Medicaid audit prep & triggers',
-                'Payer credentialing shortcuts',
-                'Clinical documentation templates'
-              ]}
-              onUpgrade={() => setShowUpgradeModal(true)}
-            />
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Left: Practice Launch Toolkit (spans 2 columns, full height) */}
+          <div className="lg:col-span-2">
+            <PracticeLaunchToolkit />
           </div>
-        </section>
-      )}
+
+          {/* Right: Premium Cards (stacked, spans 1 column) */}
+          {!isPaid && (
+            <div className="space-y-6">
+              <LockedFeatureCard
+                title="CEU Tracker"
+                description="Never miss a BACB recertification deadline"
+                features={[
+                  'Track 32 CEU hours across 4 categories',
+                  'Auto-generate BACB audit packets',
+                  'Certificate vault with secure storage'
+                ]}
+                onUpgrade={() => setShowUpgradeModal(true)}
+              />
+
+              <LockedFeatureCard
+                title="Compliance Operating System"
+                description="4 essential frameworks to protect your practice"
+                features={[
+                  'HIPAA-ready operations kit',
+                  'Ethics guardrails with BACB scenarios',
+                  'Client agreements & money systems'
+                ]}
+                onUpgrade={() => setShowUpgradeModal(true)}
+              />
+
+              <LockedFeatureCard
+                title="Audit Defense Toolkit"
+                description="Stay audit-ready with documentation systems"
+                features={[
+                  'Medicaid audit prep & triggers',
+                  'Payer credentialing shortcuts',
+                  'Clinical documentation templates'
+                ]}
+                onUpgrade={() => setShowUpgradeModal(true)}
+              />
+            </div>
+          )}
+        </div>
+      </section>
 
       {/* Paid Users: Show actual tools */}
       {isPaid && (
