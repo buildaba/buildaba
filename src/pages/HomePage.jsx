@@ -175,31 +175,31 @@ export default function HomePage() {
                 fits your goals, timeline, and budget.
               </p>
 
-              <div className="space-y-1.5 mb-8 text-sm md:text-base text-gray-700">
-                <p className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2">
+              <div className="space-y-1 mb-8 text-base md:text-sm text-gray-700 leading-relaxed md:leading-tight">
+                <p className="flex items-start gap-2">
                   <span className="font-medium text-gray-900">
                     Unsure if private practice is right for you?
                   </span>
-                  <span className="hidden sm:inline text-gray-400">→</span>
-                  <span className="sm:ml-0">
+                  <span className="text-gray-400">→</span>
+                  <span>
                     This helps you <strong>decide</strong>.
                   </span>
                 </p>
-                <p className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2">
+                <p className="flex items-start gap-2">
                   <span className="font-medium text-gray-900">
                     Have a practice model in mind?
                   </span>
-                  <span className="hidden sm:inline text-gray-400">→</span>
-                  <span className="sm:ml-0">
+                  <span className="text-gray-400">→</span>
+                  <span>
                     This helps you <strong>launch</strong>.
                   </span>
                 </p>
-                <p className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2">
+                <p className="flex items-start gap-2">
                   <span className="font-medium text-gray-900">
                     Already running a business?
                   </span>
-                  <span className="hidden sm:inline text-gray-400">→</span>
-                  <span className="sm:ml-0">
+                  <span className="text-gray-400">→</span>
+                  <span>
                     This helps you <strong>scale</strong>.
                   </span>
                 </p>
@@ -208,7 +208,12 @@ export default function HomePage() {
               <div className="mb-6">
                 <Link
                   to="/quiz/start"
-                  className="inline-block w-full sm:w-auto text-center bg-[#f8d481] text-gray-900 px-6 sm:px-8 py-4 rounded-lg text-base sm:text-lg font-semibold hover:bg-[#f5c961] active:bg-[#f5c961] transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 duration-200"
+                  className="inline-block w-full sm:w-auto text-center bg-[#f8d481] text-gray-900 px-5 sm:px-7 py-3.5 sm:py-4 rounded-lg text-sm md:text-base font-semibold hover:bg-[#f5c961] active:bg-[#f5c961] transition-all hover:-translate-y-0.5 duration-200"
+                  style={{
+                    boxShadow: '0 6px 18px rgba(0, 0, 0, 0.18)',
+                  }}
+                  onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 10px 24px rgba(0, 0, 0, 0.22)'}
+                  onMouseLeave={(e) => e.currentTarget.style.boxShadow = '0 6px 18px rgba(0, 0, 0, 0.18)'}
                 >
                   Get My Personalized Practice Roadmap
                 </Link>
