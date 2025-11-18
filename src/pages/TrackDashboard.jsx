@@ -27,8 +27,8 @@ export default function TrackDashboard() {
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
   const [selectedWidget, setSelectedWidget] = useState(null)
 
-  // Parent Coaching is publicly accessible (no auth required)
-  const isPublicTrack = trackSlug === 'parent-coaching'
+  // Parent Coaching is free tier (requires signup), others are premium tier
+  const isFreeTrack = trackSlug === 'parent-coaching'
 
   const coreWidgets = useMemo(() => track ? getCoreWidgets(track.code) : [], [track?.code])
   const businessFitWidgets = useMemo(() => track ? getBusinessFitWidgets(track.code) : [], [track?.code])
@@ -47,8 +47,7 @@ export default function TrackDashboard() {
     )
   }
 
-  // Skip auth loading check for public tracks
-  if (authLoading && !isPublicTrack) {
+  if (authLoading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
@@ -59,8 +58,8 @@ export default function TrackDashboard() {
     )
   }
 
-  // Require signup for non-public tracks
-  if (!isPublicTrack && !user) {
+  // Require signup for all tracks
+  if (!user) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="bg-white border border-gray-200 rounded-lg p-8 max-w-md mx-4 text-center shadow-sm">
@@ -69,14 +68,26 @@ export default function TrackDashboard() {
             {track.name}
           </h1>
           <p className="text-gray-600 mb-6">
-            Sign up free to explore this practice model, including revenue projections, market analysis, and implementation roadmaps.
+            {isFreeTrack 
+              ? 'Sign up free to explore this practice model, including revenue projections, market analysis, and implementation roadmaps.'
+              : 'Upgrade to premium to access this practice model dashboard with detailed revenue projections, market analysis, and implementation roadmaps.'
+            }
           </p>
-          <button
-            onClick={() => setShowSignupModal(true)}
-            className="w-full bg-accent text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition mb-3"
-          >
-            Sign Up to View Dashboard
-          </button>
+          {isFreeTrack ? (
+            <button
+              onClick={() => setShowSignupModal(true)}
+              className="w-full bg-accent text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition mb-3"
+            >
+              Sign Up to View Dashboard
+            </button>
+          ) : (
+            <Link
+              to="/pricing"
+              className="block w-full bg-accent text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition mb-3"
+            >
+              Upgrade to Premium
+            </Link>
+          )}
           <Link to="/" className="text-sm text-gray-500 hover:underline">
             ← Back to homepage
           </Link>
@@ -86,6 +97,32 @@ export default function TrackDashboard() {
           onClose={() => setShowSignupModal(false)}
           featureName={`${track.name} Dashboard`}
         />
+      </div>
+    )
+  }
+
+  // Require premium for non-free tracks
+  if (!isFreeTrack && userTier === 'free') {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="bg-white border border-gray-200 rounded-lg p-8 max-w-md mx-4 text-center shadow-sm">
+          <span className="text-4xl mb-4 block">{track.iconEmoji}</span>
+          <h1 className="text-2xl font-bold text-gray-900 mb-3">
+            {track.name}
+          </h1>
+          <p className="text-gray-600 mb-6">
+            Upgrade to premium to unlock this practice model dashboard with detailed revenue projections, market analysis, and implementation roadmaps.
+          </p>
+          <Link
+            to="/pricing"
+            className="block w-full bg-accent text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition mb-3"
+          >
+            Upgrade to Premium
+          </Link>
+          <Link to="/" className="text-sm text-gray-500 hover:underline">
+            ← Back to homepage
+          </Link>
+        </div>
       </div>
     )
   }
