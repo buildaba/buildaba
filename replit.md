@@ -18,7 +18,13 @@ The Features page (`/features`) follows IdeaBrowser's conversion-optimized desig
 
 ### Technical Implementations
 
-The frontend is built with React 19, Vite 7, and React Router DOM v7 for client-side routing. Authentication is handled by Supabase, utilizing Google SSO and email/password, with PKCE flow and robust Row-Level Security (RLS). Data primarily uses static local JS files and Supabase for user-specific data. State management relies on React's built-in capabilities.
+The frontend is built with React 19, Vite 7, and React Router DOM v7 for client-side routing. Authentication is handled by Supabase, utilizing Google SSO and email/password, with PKCE flow and robust Row-Level Security (RLS). Data primarily uses static local JS files and Supabase for user-specific data.
+
+**State Management & Data Layer:** The application uses React Query (@tanstack/react-query) for server state management, providing automatic caching, background refetching, and optimistic updates. Centralized data hooks in `src/hooks/useUserData.js` abstract all database operations and provide a consistent interface for components. Query invalidations are scoped to user-specific keys to prevent unnecessary refetches. Cache configuration: 5-minute stale time, 1 retry, no window refocus refetching.
+
+**Data Initialization:** A triple-layer safety net ensures user data always exists: (1) created during quiz signup in `saveQuizDataToDatabase`, (2) auto-created in React Query hooks if missing during fetch, (3) auto-created in mutation functions before updates. The `practice_setup_profile` table is guaranteed to exist for all users through these mechanisms.
+
+**Known Limitations:** The `updateCompletedSteps` mutation uses a read-modify-write pattern, which creates a theoretical race condition if a user rapidly clicks multiple toolkit checkboxes simultaneously (within ~100ms). The second click could overwrite the first. This edge case is extremely unlikely in normal usage and is mitigated by UI safeguards (disabling checkboxes during mutations). A fully atomic solution would require implementing Supabase RPC functions with Postgres array operators.
 
 The signup flow involves an anonymous quiz completion, storing results locally, followed by a conversion-optimized SignupModal. After successful signup, quiz data is saved to `quiz_responses` and `track_scores` tables, and the user is redirected to a personalized results page. The scoring system uses a simple, reliable lookup-table approach to calculate practice model recommendations based on quiz answers.
 
@@ -41,11 +47,13 @@ The **Practice Launch AI Assistant** is a premium-gated chat feature positioned 
 -   `react`
 -   `react-dom`
 -   `react-router-dom`
+-   `@tanstack/react-query`
 -   `vite`
 -   `@vitejs/plugin-react`
 -   `tailwindcss`
 -   `postcss`
 -   `autoprefixer`
+-   `lucide-react`
 
 ### Third-Party Services
 
