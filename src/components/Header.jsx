@@ -233,7 +233,7 @@ export default function Header() {
                 </Link>
                 <Link
                   to="/quiz/start"
-                  className="px-4 py-2 text-[15px] font-semibold bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition"
+                  className="px-4 py-2 text-[15px] font-semibold bg-[#f8d481] text-gray-900 rounded-lg hover:bg-[#f5c961] transition shadow-lg hover:shadow-xl"
                 >
                   Start Free Assessment
                 </Link>
@@ -352,7 +352,7 @@ export default function Header() {
                 <Link
                   to="/quiz/start"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block w-full bg-gray-900 text-white px-4 py-3.5 rounded-lg font-semibold hover:bg-gray-800 active:bg-gray-700 transition-colors text-center"
+                  className="block w-full bg-[#f8d481] text-gray-900 px-4 py-3.5 rounded-lg font-semibold hover:bg-[#f5c961] active:bg-[#f5c961] transition-colors text-center shadow-lg"
                 >
                   Start Free Assessment
                 </Link>

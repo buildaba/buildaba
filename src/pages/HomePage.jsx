@@ -208,7 +208,7 @@ export default function HomePage() {
               <div className="mb-6">
                 <Link
                   to="/quiz/start"
-                  className="inline-block w-full sm:w-auto text-center bg-[#f8d481] text-gray-900 px-6 sm:px-8 py-4 rounded-lg text-base sm:text-lg font-semibold hover:bg-[#f5c961] active:bg-[#f5c961] transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 duration-200"
+                  className="inline-block w-full sm:w-auto text-center bg-[#f8d481] text-gray-900 px-6 sm:px-8 py-4 rounded-lg text-base sm:text-lg font-semibold hover:bg-[#f5c961] active:bg-[#f5c961] transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 duration-200"
                 >
                   Get My Personalized Practice Roadmap
                 </Link>
@@ -470,7 +470,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-white border border-gray-200 rounded-lg p-6">
+            <div className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition">
               <div className="flex items-center justify-between mb-4">
                 <span className="text-3xl">🗂️</span>
                 <span className="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded">
@@ -492,7 +492,7 @@ export default function HomePage() {
               </button>
             </div>
 
-            <div className="bg-white border border-gray-200 rounded-lg p-6">
+            <div className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition">
               <div className="flex items-center justify-between mb-4">
                 <span className="text-3xl">🛡️</span>
                 <span className="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded">
@@ -514,7 +514,7 @@ export default function HomePage() {
               </button>
             </div>
 
-            <div className="bg-white border border-gray-200 rounded-lg p-6">
+            <div className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition">
               <div className="flex items-center justify-between mb-4">
                 <span className="text-3xl">🎓</span>
                 <span className="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded">
