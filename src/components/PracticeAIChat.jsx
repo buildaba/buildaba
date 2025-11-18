@@ -141,8 +141,8 @@ export default function PracticeAIChat() {
       {/* Header */}
       <div className="flex items-start justify-between mb-3">
         <Sparkles className="w-8 h-8 text-gray-900" />
-        <span className="px-2 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded">
-          AI ASSISTANT
+        <span className="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded">
+          PREMIUM
         </span>
       </div>
 
