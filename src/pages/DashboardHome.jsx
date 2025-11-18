@@ -19,6 +19,7 @@ import ToolkitPreviewCard from '../components/ToolkitPreviewCard'
 import UpgradeModal from '../components/UpgradeModal'
 import LockedFeatureCard from '../components/LockedFeatureCard'
 import FoundationsCourseCard from '../components/FoundationsCourseCard'
+import PracticeAIChat from '../components/PracticeAIChat'
 
 export default function DashboardHome() {
   const { userTier } = useAuth()
@@ -81,6 +82,9 @@ export default function DashboardHome() {
           <div className="lg:col-span-2 space-y-8">
             {/* Practice Launch Toolkit */}
             <ToolkitPreviewCard />
+
+            {/* Practice AI Chat Assistant */}
+            <PracticeAIChat />
 
             {/* Learning Path */}
             <div>
