@@ -9,53 +9,53 @@ export default function PricingPage() {
   const plans = [
     {
       id: 'free',
-      name: 'Standard',
+      name: 'Parent Coaching Starter',
       monthlyPrice: 0,
       annualPrice: 0,
-      description: 'Start building your independent practice',
+      description: 'Perfect for BCBAs exploring parent coaching as their first revenue stream',
       features: [
-        'Practice Model Assessment (8-question quiz)',
-        '1 Practice Model Dashboard (Parent Coaching)',
-        'Practice Launch Toolkit (5 categories, 22 steps)',
-        'State-Specific Compliance Checklists',
-        'Personalized Track Recommendations'
+        'Discover your best-fit practice model with our 8-question assessment',
+        'Full access to Parent Coaching dashboard with revenue roadmap',
+        'Launch toolkit: 22 steps to get from idea to first client',
+        'State-specific compliance checklists and vendor recommendations',
+        'Personalized practice model recommendations based on your quiz'
       ],
-      cta: 'Get Started Free',
+      cta: 'Start Free',
       ctaAction: 'signup'
     },
     {
       id: 'premium',
-      name: 'Premium',
+      name: 'Full Practice Suite',
       monthlyPrice: 87,
       annualPrice: 777,
-      description: 'Everything you need to launch and grow',
+      description: 'For BCBAs ready to launch and scale across multiple revenue streams',
       badge: 'Most Popular',
       features: [
-        'Everything in Standard',
-        'All 6 Practice Model Dashboards',
-        '100+ Professional Templates',
-        'Compliance OS (HIPAA, Ethics, Scope)',
-        'Audit Defense Toolkit',
-        'Advanced CEU Features',
-        'Private BCBA Community Access'
+        'Everything in Free',
+        'Unlock all 6 practice model dashboards (Coaching, Consulting, Clinical, Product, Training, Research)',
+        '100+ done-for-you templates: contracts, emails, SOPs, workflows',
+        'Compliance OS: HIPAA, ethics, and scope guidance',
+        'Audit Defense Toolkit: prepare for BACB investigations',
+        'Full CEU Tracker with certificate vault and audit packet generator',
+        'Private BCBA Community: network with 1,200+ independent practitioners'
       ],
       cta: 'Start Premium',
       ctaAction: 'upgrade'
     },
     {
       id: 'annual',
-      name: 'Annual',
+      name: 'Annual Suite',
       monthlyPrice: 65,
       annualPrice: 777,
-      description: 'Save 25% with annual billing',
+      description: 'Full access with 2 months free - best value for committed builders',
       badge: 'Best Value',
       features: [
         'Everything in Premium',
-        '2 Months Free ($174 savings)',
-        'Priority Support',
-        'Early Access to New Features',
-        'Annual Strategy Session',
-        'Exclusive Member Resources'
+        'Save $174 with annual billing (2 months free)',
+        'Priority support: 12-hour response time',
+        'Early access to new features before general release',
+        '1-on-1 annual strategy session with practice advisor',
+        'Exclusive quarterly workshops and member resources'
       ],
       cta: 'Go Annual',
       ctaAction: 'upgrade'
@@ -444,7 +444,7 @@ export default function PricingPage() {
                     Features
                   </th>
                   <th className="px-6 py-4 text-center text-sm font-semibold text-gray-900">
-                    Standard
+                    Free
                   </th>
                   <th className="px-6 py-4 text-center text-sm font-semibold text-gray-900">
                     Premium
