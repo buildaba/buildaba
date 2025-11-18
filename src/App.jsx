@@ -29,6 +29,10 @@ import SignupPage from "./pages/SignupPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import TermsOfServicePage from "./pages/TermsOfServicePage";
 import BACBEthicsPage from "./pages/BACBEthicsPage";
+import AffiliateProgramPage from "./pages/AffiliateProgramPage";
+import AboutPage from "./pages/AboutPage";
+import HowItWorksPage from "./pages/HowItWorksPage";
+import HelpCenterPage from "./pages/HelpCenterPage";
 
 function App() {
   return (
@@ -70,6 +74,10 @@ function App() {
         <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="terms-of-service" element={<TermsOfServicePage />} />
         <Route path="bacb-ethics" element={<BACBEthicsPage />} />
+        <Route path="affiliate-program" element={<AffiliateProgramPage />} />
+        <Route path="about" element={<AboutPage />} />
+        <Route path="how-it-works" element={<HowItWorksPage />} />
+        <Route path="help-center" element={<HelpCenterPage />} />
       </Route>
     </Routes>
   );

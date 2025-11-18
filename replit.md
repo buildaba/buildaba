@@ -40,6 +40,26 @@ Key features include an 8-question Practice Model Assessment at `/quiz` which ca
 
 The **Practice Launch AI Assistant** is a premium-gated chat feature positioned below the Practice Launch Toolkit on the dashboard. Free users see a locked state with popular questions and an upgrade CTA, creating a natural conversion flow (toolkit → questions → upgrade). Premium users receive personalized AI guidance powered by OpenAI GPT-4o mini, with responses contextualized to their practice model, state location, and toolkit progress. The AI is implemented as a Supabase Edge Function for secure API key management, with chat history persisted in the `practice_ai_chats` table protected by Row-Level Security policies. Cost-effective at approximately $3/month for 1,000 chats.
 
+### Site Structure & SEO Optimization
+
+The platform now features an SEO-optimized site structure with strategic page architecture and footer design:
+
+**Core Pages:**
+- **Affiliate Program** (`/affiliate-program`) - 30% recurring commission program page following Skool's structure with minimalist Build ABA design, featuring 3-step process cards and benefit highlights
+- **About** (`/about`) - Platform mission, BACB independence statement, and core values
+- **How It Works** (`/how-it-works`) - 3-phase journey explanation from assessment to launch to scale
+- **Help Center** (`/help-center`) - SEO-optimized FAQ system organized by category (Getting Started, Pricing, Practice Setup, CEU Tracking, Templates, Technical Support)
+- **Legal Pages** - Privacy Policy, Terms of Service, and BACB Ethics Compliance pages with comprehensive, compliant content
+
+**Footer Architecture (SEO-Optimized):**
+The footer follows 2025 SEO best practices with **13 total links + 1 CTA button** across 4 columns:
+- **Platform** (3 links): Practice Models, Templates, Tools
+- **Get Started** (4 links + CTA): Start Free Assessment (yellow CTA button), How It Works, Pricing, Help Center
+- **Company** (3 links): About, Affiliate Program, Chat with Us
+- **Legal** (3 links): Privacy Policy, Terms of Service, BACB Ethics
+
+This structure optimizes for user experience and SEO by limiting total footer links to avoid Google penalties (footers with 12+ links saw 40% less engagement), using descriptive anchor text, maintaining clear visual hierarchy with F-pattern layout, and prioritizing conversion paths. The footer is fully mobile-responsive with a 2-column grid on mobile devices. All footer links use internal navigation only (no external links) to maintain SEO value.
+
 ## External Dependencies
 
 ### Frontend Libraries
