@@ -62,7 +62,7 @@ export default function FeaturesPage() {
           <p className="text-lg text-gray-600 mb-8">
             Join 200+ BCBAs who borrowed proven playbooks instead of guessing their way through ethics compliance, pricing strategies, and market validation.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
             <Link
               to="/quiz"
               className="inline-block bg-accent text-gray-900 font-semibold px-8 py-4 rounded-lg hover:bg-accent-dark transition text-lg"
@@ -75,6 +75,22 @@ export default function FeaturesPage() {
             >
               View Pricing
             </Link>
+          </div>
+
+          {/* Additional Links */}
+          <div className="flex items-center justify-center gap-6 pt-6 border-t border-gray-200">
+            <a
+              href="/pricing#comparison"
+              className="text-gray-600 hover:text-gray-900 transition text-sm font-medium inline-flex items-center gap-1"
+            >
+              Compare All Features →
+            </a>
+            <a
+              href="/pricing#faq"
+              className="text-gray-600 hover:text-gray-900 transition text-sm font-medium inline-flex items-center gap-1"
+            >
+              Have questions? Check our FAQ →
+            </a>
           </div>
           
           {/* Social Proof */}

@@ -64,11 +64,18 @@ export default function PricingPage() {
 
   const comparisonCategories = [
     {
-      name: 'Practice Models & Dashboards',
+      name: 'Practice Discovery',
       features: [
         { 
           name: 'Practice Model Assessment', 
           tooltip: '8-question quiz to identify your best-fit practice model',
+          free: true, 
+          premium: true, 
+          annual: true 
+        },
+        { 
+          name: 'Personalized Results & Roadmap', 
+          tooltip: 'Top 3 practice model recommendations based on your quiz answers',
           free: true, 
           premium: true, 
           annual: true 
@@ -79,6 +86,46 @@ export default function PricingPage() {
           free: 'Parent Coaching Only', 
           premium: 'All 6 Dashboards', 
           annual: 'All 6 Dashboards' 
+        }
+      ]
+    },
+    {
+      name: 'Revenue Intelligence',
+      features: [
+        { 
+          name: 'Income Potential Analysis', 
+          tooltip: 'Detailed revenue projections and pricing strategies for each practice model',
+          free: 'Parent Coaching Only', 
+          premium: 'All 6 Practice Models', 
+          annual: 'All 6 Practice Models' 
+        },
+        { 
+          name: 'Market Fit Analysis', 
+          tooltip: 'Target market sizing, demand signals, and competitive landscape breakdown',
+          free: 'Parent Coaching Only', 
+          premium: 'All 6 Practice Models', 
+          annual: 'All 6 Practice Models' 
+        },
+        { 
+          name: 'Setup Time & Complexity Scoring', 
+          tooltip: 'Estimated timeline and difficulty level to launch each practice model',
+          free: 'Parent Coaching Only', 
+          premium: 'All 6 Practice Models', 
+          annual: 'All 6 Practice Models' 
+        },
+        { 
+          name: 'Market Proof Evidence Kit', 
+          tooltip: 'Real market data: Reddit engagement, Facebook groups, YouTube views, conversion rates',
+          free: false, 
+          premium: true, 
+          annual: true 
+        },
+        { 
+          name: 'Now-or-Never Opportunity Brief', 
+          tooltip: 'Market timing analysis: autism diagnosis trends, BCBA burnout rates, insurance mandate expansion',
+          free: false, 
+          premium: true, 
+          annual: true 
         }
       ]
     },
@@ -116,39 +163,6 @@ export default function PricingPage() {
       ]
     },
     {
-      name: 'Access & Support',
-      features: [
-        { 
-          name: 'BCBA Community Access', 
-          tooltip: 'Private network of 1,200+ independent BCBAs',
-          free: false, 
-          premium: true, 
-          annual: true 
-        },
-        { 
-          name: 'Support Response Time', 
-          tooltip: 'How quickly our team responds to your questions and support tickets',
-          free: '48 hours', 
-          premium: '24 hours', 
-          annual: '12 hours' 
-        },
-        { 
-          name: 'Dedicated Account Manager', 
-          tooltip: 'Personal point of contact for strategic guidance and platform support',
-          free: false, 
-          premium: false, 
-          annual: true 
-        },
-        { 
-          name: 'Priority Feature Requests', 
-          tooltip: 'Your feature suggestions go to the front of the development queue',
-          free: false, 
-          premium: false, 
-          annual: true 
-        }
-      ]
-    },
-    {
       name: 'Practice Launch',
       features: [
         { 
@@ -173,44 +187,11 @@ export default function PricingPage() {
           annual: true 
         },
         { 
-          name: 'Annual Strategy Session', 
-          tooltip: 'One-on-one call with practice advisor to review goals and growth plans',
+          name: '90-Day Launch Command Plan', 
+          tooltip: 'Month-by-month launch plan with exact action steps for weeks 1-12',
           free: false, 
-          premium: false, 
-          annual: true 
-        }
-      ]
-    },
-    {
-      name: 'Revenue Intelligence',
-      features: [
-        { 
-          name: 'Personalized Results & Roadmap', 
-          tooltip: 'Top 3 practice model recommendations based on your quiz answers',
-          free: true, 
           premium: true, 
           annual: true 
-        },
-        { 
-          name: 'Income Potential Analysis', 
-          tooltip: 'Detailed revenue projections and pricing strategies for each practice model',
-          free: 'Parent Coaching Only', 
-          premium: 'All 6 Practice Models', 
-          annual: 'All 6 Practice Models' 
-        },
-        { 
-          name: 'Market Fit Analysis', 
-          tooltip: 'Target market sizing, demand signals, and competitive landscape breakdown',
-          free: 'Parent Coaching Only', 
-          premium: 'All 6 Practice Models', 
-          annual: 'All 6 Practice Models' 
-        },
-        { 
-          name: 'Setup Time & Complexity Scoring', 
-          tooltip: 'Estimated timeline and difficulty level to launch each practice model',
-          free: 'Parent Coaching Only', 
-          premium: 'All 6 Practice Models', 
-          annual: 'All 6 Practice Models' 
         }
       ]
     },
@@ -305,8 +286,55 @@ export default function PricingPage() {
           annual: true 
         },
         { 
+          name: 'AI Offer Builder Scripts', 
+          tooltip: 'AI-generated prompts and templates for offer creation, positioning, and go-to-market strategy',
+          free: false, 
+          premium: true, 
+          annual: true 
+        },
+        { 
           name: 'Automated Compliance Checks', 
           tooltip: 'Automatic monitoring of BACB ethics code changes and compliance updates',
+          free: false, 
+          premium: false, 
+          annual: true 
+        }
+      ]
+    },
+    {
+      name: 'Access & Support',
+      features: [
+        { 
+          name: 'BCBA Community Access', 
+          tooltip: 'Private network of 1,200+ independent BCBAs',
+          free: false, 
+          premium: true, 
+          annual: true 
+        },
+        { 
+          name: 'Support Response Time', 
+          tooltip: 'How quickly our team responds to your questions and support tickets',
+          free: '48 hours', 
+          premium: '24 hours', 
+          annual: '12 hours' 
+        },
+        { 
+          name: 'Trusted Vendor Negotiated Rates', 
+          tooltip: 'Exclusive discounts with ZenBusiness (LLC), Novo (banking), Hiscox (insurance), SimplePractice (EMR)',
+          free: false, 
+          premium: true, 
+          annual: true 
+        },
+        { 
+          name: 'Dedicated Account Manager', 
+          tooltip: 'Personal point of contact for strategic guidance and platform support',
+          free: false, 
+          premium: false, 
+          annual: true 
+        },
+        { 
+          name: 'Annual Strategy Session', 
+          tooltip: 'One-on-one call with practice advisor to review goals and growth plans',
           free: false, 
           premium: false, 
           annual: true 
@@ -488,7 +516,7 @@ export default function PricingPage() {
         </div>
 
         {/* Comparison Table */}
-        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div id="comparison" className="bg-white rounded-xl border border-gray-200 overflow-hidden">
           <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
             <h2 className="text-xl font-bold text-gray-900">Compare our plans</h2>
             <p className="text-sm text-gray-600 mt-1">
@@ -563,6 +591,16 @@ export default function PricingPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+
+          {/* View All Features Link */}
+          <div className="px-6 py-4 bg-gray-50 border-t border-gray-200 text-center">
+            <Link
+              to="/features"
+              className="text-sm text-gray-900 hover:text-gray-700 font-medium transition-colors inline-flex items-center gap-1"
+            >
+              View All Features →
+            </Link>
           </div>
         </div>
 

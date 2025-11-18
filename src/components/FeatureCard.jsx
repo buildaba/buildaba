@@ -2,10 +2,10 @@ import { Link } from 'react-router-dom'
 
 const tierConfig = {
   free: {
-    label: '✓ Free',
+    label: '✅ Included in your free plan',
     bgColor: 'bg-green-100',
     textColor: 'text-green-800',
-    ctaText: 'Included in free plan',
+    ctaText: 'Start free',
     ctaLink: '/quiz'
   },
   premium: {
@@ -95,28 +95,37 @@ export default function FeatureCard({ feature, variant = 'default' }) {
         </p>
 
         {/* Tier Badge & CTA */}
-        <div className="flex items-center justify-between">
-          <span className={`text-xs font-medium px-3 py-1.5 rounded ${config.bgColor} ${config.textColor}`}>
-            {config.label}
-          </span>
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center justify-between">
+            <span className={`text-xs font-medium px-3 py-1.5 rounded ${config.bgColor} ${config.textColor}`}>
+              {config.label}
+            </span>
+            {feature.scope && (
+              <span className="text-xs font-medium text-gray-600 bg-gray-100 px-3 py-1.5 rounded">
+                {feature.scope}
+              </span>
+            )}
+          </div>
           {config.ctaLink && !isComingSoon && (
-            config.ctaLink.startsWith('http') ? (
-              <a
-                href={config.ctaLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-accent hover:text-accent-dark font-medium transition-colors"
-              >
-                {config.ctaText} →
-              </a>
-            ) : (
-              <Link
-                to={config.ctaLink}
-                className="text-sm text-accent hover:text-accent-dark font-medium transition-colors"
-              >
-                {config.ctaText} →
-              </Link>
-            )
+            <div className="pt-2 border-t border-gray-100">
+              {config.ctaLink.startsWith('http') ? (
+                <a
+                  href={config.ctaLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-gray-900 hover:text-gray-700 font-medium transition-colors"
+                >
+                  {config.ctaText} →
+                </a>
+              ) : (
+                <Link
+                  to={config.ctaLink}
+                  className="text-sm text-gray-900 hover:text-gray-700 font-medium transition-colors"
+                >
+                  {config.ctaText} →
+                </Link>
+              )}
+            </div>
           )}
         </div>
       </div>
