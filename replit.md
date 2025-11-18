@@ -79,6 +79,14 @@ The frontend is built with React 19, Vite 7, and React Router DOM v7 for client-
 - **Sidebar Updates:** Removed practice model display (no longer duplicated), kept profile completion %, tier badge, edit profile button
 - **Code Cleanup:** Removed unused components (PracticeModelCard, WorkspaceCard, MRRCalculator), removed dead imports/state (trackJustifications, generateTrackJustifications, getQuizResponses), kept only actively used icons (ChevronRight, Lock still used in QuickLink/CourseCard components)
 - **Layout Optimization (Nov 15 late evening):** Reorganized dashboard into 4 compact rows (toolkit+foundations, premium features, learning path, quick links) to eliminate dead space and create balanced grid layout
+- **Dashboard Data Loading Fix (Nov 18, 2025):** Removed quiz data fetching from DashboardHome - dashboard no longer tries to load quiz_responses/track_scores, eliminating 400/409 errors and infinite loading states
+
+**Exit Intent Popup Optimization (Nov 18, 2025):**
+- Fixed broken signup flow - popup was linking to non-existent `/quiz/signup?intent=toolkit` route
+- Now uses standard SignupModal component (same as everywhere else in app)
+- Conversion-optimized copy: "22 actionable steps across 5 essential categories" with social proof and urgency
+- Streamlined flow: Popup → SignupModal → Dashboard (toolkit ready), no quiz required
+- Technical: Sets `signup_intent='toolkit'` in localStorage, SignupModal detects and redirects to dashboard, skipping quiz flow entirely
 
 ### Feature Specifications
 
