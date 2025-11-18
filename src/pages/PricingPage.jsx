@@ -14,11 +14,11 @@ export default function PricingPage() {
       annualPrice: 0,
       description: 'Start building your independent practice',
       features: [
-        'Private BCBA Community Access',
-        'Founder Fit Assessment',
-        'Practice Builder Toolkit',
-        'Basic State Compliance Checklist',
-        'Practice Model Intelligence Dashboard'
+        'Practice Model Assessment (8-question quiz)',
+        '1 Practice Model Dashboard (Parent Coaching)',
+        'Practice Launch Toolkit (5 categories, 22 steps)',
+        'Basic CEU Tracker',
+        'State-Specific Compliance Checklists'
       ],
       cta: 'Get Started Free',
       ctaAction: 'signup'
@@ -32,11 +32,12 @@ export default function PricingPage() {
       badge: 'Most Popular',
       features: [
         'Everything in Standard',
-        '90-Day Launch Program',
-        'Build ABA AI Assistant',
-        'Revenue Intel Dashboards',
-        'Billing & Compliance Kit',
-        '50+ Professional Templates'
+        'All 6 Practice Model Dashboards',
+        '100+ Professional Templates',
+        'Compliance OS (HIPAA, Ethics, Scope)',
+        'Audit Defense Toolkit',
+        'Advanced CEU Features',
+        'Private BCBA Community Access'
       ],
       cta: 'Start Premium',
       ctaAction: 'upgrade'
