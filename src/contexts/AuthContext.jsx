@@ -218,7 +218,10 @@ export function AuthProvider({ children }) {
         localStorage.setItem("google_oauth_signup_from_quiz", "true");
       }
 
-      const redirectUrl = `${window.location.origin}/dashboard`;
+      // Check for signup intent to redirect appropriately
+      const signupIntent = localStorage.getItem("signup_intent");
+      const redirectPath = signupIntent === "toolkit" ? "/toolkit" : "/dashboard";
+      const redirectUrl = `${window.location.origin}${redirectPath}`;
 
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: "google",

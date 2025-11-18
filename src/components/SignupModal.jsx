@@ -299,10 +299,10 @@ export default function SignupModal({
         // DON'T call onClose() - it clears the modal state prematurely
         navigate(`/quiz/results/${pendingResultId}`);
       } else if (signupIntent === "toolkit") {
-        // Toolkit signup - go straight to dashboard
+        // Toolkit signup - go straight to toolkit page to deliver on the promise
         localStorage.removeItem("signup_intent");
         onClose();
-        navigate("/dashboard");
+        navigate("/toolkit");
       } else {
         // Normal signup flow, go to dashboard
         onClose();
