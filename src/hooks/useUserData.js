@@ -140,6 +140,10 @@ export function useUpdatePracticeProfile() {
   })
 }
 
+// NOTE: This mutation uses a read-modify-write pattern which creates a theoretical
+// race condition if users rapidly click multiple checkboxes simultaneously (within ~100ms).
+// Mitigation: UI disables all checkboxes while mutation is pending.
+// Future improvement: Use Supabase RPC with Postgres array operators for atomic updates.
 export function useUpdateCompletedSteps() {
   const { user } = useAuth()
   const queryClient = useQueryClient()

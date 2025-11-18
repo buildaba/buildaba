@@ -42,7 +42,7 @@ export default function PracticeLaunchToolkit() {
   }
 
   const handleStepToggle = async (stepId) => {
-    if (!user) return
+    if (!user || updateSteps.isPending) return
 
     const namespacedId = `practice_toolkit:${stepId}`
     updateSteps.mutate(namespacedId)
@@ -159,7 +159,8 @@ export default function PracticeLaunchToolkit() {
                           <div className="flex items-start gap-2">
                             <button
                               onClick={() => handleStepToggle(step.id)}
-                              className="mt-0.5 flex-shrink-0"
+                              disabled={updateSteps.isPending}
+                              className="mt-0.5 flex-shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                               {stepCompleted ? (
                                 <CheckCircle2 className="w-4 h-4 text-green-600" />
