@@ -1,47 +1,24 @@
-import { useState, useEffect } from 'react'
+import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { useAuth } from '../contexts/AuthContext'
-import { getCurrentCycle, getCEUEntries, calculateCEUProgress, getDaysUntilRenewal } from '../lib/db/ceu'
-import { AlertCircle, CheckCircle, Clock } from 'lucide-react'
+import { useCurrentCycle, useCEUEntries } from '../hooks/useUserData'
+import { calculateCEUProgress, getDaysUntilRenewal } from '../lib/db/ceu'
+import { AlertCircle, CheckCircle } from 'lucide-react'
 
 export default function CEUProgressWidget() {
-  const { user } = useAuth()
-  const [loading, setLoading] = useState(true)
-  const [cycle, setCycle] = useState(null)
-  const [progress, setProgress] = useState(null)
-  const [daysUntilRenewal, setDaysUntilRenewal] = useState(null)
-
-  useEffect(() => {
-    if (user) {
-      loadCEUData()
-    }
-  }, [user])
-
-  async function loadCEUData() {
-    try {
-      setLoading(true)
-      const currentCycle = await getCurrentCycle(user.id)
-      
-      if (!currentCycle) {
-        setLoading(false)
-        return
-      }
-
-      setCycle(currentCycle)
-      
-      const entries = await getCEUEntries(currentCycle.id)
-      const calculatedProgress = calculateCEUProgress(entries, currentCycle)
-      setProgress(calculatedProgress)
-      
-      const days = getDaysUntilRenewal(currentCycle.end_date)
-      setDaysUntilRenewal(days)
-      
-    } catch (error) {
-      console.error('Error loading CEU data:', error)
-    } finally {
-      setLoading(false)
-    }
-  }
+  const { data: cycle, isLoading: cycleLoading } = useCurrentCycle()
+  const { data: entries = [], isLoading: entriesLoading } = useCEUEntries(cycle?.id)
+  
+  const loading = cycleLoading || (cycle && entriesLoading)
+  
+  const progress = useMemo(() => {
+    if (!cycle || !entries) return null
+    return calculateCEUProgress(entries, cycle)
+  }, [cycle, entries])
+  
+  const daysUntilRenewal = useMemo(() => {
+    if (!cycle?.end_date) return null
+    return getDaysUntilRenewal(cycle.end_date)
+  }, [cycle?.end_date])
 
   if (loading) {
     return (
