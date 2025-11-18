@@ -262,6 +262,7 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
 
       // Check if there's a pending quiz result to redirect to
       const pendingResultId = localStorage.getItem('pendingQuizResultId')
+      const signupIntent = localStorage.getItem('signup_intent')
       
       // Success! Redirect appropriately
       setLoading(false)
@@ -270,6 +271,11 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
         // DON'T clear pending ID yet - let it persist until navigation completes
         // DON'T call onClose() - it clears the modal state prematurely
         navigate(`/quiz/results/${pendingResultId}`)
+      } else if (signupIntent === 'toolkit') {
+        // Toolkit signup - go straight to dashboard
+        localStorage.removeItem('signup_intent')
+        onClose()
+        navigate('/dashboard')
       } else {
         // Normal signup flow, go to dashboard
         onClose()
