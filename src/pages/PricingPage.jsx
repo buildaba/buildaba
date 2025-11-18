@@ -606,16 +606,21 @@ export default function PricingPage() {
         </div>
 
         {/* Footer CTA */}
-        <div className="text-center mt-12">
-          <p className="text-gray-600 mb-4">
-            Not sure which plan is right for you?
+        <div className="text-center mt-12 bg-white rounded-xl border border-gray-200 p-10">
+          <h3 className="text-2xl font-bold text-gray-900 mb-3">
+            Ready to Build Your Independent Practice?
+          </h3>
+          <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
+            Join BCBAs launching successful practices. Start free or unlock everything.
           </p>
-          <a
-            href="/quiz"
-            className="inline-block px-6 py-3 bg-[#f8d481] text-gray-900 font-semibold rounded-lg hover:bg-[#f5c961] transition"
+          <button
+            onClick={() => {
+              window.scrollTo({ top: 0, behavior: 'smooth' })
+            }}
+            className="inline-block px-8 py-3 bg-[#f8d481] text-gray-900 font-semibold rounded-lg hover:bg-[#f5c961] transition"
           >
-            Take the Practice Model Assessment
-          </a>
+            Back to choose your plan
+          </button>
         </div>
       </div>
     </div>
