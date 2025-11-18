@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect } from 'react'
 import { useAuth } from '../contexts/AuthContext'
+import { useToast } from '../components/Toast'
 import { 
   useCurrentCycle,
   useCEUEntries,
@@ -32,6 +33,7 @@ import { SkeletonDashboard } from '../components/SkeletonLoader'
 
 export default function CEUTrackerPage() {
   const { user, userTier } = useAuth()
+  const toast = useToast()
   const { data: cycle, isLoading: cycleLoading } = useCurrentCycle()
   const { data: entries = [], isLoading: entriesLoading } = useCEUEntries(cycle?.id)
   const deleteCEUMutation = useDeleteCEUEntry()
@@ -72,9 +74,12 @@ export default function CEUTrackerPage() {
     deleteCEUMutation.mutate(
       { entryId, cycleId: cycle.id },
       {
+        onSuccess: () => {
+          toast.success('CEU entry deleted successfully')
+        },
         onError: (error) => {
           console.error('Error deleting entry:', error)
-          alert('Failed to delete entry. Please try again.')
+          toast.error('Failed to delete entry. Please try again.')
         }
       }
     )
@@ -513,6 +518,7 @@ function CategoryBadge({ category }) {
 
 // Setup Cycle Modal Component
 function SetupCycleModal({ onClose }) {
+  const toast = useToast()
   const createCycleMutation = useCreateCycle()
   const [formData, setFormData] = useState({
     credential_type: 'BACB_BCBA',
@@ -539,11 +545,12 @@ function SetupCycleModal({ onClose }) {
 
     createCycleMutation.mutate(formData, {
       onSuccess: () => {
+        toast.success('CEU cycle created successfully')
         onClose()
       },
       onError: (error) => {
         console.error('Error creating cycle:', error)
-        alert('Failed to create cycle. Please try again.')
+        toast.error('Failed to create cycle. Please try again.')
       }
     })
   }
@@ -629,6 +636,7 @@ function SetupCycleModal({ onClose }) {
 
 // Add CEU Modal Component
 function AddCEUModal({ cycleId, onClose }) {
+  const toast = useToast()
   const createCEUMutation = useCreateCEUEntry()
   const [formData, setFormData] = useState({
     course_name: '',
@@ -649,11 +657,12 @@ function AddCEUModal({ cycleId, onClose }) {
       { cycleId, entryData: formData },
       {
         onSuccess: () => {
+          toast.success('CEU entry added successfully')
           onClose()
         },
         onError: (error) => {
           console.error('Error creating CEU entry:', error)
-          alert('Failed to add CEU. Please try again.')
+          toast.error('Failed to add CEU. Please try again.')
         }
       }
     )
@@ -820,6 +829,7 @@ function AddCEUModal({ cycleId, onClose }) {
 
 // Edit CEU Modal Component
 function EditCEUModal({ entry, onClose }) {
+  const toast = useToast()
   const updateCEUMutation = useUpdateCEUEntry()
   const [formData, setFormData] = useState({
     course_name: entry.course_name,
@@ -840,11 +850,12 @@ function EditCEUModal({ entry, onClose }) {
       { entryId: entry.id, updates: formData },
       {
         onSuccess: () => {
+          toast.success('CEU entry updated successfully')
           onClose()
         },
         onError: (error) => {
           console.error('Error updating CEU entry:', error)
-          alert('Failed to update CEU. Please try again.')
+          toast.error('Failed to update CEU. Please try again.')
         }
       }
     )
