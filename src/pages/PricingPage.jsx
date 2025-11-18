@@ -64,12 +64,31 @@ export default function PricingPage() {
 
   const comparisonCategories = [
     {
+      name: 'Practice Models & Dashboards',
+      features: [
+        { 
+          name: 'Practice Model Assessment', 
+          tooltip: '8-question quiz to identify your best-fit practice model',
+          free: true, 
+          premium: true, 
+          annual: true 
+        },
+        { 
+          name: 'Practice Model Dashboards', 
+          tooltip: 'Complete revenue roadmaps for Parent Coaching, Consulting, Clinical Supervision, Product Development, Training & Workshops, and Research',
+          free: '1 Dashboard (Parent Coaching)', 
+          premium: 'All 6 Dashboards', 
+          annual: 'All 6 Dashboards' 
+        }
+      ]
+    },
+    {
       name: 'Access & Support',
       features: [
         { 
           name: 'BCBA Community Access', 
           tooltip: 'Private network of 1,200+ independent BCBAs',
-          free: true, 
+          free: false, 
           premium: true, 
           annual: true 
         },
@@ -97,16 +116,16 @@ export default function PricingPage() {
       name: 'Practice Launch',
       features: [
         { 
-          name: '90-Day Launch Roadmap', 
-          tooltip: 'Day-by-day action plan to first client',
-          free: false, 
+          name: 'Practice Launch Toolkit', 
+          tooltip: '22 actionable steps across 5 categories: LLC formation, banking, insurance, licensing, telehealth',
+          free: true, 
           premium: true, 
           annual: true 
         },
         { 
           name: 'State Compliance Checklists', 
-          free: 'Basic', 
-          premium: 'Complete', 
+          free: 'State-Specific', 
+          premium: 'Complete + Updates', 
           annual: 'Complete + Updates' 
         },
         { 
@@ -127,28 +146,29 @@ export default function PricingPage() {
       name: 'Revenue Intelligence',
       features: [
         { 
-          name: 'Practice Model Scoring & Recommendations', 
-          free: 'Preview Only', 
-          premium: 'Full Access', 
-          annual: 'Full Access' 
-        },
-        { 
-          name: 'Income Potential Comparisons', 
-          free: false, 
+          name: 'Personalized Results & Roadmap', 
+          tooltip: 'Top 3 practice model recommendations based on your quiz answers',
+          free: true, 
           premium: true, 
           annual: true 
+        },
+        { 
+          name: 'Income Potential Analysis', 
+          free: '1 Practice Model', 
+          premium: 'All 6 Practice Models', 
+          annual: 'All 6 Practice Models' 
         },
         { 
           name: 'Market Fit Analysis', 
-          free: false, 
-          premium: true, 
-          annual: true 
+          free: '1 Practice Model', 
+          premium: 'All 6 Practice Models', 
+          annual: 'All 6 Practice Models' 
         },
         { 
           name: 'Setup Time & Complexity Scoring', 
-          free: false, 
-          premium: true, 
-          annual: true 
+          free: '1 Practice Model', 
+          premium: 'All 6 Practice Models', 
+          annual: 'All 6 Practice Models' 
         }
       ]
     },
@@ -157,24 +177,28 @@ export default function PricingPage() {
       features: [
         { 
           name: 'Professional Templates', 
-          free: '5 templates', 
-          premium: '50+ templates', 
-          annual: '50+ templates' 
+          tooltip: 'Contracts, emails, SOPs, forms, and workflows',
+          free: 'None', 
+          premium: '100+ templates', 
+          annual: '100+ templates' 
         },
         { 
           name: 'Contract Templates', 
+          tooltip: 'Client agreements, service contracts, independent contractor agreements',
           free: false, 
           premium: true, 
           annual: true 
         },
         { 
           name: 'Email Sequences', 
+          tooltip: 'Parent onboarding, intake, follow-ups, renewal campaigns',
           free: false, 
           premium: true, 
           annual: true 
         },
         { 
           name: 'SOPs & Automation Workflows', 
+          tooltip: 'Standard operating procedures for client management, billing, compliance',
           free: false, 
           premium: true, 
           annual: true 
@@ -185,13 +209,22 @@ export default function PricingPage() {
       name: 'Compliance & Legal',
       features: [
         { 
-          name: 'HIPAA Compliance Kit', 
+          name: 'CEU Tracker', 
+          tooltip: 'Track BACB recertification requirements, upcoming deadlines, and CE hours',
+          free: 'Basic Tracking', 
+          premium: 'Advanced + Certificate Vault + Audit Packet', 
+          annual: 'Advanced + Certificate Vault + Audit Packet' 
+        },
+        { 
+          name: 'Compliance OS', 
+          tooltip: 'Complete operating system for HIPAA, ethics, scope compliance',
           free: false, 
           premium: true, 
           annual: true 
         },
         { 
           name: 'Audit Defense Toolkit', 
+          tooltip: 'Structured protocols to prepare for BACB audits and investigations',
           free: false, 
           premium: true, 
           annual: true 
@@ -203,7 +236,7 @@ export default function PricingPage() {
           annual: true 
         },
         { 
-          name: 'Ethics & Scope Compliance', 
+          name: 'HIPAA Business Associate Agreements', 
           free: false, 
           premium: true, 
           annual: true 
