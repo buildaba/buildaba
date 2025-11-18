@@ -331,17 +331,20 @@ export default function HomePage() {
                 </div>
 
                 {track.slug === "parent-coaching" && (
-                  <Link
-                    to={targetPath}
-                    onClick={(e) => e.stopPropagation()}
-                    className={`block w-full px-4 py-3 text-sm font-medium text-center rounded transition ${
+                  <button
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      navigate(targetPath);
+                    }}
+                    className={`w-full px-4 py-3 text-sm font-medium rounded transition ${
                       (!user || userTier === "free")
                         ? "bg-[#f8d481] text-gray-900 hover:bg-[#f5c961] active:bg-[#f5c961]"
                         : "border border-gray-200 text-gray-700 hover:bg-gray-50 active:bg-gray-100"
                     }`}
                   >
                     Preview Model
-                  </Link>
+                  </button>
                 )}
               </Link>
               );
