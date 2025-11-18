@@ -116,7 +116,7 @@ export default function HomePage() {
 
   const getModelCardButtonText = (trackSlug) => {
     if (!user) {
-      return "Sign Up to View";
+      return trackSlug === "parent-coaching" ? "Sign Up (Free Preview)" : "Sign Up to View";
     }
     
     if (trackSlug === "parent-coaching") {
@@ -318,7 +318,11 @@ export default function HomePage() {
 
                 <button
                   onClick={() => handleModelCardClick(track.slug)}
-                  className="w-full px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
+                  className={`w-full px-4 py-3 text-sm font-medium rounded transition ${
+                    track.slug === "parent-coaching" && !user
+                      ? "bg-[#f8d481] text-gray-900 hover:bg-[#f5c961] active:bg-[#f5c961]"
+                      : "border border-gray-200 text-gray-700 hover:bg-gray-50 active:bg-gray-100"
+                  }`}
                 >
                   {getModelCardButtonText(track.slug)}
                 </button>
