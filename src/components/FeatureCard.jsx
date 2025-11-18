@@ -1,44 +1,34 @@
-import { Link } from 'react-router-dom'
+import { Play } from 'lucide-react'
 
 const tierConfig = {
   free: {
     label: '✅ Included in your free plan',
     bgColor: 'bg-green-100',
-    textColor: 'text-green-800',
-    ctaText: 'Start free',
-    ctaLink: '/quiz'
+    textColor: 'text-green-800'
   },
   premium: {
-    label: 'Premium',
+    label: 'Upgrade to Starter',
     bgColor: 'bg-amber-100',
-    textColor: 'text-amber-800',
-    ctaText: 'Upgrade to Premium',
-    ctaLink: 'https://skool.com/buildaba'
+    textColor: 'text-amber-800'
   },
   annual: {
-    label: 'Annual',
+    label: 'Upgrade to Annual',
     bgColor: 'bg-blue-100',
-    textColor: 'text-blue-800',
-    ctaText: 'Upgrade to Annual',
-    ctaLink: 'https://skool.com/buildaba'
+    textColor: 'text-blue-800'
   },
   mixed: {
     label: 'Freemium',
     bgColor: 'bg-purple-100',
-    textColor: 'text-purple-800',
-    ctaText: 'Join Build ABA',
-    ctaLink: 'https://skool.com/buildaba'
+    textColor: 'text-purple-800'
   },
   comingSoon: {
     label: 'Coming Soon',
     bgColor: 'bg-gray-100',
-    textColor: 'text-gray-600',
-    ctaText: 'Coming soon',
-    ctaLink: null
+    textColor: 'text-gray-600'
   }
 }
 
-export default function FeatureCard({ feature, variant = 'default' }) {
+export default function FeatureCard({ feature, onClick }) {
   const config = tierConfig[feature.tier]
   const isComingSoon = feature.tier === 'comingSoon'
   
@@ -47,56 +37,48 @@ export default function FeatureCard({ feature, variant = 'default' }) {
     return null
   }
 
-  if (variant === 'compact') {
-    return (
-      <div
-        className={`bg-white rounded-lg p-4 transition-all duration-200 ${
-          isComingSoon ? 'opacity-60' : 'hover:shadow-md cursor-pointer'
-        }`}
-        style={{
-          boxShadow: 'inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)'
-        }}
-      >
-        <div className="flex items-start gap-3">
-          <div className={`w-12 h-12 rounded-lg ${feature.color} flex items-center justify-center text-2xl flex-shrink-0`}>
-            {feature.icon}
-          </div>
-          <div className="flex-1 min-w-0">
-            <h3 className="font-semibold text-gray-900 mb-1 text-sm">{feature.name}</h3>
-            <p className="text-xs text-gray-600 mb-2 line-clamp-2">{feature.description}</p>
-            <span className={`text-xs font-medium px-2 py-1 rounded ${config.bgColor} ${config.textColor}`}>
-              {config.label}
-            </span>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
   return (
     <div
-      className={`bg-white rounded-xl overflow-hidden transition-all duration-200 ${
-        isComingSoon ? 'opacity-60' : 'hover:shadow-lg'
+      onClick={onClick}
+      className={`group relative bg-white rounded-xl overflow-hidden transition-all duration-300 ${
+        isComingSoon 
+          ? 'opacity-60 cursor-not-allowed' 
+          : 'cursor-pointer hover:shadow-2xl hover:-translate-y-1'
       }`}
-      style={{
-        boxShadow: 'inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)'
-      }}
     >
-      {/* Screenshot/Icon Area */}
-      <div className={`h-48 ${feature.color} flex items-center justify-center text-6xl`}>
-        {feature.icon}
-      </div>
+      {/* Gradient Border - only visible on hover */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-500 via-purple-500 to-orange-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      
+      {/* Inner Content */}
+      <div className="relative bg-white m-[2px] rounded-[10px] overflow-hidden">
+        {/* Video Preview Area */}
+        <div className={`relative aspect-video ${feature.color} overflow-hidden`}>
+          {/* Play Button Overlay */}
+          <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center">
+            <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transform scale-75 group-hover:scale-100 transition-all duration-300">
+              <Play size={24} className="text-gray-900 ml-1" fill="currentColor" />
+            </div>
+          </div>
+          
+          {/* Feature Icon */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="text-7xl opacity-40">
+              {feature.icon}
+            </div>
+          </div>
+        </div>
 
-      {/* Content */}
-      <div className="p-6">
-        <h3 className="font-bold text-gray-900 mb-2 text-lg">{feature.name}</h3>
-        <p className="text-sm text-gray-600 mb-4 leading-relaxed">
-          {feature.description}
-        </p>
+        {/* Content */}
+        <div className="p-5">
+          <h3 className="font-bold text-gray-900 mb-2 text-lg group-hover:text-blue-600 transition-colors">
+            {feature.name}
+          </h3>
+          <p className="text-sm text-gray-600 mb-4 line-clamp-2 leading-relaxed">
+            {feature.description}
+          </p>
 
-        {/* Tier Badge & CTA */}
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between">
+          {/* Tier Badge */}
+          <div className="flex items-center gap-2">
             <span className={`text-xs font-medium px-3 py-1.5 rounded ${config.bgColor} ${config.textColor}`}>
               {config.label}
             </span>
@@ -106,29 +88,15 @@ export default function FeatureCard({ feature, variant = 'default' }) {
               </span>
             )}
           </div>
-          {config.ctaLink && !isComingSoon && (
-            <div className="pt-2 border-t border-gray-100">
-              {config.ctaLink.startsWith('http') ? (
-                <a
-                  href={config.ctaLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-gray-900 hover:text-gray-700 font-medium transition-colors"
-                >
-                  {config.ctaText} →
-                </a>
-              ) : (
-                <Link
-                  to={config.ctaLink}
-                  className="text-sm text-gray-900 hover:text-gray-700 font-medium transition-colors"
-                >
-                  {config.ctaText} →
-                </Link>
-              )}
-            </div>
-          )}
         </div>
       </div>
+
+      {/* Coming Soon Badge */}
+      {isComingSoon && (
+        <div className="absolute top-4 right-4 bg-gray-900 text-white text-xs font-semibold px-3 py-1.5 rounded-full">
+          Coming Soon
+        </div>
+      )}
     </div>
   )
 }
