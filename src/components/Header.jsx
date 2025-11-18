@@ -207,12 +207,12 @@ export default function Header() {
               </>
             ) : (
               <div className="flex items-center gap-2">
-                <button 
-                  onClick={() => setShowSigninModal(true)}
+                <Link
+                  to="/login"
                   className="px-4 py-2 text-[15px] font-medium text-gray-700 hover:bg-gray-50 rounded-lg transition"
                 >
                   Sign In
-                </button>
+                </Link>
                 <Link
                   to="/quiz"
                   className="px-4 py-2 text-[15px] font-semibold bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition"
@@ -321,15 +321,13 @@ export default function Header() {
               </div>
             ) : (
               <div className="space-y-2 pt-2 border-t border-gray-100 mt-2">
-                <button 
-                  onClick={() => {
-                    setShowSigninModal(true)
-                    setMobileMenuOpen(false)
-                  }}
-                  className="w-full px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg font-medium"
+                <Link
+                  to="/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block w-full px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg font-medium text-center"
                 >
                   Sign In
-                </button>
+                </Link>
                 <Link
                   to="/quiz"
                   onClick={() => setMobileMenuOpen(false)}
