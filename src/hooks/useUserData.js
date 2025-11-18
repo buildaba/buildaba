@@ -16,7 +16,11 @@ import {
 import {
   getAllCycles,
   getCurrentCycle,
-  getCEUEntries
+  getCEUEntries,
+  createCycle,
+  createCEUEntry,
+  updateCEUEntry,
+  deleteCEUEntry
 } from '../lib/db/ceu'
 
 export function useUserProfile() {
@@ -180,6 +184,60 @@ export function useSaveQuizData() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['quizResponses', user.id] })
       queryClient.invalidateQueries({ queryKey: ['trackScores', user.id] })
+    },
+  })
+}
+
+// =====================================================
+// CEU MUTATIONS
+// =====================================================
+
+export function useCreateCycle() {
+  const { user } = useAuth()
+  const queryClient = useQueryClient()
+  
+  return useMutation({
+    mutationFn: (cycleData) => createCycle(user.id, cycleData),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['certificationCycles', user.id] })
+      queryClient.invalidateQueries({ queryKey: ['currentCycle', user.id] })
+    },
+  })
+}
+
+export function useCreateCEUEntry() {
+  const { user } = useAuth()
+  const queryClient = useQueryClient()
+  
+  return useMutation({
+    mutationFn: ({ cycleId, entryData }) => createCEUEntry(user.id, cycleId, entryData),
+    onSuccess: (data) => {
+      // Invalidate CEU entries for this cycle
+      queryClient.invalidateQueries({ queryKey: ['ceuEntries', data.cycle_id] })
+    },
+  })
+}
+
+export function useUpdateCEUEntry() {
+  const queryClient = useQueryClient()
+  
+  return useMutation({
+    mutationFn: ({ entryId, updates }) => updateCEUEntry(entryId, updates),
+    onSuccess: (data) => {
+      // Invalidate CEU entries for this cycle
+      queryClient.invalidateQueries({ queryKey: ['ceuEntries', data.cycle_id] })
+    },
+  })
+}
+
+export function useDeleteCEUEntry() {
+  const queryClient = useQueryClient()
+  
+  return useMutation({
+    mutationFn: ({ entryId, cycleId }) => deleteCEUEntry(entryId),
+    onSuccess: (_, variables) => {
+      // Invalidate CEU entries for this cycle
+      queryClient.invalidateQueries({ queryKey: ['ceuEntries', variables.cycleId] })
     },
   })
 }
