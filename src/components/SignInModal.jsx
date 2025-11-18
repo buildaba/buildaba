@@ -59,18 +59,19 @@ export default function SignInModal({ isOpen, onClose, onSignUpClick }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center sm:p-4">
       <div
         className="absolute inset-0 bg-white/95 backdrop-blur-sm"
         onClick={resetAndClose}
       />
 
-      <div className="relative bg-white border border-gray-200 rounded-xl shadow-sm max-w-md w-full p-8">
+      <div className="relative bg-white border-0 sm:border sm:border-gray-200 sm:rounded-xl shadow-sm w-full h-full sm:h-auto sm:max-w-md p-6 sm:p-8 overflow-y-auto">
         <button
           onClick={resetAndClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition"
+          className="absolute top-2 right-2 sm:top-4 sm:right-4 p-2 text-gray-400 hover:text-gray-600 active:bg-gray-100 rounded-lg transition"
+          aria-label="Close"
         >
-          <X className="w-5 h-5" />
+          <X className="w-6 h-6" />
         </button>
 
         {/* Logo */}
@@ -101,7 +102,7 @@ export default function SignInModal({ isOpen, onClose, onSignUpClick }) {
         <button
           onClick={handleGoogleSignin}
           disabled={loading}
-          className="w-full bg-white border border-gray-200 text-gray-700 font-medium py-3 text-sm rounded-lg hover:bg-gray-50 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mb-4"
+          className="w-full bg-white border border-gray-200 text-gray-700 font-medium py-3.5 text-base rounded-lg hover:bg-gray-50 active:bg-gray-100 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mb-4"
         >
           <svg className="w-5 h-5" viewBox="0 0 24 24">
             <path
@@ -134,14 +135,14 @@ export default function SignInModal({ isOpen, onClose, onSignUpClick }) {
           </div>
         </div>
 
-        <form className="space-y-3" onSubmit={handleSignin}>
+        <form className="space-y-4" onSubmit={handleSignin}>
           <input
             type="email"
             placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="w-full px-4 py-3 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+            className="w-full px-4 py-3.5 text-base border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
           />
 
           <input
@@ -151,13 +152,13 @@ export default function SignInModal({ isOpen, onClose, onSignUpClick }) {
             onChange={(e) => setPassword(e.target.value)}
             required
             minLength={6}
-            className="w-full px-4 py-3 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+            className="w-full px-4 py-3.5 text-base border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
           />
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gray-900 text-white font-semibold py-3 text-sm rounded-lg hover:bg-gray-800 transition shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-gray-900 text-white font-semibold py-3.5 text-base rounded-lg hover:bg-gray-800 active:bg-gray-700 transition shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? "Signing in..." : "Sign in"}
           </button>

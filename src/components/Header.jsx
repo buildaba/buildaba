@@ -243,8 +243,9 @@ export default function Header() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-gray-700"
+            className="md:hidden text-gray-700 p-2 -mr-2 hover:bg-gray-50 rounded-lg transition-colors"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           >
             {mobileMenuOpen ? (
               <X className="w-6 h-6" />
@@ -256,7 +257,7 @@ export default function Header() {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 space-y-1 border-t border-gray-100">
+          <div className="md:hidden py-4 space-y-2 border-t border-gray-100 animate-fade-in">
             {/* Navigation Links */}
             {navLinks.map((link) => {
               if (link.external) {
@@ -266,7 +267,7 @@ export default function Header() {
                     href={link.path}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg font-medium"
+                    className="flex items-center justify-between px-4 py-3.5 text-base text-gray-700 hover:bg-gray-50 active:bg-gray-100 rounded-lg font-medium transition-colors"
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     <span>{link.label}</span>
@@ -279,7 +280,7 @@ export default function Header() {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className="block px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg font-medium"
+                  className="block px-4 py-3.5 text-base text-gray-700 hover:bg-gray-50 active:bg-gray-100 rounded-lg font-medium transition-colors"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {link.label}
@@ -288,22 +289,22 @@ export default function Header() {
             })}
 
             {user ? (
-              <div className="space-y-1 pt-2 border-t border-gray-100 mt-2">
+              <div className="space-y-2 pt-3 border-t border-gray-100 mt-3">
                 {userTier === "free" && (
                   <Link
                     to="/pricing"
-                    className="flex items-center justify-center gap-2 px-4 py-2.5 bg-accent text-gray-900 hover:bg-yellow-500 rounded-lg font-semibold transition"
+                    className="flex items-center justify-center gap-2 px-4 py-3.5 bg-accent text-gray-900 hover:bg-yellow-500 active:bg-yellow-600 rounded-lg font-semibold transition-colors"
                     onClick={() => setMobileMenuOpen(false)}
                   >
-                    <Sparkles className="w-4 h-4" />
+                    <Sparkles className="w-5 h-5" />
                     Upgrade to Premium
                   </Link>
                 )}
 
                 {userTier === "paid" && (
-                  <div className="flex items-center justify-center gap-2 px-4 py-2.5 bg-yellow-50 border border-yellow-200 rounded-lg">
-                    <Crown className="w-4 h-4 text-yellow-600" />
-                    <span className="text-sm font-semibold text-yellow-800">
+                  <div className="flex items-center justify-center gap-2 px-4 py-3.5 bg-yellow-50 border border-yellow-200 rounded-lg">
+                    <Crown className="w-5 h-5 text-yellow-600" />
+                    <span className="text-base font-semibold text-yellow-800">
                       Premium Member
                     </span>
                   </div>
@@ -311,7 +312,7 @@ export default function Header() {
 
                 <Link
                   to="/settings"
-                  className="block px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg font-medium"
+                  className="block px-4 py-3.5 text-base text-gray-700 hover:bg-gray-50 active:bg-gray-100 rounded-lg font-medium transition-colors"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Account Settings
@@ -322,7 +323,7 @@ export default function Header() {
                     href="https://skool.com/aba"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg font-medium"
+                    className="block px-4 py-3.5 text-base text-gray-700 hover:bg-gray-50 active:bg-gray-100 rounded-lg font-medium transition-colors"
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     Billing & Membership
@@ -334,24 +335,24 @@ export default function Header() {
                     handleSignOut();
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full text-left px-4 py-2.5 text-red-600 hover:bg-gray-50 rounded-lg font-medium"
+                  className="w-full text-left px-4 py-3.5 text-base text-red-600 hover:bg-red-50 active:bg-red-100 rounded-lg font-medium transition-colors"
                 >
                   Sign Out
                 </button>
               </div>
             ) : (
-              <div className="space-y-2 pt-2 border-t border-gray-100 mt-2">
+              <div className="space-y-2 pt-3 border-t border-gray-100 mt-3">
                 <Link
                   to="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block w-full px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg font-medium text-center"
+                  className="block w-full px-4 py-3.5 text-base text-gray-700 hover:bg-gray-50 active:bg-gray-100 rounded-lg font-medium text-center transition-colors"
                 >
                   Sign In
                 </Link>
                 <Link
                   to="/quiz/start"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block w-full bg-gray-900 text-white px-4 py-2.5 rounded-lg font-semibold hover:bg-gray-800 transition text-center"
+                  className="block w-full bg-gray-900 text-white px-4 py-3.5 rounded-lg font-semibold hover:bg-gray-800 active:bg-gray-700 transition-colors text-center"
                 >
                   Start Free Assessment
                 </Link>
