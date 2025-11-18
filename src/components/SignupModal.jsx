@@ -12,7 +12,7 @@ export default function SignupModal({
   featureName,
   onSignInClick,
 }) {
-  const { signUpWithEmail, signInWithGoogle } = useAuth();
+  const { user, signUpWithEmail, signInWithGoogle } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -56,6 +56,9 @@ export default function SignupModal({
   ]);
 
   if (!isOpen) return null;
+
+  // Don't show signup modal if user is already authenticated
+  if (user) return null;
 
   // Calculate practice model scores using the same simple scorer as results page
   const calculateScores = (quizData) => {
