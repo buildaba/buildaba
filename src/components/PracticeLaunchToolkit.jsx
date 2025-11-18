@@ -12,7 +12,7 @@ import {
   Video,
   ExternalLink
 } from 'lucide-react'
-import { getPracticeSetupProfile, updateCompletedSteps } from '../lib/db/launchAssistant'
+import { getPracticeSetupProfile, updateCompletedSteps, savePracticeSetupProfile } from '../lib/db/launchAssistant'
 import { TOOLKIT_CATEGORIES } from '../data/practiceToolkitData'
 
 const CATEGORY_ICONS = {
@@ -37,11 +37,21 @@ export default function PracticeLaunchToolkit() {
     setLoading(true)
     try {
       if (user) {
-        const profileData = await getPracticeSetupProfile(user.id)
+        let profileData = await getPracticeSetupProfile(user.id)
+        
+        // Auto-create profile if it doesn't exist
+        if (!profileData) {
+          profileData = await savePracticeSetupProfile(user.id, {
+            completed_steps: []
+          })
+        }
+        
         setSetupProfile(profileData)
       }
     } catch (error) {
       console.error('Error loading user progress:', error)
+      // Set empty profile on error to prevent perpetual loading
+      setSetupProfile({ completed_steps: [] })
     } finally {
       setLoading(false)
     }
@@ -92,7 +102,7 @@ export default function PracticeLaunchToolkit() {
 
   if (loading) {
     return (
-      <div className="bg-white border border-gray-200 rounded-lg p-6 h-full flex items-center justify-center">
+      <div className="bg-white border border-gray-200 rounded-lg p-6 min-h-[400px] flex items-center justify-center">
         <div className="w-8 h-8 border-4 border-gray-300 border-t-transparent rounded-full animate-spin"></div>
       </div>
     )
