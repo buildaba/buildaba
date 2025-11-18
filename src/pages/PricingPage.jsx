@@ -76,7 +76,7 @@ export default function PricingPage() {
         { 
           name: 'Practice Model Dashboards', 
           tooltip: 'Complete revenue roadmaps for Parent Coaching, Consulting, Clinical Supervision, Product Development, Training & Workshops, and Research',
-          free: '1 Dashboard (Parent Coaching)', 
+          free: 'Parent Coaching Only', 
           premium: 'All 6 Dashboards', 
           annual: 'All 6 Dashboards' 
         }
@@ -154,19 +154,19 @@ export default function PricingPage() {
         },
         { 
           name: 'Income Potential Analysis', 
-          free: '1 Practice Model', 
+          free: 'Parent Coaching Only', 
           premium: 'All 6 Practice Models', 
           annual: 'All 6 Practice Models' 
         },
         { 
           name: 'Market Fit Analysis', 
-          free: '1 Practice Model', 
+          free: 'Parent Coaching Only', 
           premium: 'All 6 Practice Models', 
           annual: 'All 6 Practice Models' 
         },
         { 
           name: 'Setup Time & Complexity Scoring', 
-          free: '1 Practice Model', 
+          free: 'Parent Coaching Only', 
           premium: 'All 6 Practice Models', 
           annual: 'All 6 Practice Models' 
         }
