@@ -42,15 +42,15 @@ export default function HomePage() {
       <ExitIntentPopup />
 
       {/* Hero Section */}
-      <section className="bg-white py-16 md:py-24 border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+      <section className="bg-white py-12 md:py-24 border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-3 leading-tight">
+              <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">
                 Find Your Path to Independent BCBA Practice
               </h1>
 
-              <p className="text-lg text-gray-600 mb-6">
+              <p className="text-base md:text-lg text-gray-600 mb-6">
                 Take our 3-minute assessment to discover which practice model
                 fits your goals, timeline, and budget.
               </p>
@@ -88,7 +88,7 @@ export default function HomePage() {
               <div className="mb-6">
                 <Link
                   to="/quiz/start"
-                  className="inline-block bg-[#f8d481] text-gray-900 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-[#f5c961] transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 duration-200"
+                  className="inline-block w-full sm:w-auto text-center bg-[#f8d481] text-gray-900 px-6 sm:px-8 py-4 rounded-lg text-base sm:text-lg font-semibold hover:bg-[#f5c961] active:bg-[#f5c961] transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 duration-200"
                 >
                   Get My Personalized Practice Roadmap
                 </Link>
@@ -124,13 +124,13 @@ export default function HomePage() {
       </section>
 
       {/* Practice Model Database */}
-      <section className="py-16 bg-white border-b border-gray-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 md:py-16 bg-white border-b border-gray-200">
+        <div className="max-w-6xl mx-auto px-6 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-3">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
               Six Proven Practice Models
             </h2>
-            <p className="text-lg text-gray-600">
+            <p className="text-base md:text-lg text-gray-600">
               Each model comes with detailed revenue projections, market
               analysis, and implementation roadmaps
             </p>
@@ -198,7 +198,7 @@ export default function HomePage() {
 
                 <button
                   onClick={() => handleModelCardClick(track.slug)}
-                  className="w-full px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 transition"
+                  className="w-full px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
                 >
                   {track.slug === "parent-coaching"
                     ? "Sign Up to View"
@@ -211,13 +211,13 @@ export default function HomePage() {
       </section>
 
       {/* Practice Launch Toolkit Teaser */}
-      <section className="py-16 bg-gray-50 border-b border-gray-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 md:py-16 bg-gray-50 border-b border-gray-200">
+        <div className="max-w-6xl mx-auto px-6 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-3">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
               Practice Launch Toolkit
             </h2>
-            <p className="text-lg text-gray-600">
+            <p className="text-base md:text-lg text-gray-600">
               22 actionable steps across 5 essential categories to launch your
               practice
             </p>
@@ -250,7 +250,7 @@ export default function HomePage() {
                 </p>
                 <button
                   onClick={handleToolkitClick}
-                  className="w-full px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 transition"
+                  className="w-full px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
                 >
                   Sign Up to Access
                 </button>
@@ -274,7 +274,7 @@ export default function HomePage() {
               </p>
               <Link
                 to="/pricing"
-                className="inline-block w-full text-center px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 transition"
+                className="inline-block w-full text-center px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
               >
                 Upgrade to Premium
               </Link>
@@ -284,14 +284,14 @@ export default function HomePage() {
       </section>
 
       {/* Template Library Preview */}
-      <section className="py-16 bg-white border-b border-gray-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-8">
+      <section className="py-12 md:py-16 bg-white border-b border-gray-200">
+        <div className="max-w-6xl mx-auto px-6 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-2">
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
                 Professional Templates
               </h2>
-              <p className="text-lg text-gray-600">
+              <p className="text-base md:text-lg text-gray-600">
                 Browse {templatesManifest.length}+ templates to launch and grow
                 your practice
               </p>
@@ -328,7 +328,7 @@ export default function HomePage() {
 
                 <Link
                   to="/pricing"
-                  className="inline-block w-full text-center px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 transition"
+                  className="inline-block w-full text-center px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
                 >
                   Upgrade to Premium
                 </Link>
@@ -339,13 +339,13 @@ export default function HomePage() {
       </section>
 
       {/* Premium Features */}
-      <section className="py-16 bg-gray-50 border-t border-gray-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-3">
+      <section className="py-12 md:py-16 bg-gray-50 border-t border-gray-200">
+        <div className="max-w-6xl mx-auto px-6 sm:px-6 lg:px-8">
+          <div className="text-center mb-8 md:mb-12">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
               Premium Features
             </h2>
-            <p className="text-lg text-gray-600">
+            <p className="text-base md:text-lg text-gray-600">
               Advanced tools for compliance, audit defense, and professional
               development
             </p>
@@ -368,7 +368,7 @@ export default function HomePage() {
               </p>
               <Link
                 to="/pricing"
-                className="inline-block px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 transition"
+                className="inline-block px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
               >
                 Upgrade to Premium
               </Link>
@@ -390,7 +390,7 @@ export default function HomePage() {
               </p>
               <Link
                 to="/pricing"
-                className="inline-block px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 transition"
+                className="inline-block px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
               >
                 Upgrade to Premium
               </Link>
@@ -412,7 +412,7 @@ export default function HomePage() {
               </p>
               <Link
                 to="/pricing"
-                className="inline-block px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 transition"
+                className="inline-block px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
               >
                 Upgrade to Premium
               </Link>
