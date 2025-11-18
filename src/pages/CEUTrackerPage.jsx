@@ -194,14 +194,14 @@ export default function CEUTrackerPage() {
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <div className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8 py-6 md:py-8">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">
+              <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
                 CEU Tracker
               </h1>
               {cycle && (
-                <p className="text-gray-600">
+                <p className="text-sm md:text-base text-gray-600">
                   {cycle.credential_name} • Cycle ends{" "}
                   {new Date(cycle.end_date).toLocaleDateString()}
                 </p>
@@ -211,17 +211,19 @@ export default function CEUTrackerPage() {
               <div className="flex items-center gap-3">
                 <button
                   onClick={handleExportCSV}
-                  className="flex items-center gap-2 px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 transition"
+                  className="flex items-center justify-center gap-2 px-4 py-3 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 active:bg-gray-100 transition text-sm font-medium"
                 >
                   <Download className="w-4 h-4" />
-                  Export CSV
+                  <span className="hidden sm:inline">Export CSV</span>
+                  <span className="sm:hidden">Export</span>
                 </button>
                 <button
                   onClick={() => setShowAddModal(true)}
-                  className="flex items-center gap-2 px-6 py-2 bg-[#f8d481] text-gray-900 font-medium rounded-lg hover:bg-[#f5c961] transition"
+                  className="flex items-center justify-center gap-2 px-5 py-3 bg-[#f8d481] text-gray-900 font-medium rounded-lg hover:bg-[#f5c961] active:bg-[#f5c961] transition text-sm"
                 >
                   <Plus className="w-5 h-5" />
-                  Add CEU
+                  <span className="hidden sm:inline">Add CEU</span>
+                  <span className="sm:hidden">Add</span>
                 </button>
               </div>
             )}
@@ -229,7 +231,7 @@ export default function CEUTrackerPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8 py-6 md:py-8">
         {cycle ? (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Main Content */}
@@ -243,25 +245,76 @@ export default function CEUTrackerPage() {
                 </div>
 
                 {entries.length === 0 ? (
-                  <div className="p-12 text-center">
+                  <div className="p-8 md:p-12 text-center">
                     <Clock className="w-12 h-12 text-gray-400 mx-auto mb-4" />
                     <h3 className="text-lg font-semibold text-gray-900 mb-2">
                       No CEUs tracked yet
                     </h3>
-                    <p className="text-gray-600 mb-6">
+                    <p className="text-sm md:text-base text-gray-600 mb-6">
                       Add your first CEU entry to start tracking your progress
                       toward recertification.
                     </p>
                     <button
                       onClick={() => setShowAddModal(true)}
-                      className="inline-flex items-center gap-2 px-6 py-2 bg-[#f8d481] text-gray-900 font-medium rounded-lg hover:bg-[#f5c961] transition"
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-[#f8d481] text-gray-900 font-medium rounded-lg hover:bg-[#f5c961] active:bg-[#f5c961] transition"
                     >
                       <Plus className="w-5 h-5" />
                       Add Your First CEU
                     </button>
                   </div>
                 ) : (
-                  <div className="overflow-x-auto">
+                  <>
+                  {/* Mobile Card View */}
+                  <div className="md:hidden divide-y divide-gray-200">
+                    {entries.map((entry) => (
+                      <div key={entry.id} className="p-4 hover:bg-gray-50">
+                        <div className="flex items-start justify-between mb-3">
+                          <div className="flex-1 min-w-0">
+                            <h3 className="text-sm font-medium text-gray-900 mb-1">
+                              {entry.course_name}
+                            </h3>
+                            {entry.instructor_name && (
+                              <p className="text-xs text-gray-500 mb-1">
+                                {entry.instructor_name}
+                              </p>
+                            )}
+                            <p className="text-xs text-gray-600">
+                              {entry.provider_name}
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-2 ml-3">
+                            <button
+                              onClick={() => handleEditEntry(entry)}
+                              className="p-2 text-gray-600 hover:text-gray-900 active:bg-gray-100 rounded"
+                            >
+                              <Edit2 className="w-4 h-4" />
+                            </button>
+                            <button
+                              onClick={() => handleDeleteEntry(entry.id)}
+                              className="p-2 text-red-600 hover:text-red-900 active:bg-red-50 rounded"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-4 flex-wrap">
+                          <div className="flex items-center gap-2">
+                            <Calendar className="w-3.5 h-3.5 text-gray-400" />
+                            <span className="text-xs text-gray-600">
+                              {new Date(entry.date_completed).toLocaleDateString()}
+                            </span>
+                          </div>
+                          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800">
+                            {entry.hours}h
+                          </span>
+                          <CategoryBadge category={entry.category} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  {/* Desktop Table View */}
+                  <div className="hidden md:block overflow-x-auto">
                     <table className="w-full">
                       <thead className="bg-gray-50 border-b border-gray-200">
                         <tr>
@@ -335,6 +388,7 @@ export default function CEUTrackerPage() {
                       </tbody>
                     </table>
                   </div>
+                  </>
                 )}
               </div>
             </div>
