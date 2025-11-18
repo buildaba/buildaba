@@ -17,8 +17,8 @@ export default function PricingPage() {
         'Practice Model Assessment (8-question quiz)',
         '1 Practice Model Dashboard (Parent Coaching)',
         'Practice Launch Toolkit (5 categories, 22 steps)',
-        'Basic CEU Tracker',
-        'State-Specific Compliance Checklists'
+        'State-Specific Compliance Checklists',
+        'Personalized Track Recommendations'
       ],
       cta: 'Get Started Free',
       ctaAction: 'signup'
@@ -211,9 +211,9 @@ export default function PricingPage() {
         { 
           name: 'CEU Tracker', 
           tooltip: 'Track BACB recertification requirements, upcoming deadlines, and CE hours',
-          free: 'Basic Tracking', 
-          premium: 'Advanced + Certificate Vault + Audit Packet', 
-          annual: 'Advanced + Certificate Vault + Audit Packet' 
+          free: false, 
+          premium: 'Full CEU Tracker + Certificate Vault + Audit Packet', 
+          annual: 'Full CEU Tracker + Certificate Vault + Audit Packet' 
         },
         { 
           name: 'Compliance OS', 
