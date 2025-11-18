@@ -32,6 +32,8 @@ The homepage redesign follows a freemium model with content gating. It features 
 
 Key features include an 8-question Practice Model Assessment at `/quiz` which captures user data, stores responses, and recommends top 3 practice models. This assessment is part of an optimized conversion funnel. The Practice Command Center Dashboard (`/dashboard`) provides a personalized experience based on quiz results. Core functionalities include Practice Model Analysis, an LLM-optimized `/tools` directory, and a filterable Template Library (`/templates`). The Practice Launch Toolkit is the primary free value driver, offering state-specific compliance checklists and affiliate recommendations across 5 essential setup categories. The platform also includes a Hierarchical Compliance System (Compliance Operating System and Audit Defense Toolkit) with paid access, and a Freemium CEU Tracker for BACB recertification compliance, offering both free tracking features and premium services.
 
+The **Practice Launch AI Assistant** is a premium-gated chat feature positioned below the Practice Launch Toolkit on the dashboard. Free users see a locked state with popular questions and an upgrade CTA, creating a natural conversion flow (toolkit → questions → upgrade). Premium users receive personalized AI guidance powered by OpenAI GPT-4o mini, with responses contextualized to their practice model, state location, and toolkit progress. The AI is implemented as a Supabase Edge Function for secure API key management, with chat history persisted in the `practice_ai_chats` table protected by Row-Level Security policies. Cost-effective at approximately $3/month for 1,000 chats.
+
 ## External Dependencies
 
 ### Frontend Libraries
@@ -47,5 +49,6 @@ Key features include an 8-question Practice Model Assessment at `/quiz` which ca
 
 ### Third-Party Services
 
--   **Supabase:** Used for authentication (Google SSO, email/password) and as the PostgreSQL database.
+-   **Supabase:** Used for authentication (Google SSO, email/password), PostgreSQL database, and Edge Functions for serverless backend logic.
 -   **Google Fonts API:** Utilized for the "Inter" font family.
+-   **OpenAI API:** Powers the Practice Launch AI Assistant with GPT-4o mini for cost-effective, personalized practice guidance.
