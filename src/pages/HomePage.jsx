@@ -261,11 +261,12 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
             {tracks.map((track) => (
               <div
                 key={track.id}
-                className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition"
+                onClick={() => handleModelCardClick(track.slug)}
+                className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-lg transition-all cursor-pointer hover:-translate-y-1 duration-200"
               >
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex items-start gap-3">
@@ -321,18 +322,33 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <button
-                  onClick={() => handleModelCardClick(track.slug)}
-                  className={`w-full px-4 py-3 text-sm font-medium rounded transition ${
-                    track.slug === "parent-coaching" && (!user || userTier === "free")
-                      ? "bg-[#f8d481] text-gray-900 hover:bg-[#f5c961] active:bg-[#f5c961]"
-                      : "border border-gray-200 text-gray-700 hover:bg-gray-50 active:bg-gray-100"
-                  }`}
-                >
-                  {getModelCardButtonText(track.slug)}
-                </button>
+                {track.slug === "parent-coaching" && (
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleModelCardClick(track.slug);
+                    }}
+                    className={`w-full px-4 py-3 text-sm font-medium rounded transition ${
+                      (!user || userTier === "free")
+                        ? "bg-[#f8d481] text-gray-900 hover:bg-[#f5c961] active:bg-[#f5c961]"
+                        : "border border-gray-200 text-gray-700 hover:bg-gray-50 active:bg-gray-100"
+                    }`}
+                  >
+                    Preview Model
+                  </button>
+                )}
               </div>
             ))}
+          </div>
+
+          <div className="text-center">
+            <Link
+              to="/quiz/start"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white text-sm font-semibold rounded-lg hover:bg-gray-800 transition"
+            >
+              Find My Best Practice Model
+              <ChevronRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
@@ -354,7 +370,8 @@ export default function HomePage() {
             {TOOLKIT_CATEGORIES.map((category) => (
               <div
                 key={category.id}
-                className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition"
+                onClick={handleToolkitClick}
+                className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-lg transition-all cursor-pointer hover:-translate-y-1 duration-200"
               >
                 <div className="flex items-start justify-between mb-3">
                   <span className="text-3xl">
@@ -375,21 +392,14 @@ export default function HomePage() {
                   {category.steps.length} essential steps with state-specific
                   guidance
                 </p>
-                <button
-                  onClick={handleToolkitClick}
-                  className={`w-full px-4 py-3 text-sm font-medium rounded transition ${
-                    !user || userTier === "free"
-                      ? "bg-[#f8d481] text-gray-900 hover:bg-[#f5c961] active:bg-[#f5c961]"
-                      : "border border-gray-200 text-gray-700 hover:bg-gray-50 active:bg-gray-100"
-                  }`}
-                >
-                  {getToolkitButtonText()}
-                </button>
               </div>
             ))}
 
             {/* AI Assistant Card */}
-            <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition">
+            <div 
+              onClick={handleAIAssistantClick}
+              className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-lg transition-all cursor-pointer hover:-translate-y-1 duration-200"
+            >
               <div className="flex items-start justify-between mb-3">
                 <span className="text-3xl">✨</span>
                 <span className="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded">
@@ -403,13 +413,17 @@ export default function HomePage() {
                 Get instant answers about LLC formation, insurance requirements,
                 state compliance, and more
               </p>
-              <button
-                onClick={handleAIAssistantClick}
-                className="w-full px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
-              >
-                {getAIButtonText()}
-              </button>
             </div>
+          </div>
+
+          <div className="text-center">
+            <Link
+              to="/toolkit"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white text-sm font-semibold rounded-lg hover:bg-gray-800 transition"
+            >
+              View Full Practice Launch Toolkit
+              <ChevronRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
@@ -436,11 +450,12 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
             {featuredTemplates.map((template) => (
               <div
                 key={template.id}
-                className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition"
+                onClick={handleTemplateClick}
+                className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-lg transition-all cursor-pointer hover:-translate-y-1 duration-200"
               >
                 <div className="flex items-start justify-between mb-3">
                   <span className="text-3xl">📄</span>
@@ -456,15 +471,18 @@ export default function HomePage() {
                 <p className="text-sm text-gray-600 mb-3 line-clamp-2">
                   {template.previewContent}
                 </p>
-
-                <button
-                  onClick={handleTemplateClick}
-                  className="w-full px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
-                >
-                  {getTemplateButtonText()}
-                </button>
               </div>
             ))}
+          </div>
+
+          <div className="text-center">
+            <Link
+              to="/templates"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white text-sm font-semibold rounded-lg hover:bg-gray-800 transition"
+            >
+              Browse All Templates
+              <ChevronRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
@@ -482,8 +500,11 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition">
+          <div className="grid md:grid-cols-3 gap-6 mb-6">
+            <div 
+              onClick={handleComplianceSystemClick}
+              className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all cursor-pointer hover:-translate-y-1 duration-200"
+            >
               <div className="flex items-center justify-between mb-4">
                 <span className="text-3xl">🗂️</span>
                 <span className="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded">
@@ -497,15 +518,12 @@ export default function HomePage() {
                 Hierarchical compliance framework with state-specific
                 requirements, audit checklists, and risk assessments
               </p>
-              <button
-                onClick={handleComplianceSystemClick}
-                className="w-full px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
-              >
-                {getPremiumFeatureButtonText("compliance")}
-              </button>
             </div>
 
-            <div className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition">
+            <div 
+              onClick={handleAuditDefenseClick}
+              className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all cursor-pointer hover:-translate-y-1 duration-200"
+            >
               <div className="flex items-center justify-between mb-4">
                 <span className="text-3xl">🛡️</span>
                 <span className="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded">
@@ -519,15 +537,12 @@ export default function HomePage() {
                 Prepare for BACB ethics complaints with evidence checklists,
                 documentation guides, and response templates
               </p>
-              <button
-                onClick={handleAuditDefenseClick}
-                className="w-full px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
-              >
-                {getPremiumFeatureButtonText("audit")}
-              </button>
             </div>
 
-            <div className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition">
+            <div 
+              onClick={handleCEUTrackerClick}
+              className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all cursor-pointer hover:-translate-y-1 duration-200"
+            >
               <div className="flex items-center justify-between mb-4">
                 <span className="text-3xl">🎓</span>
                 <span className="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded">
@@ -541,13 +556,17 @@ export default function HomePage() {
                 Certificate vault, automatic audit packet generation, and
                 compliance tracking for BACB recertification
               </p>
-              <button
-                onClick={handleCEUTrackerClick}
-                className="w-full px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
-              >
-                {getPremiumFeatureButtonText("ceu")}
-              </button>
             </div>
+          </div>
+
+          <div className="text-center">
+            <Link
+              to="/pricing"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white text-sm font-semibold rounded-lg hover:bg-gray-800 transition"
+            >
+              Explore Premium Features
+              <ChevronRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
