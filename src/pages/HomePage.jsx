@@ -11,30 +11,150 @@ import heroImage from "@assets/images/hero-roadmap.png";
 
 export default function HomePage() {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, userTier } = useAuth();
   const [showSignupModal, setShowSignupModal] = useState(false);
-  const [signupContext, setSignupContext] = useState(""); // 'models', 'toolkit', or ''
+  const [signupContext, setSignupContext] = useState("");
 
   const featuredTemplates = templatesManifest.slice(0, 6);
 
   const handleModelCardClick = (trackSlug) => {
+    if (!user) {
+      localStorage.setItem("signup_intent", `track-${trackSlug}`);
+      setSignupContext("models");
+      setShowSignupModal(true);
+      return;
+    }
+
     if (trackSlug === "parent-coaching") {
-      // Parent coaching is free tier - navigate if logged in, else show signup
-      if (user) {
+      navigate(`/track/${trackSlug}`);
+    } else {
+      if (userTier === "premium") {
         navigate(`/track/${trackSlug}`);
       } else {
-        setSignupContext("models");
-        setShowSignupModal(true);
+        navigate("/pricing");
       }
-    } else {
-      // Other models require premium
-      navigate("/pricing");
     }
   };
 
   const handleToolkitClick = () => {
-    setSignupContext("toolkit");
-    setShowSignupModal(true);
+    if (!user) {
+      localStorage.setItem("signup_intent", "toolkit");
+      setSignupContext("toolkit");
+      setShowSignupModal(true);
+      return;
+    }
+    
+    navigate("/toolkit");
+  };
+
+  const handleAIAssistantClick = () => {
+    if (!user) {
+      localStorage.setItem("signup_intent", "toolkit");
+      setSignupContext("toolkit");
+      setShowSignupModal(true);
+      return;
+    }
+
+    if (userTier === "premium") {
+      navigate("/toolkit");
+    } else {
+      navigate("/pricing");
+    }
+  };
+
+  const handleTemplateClick = () => {
+    if (!user) {
+      localStorage.setItem("signup_intent", "templates");
+      setSignupContext("templates");
+      setShowSignupModal(true);
+      return;
+    }
+
+    navigate("/templates");
+  };
+
+  const handleComplianceSystemClick = () => {
+    if (!user) {
+      localStorage.setItem("signup_intent", "compliance-system");
+      setSignupContext("compliance");
+      setShowSignupModal(true);
+      return;
+    }
+
+    if (userTier === "premium") {
+      navigate("/compliance-system");
+    } else {
+      navigate("/pricing");
+    }
+  };
+
+  const handleAuditDefenseClick = () => {
+    if (!user) {
+      localStorage.setItem("signup_intent", "audit-defense");
+      setSignupContext("audit");
+      setShowSignupModal(true);
+      return;
+    }
+
+    if (userTier === "premium") {
+      navigate("/audit-defense");
+    } else {
+      navigate("/pricing");
+    }
+  };
+
+  const handleCEUTrackerClick = () => {
+    if (!user) {
+      localStorage.setItem("signup_intent", "ceu-tracker");
+      setSignupContext("ceu");
+      setShowSignupModal(true);
+      return;
+    }
+
+    navigate("/ceu-tracker");
+  };
+
+  const getModelCardButtonText = (trackSlug) => {
+    if (!user) {
+      return "Sign Up to View";
+    }
+    
+    if (trackSlug === "parent-coaching") {
+      return "View Dashboard";
+    }
+
+    if (userTier === "premium") {
+      return "View Dashboard";
+    }
+    
+    return "Upgrade to Premium";
+  };
+
+  const getToolkitButtonText = () => {
+    if (!user) return "Sign Up to Access";
+    return "View Toolkit";
+  };
+
+  const getAIButtonText = () => {
+    if (!user) return "Sign Up to View";
+    if (userTier === "premium") return "Launch AI Assistant";
+    return "Upgrade to Premium";
+  };
+
+  const getTemplateButtonText = () => {
+    if (!user) return "Sign Up to View";
+    if (userTier === "premium") return "Browse Templates";
+    return "View Templates";
+  };
+
+  const getPremiumFeatureButtonText = (featureName) => {
+    if (!user) return "Sign Up to View";
+    if (userTier === "premium") {
+      if (featureName === "compliance") return "Open Compliance System";
+      if (featureName === "audit") return "Open Audit Toolkit";
+      if (featureName === "ceu") return "Open CEU Tracker";
+    }
+    return "Upgrade to Premium";
   };
 
   return (
@@ -200,9 +320,7 @@ export default function HomePage() {
                   onClick={() => handleModelCardClick(track.slug)}
                   className="w-full px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
                 >
-                  {track.slug === "parent-coaching"
-                    ? "Sign Up to View"
-                    : "Upgrade to Premium"}
+                  {getModelCardButtonText(track.slug)}
                 </button>
               </div>
             ))}
@@ -252,7 +370,7 @@ export default function HomePage() {
                   onClick={handleToolkitClick}
                   className="w-full px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
                 >
-                  Sign Up to Access
+                  {getToolkitButtonText()}
                 </button>
               </div>
             ))}
@@ -272,12 +390,12 @@ export default function HomePage() {
                 Get instant answers about LLC formation, insurance requirements,
                 state compliance, and more
               </p>
-              <Link
-                to="/pricing"
-                className="inline-block w-full text-center px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
+              <button
+                onClick={handleAIAssistantClick}
+                className="w-full px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
               >
-                Upgrade to Premium
-              </Link>
+                {getAIButtonText()}
+              </button>
             </div>
           </div>
         </div>
@@ -326,12 +444,12 @@ export default function HomePage() {
                   {template.previewContent}
                 </p>
 
-                <Link
-                  to="/pricing"
-                  className="inline-block w-full text-center px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
+                <button
+                  onClick={handleTemplateClick}
+                  className="w-full px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
                 >
-                  Upgrade to Premium
-                </Link>
+                  {getTemplateButtonText()}
+                </button>
               </div>
             ))}
           </div>
@@ -366,12 +484,12 @@ export default function HomePage() {
                 Hierarchical compliance framework with state-specific
                 requirements, audit checklists, and risk assessments
               </p>
-              <Link
-                to="/pricing"
-                className="inline-block px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
+              <button
+                onClick={handleComplianceSystemClick}
+                className="w-full px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
               >
-                Upgrade to Premium
-              </Link>
+                {getPremiumFeatureButtonText("compliance")}
+              </button>
             </div>
 
             <div className="bg-white border border-gray-200 rounded-lg p-6">
@@ -388,12 +506,12 @@ export default function HomePage() {
                 Prepare for BACB ethics complaints with evidence checklists,
                 documentation guides, and response templates
               </p>
-              <Link
-                to="/pricing"
-                className="inline-block px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
+              <button
+                onClick={handleAuditDefenseClick}
+                className="w-full px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
               >
-                Upgrade to Premium
-              </Link>
+                {getPremiumFeatureButtonText("audit")}
+              </button>
             </div>
 
             <div className="bg-white border border-gray-200 rounded-lg p-6">
@@ -410,12 +528,12 @@ export default function HomePage() {
                 Certificate vault, automatic audit packet generation, and
                 compliance tracking for BACB recertification
               </p>
-              <Link
-                to="/pricing"
-                className="inline-block px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
+              <button
+                onClick={handleCEUTrackerClick}
+                className="w-full px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
               >
-                Upgrade to Premium
-              </Link>
+                {getPremiumFeatureButtonText("ceu")}
+              </button>
             </div>
           </div>
         </div>
@@ -432,7 +550,15 @@ export default function HomePage() {
             ? "Practice Model Comparison"
             : signupContext === "toolkit"
               ? "Practice Launch Toolkit"
-              : "Build ABA"
+              : signupContext === "templates"
+                ? "Template Library"
+                : signupContext === "compliance"
+                  ? "Compliance Operating System"
+                  : signupContext === "audit"
+                    ? "Audit Defense Toolkit"
+                    : signupContext === "ceu"
+                      ? "CEU Tracker"
+                      : "Build ABA"
         }
       />
     </div>
