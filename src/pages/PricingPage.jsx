@@ -473,6 +473,20 @@ export default function PricingPage() {
           })}
         </div>
 
+        {/* FAQ Link */}
+        <div className="text-center mt-8">
+          <a
+            href="#faq"
+            onClick={(e) => {
+              e.preventDefault()
+              document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }}
+            className="text-gray-600 hover:text-gray-900 transition text-sm font-medium inline-flex items-center gap-1"
+          >
+            Have questions? Check our FAQ →
+          </a>
+        </div>
+
         {/* Comparison Table */}
         <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
           <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
@@ -549,6 +563,45 @@ export default function PricingPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+
+        {/* FAQ Section */}
+        <div id="faq" className="mt-16 bg-white rounded-xl border border-gray-200 p-8">
+          <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">Frequently Asked Questions</h2>
+          <div className="space-y-6 max-w-3xl mx-auto">
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">What's included in the free tier?</h3>
+              <p className="text-gray-600">You get complete access to the Parent Coaching dashboard with revenue calculators, client capacity planning tools, and the full Practice Launch Toolkit (22 actionable setup steps). This gives you everything needed to launch one specific practice model.</p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Can I upgrade or downgrade anytime?</h3>
+              <p className="text-gray-600">Yes! You can upgrade to Premium or Annual plans at any time. If you downgrade, you'll retain access to premium features until the end of your billing period, then automatically switch to the free tier.</p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">What's the difference between Premium and Annual plans?</h3>
+              <p className="text-gray-600">Both plans include all 6 practice model dashboards, 100+ templates, CEU Tracker, and compliance tools. Annual adds faster support (12-hour response), a dedicated account manager, priority feature requests, and an annual strategy session—all while saving 25% compared to monthly billing.</p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Do you offer refunds?</h3>
+              <p className="text-gray-600">We offer a 14-day money-back guarantee on all paid plans. If you're not satisfied, contact support within 14 days of purchase for a full refund, no questions asked.</p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">How does the Practice Launch Toolkit work?</h3>
+              <p className="text-gray-600">The toolkit breaks down practice setup into 5 essential categories: LLC formation, business banking, insurance, BCBA licensing, and telehealth setup. Each category includes state-specific checklists, vendor recommendations, and step-by-step guides. It's available to all users, free and paid.</p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Can I access templates without upgrading?</h3>
+              <p className="text-gray-600">Templates (contracts, emails, SOPs, forms) are premium-only. The free tier focuses on decision-making tools and the launch toolkit, while premium unlocks operational resources to run your practice.</p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Is the BCBA Community included in all plans?</h3>
+              <p className="text-gray-600">Yes! All paid plans (Premium and Annual) include access to our private community of 1,200+ independent BCBAs. Free tier users can upgrade anytime to join.</p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">What if I want to explore multiple practice models?</h3>
+              <p className="text-gray-600">The free tier gives you full depth on Parent Coaching so you can see how our dashboards work. If you want to compare all 6 practice models (Consulting, Clinical Supervision, Product Development, Training & Workshops, Research), you'll need Premium or Annual to access their complete dashboards and widgets.</p>
+            </div>
           </div>
         </div>
 
