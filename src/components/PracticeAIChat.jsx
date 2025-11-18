@@ -8,8 +8,6 @@ const POPULAR_QUESTIONS = [
   'How do I get business insurance as a BCBA?',
   'What banking setup do I need for my practice?',
   'Which licenses do I need to start?',
-  'How long does the setup process take?',
-  'What compliance steps are most critical?',
 ]
 
 export default function PracticeAIChat() {
@@ -20,7 +18,6 @@ export default function PracticeAIChat() {
   const [chatId, setChatId] = useState(null)
   const isPremium = userTier === 'paid'
 
-  // Load chat history for premium users
   useEffect(() => {
     if (isPremium && user) {
       loadChatHistory()
@@ -62,7 +59,7 @@ export default function PracticeAIChat() {
       if (error.message === 'PREMIUM_REQUIRED') {
         const errorMessage = {
           role: 'assistant',
-          content: 'This feature requires a premium membership. Please upgrade to continue chatting with your Practice Launch AI Assistant.',
+          content: 'This feature requires a premium membership. Please upgrade to continue.',
         }
         setMessages(prev => [...prev, errorMessage])
       } else {
@@ -83,169 +80,155 @@ export default function PracticeAIChat() {
     }
   }
 
-  // FREE USER VIEW - Locked State
+  // FREE USER VIEW - Locked State (matches template card design)
   if (!isPremium) {
     return (
-      <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl p-8 border border-gray-200">
-        <div className="max-w-3xl mx-auto text-center">
-          {/* Header */}
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <Sparkles className="w-6 h-6 text-blue-600" />
-            <h2 className="text-2xl font-bold text-gray-900">
-              Practice Launch AI Assistant
-            </h2>
-          </div>
-          
-          <p className="text-gray-600 mb-6">
-            Get instant, personalized answers about LLC formation, state compliance, insurance, banking, and more
-          </p>
+      <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition">
+        {/* Header with icon + badge (matching template card layout) */}
+        <div className="flex items-start justify-between mb-3">
+          <Sparkles className="w-8 h-8 text-gray-900" />
+          <span className="px-2 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded">
+            PREMIUM
+          </span>
+        </div>
 
-          {/* Popular Questions Preview */}
-          <div className="mb-6">
-            <p className="text-sm font-medium text-gray-500 mb-3">POPULAR QUESTIONS</p>
-            <div className="grid md:grid-cols-2 gap-3">
-              {POPULAR_QUESTIONS.slice(0, 4).map((question, index) => (
-                <button
-                  key={index}
-                  className="bg-white border border-gray-200 rounded-lg p-3 text-sm text-gray-700 text-left opacity-60 cursor-not-allowed relative"
-                >
-                  {question}
-                  <Lock className="w-3 h-3 absolute top-2 right-2 text-gray-400" />
-                </button>
-              ))}
-            </div>
-          </div>
+        <h3 className="font-semibold text-gray-900 mb-2">
+          Practice Launch AI Assistant
+        </h3>
 
-          {/* Upgrade CTA */}
-          <div className="bg-white rounded-lg border-2 border-blue-200 p-6 mb-4">
-            <Lock className="w-12 h-12 mx-auto mb-3 text-blue-600" />
-            <p className="text-gray-900 font-semibold mb-2">
-              Premium Feature
-            </p>
-            <p className="text-sm text-gray-600 mb-4">
-              Upgrade to get unlimited access to your AI practice advisor with personalized guidance for your state and practice model
-            </p>
-            <a
-              href="https://skool.com/buildaba"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 transition"
-            >
-              Upgrade to Premium
-            </a>
-          </div>
+        <p className="text-sm text-gray-600 mb-4">
+          Get instant answers about LLC formation, compliance, insurance, banking, and licensing
+        </p>
 
-          <p className="text-xs text-gray-500">
-            <span className="inline-flex items-center gap-1">
-              <Sparkles className="w-3 h-3" />
-              Powered by Build ABA AI Assistant
-            </span>
-          </p>
+        {/* Popular Questions */}
+        <div className="mb-4">
+          <p className="text-xs font-medium text-gray-500 mb-2">POPULAR QUESTIONS</p>
+          <div className="space-y-2">
+            {POPULAR_QUESTIONS.map((question, index) => (
+              <div
+                key={index}
+                className="bg-gray-50 border border-gray-200 rounded p-2 text-xs text-gray-600 relative opacity-70"
+              >
+                {question}
+                <Lock className="w-3 h-3 absolute top-2 right-2 text-gray-400" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Upgrade CTA */}
+        <div className="flex items-center justify-between pt-3 border-t border-gray-200">
+          <div className="flex items-center gap-2">
+            <Lock className="w-4 h-4 text-gray-400" />
+            <span className="text-xs text-gray-500">Premium feature</span>
+          </div>
+          <a
+            href="https://skool.com/buildaba"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-2 bg-accent hover:bg-accent-dark text-gray-900 text-sm font-medium rounded transition"
+          >
+            Upgrade Now
+          </a>
         </div>
       </div>
     )
   }
 
-  // PREMIUM USER VIEW - Full Chat Interface
+  // PREMIUM USER VIEW - Clean chat interface
   return (
-    <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl p-6 border border-gray-200">
-      <div className="max-w-4xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-6">
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <Sparkles className="w-5 h-5 text-blue-600" />
-            <h2 className="text-xl font-bold text-gray-900">
-              Get Instant Answers
-            </h2>
-          </div>
-          <p className="text-sm text-gray-600">
-            Ask anything about your practice launch
-          </p>
-        </div>
-
-        {/* Chat Messages */}
-        {messages.length > 0 && (
-          <div className="bg-white rounded-lg border border-gray-200 p-4 mb-4 max-h-96 overflow-y-auto">
-            {messages.map((msg, index) => (
-              <div
-                key={index}
-                className={`mb-4 ${msg.role === 'user' ? 'text-right' : 'text-left'}`}
-              >
-                <div
-                  className={`inline-block max-w-[80%] p-3 rounded-lg ${
-                    msg.role === 'user'
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-gray-100 text-gray-900'
-                  }`}
-                >
-                  <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
-                </div>
-              </div>
-            ))}
-            {isLoading && (
-              <div className="text-left">
-                <div className="inline-block bg-gray-100 p-3 rounded-lg">
-                  <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" />
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce delay-100" />
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce delay-200" />
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Input Area */}
-        <div className="bg-white rounded-lg border border-gray-200 p-4 mb-4">
-          <div className="flex gap-2">
-            <input
-              type="text"
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
-              placeholder="Ask anything..."
-              className="flex-1 px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-              disabled={isLoading}
-            />
-            <button
-              onClick={() => handleSendMessage()}
-              disabled={!inputValue.trim() || isLoading}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              <Send className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-
-        {/* Popular Questions */}
-        {messages.length === 0 && (
-          <div>
-            <p className="text-xs font-medium text-gray-500 mb-3 text-center">
-              POPULAR QUESTIONS
-            </p>
-            <div className="grid md:grid-cols-2 gap-2">
-              {POPULAR_QUESTIONS.map((question, index) => (
-                <button
-                  key={index}
-                  onClick={() => handleQuestionClick(question)}
-                  className="bg-white border border-gray-200 rounded-lg p-3 text-sm text-gray-700 text-left hover:bg-gray-50 hover:border-blue-300 transition"
-                >
-                  {question}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Footer */}
-        <p className="text-xs text-gray-500 text-center mt-4">
-          <span className="inline-flex items-center gap-1">
-            <Sparkles className="w-3 h-3" />
-            Powered by Build ABA AI Assistant
-          </span>
-        </p>
+    <div className="bg-white border border-gray-200 rounded-lg p-5">
+      {/* Header */}
+      <div className="flex items-start justify-between mb-3">
+        <Sparkles className="w-8 h-8 text-gray-900" />
+        <span className="px-2 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded">
+          AI ASSISTANT
+        </span>
       </div>
+
+      <h3 className="font-semibold text-gray-900 mb-2">
+        Practice Launch AI Assistant
+      </h3>
+
+      <p className="text-sm text-gray-600 mb-4">
+        Ask anything about your practice launch
+      </p>
+
+      {/* Chat Messages */}
+      {messages.length > 0 && (
+        <div className="border border-gray-200 rounded-lg p-3 mb-4 max-h-80 overflow-y-auto bg-gray-50">
+          {messages.map((msg, index) => (
+            <div
+              key={index}
+              className={`mb-3 last:mb-0 ${msg.role === 'user' ? 'text-right' : 'text-left'}`}
+            >
+              <div
+                className={`inline-block max-w-[85%] p-2.5 rounded text-sm ${
+                  msg.role === 'user'
+                    ? 'bg-gray-900 text-white'
+                    : 'bg-white border border-gray-200 text-gray-900'
+                }`}
+              >
+                {msg.content}
+              </div>
+            </div>
+          ))}
+          {isLoading && (
+            <div className="text-left">
+              <div className="inline-block bg-white border border-gray-200 p-2.5 rounded">
+                <div className="flex items-center gap-1">
+                  <div className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" />
+                  <div className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce delay-100" />
+                  <div className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce delay-200" />
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Input Area */}
+      <div className="flex gap-2 mb-4">
+        <input
+          type="text"
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+          onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+          placeholder="Ask a question..."
+          className="flex-1 px-3 py-2 text-sm border border-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+          disabled={isLoading}
+        />
+        <button
+          onClick={() => handleSendMessage()}
+          disabled={!inputValue.trim() || isLoading}
+          className="px-3 py-2 bg-accent hover:bg-accent-dark text-gray-900 rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <Send className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Popular Questions (show when no messages) */}
+      {messages.length === 0 && (
+        <div>
+          <p className="text-xs font-medium text-gray-500 mb-2">POPULAR QUESTIONS</p>
+          <div className="space-y-2">
+            {POPULAR_QUESTIONS.map((question, index) => (
+              <button
+                key={index}
+                onClick={() => handleQuestionClick(question)}
+                className="w-full bg-gray-50 border border-gray-200 rounded p-2 text-xs text-gray-700 text-left hover:bg-gray-100 hover:border-gray-300 transition"
+              >
+                {question}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Footer */}
+      <p className="text-xs text-gray-400 text-center mt-4">
+        Powered by AI
+      </p>
     </div>
   )
 }

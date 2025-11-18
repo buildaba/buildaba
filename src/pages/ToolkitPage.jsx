@@ -1,4 +1,5 @@
 import PracticeLaunchToolkit from '../components/PracticeLaunchToolkit'
+import PracticeAIChat from '../components/PracticeAIChat'
 
 export default function ToolkitPage() {
   return (
@@ -14,6 +15,10 @@ export default function ToolkitPage() {
         </div>
 
         <PracticeLaunchToolkit />
+
+        <div className="mt-8">
+          <PracticeAIChat />
+        </div>
       </div>
     </div>
   )
