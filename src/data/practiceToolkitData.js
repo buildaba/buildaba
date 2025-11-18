@@ -131,7 +131,7 @@ export const TOOLKIT_CATEGORIES = [
   {
     id: 'licensing',
     title: 'BCBA Licensing',
-    icon: 'file-check',
+    icon: 'user-check',
     steps: [
       {
         id: 'lic_1',
@@ -185,7 +185,7 @@ export const TOOLKIT_CATEGORIES = [
   {
     id: 'telehealth',
     title: 'Telehealth Setup',
-    icon: 'video',
+    icon: 'monitor',
     steps: [
       {
         id: 'tele_1',
