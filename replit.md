@@ -105,22 +105,26 @@ The frontend is built with React 19, Vite 7, and React Router DOM v7 for client-
 
 **Homepage Redesign & Content Gating (Nov 18, 2025):**
 - **Design Strategy:** Follows IdeaBrowser's proven freemium model - quality over quantity, strategic gating to drive signups and conversions
-- **Homepage Sections (top to bottom):**
+- **Simplified Homepage Layout (final):**
   1. **Hero:** Quiz CTA with 3-point value prop (decide, launch, scale), hero image, free/instant/3-min badges
-  2. **Featured Demo:** Parent Coaching dashboard preview with "View Full Dashboard" CTA and comparison signup nudge
-  3. **Practice Model Database:** 6 cards with clean template-style design (white bg, subtle borders), signup gates for 5 models
-  4. **Practice Launch Toolkit Teaser:** 5-category preview with signup gate (primary free value driver)
-  5. **Template Library Preview:** 6 featured templates with "Premium" badges and pricing page redirects
-  6. **Premium Features:** 3 cards (Compliance OS, Audit Defense, Advanced CEU) with pricing page redirects
+  2. **Practice Model Database:** Unified 6-card grid (removed separate Featured Demo section for cleaner layout)
+  3. **Practice Launch Toolkit Teaser:** 5-category preview with free signup gate
+  4. **Template Library Preview:** 6 featured templates with premium upgrade gates
+  5. **Premium Features:** 3 cards (Compliance OS, Audit Defense, Advanced CEU) with premium upgrade gates
 - **Content Gating Hierarchy:**
-  - **PUBLIC (no auth):** Parent Coaching dashboard only (1 full practice model demo)
-  - **FREE (signup required):** Other 5 practice model dashboards, Practice Launch Toolkit (22 steps across 5 categories)
-  - **PAID (upgrade required):** Templates (100+ downloads), Compliance OS, Audit Defense Toolkit, Advanced CEU features
+  - **FREE (signup required):** Parent Coaching dashboard, Practice Launch Toolkit (22 steps across 5 categories)
+  - **PAID (premium upgrade):** Other 5 practice model dashboards, Templates (100+ downloads), Compliance OS, Audit Defense Toolkit, Advanced CEU features
 - **Auth Implementation:**
-  - TrackDashboard checks `isPublicTrack = trackSlug === 'parent-coaching'`
-  - Non-public tracks show conversion-optimized signup gate with track branding, value prop, CTA button
-  - Public tracks bypass auth and render full dashboard content
-- **Design Consistency:** All cards match /templates page styling (white background, border-gray-200, rounded-lg, hover:shadow-md)
+  - TrackDashboard checks `isFreeTrack = trackSlug === 'parent-coaching'`
+  - Parent Coaching: Free signup gate for anonymous users, full access after signup
+  - Other tracks: Premium upgrade gate (redirects to /pricing) for both anonymous and free tier users
+  - Premium tier users: Full access to all 6 practice models
+- **Standardized CTAs:** All buttons use subtle bordered style (border-gray-200, hover:bg-gray-50) for consistency:
+  - Parent Coaching: "Sign Up to View" (free signup)
+  - Other 5 models: "Upgrade to Premium" (paid)
+  - Toolkit: "Sign Up to Access" (free signup)
+  - Templates: "Upgrade to Premium" (paid)
+  - Premium features: "Upgrade to Premium" (paid)
 - **Signup Context Tracking:** SignupModal receives context strings ('models', 'toolkit') for analytics and messaging
 
 ### Feature Specifications

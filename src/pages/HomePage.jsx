@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
+import { useAuth } from '../contexts/AuthContext'
 import { tracks } from '../data/tracks'
 import { templatesManifest } from '../data/templates/manifest'
 import { TOOLKIT_CATEGORIES } from '../data/practiceToolkitData'
@@ -10,6 +11,7 @@ import heroImage from '@assets/images/hero-roadmap.png'
 
 export default function HomePage() {
   const navigate = useNavigate()
+  const { user } = useAuth()
   const [showSignupModal, setShowSignupModal] = useState(false)
   const [signupContext, setSignupContext] = useState('') // 'models', 'toolkit', or ''
 
@@ -17,9 +19,13 @@ export default function HomePage() {
 
   const handleModelCardClick = (trackSlug) => {
     if (trackSlug === 'parent-coaching') {
-      // Parent coaching requires signup (free tier)
-      setSignupContext('models')
-      setShowSignupModal(true)
+      // Parent coaching is free tier - navigate if logged in, else show signup
+      if (user) {
+        navigate(`/track/${trackSlug}`)
+      } else {
+        setSignupContext('models')
+        setShowSignupModal(true)
+      }
     } else {
       // Other models require premium
       navigate('/pricing')
