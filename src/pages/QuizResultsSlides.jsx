@@ -341,12 +341,12 @@ export default function QuizResultsSlides() {
     <div className="min-h-screen bg-gray-50">
       {/* Sticky Header with Logo and Progress */}
       <div className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
-        <div className="max-w-4xl mx-auto px-4 py-3">
+        <div className="max-w-4xl mx-auto px-6 py-3">
           <div className="flex items-center justify-between mb-3">
             <img 
               src="/assets/build-aba-logo.png" 
               alt="Build ABA" 
-              className="h-8"
+              className="h-7 md:h-8"
             />
             <div className="hidden md:block">
               <ShareButtons
@@ -361,7 +361,7 @@ export default function QuizResultsSlides() {
               <button
                 key={index}
                 onClick={() => setCurrentSlide(index)}
-                className={`h-1.5 rounded-full transition-all flex-1 ${
+                className={`h-2 md:h-1.5 rounded-full transition-all flex-1 ${
                   index === currentSlide
                     ? "bg-[#f8d481]"
                     : index < currentSlide
@@ -375,10 +375,10 @@ export default function QuizResultsSlides() {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-4xl mx-auto px-4 py-6 md:py-8">
+      <div className="max-w-4xl mx-auto px-6 py-6 md:py-8">
         <div className="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
           {/* Slide Content */}
-          <div className="p-6 md:p-8 min-h-[400px]">
+          <div className="p-6 md:p-8 min-h-[350px] md:min-h-[400px]">
             {currentSlide === 0 && (
               <Slide1PracticeModels
                 practiceModels={practiceModels}
@@ -399,8 +399,8 @@ export default function QuizResultsSlides() {
           {currentSlide < TOTAL_SLIDES - 1 && (
             <div className="border-t border-gray-200 p-6 md:p-8 bg-gradient-to-br from-yellow-50 to-white">
               <div className="text-center mb-4">
-                <Rocket className="w-8 h-8 text-[#f8d481] mx-auto mb-3" />
-                <h3 className="text-xl font-bold text-gray-900 mb-2">
+                <Rocket className="w-7 h-7 md:w-8 md:h-8 text-[#f8d481] mx-auto mb-3" />
+                <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2">
                   Ready to Launch Your Practice Faster?
                 </h3>
                 <p className="text-sm text-gray-600 max-w-2xl mx-auto">
@@ -410,14 +410,14 @@ export default function QuizResultsSlides() {
               <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
                 <button
                   onClick={() => navigate("/pricing")}
-                  className="px-6 py-3 bg-[#f8d481] hover:bg-[#f5c961] text-gray-900 font-semibold rounded-lg transition-all shadow-sm hover:shadow-md flex items-center gap-2"
+                  className="w-full sm:w-auto px-6 py-3.5 bg-[#f8d481] hover:bg-[#f5c961] active:bg-[#f5c961] text-gray-900 font-semibold rounded-lg transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2"
                 >
                   Upgrade to Premium
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button
                   onClick={handleDashboardClick}
-                  className="text-sm text-gray-600 hover:text-gray-900 font-medium transition"
+                  className="text-sm text-gray-600 hover:text-gray-900 font-medium transition py-2"
                 >
                   Start with free tools →
                 </button>
@@ -431,10 +431,10 @@ export default function QuizResultsSlides() {
               <button
                 onClick={prevSlide}
                 disabled={currentSlide === 0}
-                className="flex items-center gap-1.5 px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                className="flex items-center gap-1.5 px-5 py-3 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-100 active:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed transition"
               >
                 <ChevronLeft className="w-4 h-4" />
-                Back
+                <span className="hidden xs:inline">Back</span>
               </button>
 
               <div className="text-sm text-gray-600 font-medium">
@@ -444,9 +444,9 @@ export default function QuizResultsSlides() {
               <button
                 onClick={nextSlide}
                 disabled={currentSlide === TOTAL_SLIDES - 1}
-                className="flex items-center gap-1.5 px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                className="flex items-center gap-1.5 px-5 py-3 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-100 active:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed transition"
               >
-                Next
+                <span className="hidden xs:inline">Next</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
