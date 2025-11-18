@@ -285,15 +285,15 @@ export default function CEUTrackerPage() {
                           <div className="flex items-center gap-2 ml-3">
                             <button
                               onClick={() => handleEditEntry(entry)}
-                              className="p-2 text-gray-600 hover:text-gray-900 active:bg-gray-100 rounded"
+                              className="p-3 text-gray-600 hover:text-gray-900 active:bg-gray-100 rounded-lg"
                             >
-                              <Edit2 className="w-4 h-4" />
+                              <Edit2 className="w-5 h-5" />
                             </button>
                             <button
                               onClick={() => handleDeleteEntry(entry.id)}
-                              className="p-2 text-red-600 hover:text-red-900 active:bg-red-50 rounded"
+                              className="p-3 text-red-600 hover:text-red-900 active:bg-red-50 rounded-lg"
                             >
-                              <Trash2 className="w-4 h-4" />
+                              <Trash2 className="w-5 h-5" />
                             </button>
                           </div>
                         </div>

@@ -348,7 +348,7 @@ export default function SignupModal({
       <div className="relative bg-white border-0 sm:border sm:border-gray-200 sm:rounded-xl shadow-sm w-full h-full sm:h-auto sm:max-w-md p-6 sm:p-8 overflow-y-auto">
         <button
           onClick={resetAndClose}
-          className="absolute top-2 right-2 sm:top-4 sm:right-4 p-2 text-gray-400 hover:text-gray-600 active:bg-gray-100 rounded-lg transition"
+          className="absolute top-2 right-2 sm:top-4 sm:right-4 p-3 text-gray-400 hover:text-gray-600 active:bg-gray-100 rounded-lg transition"
           aria-label="Close"
         >
           <X className="w-6 h-6" />
