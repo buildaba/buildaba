@@ -1,23 +1,23 @@
 const tierConfig = {
   free: {
-    label: '✅ Included in your free plan',
-    bgColor: 'bg-green-100',
-    textColor: 'text-green-800'
+    label: 'STANDARD',
+    bgColor: 'bg-gray-100',
+    textColor: 'text-gray-700'
   },
   premium: {
-    label: 'Upgrade to Starter',
-    bgColor: 'bg-amber-100',
-    textColor: 'text-amber-800'
+    label: 'PREMIUM',
+    bgColor: 'bg-green-50',
+    textColor: 'text-green-700'
   },
   annual: {
-    label: 'Upgrade to Annual',
-    bgColor: 'bg-blue-100',
-    textColor: 'text-blue-800'
+    label: 'PREMIUM',
+    bgColor: 'bg-green-50',
+    textColor: 'text-green-700'
   },
   mixed: {
-    label: 'Freemium',
-    bgColor: 'bg-purple-100',
-    textColor: 'text-purple-800'
+    label: 'STANDARD',
+    bgColor: 'bg-gray-100',
+    textColor: 'text-gray-700'
   },
   comingSoon: {
     label: 'Coming Soon',

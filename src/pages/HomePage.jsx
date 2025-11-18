@@ -128,18 +128,27 @@ export default function HomePage() {
                 key={track.id}
                 className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition"
               >
-                <div className="flex items-start gap-3 mb-3">
-                  <span className="text-3xl">{track.iconEmoji}</span>
-                  <div className="flex-1">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-1">{track.name}</h3>
-                    <span className={`inline-block px-2 py-0.5 rounded text-xs font-medium ${
-                      track.isClinical 
-                        ? 'bg-amber-100 text-amber-800' 
-                        : 'bg-green-100 text-green-800'
-                    }`}>
-                      {track.isClinical ? 'Clinical' : 'Non-Clinical'}
-                    </span>
+                <div className="flex items-start justify-between mb-3">
+                  <div className="flex items-start gap-3">
+                    <span className="text-3xl">{track.iconEmoji}</span>
+                    <div className="flex-1">
+                      <h3 className="text-lg font-semibold text-gray-900 mb-1">{track.name}</h3>
+                      <span className={`inline-block px-2 py-0.5 rounded text-xs font-medium ${
+                        track.isClinical 
+                          ? 'bg-amber-100 text-amber-800' 
+                          : 'bg-green-100 text-green-800'
+                      }`}>
+                        {track.isClinical ? 'Clinical' : 'Non-Clinical'}
+                      </span>
+                    </div>
                   </div>
+                  <span className={`px-2 py-1 text-xs font-medium rounded ${
+                    track.slug === 'parent-coaching'
+                      ? 'bg-gray-100 text-gray-700'
+                      : 'bg-green-50 text-green-700'
+                  }`}>
+                    {track.slug === 'parent-coaching' ? 'STANDARD' : 'PREMIUM'}
+                  </span>
                 </div>
                 
                 <p className="text-sm text-gray-600 mb-4 line-clamp-2">{track.description}</p>
@@ -173,7 +182,7 @@ export default function HomePage() {
 
       {/* Practice Launch Toolkit Teaser */}
       <section className="py-16 bg-gray-50 border-b border-gray-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
             <h2 className="text-3xl font-bold text-gray-900 mb-3">
               Practice Launch Toolkit
@@ -183,56 +192,55 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-5 gap-4 mb-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
             {TOOLKIT_CATEGORIES.map(category => (
               <div
                 key={category.id}
-                className="bg-white border border-gray-200 rounded-lg p-4 text-center"
+                className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition"
               >
-                <div className="text-3xl mb-2">
-                  {category.icon === 'building' && '🏢'}
-                  {category.icon === 'credit-card' && '💳'}
-                  {category.icon === 'shield' && '🛡️'}
-                  {category.icon === 'user-check' && '✅'}
-                  {category.icon === 'monitor' && '💻'}
+                <div className="flex items-start justify-between mb-3">
+                  <span className="text-3xl">
+                    {category.icon === 'building' && '🏢'}
+                    {category.icon === 'credit-card' && '💳'}
+                    {category.icon === 'shield' && '🛡️'}
+                    {category.icon === 'user-check' && '✅'}
+                    {category.icon === 'monitor' && '💻'}
+                  </span>
+                  <span className="px-2 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded">
+                    STANDARD
+                  </span>
                 </div>
-                <h3 className="font-semibold text-gray-900 mb-1 text-sm">{category.title}</h3>
-                <p className="text-xs text-gray-600">{category.steps.length} steps</p>
+                <h3 className="font-semibold text-gray-900 mb-2">{category.title}</h3>
+                <p className="text-sm text-gray-600 mb-3">
+                  {category.steps.length} essential steps with state-specific guidance
+                </p>
+                <button
+                  onClick={handleToolkitClick}
+                  className="w-full px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 transition"
+                >
+                  Sign Up to Access
+                </button>
               </div>
             ))}
-          </div>
-
-          <div className="bg-white border border-gray-200 rounded-lg p-8">
-            <div className="text-center mb-6">
-              <p className="text-gray-700 mb-1">
-                Get state-specific compliance checklists, recommended vendors, and step-by-step implementation guides
-              </p>
-            </div>
             
-            {/* AI Assistant Teaser */}
-            <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg p-6 border border-blue-100 mb-6">
-              <div className="flex items-start gap-3 mb-3">
-                <span className="text-2xl">✨</span>
-                <div className="flex-1">
-                  <h4 className="font-semibold text-gray-900 mb-1">Practice Launch AI Assistant</h4>
-                  <p className="text-sm text-gray-600 mb-3">
-                    Get instant answers about LLC formation, insurance requirements, state compliance, and more
-                  </p>
-                  <div className="flex items-center gap-2 text-xs text-gray-500">
-                    <Lock className="w-3 h-3" />
-                    <span>Premium Feature</span>
-                  </div>
-                </div>
+            {/* AI Assistant Card */}
+            <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition">
+              <div className="flex items-start justify-between mb-3">
+                <span className="text-3xl">✨</span>
+                <span className="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded">
+                  PREMIUM
+                </span>
               </div>
-            </div>
-
-            <div className="text-center">
-              <button
-                onClick={handleToolkitClick}
-                className="px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 transition"
+              <h3 className="font-semibold text-gray-900 mb-2">Practice Launch AI Assistant</h3>
+              <p className="text-sm text-gray-600 mb-3">
+                Get instant answers about LLC formation, insurance requirements, state compliance, and more
+              </p>
+              <Link
+                to="/pricing"
+                className="inline-block w-full text-center px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 transition"
               >
-                Sign Up to Access
-              </button>
+                Upgrade to Premium
+              </Link>
             </div>
           </div>
         </div>
@@ -267,9 +275,8 @@ export default function HomePage() {
               >
                 <div className="flex items-start justify-between mb-3">
                   <span className="text-3xl">📄</span>
-                  <span className="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs font-medium rounded flex items-center gap-1">
-                    <Lock className="w-3 h-3" />
-                    Premium
+                  <span className="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded">
+                    PREMIUM
                   </span>
                 </div>
 
@@ -309,8 +316,8 @@ export default function HomePage() {
             <div className="bg-white border border-gray-200 rounded-lg p-6">
               <div className="flex items-center justify-between mb-4">
                 <span className="text-3xl">🗂️</span>
-                <span className="px-2 py-1 bg-purple-100 text-purple-800 text-xs font-medium rounded">
-                  Members Only
+                <span className="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded">
+                  PREMIUM
                 </span>
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">
@@ -330,8 +337,8 @@ export default function HomePage() {
             <div className="bg-white border border-gray-200 rounded-lg p-6">
               <div className="flex items-center justify-between mb-4">
                 <span className="text-3xl">🛡️</span>
-                <span className="px-2 py-1 bg-purple-100 text-purple-800 text-xs font-medium rounded">
-                  Members Only
+                <span className="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded">
+                  PREMIUM
                 </span>
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">
@@ -351,8 +358,8 @@ export default function HomePage() {
             <div className="bg-white border border-gray-200 rounded-lg p-6">
               <div className="flex items-center justify-between mb-4">
                 <span className="text-3xl">🎓</span>
-                <span className="px-2 py-1 bg-purple-100 text-purple-800 text-xs font-medium rounded">
-                  Members Only
+                <span className="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded">
+                  PREMIUM
                 </span>
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">

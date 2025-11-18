@@ -10,7 +10,7 @@ export default function FoundationsCourseCard() {
     >
       {/* Standard Badge */}
       <div className="flex items-center justify-between mb-4">
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-green-50 text-green-700 text-xs font-semibold rounded border border-green-200">
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gray-100 text-gray-700 text-xs font-semibold rounded">
           STANDARD
         </span>
         <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-green-600 transition" />

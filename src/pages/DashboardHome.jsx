@@ -39,28 +39,31 @@ export default function DashboardHome() {
         </p>
       </div>
 
-      {/* Quiz CTA Banner */}
-      <div className="bg-[#f8d481] border border-yellow-300 rounded-lg p-6 mb-8 shadow-sm">
-        <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center flex-shrink-0">
-            <Target className="w-6 h-6 text-gray-900" />
-          </div>
-          <div className="flex-1">
-            <h2 className="text-lg font-bold text-gray-900 mb-2">
-              Complete Your 3-Minute Practice Model Assessment
-            </h2>
-            <p className="text-sm text-gray-800 mb-4">
-              Get personalized recommendations for your top 3 practice models based on your goals, experience, and constraints.
-            </p>
-            <Link
-              to="/quiz/start"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white font-semibold rounded-lg hover:bg-gray-800 transition shadow-sm hover:shadow-md text-sm"
-            >
-              Take Assessment Now
-              <ChevronRight className="w-4 h-4" />
-            </Link>
+      {/* Quiz CTA Card */}
+      <div className="bg-white border border-gray-200 rounded-lg p-6 mb-8 hover:shadow-md transition">
+        <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-accent flex items-center justify-center">
+              <Target className="w-5 h-5 text-gray-900" />
+            </div>
+            <span className="text-xs font-semibold bg-gray-100 text-gray-700 px-2.5 py-1 rounded">
+              STANDARD
+            </span>
           </div>
         </div>
+        <h2 className="text-lg font-bold text-gray-900 mb-2">
+          Complete Your 3-Minute Practice Model Assessment
+        </h2>
+        <p className="text-sm text-gray-600 mb-4">
+          Get personalized recommendations for your top 3 practice models based on your goals, experience, and constraints.
+        </p>
+        <Link
+          to="/quiz/start"
+          className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 transition"
+        >
+          Take Assessment Now
+          <ChevronRight className="w-4 h-4" />
+        </Link>
       </div>
 
       {/* Main Section: Toolkit + Learning Path on Left, Premium Cards on Right */}
@@ -240,7 +243,7 @@ function CourseCard({ title, description, isFree, isPaid, link, onUpgrade }) {
         className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition block"
       >
         <div className="flex items-center justify-between mb-3">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-green-50 text-green-700 text-xs font-semibold rounded border border-green-200">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gray-100 text-gray-700 text-xs font-semibold rounded">
             STANDARD
           </span>
           <ExternalLink className="w-4 h-4 text-gray-400" />
@@ -258,8 +261,8 @@ function CourseCard({ title, description, isFree, isPaid, link, onUpgrade }) {
   return (
     <div className="bg-white border border-gray-200 rounded-xl p-6">
       <div className="flex items-center justify-between mb-3">
-        <span className="text-xs font-semibold text-yellow-600 bg-yellow-100 px-2 py-1 rounded">
-          PAID
+        <span className="text-xs font-semibold bg-green-50 text-green-700 px-2 py-1 rounded">
+          PREMIUM
         </span>
         {!canAccess && <Lock className="w-4 h-4 text-gray-400" />}
       </div>

@@ -46,10 +46,10 @@ export default function DashboardLayout() {
               {/* Tier Badge */}
               <div className={`text-center py-2 px-4 rounded text-xs font-semibold mb-3 ${
                 userTier === 'paid' 
-                  ? 'bg-green-100 text-green-700' 
-                  : 'bg-green-50 text-green-700 border border-green-200'
+                  ? 'bg-green-50 text-green-700' 
+                  : 'bg-gray-100 text-gray-700'
               }`}>
-                {userTier === 'paid' ? '✓ PAID MEMBER' : 'STANDARD TIER'}
+                {userTier === 'paid' ? '✓ PREMIUM MEMBER' : 'STANDARD PLAN'}
               </div>
 
               {/* Sign Out */}
