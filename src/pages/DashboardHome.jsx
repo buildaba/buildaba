@@ -30,8 +30,8 @@ export default function DashboardHome() {
   return (
     <div>
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">
+      <div className="mb-6 md:mb-8">
+        <h1 className="text-xl md:text-2xl font-bold text-gray-900 mb-2">
           Your Practice Launch Toolkit
         </h1>
         <p className="text-sm text-gray-600">
@@ -41,7 +41,7 @@ export default function DashboardHome() {
       </div>
 
       {/* Quiz CTA Card */}
-      <div className="bg-white border border-gray-200 rounded-lg p-6 mb-8 hover:shadow-md transition">
+      <div className="bg-white border border-gray-200 rounded-lg p-5 md:p-6 mb-6 md:mb-8 hover:shadow-md transition">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-accent flex items-center justify-center">
@@ -61,7 +61,7 @@ export default function DashboardHome() {
         </p>
         <Link
           to="/quiz/start"
-          className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 transition"
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition w-full sm:w-auto"
         >
           Take Assessment Now
           <ChevronRight className="w-4 h-4" />
@@ -69,7 +69,7 @@ export default function DashboardHome() {
       </div>
 
       {/* Main Section: Toolkit + Learning Path on Left, Premium Cards on Right */}
-      <section className="mb-12">
+      <section className="mb-8 md:mb-12">
         {!isPaid && (
           <div className="mb-6">
             <div className="flex items-center gap-3 mb-2">
@@ -101,7 +101,7 @@ export default function DashboardHome() {
               <h3 className="text-base font-semibold text-gray-900 mb-2">
                 Learning Path
               </h3>
-              <p className="text-sm text-gray-600 mb-6">
+              <p className="text-sm text-gray-600 mb-4 md:mb-6">
                 Launch your independent practice in 6 months
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -200,11 +200,11 @@ export default function DashboardHome() {
       </section>
 
       {/* Quick Links - Full Width */}
-      <section className="mb-10">
+      <section className="mb-8 md:mb-10">
         <h2 className="text-base font-semibold text-gray-900 mb-2">
           Quick Links
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <QuickLink
             title="Template Library"
             description="Client-ready documents and business templates"
@@ -251,7 +251,7 @@ function CourseCard({ title, description, isFree, isPaid, link, onUpgrade }) {
         href={link}
         target="_blank"
         rel="noopener noreferrer"
-        className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition block"
+        className="bg-white border border-gray-200 rounded-xl p-5 md:p-6 hover:shadow-md active:shadow-lg transition block"
       >
         <div className="flex items-center justify-between mb-3">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gray-100 text-gray-700 text-xs font-semibold rounded">
@@ -270,7 +270,7 @@ function CourseCard({ title, description, isFree, isPaid, link, onUpgrade }) {
   }
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-6">
+    <div className="bg-white border border-gray-200 rounded-xl p-5 md:p-6">
       <div className="flex items-center justify-between mb-3">
         <span className="text-xs font-semibold bg-green-50 text-green-700 px-2 py-1 rounded">
           PREMIUM
@@ -281,9 +281,9 @@ function CourseCard({ title, description, isFree, isPaid, link, onUpgrade }) {
       <p className="text-sm text-gray-600 mb-4">{description}</p>
       <button
         onClick={canAccess ? undefined : onUpgrade}
-        className={`w-full px-4 py-2 rounded-lg text-sm font-medium transition ${
+        className={`w-full px-4 py-3 rounded-lg text-sm font-medium transition ${
           canAccess
-            ? "bg-accent text-gray-900 hover:bg-yellow-400"
+            ? "bg-accent text-gray-900 hover:bg-yellow-400 active:bg-yellow-400"
             : "bg-gray-100 text-gray-500 cursor-not-allowed"
         }`}
         disabled={!canAccess}
@@ -304,7 +304,7 @@ function QuickLink({ title, description, link, icon: Icon, external }) {
   return (
     <Component
       {...linkProps}
-      className="bg-white border border-gray-200 rounded-xl p-5 hover:shadow-md transition block group"
+      className="bg-white border border-gray-200 rounded-xl p-5 hover:shadow-md active:shadow-lg transition block group"
     >
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-3">
