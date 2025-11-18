@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Instagram, Facebook, Linkedin } from "lucide-react";
 
 export default function Footer() {
   const [openSection, setOpenSection] = useState(null);
@@ -26,7 +26,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="hidden md:grid md:grid-cols-4 gap-6">
+        <div className="hidden md:grid md:grid-cols-5 gap-6">
           <div>
             <h3 className="font-semibold mb-4 text-base">Platform</h3>
             <ul className="space-y-3 text-sm">
@@ -120,6 +120,45 @@ export default function Footer() {
                   className="text-gray-400 hover:text-white transition"
                 >
                   Chat with Us
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-semibold mb-4 text-base">Connect</h3>
+            <ul className="space-y-3 text-sm">
+              <li>
+                <a
+                  href="https://www.instagram.com/buildaba/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-white transition flex items-center gap-2"
+                >
+                  <Instagram className="w-4 h-4" />
+                  Instagram
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.facebook.com/buildaba"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-white transition flex items-center gap-2"
+                >
+                  <Facebook className="w-4 h-4" />
+                  Facebook
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/company/buildaba/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-white transition flex items-center gap-2"
+                >
+                  <Linkedin className="w-4 h-4" />
+                  LinkedIn
                 </a>
               </li>
             </ul>
@@ -288,6 +327,58 @@ export default function Footer() {
                     className="text-gray-400 hover:text-white transition"
                   >
                     Chat with Us
+                  </a>
+                </li>
+              </ul>
+            )}
+          </div>
+
+          <div className="border-b border-gray-800">
+            <button
+              onClick={() => toggleSection("connect")}
+              className="w-full flex items-center justify-between py-3 text-left"
+              aria-expanded={openSection === "connect"}
+            >
+              <h3 className="font-semibold text-base">Connect</h3>
+              <ChevronDown
+                className={`w-5 h-5 transition-transform ${
+                  openSection === "connect" ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+            {openSection === "connect" && (
+              <ul className="space-y-3 text-sm pb-3">
+                <li>
+                  <a
+                    href="https://www.instagram.com/buildaba/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-400 hover:text-white transition flex items-center gap-2"
+                  >
+                    <Instagram className="w-4 h-4" />
+                    Instagram
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.facebook.com/buildaba"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-400 hover:text-white transition flex items-center gap-2"
+                  >
+                    <Facebook className="w-4 h-4" />
+                    Facebook
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.linkedin.com/company/buildaba/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-400 hover:text-white transition flex items-center gap-2"
+                  >
+                    <Linkedin className="w-4 h-4" />
+                    LinkedIn
                   </a>
                 </li>
               </ul>
