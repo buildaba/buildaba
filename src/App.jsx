@@ -23,6 +23,7 @@ import JoinPage from './pages/JoinPage'
 import FeaturesPage from './pages/FeaturesPage'
 import CEUTrackerPage from './pages/CEUTrackerPage'
 import CommunityPage from './pages/CommunityPage'
+import SettingsPage from './pages/SettingsPage'
 
 function App() {
   return (
@@ -56,6 +57,7 @@ function App() {
         <Route path="join" element={<JoinPage />} />
         <Route path="features" element={<FeaturesPage />} />
         <Route path="community" element={<CommunityPage />} />
+        <Route path="settings" element={<SettingsPage />} />
       </Route>
     </Routes>
   )

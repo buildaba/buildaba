@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Menu, X, User, LogOut, Crown, ExternalLink } from 'lucide-react'
+import { Menu, X, User, LogOut, Crown, ExternalLink, Settings, CreditCard, Sparkles } from 'lucide-react'
 import { useAuth } from '../contexts/AuthContext'
 import SignupModal from './SignupModal'
 import SignInModal from './SignInModal'
@@ -18,27 +18,41 @@ export default function Header() {
     setShowUserMenu(false)
   }
 
-  const handleSkoolLinkClick = (e, url) => {
+  const isActive = (path) => location.pathname === path
+
+  // Navigation links based on user state
+  const getNavLinks = () => {
     if (!user) {
-      e.preventDefault()
-      setShowSignupModal(true)
+      // Anonymous users see marketing/content pages
+      return [
+        { label: 'Features', path: '/features' },
+        { label: 'Tools', path: '/tools' },
+        { label: 'Templates', path: '/templates' },
+        { label: 'Pricing', path: '/pricing' }
+      ]
+    } else if (userTier === 'paid') {
+      // Paid users get Community access
+      return [
+        { label: 'Dashboard', path: '/dashboard' },
+        { 
+          label: 'Community', 
+          path: 'https://skool.com/aba',
+          external: true
+        },
+        { label: 'Tools', path: '/tools' },
+        { label: 'Templates', path: '/templates' }
+      ]
+    } else {
+      // Free users see app pages
+      return [
+        { label: 'Dashboard', path: '/dashboard' },
+        { label: 'Tools', path: '/tools' },
+        { label: 'Templates', path: '/templates' }
+      ]
     }
   }
 
-  const isActive = (path) => location.pathname === path
-
-  const skoolLinks = [
-    { label: 'Community', url: 'https://skool.com/aba' },
-    { label: 'Classroom', url: 'https://skool.com/aba/classroom' },
-    { label: 'Calendar', url: 'https://skool.com/aba/calendar' }
-  ]
-
-  const publicLinks = [
-    { label: 'Features', path: '/features' },
-    { label: 'CEU Tracker', path: '/ceu-tracker' },
-    { label: 'Templates', path: '/templates' },
-    { label: 'Tools', path: '/tools' }
-  ]
+  const navLinks = getNavLinks()
 
   return (
     <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
@@ -57,46 +71,67 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center">
-            {/* Skool Links - Gated */}
-            {skoolLinks.map((link) => (
-              <a
-                key={link.label}
-                href={user ? link.url : '#'}
-                target={user ? '_blank' : undefined}
-                rel={user ? 'noopener noreferrer' : undefined}
-                onClick={(e) => handleSkoolLinkClick(e, link.url)}
-                className="relative px-4 py-5 text-[15px] font-medium text-gray-700 hover:text-gray-900 transition-colors group"
-              >
-                <span className="flex items-center gap-1.5">
+            {navLinks.map((link) => {
+              if (link.external) {
+                return (
+                  <a
+                    key={link.label}
+                    href={link.path}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative px-4 py-5 text-[15px] font-medium text-gray-700 hover:text-gray-900 transition-colors group"
+                  >
+                    <span className="flex items-center gap-1.5">
+                      {link.label}
+                      <ExternalLink className="w-3.5 h-3.5 opacity-60" />
+                    </span>
+                    <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-900 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </a>
+                )
+              }
+              
+              return (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className="relative px-4 py-5 text-[15px] font-medium text-gray-700 hover:text-gray-900 transition-colors group"
+                >
                   {link.label}
-                  {user && <ExternalLink className="w-3.5 h-3.5 opacity-60" />}
-                </span>
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-900 opacity-0 group-hover:opacity-100 transition-opacity" />
-              </a>
-            ))}
-
-            {/* Public Links */}
-            {publicLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className="relative px-4 py-5 text-[15px] font-medium text-gray-700 hover:text-gray-900 transition-colors group"
-              >
-                {link.label}
-                {isActive(link.path) && (
-                  <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-900" />
-                )}
-                {!isActive(link.path) && (
-                  <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-900 opacity-0 group-hover:opacity-100 transition-opacity" />
-                )}
-              </Link>
-            ))}
+                  {isActive(link.path) && (
+                    <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-900" />
+                  )}
+                  {!isActive(link.path) && (
+                    <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-900 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  )}
+                </Link>
+              )
+            })}
           </div>
 
-          {/* Right Side - Auth */}
+          {/* Right Side - Auth & CTAs */}
           <div className="hidden md:flex items-center gap-3">
             {user ? (
               <>
+                {/* Upgrade Button (Free Users Only) */}
+                {userTier === 'free' && (
+                  <Link
+                    to="/pricing"
+                    className="flex items-center gap-2 px-4 py-2 text-[15px] font-semibold bg-accent text-gray-900 rounded-lg hover:bg-yellow-500 transition"
+                  >
+                    <Sparkles className="w-4 h-4" />
+                    Upgrade
+                  </Link>
+                )}
+
+                {/* Premium Badge (Paid Users Only) */}
+                {userTier === 'paid' && (
+                  <div className="flex items-center gap-2 px-4 py-2 bg-yellow-50 border border-yellow-200 rounded-lg">
+                    <Crown className="w-4 h-4 text-yellow-600" />
+                    <span className="text-[14px] font-semibold text-yellow-800">Premium</span>
+                  </div>
+                )}
+
+                {/* User Dropdown */}
                 <div className="relative">
                   <button
                     onClick={() => setShowUserMenu(!showUserMenu)}
@@ -106,9 +141,6 @@ export default function Header() {
                     <span className="text-[15px] font-medium text-gray-900">
                       {profile?.full_name || user.email?.split('@')[0] || 'Account'}
                     </span>
-                    {userTier === 'paid' && (
-                      <Crown className="w-4 h-4 text-yellow-600" />
-                    )}
                   </button>
 
                   {showUserMenu && (
@@ -140,30 +172,24 @@ export default function Header() {
                         </div>
                         
                         <Link
-                          to="/dashboard"
-                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                          to="/settings"
+                          className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
                           onClick={() => setShowUserMenu(false)}
                         >
-                          Dashboard
+                          <Settings className="w-4 h-4 mr-2" />
+                          Account Settings
                         </Link>
                         
-                        <Link
-                          to="/quiz"
-                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
-                          onClick={() => setShowUserMenu(false)}
-                        >
-                          Practice Model Assessment
-                        </Link>
-                        
-                        {userTier === 'free' && (
+                        {userTier === 'paid' && (
                           <a
                             href="https://skool.com/aba"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="block px-4 py-2 text-sm text-accent hover:bg-gray-50 font-medium"
+                            className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
                             onClick={() => setShowUserMenu(false)}
                           >
-                            Upgrade to Premium
+                            <CreditCard className="w-4 h-4 mr-2" />
+                            Billing & Membership
                           </a>
                         )}
                         
@@ -178,12 +204,6 @@ export default function Header() {
                     </>
                   )}
                 </div>
-                <Link
-                  to="/dashboard"
-                  className="px-4 py-2 text-[15px] font-semibold bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition"
-                >
-                  Dashboard
-                </Link>
               </>
             ) : (
               <div className="flex items-center gap-2">
@@ -194,10 +214,10 @@ export default function Header() {
                   Sign In
                 </button>
                 <Link
-                  to="/pricing"
+                  to="/quiz"
                   className="px-4 py-2 text-[15px] font-semibold bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition"
                 >
-                  Membership
+                  Start Free Assessment
                 </Link>
               </div>
             )}
@@ -219,52 +239,76 @@ export default function Header() {
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
           <div className="md:hidden py-4 space-y-1 border-t border-gray-100">
-            {/* Skool Links - Mobile */}
-            {skoolLinks.map((link) => (
-              <a
-                key={link.label}
-                href={user ? link.url : '#'}
-                target={user ? '_blank' : undefined}
-                rel={user ? 'noopener noreferrer' : undefined}
-                onClick={(e) => {
-                  handleSkoolLinkClick(e, link.url)
-                  if (user) setMobileMenuOpen(false)
-                }}
-                className="flex items-center justify-between px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg"
-              >
-                <span className="font-medium">{link.label}</span>
-                {user && <ExternalLink className="w-4 h-4 opacity-60" />}
-              </a>
-            ))}
-
-            {/* Public Links - Mobile */}
-            {publicLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className="block px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg font-medium"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
-            
-            {user ? (
-              <div className="space-y-1 pt-2 border-t border-gray-100 mt-2">
+            {/* Navigation Links */}
+            {navLinks.map((link) => {
+              if (link.external) {
+                return (
+                  <a
+                    key={link.label}
+                    href={link.path}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg font-medium"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    <span>{link.label}</span>
+                    <ExternalLink className="w-4 h-4 opacity-60" />
+                  </a>
+                )
+              }
+              
+              return (
                 <Link
-                  to="/dashboard"
-                  className="block px-4 py-2.5 bg-gray-900 text-white hover:bg-gray-800 rounded-lg font-semibold text-center transition"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Dashboard
-                </Link>
-                <Link
-                  to="/quiz"
+                  key={link.path}
+                  to={link.path}
                   className="block px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg font-medium"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  Practice Model Assessment
+                  {link.label}
                 </Link>
+              )
+            })}
+            
+            {user ? (
+              <div className="space-y-1 pt-2 border-t border-gray-100 mt-2">
+                {userTier === 'free' && (
+                  <Link
+                    to="/pricing"
+                    className="flex items-center justify-center gap-2 px-4 py-2.5 bg-accent text-gray-900 hover:bg-yellow-500 rounded-lg font-semibold transition"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    <Sparkles className="w-4 h-4" />
+                    Upgrade to Premium
+                  </Link>
+                )}
+                
+                {userTier === 'paid' && (
+                  <div className="flex items-center justify-center gap-2 px-4 py-2.5 bg-yellow-50 border border-yellow-200 rounded-lg">
+                    <Crown className="w-4 h-4 text-yellow-600" />
+                    <span className="text-sm font-semibold text-yellow-800">Premium Member</span>
+                  </div>
+                )}
+                
+                <Link
+                  to="/settings"
+                  className="block px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg font-medium"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Account Settings
+                </Link>
+                
+                {userTier === 'paid' && (
+                  <a
+                    href="https://skool.com/aba"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block px-4 py-2.5 text-gray-700 hover:bg-gray-50 rounded-lg font-medium"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    Billing & Membership
+                  </a>
+                )}
+                
                 <button
                   onClick={() => {
                     handleSignOut()
@@ -287,11 +331,11 @@ export default function Header() {
                   Sign In
                 </button>
                 <Link
-                  to="/pricing"
+                  to="/quiz"
                   onClick={() => setMobileMenuOpen(false)}
                   className="block w-full bg-gray-900 text-white px-4 py-2.5 rounded-lg font-semibold hover:bg-gray-800 transition text-center"
                 >
-                  Membership
+                  Start Free Assessment
                 </Link>
               </div>
             )}
@@ -302,7 +346,7 @@ export default function Header() {
       <SignupModal 
         isOpen={showSignupModal}
         onClose={() => setShowSignupModal(false)}
-        featureName="Build ABA Community"
+        featureName="Build ABA"
         onSignInClick={() => {
           setShowSignupModal(false)
           setShowSigninModal(true)
