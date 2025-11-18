@@ -2,19 +2,7 @@ import { createContext, useContext, useState, useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "../lib/supabase";
 import { logger } from "../utils/logger";
-
-// Intent manager for post-signup redirects
-export const intentManager = {
-  setIntent: (intent) => {
-    localStorage.setItem("signup_intent", intent);
-  },
-  getIntent: () => {
-    return localStorage.getItem("signup_intent");
-  },
-  clearIntent: () => {
-    localStorage.removeItem("signup_intent");
-  },
-};
+import { intentManager } from "../utils/intentManager";
 
 const AuthContext = createContext(null);
 
