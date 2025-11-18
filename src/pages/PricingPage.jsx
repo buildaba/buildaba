@@ -94,18 +94,21 @@ export default function PricingPage() {
         },
         { 
           name: 'Support Response Time', 
+          tooltip: 'How quickly our team responds to your questions and support tickets',
           free: '48 hours', 
           premium: '24 hours', 
           annual: '12 hours' 
         },
         { 
           name: 'Dedicated Account Manager', 
+          tooltip: 'Personal point of contact for strategic guidance and platform support',
           free: false, 
           premium: false, 
           annual: true 
         },
         { 
           name: 'Priority Feature Requests', 
+          tooltip: 'Your feature suggestions go to the front of the development queue',
           free: false, 
           premium: false, 
           annual: true 
@@ -124,18 +127,21 @@ export default function PricingPage() {
         },
         { 
           name: 'State Compliance Checklists', 
+          tooltip: 'State-by-state requirements for licenses, insurance, and business formation',
           free: 'State-Specific', 
           premium: 'Complete + Updates', 
           annual: 'Complete + Updates' 
         },
         { 
           name: 'Launch Toolkit Progress Tracking', 
+          tooltip: 'Visual dashboard showing which setup steps you have completed',
           free: false, 
           premium: true, 
           annual: true 
         },
         { 
           name: 'Annual Strategy Session', 
+          tooltip: 'One-on-one call with practice advisor to review goals and growth plans',
           free: false, 
           premium: false, 
           annual: true 
@@ -154,18 +160,21 @@ export default function PricingPage() {
         },
         { 
           name: 'Income Potential Analysis', 
+          tooltip: 'Detailed revenue projections and pricing strategies for each practice model',
           free: 'Parent Coaching Only', 
           premium: 'All 6 Practice Models', 
           annual: 'All 6 Practice Models' 
         },
         { 
           name: 'Market Fit Analysis', 
+          tooltip: 'Target market sizing, demand signals, and competitive landscape breakdown',
           free: 'Parent Coaching Only', 
           premium: 'All 6 Practice Models', 
           annual: 'All 6 Practice Models' 
         },
         { 
           name: 'Setup Time & Complexity Scoring', 
+          tooltip: 'Estimated timeline and difficulty level to launch each practice model',
           free: 'Parent Coaching Only', 
           premium: 'All 6 Practice Models', 
           annual: 'All 6 Practice Models' 
@@ -231,12 +240,14 @@ export default function PricingPage() {
         },
         { 
           name: 'Insurance Credentialing Guides', 
+          tooltip: 'Step-by-step instructions for getting paneled with major insurance companies',
           free: false, 
           premium: true, 
           annual: true 
         },
         { 
           name: 'HIPAA Business Associate Agreements', 
+          tooltip: 'Required contracts when working with third-party vendors handling PHI',
           free: false, 
           premium: true, 
           annual: true 
@@ -255,12 +266,14 @@ export default function PricingPage() {
         },
         { 
           name: 'Smart Recommendations', 
+          tooltip: 'AI-powered suggestions for templates, tools, and next steps based on your practice',
           free: false, 
           premium: true, 
           annual: true 
         },
         { 
           name: 'Automated Compliance Checks', 
+          tooltip: 'Automatic monitoring of BACB ethics code changes and compliance updates',
           free: false, 
           premium: false, 
           annual: true 
@@ -474,14 +487,17 @@ export default function PricingPage() {
                       >
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-2">
-                            <span className="text-sm text-gray-900">{feature.name}</span>
-                            {feature.tooltip && (
-                              <div className="group relative">
-                                <Info className="w-4 h-4 text-gray-400" />
-                                <div className="absolute left-0 bottom-full mb-2 hidden group-hover:block bg-gray-900 text-white text-xs rounded px-2 py-1 w-48 z-10">
+                            {feature.tooltip ? (
+                              <div className="group relative inline-block">
+                                <span className="text-sm text-gray-900 border-b border-dotted border-gray-400 cursor-help">
+                                  {feature.name}
+                                </span>
+                                <div className="absolute left-0 bottom-full mb-2 hidden group-hover:block bg-gray-900 text-white text-xs rounded px-3 py-2 w-64 z-10 shadow-lg">
                                   {feature.tooltip}
                                 </div>
                               </div>
+                            ) : (
+                              <span className="text-sm text-gray-900">{feature.name}</span>
                             )}
                           </div>
                         </td>
