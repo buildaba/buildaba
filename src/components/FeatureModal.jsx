@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { X, Play } from 'lucide-react'
+import { X } from 'lucide-react'
 
 const tierRequirements = {
   free: 'Included in your free plan',
@@ -20,54 +20,41 @@ export default function FeatureModal({ feature, onClose }) {
       onClick={onClose}
     >
       <div 
-        className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative"
+        className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto relative shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-6 right-6 text-gray-400 hover:text-gray-600 transition z-10"
+          className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition z-10"
         >
-          <X size={28} />
+          <X size={24} />
         </button>
 
         {/* Content */}
-        <div className="p-12">
+        <div className="p-8">
+          {/* Icon */}
+          <div className="text-6xl mb-4">
+            {feature.icon}
+          </div>
+
           {/* Title */}
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">
+          <h2 className="text-3xl font-bold text-gray-900 mb-3">
             {feature.name}
           </h2>
-          <p className="text-xl text-gray-600 mb-8">
+          <p className="text-lg text-gray-600 mb-8">
             {feature.description}
           </p>
 
-          {/* Video Preview Area */}
-          <div className="relative mb-8 rounded-xl overflow-hidden bg-gradient-to-br from-blue-500 via-purple-500 to-orange-500 p-1">
-            <div className="bg-white rounded-lg">
-              <div className={`aspect-video ${feature.color} flex items-center justify-center relative rounded-lg`}>
-                <div className="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center">
-                  <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-lg">
-                    <Play size={32} className="text-gray-900 ml-1" fill="currentColor" />
-                  </div>
-                </div>
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-8xl opacity-30">
-                    {feature.icon}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
           {/* CTA Section */}
-          <div className="text-center">
+          <div className="text-center border-t border-gray-200 pt-6">
             <Link
               to="/pricing"
-              className="inline-flex items-center gap-2 bg-blue-600 text-white font-semibold px-8 py-4 rounded-lg hover:bg-blue-700 transition text-lg mb-4"
+              className="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-gray-900 font-semibold px-6 py-3 rounded-lg transition"
             >
               Compare Plans →
             </Link>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-gray-600 mt-3">
               {tierMessage}
             </p>
           </div>

@@ -1,5 +1,3 @@
-import { Play } from 'lucide-react'
-
 const tierConfig = {
   free: {
     label: '✅ Included in your free plan',
@@ -40,60 +38,40 @@ export default function FeatureCard({ feature, onClick }) {
   return (
     <div
       onClick={onClick}
-      className={`group relative bg-white rounded-xl overflow-hidden transition-all duration-300 ${
+      className={`bg-white border border-gray-200 rounded-lg p-4 transition ${
         isComingSoon 
           ? 'opacity-60 cursor-not-allowed' 
-          : 'cursor-pointer hover:shadow-2xl hover:-translate-y-1'
+          : 'cursor-pointer hover:shadow-md'
       }`}
     >
-      {/* Gradient Border - only visible on hover */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-500 via-purple-500 to-orange-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-      
-      {/* Inner Content */}
-      <div className="relative bg-white m-[2px] rounded-[10px] overflow-hidden">
-        {/* Video Preview Area */}
-        <div className={`relative aspect-video ${feature.color} overflow-hidden`}>
-          {/* Play Button Overlay */}
-          <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center">
-            <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transform scale-75 group-hover:scale-100 transition-all duration-300">
-              <Play size={24} className="text-gray-900 ml-1" fill="currentColor" />
-            </div>
-          </div>
-          
-          {/* Feature Icon */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-7xl opacity-40">
-              {feature.icon}
-            </div>
-          </div>
-        </div>
+      {/* Icon */}
+      <div className="text-4xl mb-3">
+        {feature.icon}
+      </div>
 
-        {/* Content */}
-        <div className="p-5">
-          <h3 className="font-bold text-gray-900 mb-2 text-lg group-hover:text-blue-600 transition-colors">
-            {feature.name}
-          </h3>
-          <p className="text-sm text-gray-600 mb-4 line-clamp-2 leading-relaxed">
-            {feature.description}
-          </p>
+      {/* Content */}
+      <h3 className="font-semibold text-gray-900 mb-2 text-base">
+        {feature.name}
+      </h3>
+      <p className="text-sm text-gray-600 mb-3 leading-relaxed">
+        {feature.description}
+      </p>
 
-          {/* Tier Badge */}
-          <div className="flex items-center gap-2">
-            <span className={`text-xs font-medium px-3 py-1.5 rounded ${config.bgColor} ${config.textColor}`}>
-              {config.label}
-            </span>
-            {feature.scope && (
-              <span className="text-xs font-medium text-gray-600 bg-gray-100 px-3 py-1.5 rounded">
-                {feature.scope}
-              </span>
-            )}
-          </div>
-        </div>
+      {/* Tier Badge */}
+      <div className="flex items-center gap-2 flex-wrap">
+        <span className={`text-xs font-medium px-2.5 py-1 rounded ${config.bgColor} ${config.textColor}`}>
+          {config.label}
+        </span>
+        {feature.scope && (
+          <span className="text-xs font-medium text-gray-600 bg-gray-100 px-2.5 py-1 rounded">
+            {feature.scope}
+          </span>
+        )}
       </div>
 
       {/* Coming Soon Badge */}
       {isComingSoon && (
-        <div className="absolute top-4 right-4 bg-gray-900 text-white text-xs font-semibold px-3 py-1.5 rounded-full">
+        <div className="mt-3 text-xs font-semibold text-gray-500">
           Coming Soon
         </div>
       )}
