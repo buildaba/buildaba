@@ -17,6 +17,7 @@ import {
   Shield,
   Clock,
   DollarSign,
+  Rocket,
 } from "lucide-react";
 import SignupModal from "../components/SignupModal";
 import ShareButtons from "../components/ShareButtons";
