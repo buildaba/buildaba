@@ -119,9 +119,9 @@ export default function NewQuizPage() {
     <div className="min-h-screen bg-gray-50">
       {/* Header with branding and progress */}
       <div className="bg-white border-b border-gray-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div className="max-w-4xl mx-auto px-6 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between mb-3">
-            <h1 className="text-lg font-bold text-gray-900">
+            <h1 className="text-base md:text-lg font-bold text-gray-900">
               BCBA Practice Roadmap Assessment
             </h1>
             <span className="text-[#FF6B58] font-semibold text-sm">
@@ -129,7 +129,7 @@ export default function NewQuizPage() {
             </span>
           </div>
           {/* Progress Bar */}
-          <div className="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+          <div className="w-full bg-gray-200 h-3 md:h-2 rounded-full overflow-hidden">
             <div
               className="h-full bg-[#FF6B58] transition-all duration-500 ease-out"
               style={{ width: `${progress}%` }}
@@ -142,9 +142,9 @@ export default function NewQuizPage() {
       </div>
 
       {/* Question Content */}
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+      <div className="max-w-3xl mx-auto px-6 sm:px-6 lg:px-8 py-6 md:py-12">
         <div className="bg-white border border-gray-200 rounded-lg shadow-md p-6 md:p-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+          <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-2">
             {question.question}
           </h2>
           {question.subQuestion && (
@@ -154,7 +154,7 @@ export default function NewQuizPage() {
           {question.type === "state_selector" ? (
             <StateSelector onSelect={handleSingleAnswer} />
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-4">
               {question.options?.map((option) => {
                 const isSelected =
                   question.type === "multiple"
@@ -172,7 +172,7 @@ export default function NewQuizPage() {
                     className={`w-full text-left p-5 border-2 rounded-xl transition-all ${
                       isSelected
                         ? "bg-[#FF6B58]/5 border-[#FF6B58] shadow-md"
-                        : "bg-white border-gray-200 hover:bg-gray-50 hover:border-gray-300 hover:shadow-md"
+                        : "bg-white border-gray-200 hover:bg-gray-50 hover:border-gray-300 active:bg-gray-100 hover:shadow-md"
                     }`}
                   >
                     <div className="flex items-start gap-4">
@@ -228,7 +228,7 @@ export default function NewQuizPage() {
               <button
                 onClick={handleMultiContinue}
                 disabled={!canContinue}
-                className="px-6 py-2.5 bg-[#FF6B58] text-white text-sm font-semibold rounded-lg hover:bg-[#FF5544] transition shadow-md disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-[#FF6B58] flex items-center gap-2"
+                className="px-6 py-3.5 bg-[#FF6B58] text-white text-sm font-semibold rounded-lg hover:bg-[#FF5544] active:bg-[#FF5544] transition shadow-md disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-[#FF6B58] flex items-center gap-2"
               >
                 Next
                 <svg

@@ -5,20 +5,20 @@ export default function QuizLandingPage() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-12">
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-6 py-8 md:py-12">
       <div className="max-w-3xl w-full">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+        <div className="text-center mb-6 md:mb-8">
+          <h1 className="text-2xl md:text-4xl font-bold text-gray-900 mb-3">
             Find Your Ideal{" "}
             <span className="text-[#f8d481]">Practice Model</span>
           </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
             Stop guessing. Get a data-driven recommendation based on your
             experience, goals, and situation.
           </p>
         </div>
 
-        <div className="bg-white rounded-lg border border-gray-200 p-8 md:p-10 shadow-sm">
+        <div className="bg-white rounded-lg border border-gray-200 p-6 md:p-10 shadow-sm">
           <div className="mb-8">
             <svg
               className="w-full h-32"
@@ -142,18 +142,18 @@ export default function QuizLandingPage() {
             </svg>
           </div>
 
-          <div className="text-center mb-8">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-6 md:mb-8">
+            <h2 className="text-xl md:text-3xl font-bold text-gray-900 mb-3 md:mb-4">
               Which Practice Model Fits You Best?
             </h2>
-            <p className="text-gray-600 max-w-xl mx-auto leading-relaxed">
+            <p className="text-sm md:text-base text-gray-600 max-w-xl mx-auto leading-relaxed">
               Our 8-question assessment analyzes your experience level, revenue
               goals, and lifestyle preferences to recommend the practice model
               with the highest probability of success for your situation.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-4 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 md:mb-8">
             <div className="flex items-start gap-3 p-4 bg-gray-50 rounded-lg border border-gray-100">
               <div className="w-10 h-10 rounded-lg bg-white border border-gray-200 flex items-center justify-center flex-shrink-0">
                 <Target className="w-5 h-5 text-gray-700" />
@@ -183,7 +183,7 @@ export default function QuizLandingPage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-center gap-6 mb-8 text-sm text-gray-600">
+          <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6 mb-6 md:mb-8 text-sm text-gray-600">
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-gray-500" />
               <span>3-5 minutes</span>
@@ -200,7 +200,7 @@ export default function QuizLandingPage() {
 
           <button
             onClick={() => navigate("/quiz")}
-            className="w-full bg-[#f8d481] hover:bg-[#f5c961] text-gray-900 text-base font-semibold py-4 px-6 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 flex items-center justify-center gap-2 group"
+            className="w-full bg-[#f8d481] hover:bg-[#f5c961] active:bg-[#f5c961] text-gray-900 text-base font-semibold py-4 px-6 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 flex items-center justify-center gap-2 group"
           >
             Start Your Free Assessment
             <svg
