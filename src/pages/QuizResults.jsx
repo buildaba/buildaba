@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth, intentManager } from "../contexts/AuthContext";
+import { useAuth } from "../contexts/AuthContext";
+import { intentManager } from "../utils/intentManager";
 import { supabase } from "../lib/supabase";
 import { calculateQuizResults, mapQuizToProfile } from "../utils/quizMapping";
 import SignupModal from "../components/SignupModal";
