@@ -424,24 +424,24 @@ export default function PricingPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2 text-center">
+      <div className="bg-white border-b border-gray-200 py-6 md:py-8">
+        <div className="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8">
+          <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2 text-center">
             Select your plan
           </h1>
-          <p className="text-lg text-gray-600 text-center">
+          <p className="text-base md:text-lg text-gray-600 text-center">
             Choose the plan that fits your practice goals
           </p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8 py-8 md:py-12">
         {/* Billing Toggle */}
-        <div className="flex justify-center mb-12">
+        <div className="flex justify-center mb-8 md:mb-12">
           <div className="inline-flex items-center bg-white border border-gray-200 rounded-lg p-1">
             <button
               onClick={() => setBillingCycle("monthly")}
-              className={`px-6 py-2 rounded-md text-sm font-semibold transition ${
+              className={`px-4 sm:px-6 py-2.5 sm:py-2 rounded-md text-sm font-semibold transition ${
                 billingCycle === "monthly"
                   ? "bg-gray-900 text-white"
                   : "text-gray-700 hover:text-gray-900"
@@ -451,7 +451,7 @@ export default function PricingPage() {
             </button>
             <button
               onClick={() => setBillingCycle("annual")}
-              className={`px-6 py-2 rounded-md text-sm font-semibold transition flex items-center gap-2 ${
+              className={`px-4 sm:px-6 py-2.5 sm:py-2 rounded-md text-sm font-semibold transition flex items-center gap-2 ${
                 billingCycle === "annual"
                   ? "bg-gray-900 text-white"
                   : "text-gray-700 hover:text-gray-900"
@@ -466,7 +466,7 @@ export default function PricingPage() {
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-3 gap-8 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-12 md:mb-16">
           {plans.map((plan) => {
             const { price, period } = getPriceDisplay(plan);
             const isCurrentPlan = user && plan.id === userTier;
@@ -526,17 +526,17 @@ export default function PricingPage() {
                 {isCurrentPlan ? (
                   <button
                     disabled
-                    className="w-full py-3 rounded-lg font-semibold bg-gray-200 text-gray-500 cursor-not-allowed"
+                    className="w-full py-3.5 rounded-lg font-semibold bg-gray-200 text-gray-500 cursor-not-allowed"
                   >
                     Current Plan
                   </button>
                 ) : (
                   <button
                     onClick={() => handleCTAClick(plan)}
-                    className={`w-full py-3 rounded-lg font-semibold transition ${
+                    className={`w-full py-3.5 rounded-lg font-semibold transition ${
                       plan.badge === "Most Popular"
-                        ? "bg-[#f8d481] text-gray-900 hover:bg-[#f5c961]"
-                        : "bg-gray-900 text-white hover:bg-gray-800"
+                        ? "bg-[#f8d481] text-gray-900 hover:bg-[#f5c961] active:bg-[#f5c961]"
+                        : "bg-gray-900 text-white hover:bg-gray-800 active:bg-gray-700"
                     }`}
                   >
                     {plan.cta}
@@ -569,11 +569,14 @@ export default function PricingPage() {
           className="bg-white rounded-xl border border-gray-200 overflow-hidden"
         >
           <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
-            <h2 className="text-xl font-bold text-gray-900">
+            <h2 className="text-lg md:text-xl font-bold text-gray-900">
               Compare our plans
             </h2>
             <p className="text-sm text-gray-600 mt-1">
               Detailed feature breakdown across all tiers
+            </p>
+            <p className="text-xs text-gray-500 mt-2 md:hidden">
+              ← Swipe to see all columns →
             </p>
           </div>
 
