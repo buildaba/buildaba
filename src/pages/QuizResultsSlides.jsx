@@ -9,17 +9,18 @@ import { tracks } from "../data/tracks";
 import {
   ChevronLeft,
   ChevronRight,
-  Rocket,
   ArrowRight,
   TrendingUp,
-  AlertTriangle,
-  AlertCircle,
-  Info,
+  CheckCircle2,
+  XCircle,
+  Zap,
+  Shield,
+  Clock,
+  DollarSign,
 } from "lucide-react";
 import SignupModal from "../components/SignupModal";
 import ShareButtons from "../components/ShareButtons";
 import StrategicFitBadge from "../components/StrategicFitBadge";
-import MatchFactorsAccordion from "../components/MatchFactorsAccordion";
 
 export default function QuizResultsSlides() {
   const { user } = useAuth();
@@ -305,7 +306,7 @@ export default function QuizResultsSlides() {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <div className="w-12 h-12 border-4 border-[#FF6B58] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <div className="w-12 h-12 border-4 border-[#f8d481] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
           <p className="text-sm text-gray-600">Loading your results...</p>
         </div>
       </div>
@@ -326,7 +327,7 @@ export default function QuizResultsSlides() {
           </p>
           <button
             onClick={() => navigate("/quiz/start")}
-            className="bg-[#FF6B58] hover:bg-[#FF5545] text-white text-sm font-semibold py-2.5 px-6 rounded-lg transition"
+            className="bg-[#f8d481] hover:bg-[#f0c860] text-gray-900 text-sm font-semibold py-2.5 px-6 rounded-lg transition"
           >
             Take the Quiz
           </button>
@@ -337,30 +338,37 @@ export default function QuizResultsSlides() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200">
-        <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-          <h1 className="text-lg font-semibold text-gray-900">
-            Your Personalized Business Roadmap
-          </h1>
-          <div className="flex items-center gap-3">
+      {/* Sticky Header with Logo and Progress */}
+      <div className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+        <div className="max-w-4xl mx-auto px-4 py-3">
+          <div className="flex items-center justify-between mb-3">
+            <img 
+              src="/assets/build-aba-logo.png" 
+              alt="Build ABA" 
+              className="h-8"
+            />
             <div className="hidden md:block">
               <ShareButtons
                 shareUrl={window.location.href}
                 title="Check out my personalized BCBA practice roadmap from Build ABA!"
               />
             </div>
-            <button
-              onClick={() =>
-                window.scrollTo({
-                  top: document.body.scrollHeight,
-                  behavior: "smooth",
-                })
-              }
-              className="text-xs text-gray-600 hover:text-gray-900 px-3 py-1.5 border border-gray-200 rounded-lg hover:bg-gray-50 transition"
-            >
-              Share
-            </button>
+          </div>
+          {/* Horizontal Progress Indicator */}
+          <div className="flex items-center gap-2">
+            {Array.from({ length: TOTAL_SLIDES }).map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentSlide(index)}
+                className={`h-1.5 rounded-full transition-all flex-1 ${
+                  index === currentSlide
+                    ? "bg-[#f8d481]"
+                    : index < currentSlide
+                      ? "bg-gray-900"
+                      : "bg-gray-300"
+                }`}
+              />
+            ))}
           </div>
         </div>
       </div>
@@ -373,54 +381,39 @@ export default function QuizResultsSlides() {
             {currentSlide === 0 && (
               <Slide1PracticeModels
                 practiceModels={practiceModels}
-                warnings={warnings}
               />
             )}
-            {currentSlide === 1 && <Slide2Objections />}
+            {currentSlide === 1 && <Slide2Objections practiceModels={practiceModels} />}
             {currentSlide === 2 && <Slide3Timeline />}
             {currentSlide === 3 && <Slide4Community />}
             {currentSlide === 4 && (
               <Slide5NextSteps
                 handleDashboardClick={handleDashboardClick}
-                handleCommunityClick={handleCommunityClick}
                 user={user}
               />
             )}
           </div>
 
-          {/* Navigation & Progress */}
+          {/* Navigation */}
           <div className="border-t border-gray-200 p-4 bg-gray-50">
             <div className="flex items-center justify-between">
               <button
                 onClick={prevSlide}
                 disabled={currentSlide === 0}
-                className="flex items-center gap-1.5 px-3 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                className="flex items-center gap-1.5 px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition"
               >
                 <ChevronLeft className="w-4 h-4" />
                 Back
               </button>
 
-              {/* Progress Dots */}
-              <div className="flex items-center gap-1.5">
-                {Array.from({ length: TOTAL_SLIDES }).map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setCurrentSlide(index)}
-                    className={`w-2.5 h-2.5 rounded-full transition-all ${
-                      index === currentSlide
-                        ? "bg-[#FF6B58] w-7"
-                        : index < currentSlide
-                          ? "bg-gray-900"
-                          : "bg-gray-300"
-                    }`}
-                  />
-                ))}
+              <div className="text-sm text-gray-600 font-medium">
+                {currentSlide + 1} / {TOTAL_SLIDES}
               </div>
 
               <button
                 onClick={nextSlide}
                 disabled={currentSlide === TOTAL_SLIDES - 1}
-                className="flex items-center gap-1.5 px-3 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                className="flex items-center gap-1.5 px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition"
               >
                 Next
                 <ChevronRight className="w-4 h-4" />
@@ -429,64 +422,9 @@ export default function QuizResultsSlides() {
           </div>
         </div>
 
-        {/* Persistent CTA Box */}
-        <div className="mt-6 bg-white border border-gray-200 rounded-lg shadow-md p-6">
-          <div className="flex items-start gap-3 mb-4">
-            <TrendingUp className="w-6 h-6 flex-shrink-0 text-[#FF6B58] mt-0.5" />
-            <div className="flex-1">
-              <h3 className="text-base font-bold text-gray-900 mb-2">
-                What's Next?
-              </h3>
-              <p className="text-sm text-gray-600">
-                {user
-                  ? "Your personalized practice recommendations are waiting in your dashboard, along with tools and resources to help you get started."
-                  : "Create a free account to save these results and access your personalized dashboard with tools and resources to help you get started."}
-              </p>
-            </div>
-          </div>
-          <div className="space-y-2">
-            <button
-              onClick={handleDashboardClick}
-              className="w-full bg-[#FF6B58] hover:bg-[#FF5545] text-white text-sm font-semibold py-2.5 px-6 rounded-lg transition flex items-center justify-center gap-2"
-            >
-              {user ? "Go to Your Dashboard" : "Sign Up & Access Dashboard"}
-              <ArrowRight className="w-4 h-4" />
-            </button>
-            <button
-              onClick={handleCommunityClick}
-              className="w-full border border-gray-300 hover:bg-gray-50 text-gray-700 text-sm font-semibold py-2.5 px-6 rounded-lg transition flex items-center justify-center gap-2"
-            >
-              Join Build ABA Community
-              <Rocket className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-
-        {/* Share Section */}
-        <div className="mt-6 bg-white rounded-lg border border-gray-200 p-5">
-          <div className="text-center mb-3">
-            <h3 className="text-base font-semibold text-gray-900 mb-1">
-              Share Your Roadmap
-            </h3>
-            <p className="text-xs text-gray-600">
-              Help other BCBAs discover their path to independent practice
-            </p>
-          </div>
-          <div className="flex justify-center">
-            <ShareButtons
-              shareUrl={window.location.href}
-              title="I just got my personalized BCBA practice roadmap from Build ABA - check it out!"
-            />
-          </div>
-        </div>
-
         {/* Footer Note */}
-        <div className="mt-4 text-center text-xs text-gray-500">
+        <div className="mt-6 text-center text-xs text-gray-500">
           <p>This report was generated on {new Date().toLocaleDateString()}</p>
-          <p className="mt-1 text-[#FF6B58] font-medium">
-            If you start today, you could launch your practice by{" "}
-            {getTargetDate()}
-          </p>
         </div>
       </div>
 
@@ -499,8 +437,15 @@ export default function QuizResultsSlides() {
   );
 }
 
-function Slide1PracticeModels({ practiceModels, warnings = [] }) {
-  // Handle empty state for legacy records
+// Helper function for target date
+function getTargetDate() {
+  const date = new Date();
+  date.setMonth(date.getMonth() + 3);
+  return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+}
+
+// Slide 1: Your Practice Model Match
+function Slide1PracticeModels({ practiceModels }) {
   if (!practiceModels || practiceModels.length === 0) {
     return (
       <div className="text-center py-8">
@@ -509,212 +454,330 @@ function Slide1PracticeModels({ practiceModels, warnings = [] }) {
           Practice Model Recommendations Unavailable
         </h2>
         <p className="text-sm text-gray-600 mb-6">
-          We couldn't load your practice model scores. This might be due to an
-          older quiz format.
+          Retake the quiz to get personalized practice model recommendations.
         </p>
-        <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded inline-block text-left">
-          <p className="text-sm text-gray-700">
-            <strong>Tip:</strong> Retake the quiz to get personalized practice
-            model recommendations, or continue to view your entrepreneurial
-            profile and action steps.
-          </p>
-        </div>
       </div>
     );
   }
 
+  const topModel = practiceModels[0];
+  
+  // Define advantages and limitations by practice model
+  const modelInsights = {
+    "Parent Coaching": {
+      advantage: "You can start taking clients immediately without credentialing delays. Parents pay out-of-pocket, so you get paid faster and avoid insurance headaches.",
+      limitation: "Finding clients who can afford $100-150/hour out-of-pocket requires targeted marketing to higher-income families."
+    },
+    "Direct Therapy": {
+      advantage: "Highest market demand with steady client pipeline. Insurance reimbursement provides predictable revenue once credentialed.",
+      limitation: "Credentialing takes 3-6 months and requires significant administrative setup for billing and compliance."
+    },
+    "School Consultation": {
+      advantage: "School contracts provide stable, predictable income with built-in client pipeline and professional credibility.",
+      limitation: "Contract cycles are slow (6-12 months to secure), and you'll navigate school bureaucracy and IEP processes."
+    },
+    "Supervision": {
+      advantage: "Leverage your BCBA credential for high hourly rates ($75-125/hr) with flexible scheduling and remote options.",
+      limitation: "Limited client pool (RBTs seeking supervision) and income caps since you can only supervise 10-15 people simultaneously."
+    },
+    "OBM Consulting": {
+      advantage: "Premium pricing ($150-300/hr) with corporate clients who have larger budgets and value business outcomes.",
+      limitation: "Requires proven business consulting skills beyond clinical ABA. Sales cycles are longer with corporate decision-making."
+    },
+    "Assessment Services": {
+      advantage: "High-value deliverables ($1,500-3,500 per assessment) with clear scope and timeline. No ongoing therapy commitment.",
+      limitation: "Income is project-based rather than recurring. You'll need a steady referral pipeline to maintain consistent revenue."
+    }
+  };
+
+  const insights = modelInsights[topModel.name] || {
+    advantage: "This model aligns well with your goals, resources, and constraints based on your quiz responses.",
+    limitation: "Every practice model has trade-offs. Review your dashboard for detailed guidance on navigating challenges."
+  };
+
   return (
     <div>
-      <h2 className="text-2xl font-bold text-gray-900 mb-4">
-        Your Top 3 Practice Model Recommendations
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
+        Your Practice Model Match
       </h2>
-
       <p className="text-sm text-gray-600 mb-6">
-        Based on your quiz responses, these are the practice models that best
-        match your goals, constraints, and available resources:
+        Based on your quiz responses, here's your best-fit practice model:
       </p>
 
-      {/* Warnings Section */}
-      {warnings.length > 0 && (
-        <div className="mb-6 space-y-3">
-          {warnings.map((warning, index) => {
-            const severityConfig = {
-              high: {
-                icon: AlertTriangle,
-                bg: "bg-red-50",
-                border: "border-red-200",
-                iconColor: "text-red-600",
-                textColor: "text-red-800",
-              },
-              medium: {
-                icon: AlertCircle,
-                bg: "bg-yellow-50",
-                border: "border-yellow-200",
-                iconColor: "text-yellow-600",
-                textColor: "text-yellow-800",
-              },
-              low: {
-                icon: Info,
-                bg: "bg-blue-50",
-                border: "border-blue-200",
-                iconColor: "text-blue-600",
-                textColor: "text-blue-800",
-              },
-            };
-
-            const config =
-              severityConfig[warning.severity] || severityConfig.medium;
-            const Icon = config.icon;
-
-            return (
-              <div
-                key={index}
-                className={`${config.bg} border ${config.border} rounded-lg p-4`}
-              >
-                <div className="flex gap-3">
-                  <Icon
-                    className={`w-5 h-5 ${config.iconColor} flex-shrink-0 mt-0.5`}
-                  />
-                  <div className="flex-1">
-                    <p className={`text-sm font-medium ${config.textColor}`}>
-                      {warning.message}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+      {/* Top Model Card */}
+      <div className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow mb-6">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="w-12 h-12 bg-[#f8d481] rounded-full flex items-center justify-center text-xl font-bold text-gray-900">
+            #{1}
+          </div>
+          <div className="flex-1">
+            <h3 className="text-xl font-bold text-gray-900">{topModel.name}</h3>
+            <StrategicFitBadge percentage={topModel.percentage} />
+          </div>
         </div>
-      )}
 
-      <div className="space-y-4">
-        {practiceModels.map((model, index) => {
-          // Location flexibility by track code
-          const locationInfo = {
-            PC: ["In-home", "Telehealth", "Clinic"],
-            TH: ["In-home", "Clinic", "Schools"],
-            EDU: ["Schools", "Telehealth", "Conference centers"],
-            OBM: ["Client sites", "Telehealth", "Office"],
-            SUP: ["Telehealth", "Office", "Client sites"],
-            AS: ["Clinic", "Schools", "Telehealth"],
-          };
+        {/* Advantage */}
+        <div className="mb-4">
+          <div className="flex items-start gap-2 mb-2">
+            <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+            <h4 className="text-sm font-bold text-gray-900">Your biggest advantage:</h4>
+          </div>
+          <p className="text-sm text-gray-700 pl-7">{insights.advantage}</p>
+        </div>
 
-          const locations = locationInfo[model.code] || ["Flexible locations"];
+        {/* Limitation */}
+        <div>
+          <div className="flex items-start gap-2 mb-2">
+            <XCircle className="w-5 h-5 text-orange-600 flex-shrink-0 mt-0.5" />
+            <h4 className="text-sm font-bold text-gray-900">Your primary limitation:</h4>
+          </div>
+          <p className="text-sm text-gray-700 pl-7">{insights.limitation}</p>
+        </div>
+      </div>
 
-          return (
-            <div
-              key={model.code}
-              className="border border-gray-200 rounded-lg p-5 hover:border-[#FF6B58] transition"
-            >
-              <div className="flex items-start gap-3 mb-3">
-                <div className="w-10 h-10 bg-[#FF6B58] text-white rounded-full flex items-center justify-center text-lg font-bold flex-shrink-0">
-                  {index + 1}
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-1">
-                    <h3 className="text-lg font-bold text-gray-900">
-                      {model.name}
-                    </h3>
-                    <StrategicFitBadge percentage={model.percentage} />
-                  </div>
-                </div>
+      {/* Other Top Models */}
+      <div className="space-y-3">
+        {practiceModels.slice(1, 3).map((model, index) => (
+          <div 
+            key={model.code}
+            className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center text-sm font-bold text-gray-700">
+                #{index + 2}
               </div>
-              <div className="pl-13">
-                <p className="text-sm text-gray-700 mb-3">
-                  <span className="font-semibold">Why this matches:</span>{" "}
-                  {model.justification}
+              <div className="flex-1">
+                <h4 className="text-base font-semibold text-gray-900">{model.name}</h4>
+                <p className="text-xs text-gray-600">
+                  {model.percentage}% match • {model.justification?.substring(0, 60)}...
                 </p>
-                <p className="text-xs text-gray-600 mb-3">
-                  <span className="font-semibold">Work locations:</span>{" "}
-                  {locations.join(" • ")}
-                </p>
-                {model.matchFactors && (
-                  <MatchFactorsAccordion
-                    matchFactors={model.matchFactors}
-                    trackName={model.name}
-                  />
-                )}
               </div>
             </div>
-          );
-        })}
-      </div>
-
-      <div className="mt-5 bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
-        <p className="text-sm text-gray-700">
-          <strong>Next:</strong> Your dashboard has detailed guides, tools, and
-          resources for each of these practice models. You'll be able to explore
-          them in depth and bookmark your favorites.
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function Slide2Objections() {
-  const objections = [
-    {
-      concern: "I don't have time to start a practice",
-      response:
-        "You don't need to quit your job tomorrow. Most BCBAs start by taking on 1-2 private clients on weekends or evenings. Your current clinical work is actually your biggest asset - it gives you credibility, connections, and a steady income while you build. The key is starting small and specific, not going all-in immediately.",
-    },
-    {
-      concern: "What about BACB ethics and compliance?",
-      response:
-        "Building an independent practice doesn't mean cutting corners - it means following the same ethical standards you already practice every day, but with better systems. The compliance frameworks in Build ABA (HIPAA Kit, Scope & Ethics guides, Documentation templates) are designed specifically for BACB requirements. You're not learning a new set of rules; you're implementing what you already know in a private practice context.",
-    },
-    {
-      concern: "I'm overwhelmed with clinical work already",
-      response:
-        "That overwhelm is exactly why you need this. The BCBAs making $200K+ aren't working twice as many hours - they've set up systems that let them work smarter. Independent practice gives you control over your caseload, your rates, and your schedule. Many BCBAs find they actually work fewer billable hours once they can charge appropriate rates and eliminate administrative overhead from agencies.",
-    },
-    {
-      concern: "I need a stable paycheck to pay my bills",
-      response:
-        "Smart transition doesn't mean financial risk. You can start building a client base while keeping your current job, using evenings and weekends. Once you have 5-10 consistent private clients, your side income often exceeds what you'd lose by going part-time at your agency. The Build ABA community has dozens of BCBAs who made this exact transition - they started with one client, not a full caseload.",
-    },
-  ];
-
-  return (
-    <div>
-      <h2 className="text-2xl font-bold text-gray-900 mb-3">
-        Can We Be Honest?
-      </h2>
-
-      <p className="text-sm text-gray-600 mb-5">
-        You probably have some concerns about starting an independent practice.
-        Let's address them directly:
-      </p>
-
-      <div className="space-y-4">
-        {objections.map((obj, idx) => (
-          <div
-            key={idx}
-            className="border-l-4 border-[#FF6B58] bg-gray-50 rounded-r-lg p-4"
-          >
-            <h4 className="text-sm font-bold text-gray-900 mb-2">
-              "{obj.concern}"
-            </h4>
-            <p className="text-sm text-gray-700 leading-relaxed">
-              {obj.response}
-            </p>
           </div>
         ))}
       </div>
+    </div>
+  );
+}
 
-      <div className="mt-5 bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
-        <p className="text-sm text-gray-700 font-medium">
-          <strong>Bottom line:</strong> The BCBAs who wait for the "perfect
-          time" never start. The ones who succeed start small, stay ethical, and
-          build systematically. That's exactly what this roadmap is designed to
-          help you do.
-        </p>
+// Slide 2: What You Need to Launch
+function Slide2Objections({ practiceModels }) {
+  const topModel = practiceModels?.[0];
+  
+  // Define next move and benefits by practice model
+  const launchGuidance = {
+    "Parent Coaching": {
+      nextMove: "Create your signature parent training offer and set up a simple booking system",
+      benefits: [
+        "No insurance credentialing means you can start taking clients this month",
+        "Parents value convenience and expertise - your BCBA credential is your biggest selling point",
+        "Small group coaching (3-5 families) lets you earn $300-500/hour while helping more people",
+        "Remote delivery means no overhead costs for office space"
+      ]
+    },
+    "Direct Therapy": {
+      nextMove: "Begin insurance credentialing while building your HIPAA-compliant documentation system",
+      benefits: [
+        "Insurance panels provide steady client referrals once you're credentialed",
+        "Predictable reimbursement rates (typically $60-85/hour) create reliable cash flow",
+        "High market demand means you can build a full caseload within 6 months",
+        "Established workflows make it easier to hire and scale with RBTs"
+      ]
+    },
+    "School Consultation": {
+      nextMove: "Reach out to 10 local school districts with your IEP consultation package",
+      benefits: [
+        "Schools have budget allocated for these services - you're not creating demand",
+        "Contract terms provide income stability (typically $5K-15K per school per year)",
+        "Work schedule aligns with school calendar, giving you predictable time off",
+        "One contract can lead to district-wide expansion opportunities"
+      ]
+    },
+    "Supervision": {
+      nextMove: "Set up your supervision tracking system and create your onboarding packet for supervisees",
+      benefits: [
+        "Flexible scheduling lets you supervise around your existing clinical work",
+        "Remote supervision options mean you can work with supervisees anywhere in your state",
+        "Predictable income since supervisees need consistent monthly hours",
+        "Low overhead - all you need is video conferencing and documentation tools"
+      ]
+    },
+    "OBM Consulting": {
+      nextMove: "Develop your signature OBM assessment package and identify 5 target organizations",
+      benefits: [
+        "Premium pricing reflects business value, not just hourly clinical work",
+        "Corporate clients have larger budgets and value measurable ROI",
+        "Project-based work often leads to ongoing retainer relationships",
+        "Your ABA background gives you unique insights other business consultants lack"
+      ]
+    },
+    "Assessment Services": {
+      nextMove: "Create your standardized assessment package and build relationships with 3-5 referral sources",
+      benefits: [
+        "High-value deliverables ($1,500-3,500 per assessment) mean fewer clients needed",
+        "Clear scope and timeline make it easy to manage around other commitments",
+        "Referral sources (pediatricians, schools, therapists) actively seek qualified assessors",
+        "Assessment reports demonstrate your expertise and often lead to ongoing therapy contracts"
+      ]
+    }
+  };
+
+  const guidance = topModel ? (launchGuidance[topModel.name] || {
+    nextMove: "Set up your compliance framework and create your first service offering",
+    benefits: [
+      "Focus on your strengths and existing clinical expertise",
+      "Start small with 1-2 clients to test your systems",
+      "Build sustainable processes before scaling",
+      "Your BCBA credential opens doors - leverage it strategically"
+    ]
+  }) : {
+    nextMove: "Set up your compliance framework and create your first service offering",
+    benefits: [
+      "Focus on your strengths and existing clinical expertise",
+      "Start small with 1-2 clients to test your systems",
+      "Build sustainable processes before scaling",
+      "Your BCBA credential opens doors - leverage it strategically"
+    ]
+  };
+
+  return (
+    <div>
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
+        What You Need to Launch
+      </h2>
+      <p className="text-sm text-gray-600 mb-6">
+        Based on your {topModel?.name || "practice model"}, here's your most effective next step:
+      </p>
+
+      {/* Your Next Move */}
+      <div className="bg-[#fffbf0] border border-[#f8d481] rounded-lg p-5 mb-6">
+        <div className="flex items-start gap-3 mb-3">
+          <div className="w-8 h-8 bg-[#f8d481] rounded-full flex items-center justify-center flex-shrink-0">
+            <Zap className="w-5 h-5 text-gray-900" />
+          </div>
+          <div>
+            <h3 className="text-sm font-bold text-gray-900 mb-1">Your next move:</h3>
+            <p className="text-sm text-gray-800">{guidance.nextMove}</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Why This Works */}
+      <div className="bg-white border border-gray-200 rounded-lg p-5">
+        <h3 className="text-sm font-bold text-gray-900 mb-4">Why this works for you:</h3>
+        <div className="space-y-3">
+          {guidance.benefits.map((benefit, idx) => (
+            <div key={idx} className="flex gap-3">
+              <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+              <p className="text-sm text-gray-700">{benefit}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
 }
 
+// Slide 3: How Premium Accelerates Your Success
 function Slide3Timeline() {
+  return (
+    <div>
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
+        Want to Skip the Line?
+      </h2>
+      <p className="text-sm text-gray-600 mb-6">
+        Premium gives you the shortcuts, systems, and support that take BCBAs from stuck to launched in weeks, not months.
+      </p>
+
+      {/* What You'll Get */}
+      <div className="bg-white border border-gray-200 rounded-lg p-5 mb-5">
+        <h3 className="text-sm font-bold text-gray-900 mb-4 flex items-center gap-2">
+          <Shield className="w-5 h-5 text-green-600" />
+          What you'll get:
+        </h3>
+        <div className="space-y-3">
+          <div className="flex gap-3">
+            <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+            <div>
+              <p className="text-sm font-semibold text-gray-900">State-specific compliance guides</p>
+              <p className="text-xs text-gray-600">Step-by-step checklists for your exact state requirements</p>
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+            <div>
+              <p className="text-sm font-semibold text-gray-900">Ready-to-use templates</p>
+              <p className="text-xs text-gray-600">Client agreements, consent forms, and documentation systems</p>
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+            <div>
+              <p className="text-sm font-semibold text-gray-900">AI Practice Assistant</p>
+              <p className="text-xs text-gray-600">Get instant answers to your compliance and business questions</p>
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+            <div>
+              <p className="text-sm font-semibold text-gray-900">Audit Defense Toolkit</p>
+              <p className="text-xs text-gray-600">Documentation frameworks that protect you from compliance issues</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* What You'll Avoid */}
+      <div className="bg-white border border-gray-200 rounded-lg p-5 mb-5">
+        <h3 className="text-sm font-bold text-gray-900 mb-4 flex items-center gap-2">
+          <XCircle className="w-5 h-5 text-red-600" />
+          What you'll avoid:
+        </h3>
+        <div className="space-y-3">
+          <div className="flex gap-3">
+            <div className="text-red-600 flex-shrink-0 mt-0.5">✗</div>
+            <div>
+              <p className="text-sm font-semibold text-gray-900">$5K-15K in compliance errors</p>
+              <p className="text-xs text-gray-600">Fines from missing HIPAA requirements or improper documentation</p>
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <div className="text-red-600 flex-shrink-0 mt-0.5">✗</div>
+            <div>
+              <p className="text-sm font-semibold text-gray-900">Months of trial-and-error</p>
+              <p className="text-xs text-gray-600">Figuring out systems from scratch while juggling your clinical work</p>
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <div className="text-red-600 flex-shrink-0 mt-0.5">✗</div>
+            <div>
+              <p className="text-sm font-semibold text-gray-900">Wasted setup time</p>
+              <p className="text-xs text-gray-600">Researching requirements instead of seeing clients and earning revenue</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Transformation Promise */}
+      <div className="bg-[#fffbf0] border-2 border-[#f8d481] rounded-lg p-5">
+        <div className="flex items-start gap-3">
+          <Zap className="w-6 h-6 text-[#f8d481] flex-shrink-0 mt-0.5" />
+          <div>
+            <p className="text-sm font-bold text-gray-900 mb-2">
+              The transformation:
+            </p>
+            <p className="text-sm text-gray-700">
+              Instead of spending 6+ months piecing together systems and second-guessing every decision, you get battle-tested frameworks that let you focus on serving clients and building your practice.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Slide 4: Your 3-Month Timeline
+function Slide4Community() {
   const months = [
     {
       month: "Month 1",
@@ -750,19 +813,18 @@ function Slide3Timeline() {
 
   return (
     <div>
-      <h2 className="text-2xl font-bold text-gray-900 mb-4">
-        Your 90-Day Launch Timeline
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
+        Your 3-Month Timeline
       </h2>
-
-      <p className="text-sm text-gray-600 mb-5">
-        Here's what a realistic path to independent practice looks like:
+      <p className="text-sm text-gray-600 mb-6">
+        Here's what a realistic path to a cash-flowing practice looks like:
       </p>
 
-      <div className="space-y-4">
+      <div className="space-y-4 mb-5">
         {months.map((month, idx) => (
           <div
             key={idx}
-            className="bg-white border border-gray-200 rounded-lg p-4"
+            className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
           >
             <div className="flex items-center gap-2.5 mb-3">
               <div className="w-8 h-8 bg-[#f8d481] rounded-full flex items-center justify-center text-sm font-bold text-gray-900">
@@ -780,9 +842,7 @@ function Slide3Timeline() {
             <div className="space-y-1.5">
               {month.milestones.map((milestone, mIdx) => (
                 <div key={mIdx} className="flex gap-2">
-                  <div className="text-green-600 flex-shrink-0 text-sm mt-0.5">
-                    ✓
-                  </div>
+                  <CheckCircle2 className="w-4 h-4 text-green-600 flex-shrink-0 mt-0.5" />
                   <p className="text-sm text-gray-700">{milestone}</p>
                 </div>
               ))}
@@ -791,153 +851,78 @@ function Slide3Timeline() {
         ))}
       </div>
 
-      <div className="mt-4 text-center">
-        <p className="text-[#FF6B58] font-semibold text-sm">
-          If you start today, you could be running your own practice by{" "}
-          {getTargetDate()}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function Slide4Community() {
-  return (
-    <div>
-      <h2 className="text-2xl font-bold text-gray-900 mb-4">
-        Join 630+ BCBAs Building Independent Practices
-      </h2>
-
-      <p className="text-sm text-gray-600 mb-6">
-        You don't have to do this alone. Our community provides the templates,
-        systems, and support you need to launch ethically and sustainably.
-      </p>
-
-      <div className="space-y-4 mb-6">
-        <div className="bg-gray-50 rounded-lg p-5 border border-gray-200">
-          <h3 className="text-base font-semibold text-gray-900 mb-3">
-            What's included:
-          </h3>
-          <div className="space-y-2">
-            <div className="flex gap-2">
-              <div className="text-green-600 flex-shrink-0 mt-0.5">✓</div>
-              <p className="text-sm text-gray-700">
-                Practice model-specific compliance checklists
-              </p>
-            </div>
-            <div className="flex gap-2">
-              <div className="text-green-600 flex-shrink-0 mt-0.5">✓</div>
-              <p className="text-sm text-gray-700">
-                Client agreement templates and business systems
-              </p>
-            </div>
-            <div className="flex gap-2">
-              <div className="text-green-600 flex-shrink-0 mt-0.5">✓</div>
-              <p className="text-sm text-gray-700">
-                Live Q&A sessions with experienced BCBAs
-              </p>
-            </div>
-            <div className="flex gap-2">
-              <div className="text-green-600 flex-shrink-0 mt-0.5">✓</div>
-              <p className="text-sm text-gray-700">
-                Monthly workshops on billing, marketing, and compliance
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
-          <p className="text-sm text-gray-700">
-            <strong>Success pattern:</strong> BCBAs who join a community launch
-            2-3x faster than those who go it alone. Having templates and
-            accountability removes the guesswork.
+      <div className="bg-[#fffbf0] border border-[#f8d481] rounded-lg p-4 text-center">
+        <div className="flex items-center justify-center gap-2 mb-1">
+          <Clock className="w-5 h-5 text-[#f8d481]" />
+          <p className="text-sm font-bold text-gray-900">
+            Start today, launch by {getTargetDate()}
           </p>
         </div>
-      </div>
-    </div>
-  );
-}
-
-function Slide5NextSteps({ handleDashboardClick, handleCommunityClick, user }) {
-  return (
-    <div>
-      <h2 className="text-2xl font-bold text-gray-900 mb-4">
-        Your Roadmap is Ready - Here's What to Do Next
-      </h2>
-
-      <p className="text-sm text-gray-600 mb-6">
-        You've got your personalized recommendations and a clear path forward.
-        Now it's time to take action.
-      </p>
-
-      <div className="space-y-4 mb-6">
-        <div className="border-l-4 border-[#FF6B58] bg-gray-50 rounded-r-lg p-5">
-          <div className="flex items-start gap-3">
-            <TrendingUp className="w-6 h-6 text-[#FF6B58] flex-shrink-0 mt-0.5" />
-            <div className="flex-1">
-              <h3 className="text-base font-bold text-gray-900 mb-2">
-                {user
-                  ? "Step 1: Explore Your Dashboard"
-                  : "Step 1: Create Your Free Account"}
-              </h3>
-              <p className="text-sm text-gray-700 mb-3">
-                {user
-                  ? "Your personalized practice model recommendations are waiting in your dashboard, along with detailed guides, templates, and tools for each model."
-                  : "Create a free account to save these results and access your personalized dashboard with detailed guides, templates, and tools for each practice model."}
-              </p>
-              <button
-                onClick={handleDashboardClick}
-                className="bg-[#FF6B58] hover:bg-[#FF5545] text-white text-sm font-semibold py-2.5 px-5 rounded-lg transition inline-flex items-center gap-2"
-              >
-                {user ? "Go to Dashboard" : "Sign Up & Access Dashboard"}
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div className="border-l-4 border-gray-300 bg-gray-50 rounded-r-lg p-5">
-          <div className="flex items-start gap-3">
-            <Rocket className="w-6 h-6 text-gray-600 flex-shrink-0 mt-0.5" />
-            <div className="flex-1">
-              <h3 className="text-base font-bold text-gray-900 mb-2">
-                Step 2: Join the Community (Optional)
-              </h3>
-              <p className="text-sm text-gray-700 mb-3">
-                Want accountability and support? Join 630+ BCBAs building
-                independent practices with compliance templates, business
-                systems, and expert guidance.
-              </p>
-              <button
-                onClick={handleCommunityClick}
-                className="border border-gray-300 hover:bg-white text-gray-700 text-sm font-semibold py-2.5 px-5 rounded-lg transition inline-flex items-center gap-2"
-              >
-                Learn About Community
-                <Rocket className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
-        <p className="text-sm text-gray-700">
-          <strong>Remember:</strong> The BCBAs who succeed don't wait for the
-          perfect time - they start small, stay ethical, and build
-          systematically. Your dashboard has everything you need to take your
-          first step today.
+        <p className="text-xs text-gray-600">
+          If you start today, you could have a cash-flowing practice by {getTargetDate()}
         </p>
       </div>
     </div>
   );
 }
 
-function getTargetDate() {
-  const date = new Date();
-  date.setMonth(date.getMonth() + 3);
-  return date.toLocaleDateString("en-US", {
-    month: "numeric",
-    day: "numeric",
-    year: "numeric",
-  });
+// Slide 5: What To Do Next
+function Slide5NextSteps({ handleDashboardClick, user }) {
+  const navigate = useNavigate();
+  
+  return (
+    <div>
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">
+        What To Do Next
+      </h2>
+      <p className="text-sm text-gray-600 mb-6">
+        Your roadmap is ready. Here's how to take action:
+      </p>
+
+      {/* Primary CTA */}
+      <div className="bg-white border border-gray-200 rounded-lg p-6 mb-5 hover:shadow-md transition-shadow">
+        <div className="text-center mb-4">
+          <div className="inline-flex items-center justify-center w-12 h-12 bg-[#f8d481] rounded-full mb-3">
+            <TrendingUp className="w-6 h-6 text-gray-900" />
+          </div>
+          <h3 className="text-lg font-bold text-gray-900 mb-2">
+            {user ? "Access Your Premium Tools" : "Join Build ABA Premium"}
+          </h3>
+          <p className="text-sm text-gray-600 mb-4">
+            {user 
+              ? "Get instant access to compliance guides, templates, and the AI assistant built specifically for BCBA practice owners."
+              : "Get instant access to everything you need to launch ethically and efficiently - compliance guides, templates, and AI-powered support."}
+          </p>
+        </div>
+        <button
+          onClick={() => navigate("/pricing")}
+          className="w-full bg-[#f8d481] hover:bg-[#f0c860] text-gray-900 text-base font-bold py-3.5 px-6 rounded-lg transition-all hover:shadow-lg flex items-center justify-center gap-2"
+        >
+          {user ? "Upgrade to Premium" : "Join Build ABA Premium"}
+          <ArrowRight className="w-5 h-5" />
+        </button>
+      </div>
+
+      {/* Secondary CTA */}
+      <div className="text-center mb-6">
+        <button
+          onClick={handleDashboardClick}
+          className="text-sm text-gray-600 hover:text-gray-900 underline"
+        >
+          {user ? "Go to free dashboard" : "Start with free tools"}
+        </button>
+      </div>
+
+      {/* Report Date */}
+      <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 text-center">
+        <p className="text-xs text-gray-500">
+          This report was generated on {new Date().toLocaleDateString("en-US", {
+            month: "long",
+            day: "numeric",
+            year: "numeric"
+          })}
+        </p>
+      </div>
+    </div>
+  );
 }
