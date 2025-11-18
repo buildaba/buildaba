@@ -13,6 +13,7 @@
   "description": "Build ABA - Independent BCBA Practice Platform",
   "dependencies": {
     "@supabase/supabase-js": "^2.81.1",
+    "@tanstack/react-query": "^5.90.10",
     "@vitejs/plugin-react": "^5.1.0",
     "autoprefixer": "^10.4.22",
     "lucide-react": "^0.553.0",

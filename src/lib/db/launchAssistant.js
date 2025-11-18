@@ -82,7 +82,12 @@ export async function savePracticeSetupProfile(userId, profileData) {
 
 export async function updateCompletedSteps(userId, stepId) {
   try {
-    const profile = await getPracticeSetupProfile(userId)
+    // First, ensure profile exists or create it
+    let profile = await getPracticeSetupProfile(userId)
+    if (!profile) {
+      profile = await savePracticeSetupProfile(userId, { completed_steps: [] })
+    }
+    
     const currentSteps = profile?.completed_steps || []
     
     const newSteps = currentSteps.includes(stepId)

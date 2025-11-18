@@ -1,0 +1,181 @@
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { useAuth } from '../contexts/AuthContext'
+import { 
+  getQuizResponses, 
+  getTrackScores, 
+  getProgress,
+  saveProgress,
+  saveQuizResponses,
+  saveTrackScores
+} from '../lib/db/quiz'
+import {
+  getPracticeSetupProfile,
+  savePracticeSetupProfile,
+  updateCompletedSteps
+} from '../lib/db/launchAssistant'
+import {
+  getAllCycles,
+  getCurrentCycle,
+  getCEUEntries
+} from '../lib/db/ceu'
+
+export function useUserProfile() {
+  const { user, profile, loading: authLoading } = useAuth()
+  
+  return {
+    data: profile,
+    isLoading: authLoading,
+    error: null,
+    userId: user?.id
+  }
+}
+
+export function useUserMembership() {
+  const { userTier, loading: authLoading } = useAuth()
+  
+  return {
+    data: { tier: userTier },
+    isLoading: authLoading,
+    tier: userTier
+  }
+}
+
+export function useQuizResponses() {
+  const { user } = useAuth()
+  
+  return useQuery({
+    queryKey: ['quizResponses', user?.id],
+    queryFn: () => getQuizResponses(user.id),
+    enabled: !!user?.id,
+    staleTime: 10 * 60 * 1000,
+  })
+}
+
+export function useTrackScores() {
+  const { user } = useAuth()
+  
+  return useQuery({
+    queryKey: ['trackScores', user?.id],
+    queryFn: () => getTrackScores(user.id),
+    enabled: !!user?.id,
+    staleTime: 10 * 60 * 1000,
+  })
+}
+
+export function usePracticeSetupProfile() {
+  const { user } = useAuth()
+  
+  return useQuery({
+    queryKey: ['practiceSetupProfile', user?.id],
+    queryFn: async () => {
+      let profile = await getPracticeSetupProfile(user.id)
+      
+      // Auto-create profile if it doesn't exist
+      if (!profile) {
+        profile = await savePracticeSetupProfile(user.id, {
+          completed_steps: []
+        })
+      }
+      
+      return profile || { completed_steps: [] }
+    },
+    enabled: !!user?.id,
+    staleTime: 5 * 60 * 1000,
+  })
+}
+
+export function useProgress() {
+  const { user } = useAuth()
+  
+  return useQuery({
+    queryKey: ['progress', user?.id],
+    queryFn: () => getProgress(user.id),
+    enabled: !!user?.id,
+    staleTime: 5 * 60 * 1000,
+  })
+}
+
+export function useCertificationCycles() {
+  const { user } = useAuth()
+  
+  return useQuery({
+    queryKey: ['certificationCycles', user?.id],
+    queryFn: () => getAllCycles(user.id),
+    enabled: !!user?.id,
+    staleTime: 10 * 60 * 1000,
+  })
+}
+
+export function useCurrentCycle() {
+  const { user } = useAuth()
+  
+  return useQuery({
+    queryKey: ['currentCycle', user?.id],
+    queryFn: () => getCurrentCycle(user.id),
+    enabled: !!user?.id,
+    staleTime: 10 * 60 * 1000,
+  })
+}
+
+export function useCEUEntries(cycleId) {
+  const { user } = useAuth()
+  
+  return useQuery({
+    queryKey: ['ceuEntries', cycleId],
+    queryFn: () => getCEUEntries(cycleId),
+    enabled: !!user?.id && !!cycleId,
+    staleTime: 5 * 60 * 1000,
+  })
+}
+
+export function useUpdatePracticeProfile() {
+  const { user } = useAuth()
+  const queryClient = useQueryClient()
+  
+  return useMutation({
+    mutationFn: (profileData) => savePracticeSetupProfile(user.id, profileData),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['practiceSetupProfile', user.id] })
+    },
+  })
+}
+
+export function useUpdateCompletedSteps() {
+  const { user } = useAuth()
+  const queryClient = useQueryClient()
+  
+  return useMutation({
+    mutationFn: (stepId) => updateCompletedSteps(user.id, stepId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['practiceSetupProfile', user.id] })
+    },
+  })
+}
+
+export function useUpdateProgress() {
+  const { user } = useAuth()
+  const queryClient = useQueryClient()
+  
+  return useMutation({
+    mutationFn: (progress) => saveProgress(user.id, progress),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['progress', user.id] })
+    },
+  })
+}
+
+export function useSaveQuizData() {
+  const { user } = useAuth()
+  const queryClient = useQueryClient()
+  
+  return useMutation({
+    mutationFn: async ({ responses, scores }) => {
+      await saveQuizResponses(user.id, responses)
+      await saveTrackScores(user.id, scores)
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['quizResponses', user.id] })
+      queryClient.invalidateQueries({ queryKey: ['trackScores', user.id] })
+    },
+  })
+}

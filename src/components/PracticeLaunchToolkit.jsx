@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useAuth } from '../contexts/AuthContext'
 import {
   CheckCircle2,
@@ -12,7 +12,7 @@ import {
   Video,
   ExternalLink
 } from 'lucide-react'
-import { getPracticeSetupProfile, updateCompletedSteps, savePracticeSetupProfile } from '../lib/db/launchAssistant'
+import { usePracticeSetupProfile, useUpdateCompletedSteps } from '../hooks/useUserData'
 import { TOOLKIT_CATEGORIES } from '../data/practiceToolkitData'
 
 const CATEGORY_ICONS = {
@@ -25,37 +25,9 @@ const CATEGORY_ICONS = {
 
 export default function PracticeLaunchToolkit() {
   const { user } = useAuth()
-  const [loading, setLoading] = useState(true)
-  const [setupProfile, setSetupProfile] = useState(null)
+  const { data: setupProfile, isLoading: loading } = usePracticeSetupProfile()
+  const updateSteps = useUpdateCompletedSteps()
   const [expandedCategories, setExpandedCategories] = useState({})
-
-  useEffect(() => {
-    loadUserProgress()
-  }, [user?.id])
-
-  async function loadUserProgress() {
-    setLoading(true)
-    try {
-      if (user) {
-        let profileData = await getPracticeSetupProfile(user.id)
-        
-        // Auto-create profile if it doesn't exist
-        if (!profileData) {
-          profileData = await savePracticeSetupProfile(user.id, {
-            completed_steps: []
-          })
-        }
-        
-        setSetupProfile(profileData)
-      }
-    } catch (error) {
-      console.error('Error loading user progress:', error)
-      // Set empty profile on error to prevent perpetual loading
-      setSetupProfile({ completed_steps: [] })
-    } finally {
-      setLoading(false)
-    }
-  }
 
   const toggleCategory = (categoryId) => {
     setExpandedCategories(prev => ({
@@ -72,13 +44,8 @@ export default function PracticeLaunchToolkit() {
   const handleStepToggle = async (stepId) => {
     if (!user) return
 
-    try {
-      const namespacedId = `practice_toolkit:${stepId}`
-      const updatedProfile = await updateCompletedSteps(user.id, namespacedId)
-      setSetupProfile(updatedProfile)
-    } catch (error) {
-      console.error('Error updating step:', error)
-    }
+    const namespacedId = `practice_toolkit:${stepId}`
+    updateSteps.mutate(namespacedId)
   }
 
   const getTotalProgress = () => {

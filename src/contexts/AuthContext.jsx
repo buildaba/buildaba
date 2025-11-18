@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../lib/supabase'
 import { logger } from '../utils/logger'
 
@@ -18,6 +19,7 @@ export const intentManager = {
 const AuthContext = createContext(null)
 
 export function AuthProvider({ children }) {
+  const queryClient = useQueryClient()
   const [user, setUser] = useState(null)
   const [profile, setProfile] = useState(null)
   const [userTier, setUserTier] = useState('free')
@@ -57,6 +59,14 @@ export function AuthProvider({ children }) {
         setIsAuthenticated(true)
         await fetchUserProfile(session.user.id)
         
+        // Invalidate only user-specific queries when user signs in
+        queryClient.invalidateQueries({
+          predicate: (query) => {
+            const key = query.queryKey[0]
+            return ['quizResponses', 'trackScores', 'practiceSetupProfile', 'progress', 'certificationCycles', 'currentCycle', 'ceuEntries'].includes(key)
+          }
+        })
+        
         // Check for Google OAuth signup from quiz (auto-save quiz data)
         if (event === 'SIGNED_IN' && localStorage.getItem('google_oauth_signup_from_quiz') === 'true') {
           // Clear flag immediately to prevent multiple invocations
@@ -66,6 +76,13 @@ export function AuthProvider({ children }) {
           import('../lib/db/quiz').then(async ({ saveQuizDataToDatabase }) => {
             try {
               await saveQuizDataToDatabase(session.user.id)
+              // Invalidate user-specific queries after saving quiz data
+              queryClient.invalidateQueries({
+                predicate: (query) => {
+                  const key = query.queryKey[0]
+                  return ['quizResponses', 'trackScores', 'practiceSetupProfile', 'progress'].includes(key)
+                }
+              })
             } catch (err) {
               logger.error('Error auto-saving quiz data after Google OAuth:', err)
             }
@@ -78,6 +95,8 @@ export function AuthProvider({ children }) {
         setProfile(null)
         setUserTier('free')
         setIsAuthenticated(false)
+        // Clear all queries when user signs out
+        queryClient.clear()
       }
       setLoading(false)
     })

@@ -475,6 +475,24 @@ export async function saveQuizDataToDatabase(userId) {
       logger.log('Progress state created successfully')
     }
 
+    // Auto-create practice_setup_profile to ensure it always exists
+    const practiceSetupProfile = {
+      user_id: userId,
+      state: quizResponses.state || null,
+      completed_steps: [],
+      updated_at: new Date().toISOString()
+    }
+
+    const { error: profileError } = await supabase
+      .from('practice_setup_profile')
+      .upsert(practiceSetupProfile, { onConflict: 'user_id' })
+
+    if (profileError) {
+      logger.error('Error creating practice setup profile:', profileError)
+    } else {
+      logger.log('Practice setup profile created successfully')
+    }
+
     localStorage.removeItem('quizAnswers')
     logger.log('Quiz data saved and cleared from localStorage')
   } catch (error) {

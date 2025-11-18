@@ -1,47 +1,13 @@
-import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { ChevronRight } from 'lucide-react'
-import { getPracticeSetupProfile, savePracticeSetupProfile } from '../lib/db/launchAssistant'
+import { usePracticeSetupProfile } from '../hooks/useUserData'
 import { TOOLKIT_CATEGORIES } from '../data/practiceToolkitData'
 
 export default function ToolkitPreviewCard() {
   const { user } = useAuth()
   const navigate = useNavigate()
-  const [loading, setLoading] = useState(true)
-  const [setupProfile, setSetupProfile] = useState(null)
-
-  useEffect(() => {
-    loadUserProgress()
-  }, [user?.id])
-
-  async function loadUserProgress() {
-    if (!user) {
-      setLoading(false)
-      setSetupProfile(null)
-      return
-    }
-
-    setLoading(true)
-    try {
-      let profileData = await getPracticeSetupProfile(user.id)
-      
-      // Auto-create profile if it doesn't exist
-      if (!profileData) {
-        profileData = await savePracticeSetupProfile(user.id, {
-          completed_steps: []
-        })
-      }
-      
-      setSetupProfile(profileData)
-    } catch (error) {
-      console.error('Error loading user progress:', error)
-      // Set empty profile on error to prevent perpetual loading
-      setSetupProfile({ completed_steps: [] })
-    } finally {
-      setLoading(false)
-    }
-  }
+  const { data: setupProfile, isLoading: loading } = usePracticeSetupProfile()
 
   const isStepCompleted = (stepId) => {
     const namespacedId = `practice_toolkit:${stepId}`
