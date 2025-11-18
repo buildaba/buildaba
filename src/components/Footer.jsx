@@ -31,7 +31,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/quiz"
+                  to="/quiz/start"
                   className="text-gray-400 hover:text-white transition"
                 >
                   Practice Model Assessment

@@ -100,7 +100,7 @@ export default function JoinPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Link
-                to="/quiz"
+                to="/quiz/start"
                 className="w-full sm:w-auto px-8 py-4 bg-[#f8d481] text-gray-900 font-bold text-lg rounded-lg hover:bg-[#f5c865] transition shadow-md hover:shadow-lg"
               >
                 Start Free — Take the Assessment
@@ -403,7 +403,7 @@ export default function JoinPage() {
                 </li>
               </ul>
               <Link
-                to="/quiz"
+                to="/quiz/start"
                 className="block w-full text-center px-6 py-3 bg-gray-200 text-gray-900 font-semibold rounded-lg hover:bg-gray-300 transition"
               >
                 Start Free
@@ -600,7 +600,7 @@ export default function JoinPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link
-              to="/quiz"
+              to="/quiz/start"
               className="w-full sm:w-auto px-8 py-4 bg-[#f8d481] text-gray-900 font-bold text-lg rounded-lg hover:bg-[#f5c865] transition shadow-md hover:shadow-lg"
             >
               Start Free — Take the Assessment
