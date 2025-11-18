@@ -59,6 +59,37 @@ export default function TrackDashboard() {
     )
   }
 
+  // Require signup for non-public tracks
+  if (!isPublicTrack && !user) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="bg-white border border-gray-200 rounded-lg p-8 max-w-md mx-4 text-center shadow-sm">
+          <span className="text-4xl mb-4 block">{track.iconEmoji}</span>
+          <h1 className="text-2xl font-bold text-gray-900 mb-3">
+            {track.name}
+          </h1>
+          <p className="text-gray-600 mb-6">
+            Sign up free to explore this practice model, including revenue projections, market analysis, and implementation roadmaps.
+          </p>
+          <button
+            onClick={() => setShowSignupModal(true)}
+            className="w-full bg-accent text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition mb-3"
+          >
+            Sign Up to View Dashboard
+          </button>
+          <Link to="/" className="text-sm text-gray-500 hover:underline">
+            ← Back to homepage
+          </Link>
+        </div>
+        <SignupModal 
+          isOpen={showSignupModal}
+          onClose={() => setShowSignupModal(false)}
+          featureName={`${track.name} Dashboard`}
+        />
+      </div>
+    )
+  }
+
   const handleWidgetClick = (widget) => {
     if (widget.accessLevel === 'free') {
       return
