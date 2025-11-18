@@ -1,17 +1,18 @@
 import { supabase } from '../supabase'
 import { tracks } from '../../data/tracks'
 import { calculateStrategicTrackScores } from '../../utils/strategicScoring'
+import { logger } from '../../utils/logger'
 
 export async function saveQuizResponses(userId, responses) {
   if (!userId) {
     const error = new Error('User ID is required to save quiz responses')
-    console.error('Validation error:', error.message)
+    logger.error('Validation error:', error.message)
     throw error
   }
 
   if (!responses || typeof responses !== 'object') {
     const error = new Error('Invalid responses object provided')
-    console.error('Validation error:', error.message)
+    logger.error('Validation error:', error.message)
     throw error
   }
 
@@ -40,29 +41,30 @@ export async function saveQuizResponses(userId, responses) {
       .single()
 
     if (error) {
-      console.error('Database error saving quiz responses:', {
+      logger.error('Database error saving quiz responses:', {
         userId,
         errorCode: error.code,
         errorMessage: error.message,
         errorDetails: error.details
       })
-      throw new Error(`Failed to save quiz responses: ${error.message}`)
+      throw new Error('Unable to save your quiz responses. Please try again or contact support if the problem persists.')
     }
 
+    logger.info('Quiz responses saved successfully for user:', userId)
     return data
   } catch (error) {
-    if (error.message?.includes('Failed to save')) {
+    if (error.message?.includes('Unable to save')) {
       throw error
     }
-    console.error('Unexpected error saving quiz responses:', error)
-    throw new Error('An unexpected error occurred while saving quiz responses')
+    logger.error('Unexpected error saving quiz responses:', error)
+    throw new Error('An unexpected error occurred while saving your quiz. Please try again.')
   }
 }
 
 export async function getQuizResponses(userId) {
   if (!userId) {
     const error = new Error('User ID is required to fetch quiz responses')
-    console.error('Validation error:', error.message)
+    logger.error('Validation error:', error.message)
     throw error
   }
 
@@ -74,12 +76,12 @@ export async function getQuizResponses(userId) {
       .single()
 
     if (error && error.code !== 'PGRST116') {
-      console.error('Database error fetching quiz responses:', {
+      logger.error('Database error fetching quiz responses:', {
         userId,
         errorCode: error.code,
         errorMessage: error.message
       })
-      throw new Error(`Failed to fetch quiz responses: ${error.message}`)
+      return null
     }
 
     // Auto-create empty record if none exists
@@ -95,7 +97,7 @@ export async function getQuizResponses(userId) {
         .single()
       
       if (createError) {
-        console.error('Error creating quiz responses:', createError)
+        logger.error('Error creating quiz responses:', createError)
         return null
       }
       
@@ -104,10 +106,7 @@ export async function getQuizResponses(userId) {
 
     return data
   } catch (error) {
-    if (error.message?.includes('Failed to fetch')) {
-      throw error
-    }
-    console.error('Unexpected error fetching quiz responses:', error)
+    logger.error('Unexpected error fetching quiz responses:', error)
     return null
   }
 }
@@ -115,13 +114,13 @@ export async function getQuizResponses(userId) {
 export async function saveTrackScores(userId, scores) {
   if (!userId) {
     const error = new Error('User ID is required to save track scores')
-    console.error('Validation error:', error.message)
+    logger.error('Validation error:', error.message)
     throw error
   }
 
   if (!scores || typeof scores !== 'object') {
     const error = new Error('Invalid scores object provided')
-    console.error('Validation error:', error.message)
+    logger.error('Validation error:', error.message)
     throw error
   }
 
@@ -142,7 +141,7 @@ export async function saveTrackScores(userId, scores) {
       .single()
 
     if (error) {
-      console.error('Database error saving track scores:', {
+      logger.error('Database error saving track scores:', {
         userId,
         errorCode: error.code,
         errorMessage: error.message,
@@ -156,7 +155,7 @@ export async function saveTrackScores(userId, scores) {
     if (error.message?.includes('Failed to save')) {
       throw error
     }
-    console.error('Unexpected error saving track scores:', error)
+    logger.error('Unexpected error saving track scores:', error)
     throw new Error('An unexpected error occurred while saving track scores')
   }
 }
@@ -164,7 +163,7 @@ export async function saveTrackScores(userId, scores) {
 export async function getTrackScores(userId) {
   if (!userId) {
     const error = new Error('User ID is required to fetch track scores')
-    console.error('Validation error:', error.message)
+    logger.error('Validation error:', error.message)
     throw error
   }
 
@@ -176,7 +175,7 @@ export async function getTrackScores(userId) {
       .single()
 
     if (error && error.code !== 'PGRST116') {
-      console.error('Database error fetching track scores:', {
+      logger.error('Database error fetching track scores:', {
         userId,
         errorCode: error.code,
         errorMessage: error.message
@@ -196,7 +195,7 @@ export async function getTrackScores(userId) {
         .single()
       
       if (createError) {
-        console.error('Error creating track scores:', createError)
+        logger.error('Error creating track scores:', createError)
         return null
       }
       
@@ -207,7 +206,7 @@ export async function getTrackScores(userId) {
     if (data && data.scores) {
       // Check if this is legacy format (has allScores object instead of allTracks array)
       if (data.scores.allScores && !data.scores.allTracks) {
-        console.log('Converting legacy track scores format')
+        logger.log('Converting legacy track scores format')
         
         // Build allTracks array from legacy allScores object
         const trackCodeToData = {}
@@ -231,7 +230,7 @@ export async function getTrackScores(userId) {
     if (error.message?.includes('Failed to fetch')) {
       throw error
     }
-    console.error('Unexpected error fetching track scores:', error)
+    logger.error('Unexpected error fetching track scores:', error)
     return null
   }
 }
@@ -239,7 +238,7 @@ export async function getTrackScores(userId) {
 export async function getQuizResultId(userId) {
   if (!userId) {
     const error = new Error('User ID is required to fetch quiz result ID')
-    console.error('Validation error:', error.message)
+    logger.error('Validation error:', error.message)
     throw error
   }
 
@@ -253,7 +252,7 @@ export async function getQuizResultId(userId) {
       .single()
 
     if (error && error.code !== 'PGRST116') {
-      console.error('Database error fetching quiz result ID:', {
+      logger.error('Database error fetching quiz result ID:', {
         userId,
         errorCode: error.code,
         errorMessage: error.message
@@ -266,7 +265,7 @@ export async function getQuizResultId(userId) {
     if (error.message?.includes('Failed to fetch')) {
       throw error
     }
-    console.error('Unexpected error fetching quiz result ID:', error)
+    logger.error('Unexpected error fetching quiz result ID:', error)
     return null
   }
 }
@@ -274,13 +273,13 @@ export async function getQuizResultId(userId) {
 export async function saveProgress(userId, progress) {
   if (!userId) {
     const error = new Error('User ID is required to save progress')
-    console.error('Validation error:', error.message)
+    logger.error('Validation error:', error.message)
     throw error
   }
 
   if (!progress || typeof progress !== 'object') {
     const error = new Error('Invalid progress object provided')
-    console.error('Validation error:', error.message)
+    logger.error('Validation error:', error.message)
     throw error
   }
 
@@ -299,7 +298,7 @@ export async function saveProgress(userId, progress) {
       .single()
 
     if (error) {
-      console.error('Database error saving progress:', {
+      logger.error('Database error saving progress:', {
         userId,
         errorCode: error.code,
         errorMessage: error.message,
@@ -313,7 +312,7 @@ export async function saveProgress(userId, progress) {
     if (error.message?.includes('Failed to save')) {
       throw error
     }
-    console.error('Unexpected error saving progress:', error)
+    logger.error('Unexpected error saving progress:', error)
     throw new Error('An unexpected error occurred while saving progress')
   }
 }
@@ -321,7 +320,7 @@ export async function saveProgress(userId, progress) {
 export async function getProgress(userId) {
   if (!userId) {
     const error = new Error('User ID is required to fetch progress')
-    console.error('Validation error:', error.message)
+    logger.error('Validation error:', error.message)
     throw error
   }
 
@@ -333,7 +332,7 @@ export async function getProgress(userId) {
       .single()
 
     if (error && error.code !== 'PGRST116') {
-      console.error('Database error fetching progress:', {
+      logger.error('Database error fetching progress:', {
         userId,
         errorCode: error.code,
         errorMessage: error.message
@@ -354,7 +353,7 @@ export async function getProgress(userId) {
         .single()
       
       if (createError) {
-        console.error('Error creating progress state:', createError)
+        logger.error('Error creating progress state:', createError)
         return null
       }
       
@@ -366,7 +365,7 @@ export async function getProgress(userId) {
     if (error.message?.includes('Failed to fetch')) {
       throw error
     }
-    console.error('Unexpected error fetching progress:', error)
+    logger.error('Unexpected error fetching progress:', error)
     return null
   }
 }
@@ -376,18 +375,18 @@ export async function saveQuizDataToDatabase(userId) {
   try {
     // Guard against server-side execution where localStorage is undefined
     if (typeof window === 'undefined' || !window.localStorage) {
-      console.log('localStorage not available (server-side execution)')
+      logger.log('localStorage not available (server-side execution)')
       return
     }
 
     const quizDataRaw = localStorage.getItem('quizAnswers')
     if (!quizDataRaw) {
-      console.log('No quiz data found in localStorage')
+      logger.log('No quiz data found in localStorage')
       return
     }
 
     const quizData = JSON.parse(quizDataRaw)
-    console.log('Saving quiz data for user:', userId)
+    logger.log('Saving quiz data for user:', userId)
 
     if (quizData.answers && typeof quizData.answers === 'object') {
       const answers = quizData.answers
@@ -421,9 +420,9 @@ export async function saveQuizDataToDatabase(userId) {
         .upsert(quizResponses, { onConflict: 'user_id' })
 
       if (quizError) {
-        console.error('Error saving quiz responses:', quizError)
+        logger.error('Error saving quiz responses:', quizError)
       } else {
-        console.log('Quiz responses saved successfully')
+        logger.log('Quiz responses saved successfully')
       }
     }
 
@@ -454,9 +453,9 @@ export async function saveQuizDataToDatabase(userId) {
       .upsert(trackScores, { onConflict: 'user_id' })
 
     if (scoresError) {
-      console.error('Error saving track scores:', scoresError)
+      logger.error('Error saving track scores:', scoresError)
     } else {
-      console.log('Track scores saved successfully')
+      logger.log('Track scores saved successfully')
     }
 
     const progressState = {
@@ -471,15 +470,15 @@ export async function saveQuizDataToDatabase(userId) {
       .upsert(progressState, { onConflict: 'user_id' })
 
     if (progressError) {
-      console.error('Error creating progress state:', progressError)
+      logger.error('Error creating progress state:', progressError)
     } else {
-      console.log('Progress state created successfully')
+      logger.log('Progress state created successfully')
     }
 
     localStorage.removeItem('quizAnswers')
-    console.log('Quiz data saved and cleared from localStorage')
+    logger.log('Quiz data saved and cleared from localStorage')
   } catch (error) {
-    console.error('Error in saveQuizDataToDatabase:', error)
+    logger.error('Error in saveQuizDataToDatabase:', error)
     throw error
   }
 }

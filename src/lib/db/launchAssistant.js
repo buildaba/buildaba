@@ -1,145 +1,190 @@
 import { supabase } from '../supabase'
+import { logger } from '../../utils/logger'
 
 export async function getComplianceContent(state, category = null) {
-  let query = supabase
-    .from('compliance_content')
-    .select('*')
-    .eq('state', state)
-    .eq('status', 'active')
-    .order('content_version', { ascending: false })
-  
-  if (category) {
-    query = query.eq('category', category).limit(1).single()
+  try {
+    let query = supabase
+      .from('compliance_content')
+      .select('*')
+      .eq('state', state)
+      .eq('status', 'active')
+      .order('content_version', { ascending: false })
+    
+    if (category) {
+      query = query.eq('category', category).limit(1).single()
+    }
+    
+    const { data, error } = await query
+    
+    if (error && error.code !== 'PGRST116') {
+      logger.error('Error fetching compliance content:', error)
+      throw new Error('Unable to load compliance information for your state. Please try again later.')
+    }
+    
+    return data
+  } catch (error) {
+    if (error.message?.includes('Unable to load')) {
+      throw error
+    }
+    logger.error('Unexpected error fetching compliance content:', error)
+    throw new Error('An unexpected error occurred while loading compliance content.')
   }
-  
-  const { data, error } = await query
-  
-  if (error && error.code !== 'PGRST116') {
-    console.error('Error fetching compliance content:', error)
-    throw error
-  }
-  
-  return data
 }
 
 export async function getPracticeSetupProfile(userId) {
-  const { data, error } = await supabase
-    .from('practice_setup_profile')
-    .select('*')
-    .eq('user_id', userId)
-    .single()
-  
-  if (error && error.code !== 'PGRST116') {
-    console.error('Error fetching practice setup profile:', error)
-    throw error
+  try {
+    const { data, error } = await supabase
+      .from('practice_setup_profile')
+      .select('*')
+      .eq('user_id', userId)
+      .single()
+    
+    if (error && error.code !== 'PGRST116') {
+      logger.error('Error fetching practice setup profile:', error)
+      return null
+    }
+    
+    return data
+  } catch (error) {
+    logger.error('Unexpected error fetching practice setup profile:', error)
+    return null
   }
-  
-  return data
 }
 
 export async function savePracticeSetupProfile(userId, profileData) {
-  const { data, error } = await supabase
-    .from('practice_setup_profile')
-    .upsert({
-      user_id: userId,
-      ...profileData,
-      updated_at: new Date().toISOString()
-    }, {
-      onConflict: 'user_id'
-    })
-    .select()
-    .single()
-  
-  if (error) {
-    console.error('Error saving practice setup profile:', error)
-    throw error
+  try {
+    const { data, error } = await supabase
+      .from('practice_setup_profile')
+      .upsert({
+        user_id: userId,
+        ...profileData,
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: 'user_id'
+      })
+      .select()
+      .single()
+    
+    if (error) {
+      logger.error('Error saving practice setup profile:', error)
+      throw new Error('Unable to save your practice setup profile. Please try again.')
+    }
+    
+    return data
+  } catch (error) {
+    if (error.message?.includes('Unable to save')) {
+      throw error
+    }
+    logger.error('Unexpected error saving practice setup profile:', error)
+    throw new Error('An unexpected error occurred while saving your profile.')
   }
-  
-  return data
 }
 
 export async function updateCompletedSteps(userId, stepId) {
-  const profile = await getPracticeSetupProfile(userId)
-  const currentSteps = profile?.completed_steps || []
-  
-  const newSteps = currentSteps.includes(stepId)
-    ? currentSteps.filter(id => id !== stepId)
-    : [...currentSteps, stepId]
-  
-  const { data, error } = await supabase
-    .from('practice_setup_profile')
-    .upsert({
-      user_id: userId,
-      completed_steps: newSteps,
-      updated_at: new Date().toISOString()
-    }, {
-      onConflict: 'user_id'
-    })
-    .select()
-    .single()
-  
-  if (error) {
-    console.error('Error updating completed steps:', error)
-    throw error
+  try {
+    const profile = await getPracticeSetupProfile(userId)
+    const currentSteps = profile?.completed_steps || []
+    
+    const newSteps = currentSteps.includes(stepId)
+      ? currentSteps.filter(id => id !== stepId)
+      : [...currentSteps, stepId]
+    
+    const { data, error } = await supabase
+      .from('practice_setup_profile')
+      .upsert({
+        user_id: userId,
+        completed_steps: newSteps,
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: 'user_id'
+      })
+      .select()
+      .single()
+    
+    if (error) {
+      logger.error('Error updating completed steps:', error)
+      throw new Error('Unable to update your progress. Please try again.')
+    }
+    
+    return data
+  } catch (error) {
+    if (error.message?.includes('Unable to update')) {
+      throw error
+    }
+    logger.error('Unexpected error updating completed steps:', error)
+    throw new Error('An unexpected error occurred while updating your progress.')
   }
-  
-  return data
 }
 
 export async function trackAffiliateClick(userId, affiliateType, provider) {
-  const { data, error } = await supabase
-    .from('affiliate_tracking')
-    .insert({
-      user_id: userId || null,
-      affiliate_type: affiliateType,
-      provider: provider,
-      clicked_at: new Date().toISOString()
-    })
-    .select()
-    .single()
-  
-  if (error) {
-    console.error('Error tracking affiliate click:', error)
-    throw error
+  try {
+    const { data, error } = await supabase
+      .from('affiliate_tracking')
+      .insert({
+        user_id: userId || null,
+        affiliate_type: affiliateType,
+        provider: provider,
+        clicked_at: new Date().toISOString()
+      })
+      .select()
+      .single()
+    
+    if (error) {
+      logger.error('Error tracking affiliate click:', error)
+      return null
+    }
+    
+    return data
+  } catch (error) {
+    logger.error('Unexpected error tracking affiliate click:', error)
+    return null
   }
-  
-  return data
 }
 
 export async function markAffiliateConversion(trackingId, commissionValue = null) {
-  const { data, error } = await supabase
-    .from('affiliate_tracking')
-    .update({
-      converted: true,
-      conversion_date: new Date().toISOString(),
-      commission_value: commissionValue
-    })
-    .eq('id', trackingId)
-    .select()
-    .single()
-  
-  if (error) {
-    console.error('Error marking affiliate conversion:', error)
-    throw error
+  try {
+    const { data, error } = await supabase
+      .from('affiliate_tracking')
+      .update({
+        converted: true,
+        conversion_date: new Date().toISOString(),
+        commission_value: commissionValue
+      })
+      .eq('id', trackingId)
+      .select()
+      .single()
+    
+    if (error) {
+      logger.error('Error marking affiliate conversion:', error)
+      return null
+    }
+    
+    return data
+  } catch (error) {
+    logger.error('Unexpected error marking affiliate conversion:', error)
+    return null
   }
-  
-  return data
 }
 
 export async function getAllComplianceCategories(state) {
-  const { data, error } = await supabase
-    .from('compliance_content')
-    .select('category, title, last_verified_date')
-    .eq('state', state)
-    .eq('status', 'active')
-    .order('category')
-  
-  if (error) {
-    console.error('Error fetching compliance categories:', error)
-    throw error
+  try {
+    const { data, error } = await supabase
+      .from('compliance_content')
+      .select('category, title, last_verified_date')
+      .eq('state', state)
+      .eq('status', 'active')
+      .order('category')
+    
+    if (error) {
+      logger.error('Error fetching compliance categories:', error)
+      return []
+    }
+    
+    return data
+  } catch (error) {
+    logger.error('Unexpected error fetching compliance categories:', error)
+    return []
   }
-  
-  return data
 }
 
 // ============================================
@@ -147,96 +192,111 @@ export async function getAllComplianceCategories(state) {
 // ============================================
 
 export async function getSystemContent(state, system, userTier = 'free') {
-  let query = supabase
-    .from('compliance_content')
-    .select('*')
-    .eq('state', state)
-    .eq('system', system)
-    .eq('status', 'active')
-  
-  // Enforce tier-based access control
-  if (userTier !== 'paid') {
-    query = query.eq('tier_requirement', 'free')
+  try {
+    let query = supabase
+      .from('compliance_content')
+      .select('*')
+      .eq('state', state)
+      .eq('system', system)
+      .eq('status', 'active')
+    
+    // Enforce tier-based access control
+    if (userTier !== 'paid') {
+      query = query.eq('tier_requirement', 'free')
+    }
+    
+    const { data, error } = await query
+      .order('section')
+      .order('display_order')
+    
+    if (error) {
+      logger.error(`Error fetching ${system} content:`, error)
+      return []
+    }
+    
+    return data
+  } catch (error) {
+    logger.error(`Unexpected error fetching ${system} content:`, error)
+    return []
   }
-  
-  const { data, error } = await query
-    .order('section')
-    .order('display_order')
-  
-  if (error) {
-    console.error(`Error fetching ${system} content:`, error)
-    throw error
-  }
-  
-  return data
 }
 
 export async function getSectionContent(state, system, section, userTier = 'free') {
-  // First check if this section requires paid tier
-  const { data: sectionInfo, error: checkError } = await supabase
-    .from('compliance_content')
-    .select('tier_requirement')
-    .eq('state', state)
-    .eq('system', system)
-    .eq('section', section)
-    .eq('status', 'active')
-    .limit(1)
-    .single()
-  
-  if (checkError && checkError.code !== 'PGRST116') {
-    console.error(`Error checking section ${section} tier:`, checkError)
-    throw checkError
-  }
-  
-  // If section requires paid tier and user is not paid, deny access
-  if (sectionInfo?.tier_requirement === 'paid' && userTier !== 'paid') {
-    console.warn(`Access denied: Section ${section} requires paid tier`)
+  try {
+    // First check if this section requires paid tier
+    const { data: sectionInfo, error: checkError } = await supabase
+      .from('compliance_content')
+      .select('tier_requirement')
+      .eq('state', state)
+      .eq('system', system)
+      .eq('section', section)
+      .eq('status', 'active')
+      .limit(1)
+      .single()
+    
+    if (checkError && checkError.code !== 'PGRST116') {
+      logger.error(`Error checking section ${section} tier:`, checkError)
+      return []
+    }
+    
+    // If section requires paid tier and user is not paid, deny access
+    if (sectionInfo?.tier_requirement === 'paid' && userTier !== 'paid') {
+      logger.warn(`Access denied: Section ${section} requires paid tier`)
+      return []
+    }
+    
+    const { data, error } = await supabase
+      .from('compliance_content')
+      .select('*')
+      .eq('state', state)
+      .eq('system', system)
+      .eq('section', section)
+      .eq('status', 'active')
+      .order('display_order')
+    
+    if (error) {
+      logger.error(`Error fetching section ${section} content:`, error)
+      return []
+    }
+    
+    return data
+  } catch (error) {
+    logger.error(`Unexpected error fetching section ${section} content:`, error)
     return []
   }
-  
-  const { data, error } = await supabase
-    .from('compliance_content')
-    .select('*')
-    .eq('state', state)
-    .eq('system', system)
-    .eq('section', section)
-    .eq('status', 'active')
-    .order('display_order')
-  
-  if (error) {
-    console.error(`Error fetching section ${section} content:`, error)
-    throw error
-  }
-  
-  return data
 }
 
 export async function getSystemSections(state, system) {
-  const { data, error } = await supabase
-    .from('compliance_content')
-    .select('section, tier_requirement')
-    .eq('state', state)
-    .eq('system', system)
-    .eq('status', 'active')
-    .order('display_order')
-  
-  if (error) {
-    console.error(`Error fetching ${system} sections:`, error)
-    throw error
-  }
-  
-  // Get unique sections with their tier requirements
-  const uniqueSections = {}
-  data.forEach(item => {
-    if (!uniqueSections[item.section]) {
-      uniqueSections[item.section] = item.tier_requirement
+  try {
+    const { data, error } = await supabase
+      .from('compliance_content')
+      .select('section, tier_requirement')
+      .eq('state', state)
+      .eq('system', system)
+      .eq('status', 'active')
+      .order('display_order')
+    
+    if (error) {
+      logger.error(`Error fetching ${system} sections:`, error)
+      return []
     }
-  })
-  
-  return Object.keys(uniqueSections).map(section => ({
-    section,
-    tier_requirement: uniqueSections[section]
-  }))
+    
+    // Get unique sections with their tier requirements
+    const uniqueSections = {}
+    data.forEach(item => {
+      if (!uniqueSections[item.section]) {
+        uniqueSections[item.section] = item.tier_requirement
+      }
+    })
+    
+    return Object.keys(uniqueSections).map(section => ({
+      section,
+      tier_requirement: uniqueSections[section]
+    }))
+  } catch (error) {
+    logger.error(`Unexpected error fetching ${system} sections:`, error)
+    return []
+  }
 }
 
 export async function getSystemProgress(userId, state, system, userTier = 'free') {

@@ -1,4 +1,5 @@
 import { supabase } from '../supabase'
+import { logger } from '../../utils/logger'
 
 // =====================================================
 // CERTIFICATION CYCLES
@@ -16,7 +17,7 @@ export async function getCurrentCycle(userId) {
     .single()
 
   if (error && error.code !== 'PGRST116') { // PGRST116 = not found
-    console.error('Error fetching current cycle:', error)
+    logger.error('Error fetching current cycle:', error)
     return null
   }
 
@@ -27,25 +28,33 @@ export async function getCurrentCycle(userId) {
  * Create a new certification cycle for a user
  */
 export async function createCycle(userId, cycleData) {
-  const { data, error } = await supabase
-    .from('certification_cycles')
-    .insert({
-      user_id: userId,
-      credential_type: cycleData.credential_type || 'BACB_BCBA',
-      credential_name: cycleData.credential_name || 'BCBA Certification',
-      start_date: cycleData.start_date,
-      end_date: cycleData.end_date,
-      is_current: true
-    })
-    .select()
-    .single()
+  try {
+    const { data, error } = await supabase
+      .from('certification_cycles')
+      .insert({
+        user_id: userId,
+        credential_type: cycleData.credential_type || 'BACB_BCBA',
+        credential_name: cycleData.credential_name || 'BCBA Certification',
+        start_date: cycleData.start_date,
+        end_date: cycleData.end_date,
+        is_current: true
+      })
+      .select()
+      .single()
 
-  if (error) {
-    console.error('Error creating cycle:', error)
-    throw error
+    if (error) {
+      logger.error('Error creating cycle:', error)
+      throw new Error('Unable to create certification cycle. Please check your dates and try again.')
+    }
+
+    return data
+  } catch (error) {
+    if (error.message?.includes('Unable to create')) {
+      throw error
+    }
+    logger.error('Unexpected error creating cycle:', error)
+    throw new Error('An unexpected error occurred while creating your certification cycle.')
   }
-
-  return data
 }
 
 /**
@@ -59,7 +68,7 @@ export async function getAllCycles(userId) {
     .order('start_date', { ascending: false })
 
   if (error) {
-    console.error('Error fetching cycles:', error)
+    logger.error('Error fetching cycles:', error)
     return []
   }
 
@@ -81,7 +90,7 @@ export async function getCEUEntries(cycleId) {
     .order('date_completed', { ascending: false })
 
   if (error) {
-    console.error('Error fetching CEU entries:', error)
+    logger.error('Error fetching CEU entries:', error)
     return []
   }
 
@@ -92,66 +101,90 @@ export async function getCEUEntries(cycleId) {
  * Create a new CEU entry
  */
 export async function createCEUEntry(userId, cycleId, entryData) {
-  const { data, error } = await supabase
-    .from('ceu_entries')
-    .insert({
-      user_id: userId,
-      cycle_id: cycleId,
-      course_name: entryData.course_name,
-      provider_name: entryData.provider_name,
-      ace_provider_number: entryData.ace_provider_number || null,
-      instructor_name: entryData.instructor_name || null,
-      date_completed: entryData.date_completed,
-      hours: entryData.hours,
-      category: entryData.category,
-      learning_objectives: entryData.learning_objectives || null,
-      notes: entryData.notes || null
-    })
-    .select()
-    .single()
+  try {
+    const { data, error } = await supabase
+      .from('ceu_entries')
+      .insert({
+        user_id: userId,
+        cycle_id: cycleId,
+        course_name: entryData.course_name,
+        provider_name: entryData.provider_name,
+        ace_provider_number: entryData.ace_provider_number || null,
+        instructor_name: entryData.instructor_name || null,
+        date_completed: entryData.date_completed,
+        hours: entryData.hours,
+        category: entryData.category,
+        learning_objectives: entryData.learning_objectives || null,
+        notes: entryData.notes || null
+      })
+      .select()
+      .single()
 
-  if (error) {
-    console.error('Error creating CEU entry:', error)
-    throw error
+    if (error) {
+      logger.error('Error creating CEU entry:', error)
+      throw new Error('Unable to save your CEU entry. Please verify all required fields and try again.')
+    }
+
+    return data
+  } catch (error) {
+    if (error.message?.includes('Unable to save')) {
+      throw error
+    }
+    logger.error('Unexpected error creating CEU entry:', error)
+    throw new Error('An unexpected error occurred while saving your CEU entry.')
   }
-
-  return data
 }
 
 /**
  * Update an existing CEU entry
  */
 export async function updateCEUEntry(entryId, updates) {
-  const { data, error} = await supabase
-    .from('ceu_entries')
-    .update(updates)
-    .eq('id', entryId)
-    .select()
-    .single()
+  try {
+    const { data, error} = await supabase
+      .from('ceu_entries')
+      .update(updates)
+      .eq('id', entryId)
+      .select()
+      .single()
 
-  if (error) {
-    console.error('Error updating CEU entry:', error)
-    throw error
+    if (error) {
+      logger.error('Error updating CEU entry:', error)
+      throw new Error('Unable to update your CEU entry. Please try again.')
+    }
+
+    return data
+  } catch (error) {
+    if (error.message?.includes('Unable to update')) {
+      throw error
+    }
+    logger.error('Unexpected error updating CEU entry:', error)
+    throw new Error('An unexpected error occurred while updating your CEU entry.')
   }
-
-  return data
 }
 
 /**
  * Delete a CEU entry
  */
 export async function deleteCEUEntry(entryId) {
-  const { error } = await supabase
-    .from('ceu_entries')
-    .delete()
-    .eq('id', entryId)
+  try {
+    const { error } = await supabase
+      .from('ceu_entries')
+      .delete()
+      .eq('id', entryId)
 
-  if (error) {
-    console.error('Error deleting CEU entry:', error)
-    throw error
+    if (error) {
+      logger.error('Error deleting CEU entry:', error)
+      throw new Error('Unable to delete your CEU entry. Please try again.')
+    }
+
+    return true
+  } catch (error) {
+    if (error.message?.includes('Unable to delete')) {
+      throw error
+    }
+    logger.error('Unexpected error deleting CEU entry:', error)
+    throw new Error('An unexpected error occurred while deleting your CEU entry.')
   }
-
-  return true
 }
 
 // =====================================================

@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect } from 'react'
 import { supabase } from '../lib/supabase'
+import { logger } from '../utils/logger'
 
 // Intent manager for post-signup redirects
 export const intentManager = {
@@ -39,7 +40,7 @@ export function AuthProvider({ children }) {
           setLoading(false)
         }
       } catch (error) {
-        console.error('Error initializing auth:', error)
+        logger.error('Error initializing auth:', error)
         if (mounted) {
           setLoading(false)
         }
@@ -66,10 +67,10 @@ export function AuthProvider({ children }) {
             try {
               await saveQuizDataToDatabase(session.user.id)
             } catch (err) {
-              console.error('Error auto-saving quiz data after Google OAuth:', err)
+              logger.error('Error auto-saving quiz data after Google OAuth:', err)
             }
           }).catch(err => {
-            console.error('Error loading quiz data save module:', err)
+            logger.error('Error loading quiz data save module:', err)
           })
         }
       } else {
@@ -96,7 +97,7 @@ export function AuthProvider({ children }) {
         .single()
 
       if (profileError) {
-        console.error('Error fetching profile:', profileError)
+        logger.error('Error fetching profile:', profileError)
         return
       }
 
@@ -112,7 +113,7 @@ export function AuthProvider({ children }) {
         .single()
 
       if (membershipError && membershipError.code !== 'PGRST116') {
-        console.error('Error fetching membership:', membershipError)
+        logger.error('Error fetching membership:', membershipError)
       }
 
       if (membershipData) {
@@ -121,7 +122,7 @@ export function AuthProvider({ children }) {
         setUserTier('free')
       }
     } catch (error) {
-      console.error('Error in fetchUserProfile:', error)
+      logger.error('Error in fetchUserProfile:', error)
     }
   }
 
@@ -142,7 +143,7 @@ export function AuthProvider({ children }) {
       if (error) throw error
       return { data, error: null }
     } catch (error) {
-      console.error('Error signing up:', error)
+      logger.error('Error signing up:', error)
       return { data: null, error }
     }
   }
@@ -157,7 +158,7 @@ export function AuthProvider({ children }) {
       if (error) throw error
       return { data, error: null }
     } catch (error) {
-      console.error('Error signing in:', error)
+      logger.error('Error signing in:', error)
       return { data: null, error }
     }
   }
@@ -187,7 +188,7 @@ export function AuthProvider({ children }) {
       if (error) throw error
       return { data, error: null }
     } catch (error) {
-      console.error('Error signing in with Google:', error)
+      logger.error('Error signing in with Google:', error)
       return { data: null, error }
     }
   }
@@ -209,7 +210,7 @@ export function AuthProvider({ children }) {
       
       return { error: null }
     } catch (error) {
-      console.error('Error signing out:', error)
+      logger.error('Error signing out:', error)
       return { error }
     }
   }
@@ -230,13 +231,13 @@ export function AuthProvider({ children }) {
       setProfile(data)
       return { data, error: null }
     } catch (error) {
-      console.error('Error updating profile:', error)
+      logger.error('Error updating profile:', error)
       return { data: null, error }
     }
   }
 
   const handleUpgrade = async () => {
-    console.log('Upgrade functionality will be implemented with Stripe integration')
+    logger.log('Upgrade functionality will be implemented with Stripe integration')
   }
 
   const handleLogout = signOut

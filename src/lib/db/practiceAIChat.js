@@ -1,4 +1,5 @@
 import { supabase } from '../supabase'
+import { logger } from '../../utils/logger'
 
 export async function sendChatMessage(message, chatId = null) {
   try {
@@ -25,7 +26,7 @@ export async function sendChatMessage(message, chatId = null) {
       chatId: data.chatId
     }
   } catch (error) {
-    console.error('Error sending chat message:', error)
+    logger.error('Error sending chat message:', error)
     throw error
   }
 }
@@ -50,7 +51,7 @@ export async function getChatHistory(userId) {
 
     return data
   } catch (error) {
-    console.error('Error fetching chat history:', error)
+    logger.error('Error fetching chat history:', error)
     return null
   }
 }
@@ -66,7 +67,7 @@ export async function clearChatHistory(chatId) {
 
     return true
   } catch (error) {
-    console.error('Error clearing chat history:', error)
+    logger.error('Error clearing chat history:', error)
     throw error
   }
 }
