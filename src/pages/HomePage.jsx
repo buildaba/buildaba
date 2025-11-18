@@ -131,7 +131,7 @@ export default function HomePage() {
   };
 
   const getToolkitButtonText = () => {
-    if (!user) return "Sign Up to Access";
+    if (!user) return "Sign Up (Free Access)";
     return "View Toolkit";
   };
 
@@ -372,7 +372,11 @@ export default function HomePage() {
                 </p>
                 <button
                   onClick={handleToolkitClick}
-                  className="w-full px-4 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition"
+                  className={`w-full px-4 py-3 text-sm font-medium rounded transition ${
+                    !user
+                      ? "bg-[#f8d481] text-gray-900 hover:bg-[#f5c961] active:bg-[#f5c961]"
+                      : "border border-gray-200 text-gray-700 hover:bg-gray-50 active:bg-gray-100"
+                  }`}
                 >
                   {getToolkitButtonText()}
                 </button>
