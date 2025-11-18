@@ -27,6 +27,9 @@ export default function TrackDashboard() {
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
   const [selectedWidget, setSelectedWidget] = useState(null)
 
+  // Parent Coaching is publicly accessible (no auth required)
+  const isPublicTrack = trackSlug === 'parent-coaching'
+
   const coreWidgets = useMemo(() => track ? getCoreWidgets(track.code) : [], [track?.code])
   const businessFitWidgets = useMemo(() => track ? getBusinessFitWidgets(track.code) : [], [track?.code])
   const deepDiveWidgets = useMemo(() => track ? getDeepDiveWidgets(track.code) : [], [track?.code])
@@ -44,7 +47,8 @@ export default function TrackDashboard() {
     )
   }
 
-  if (authLoading) {
+  // Skip auth loading check for public tracks
+  if (authLoading && !isPublicTrack) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
