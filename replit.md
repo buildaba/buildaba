@@ -49,12 +49,13 @@ The platform now features an SEO-optimized site structure with strategic page ar
 - **About** (`/about`) - Platform mission, BACB independence statement, and core values
 - **How It Works** (`/how-it-works`) - 3-phase journey explanation from assessment to launch to scale
 - **Help Center** (`/help-center`) - SEO-optimized FAQ system organized by category (Getting Started, Pricing, Practice Setup, CEU Tracking, Templates, Technical Support)
+- **Frequently Asked Questions** (`/frequently-asked-questions`) - Comprehensive SEO-optimized FAQ page with 40+ questions across 8 categories, sticky sidebar navigation, collapsible accordion Q&A, search functionality, and Schema.org FAQPage markup for Google rich snippets. Targets BCBA search intent with strategic internal linking and conversion CTAs
 - **Legal Pages** - Privacy Policy, Terms of Service, and BACB Ethics Compliance pages with comprehensive, compliant content
 
 **Footer Architecture (SEO-Optimized):**
 The footer follows 2025 SEO best practices with **13 total links + 1 CTA button** across 4 columns:
 - **Platform** (3 links): Practice Models, Templates, Tools
-- **Get Started** (4 links + CTA): Start Free Assessment (yellow CTA button), How It Works, Pricing, Help Center
+- **Get Started** (4 links + CTA): Start Free Assessment (yellow CTA button), How It Works, Pricing, FAQ
 - **Company** (3 links): About, Affiliate Program, Chat with Us
 - **Legal** (3 links): Privacy Policy, Terms of Service, BACB Ethics
 
