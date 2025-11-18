@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { getQuizResponses, saveQuizResponses, saveTrackScores } from '../lib/db/quiz'
 import { calculateStrategicTrackScores, mapProfileToStrategicAnswers } from '../utils/strategicScoring'
-import { ChevronLeft, Save, Check } from 'lucide-react'
+import { supabase } from '../lib/supabase'
+import { ChevronLeft, Save, Check, User as UserIcon } from 'lucide-react'
 
 const hoursPerWeekOptions = [
   { text: 'Less than 5 hours/week (side project)', value: '<5' },
@@ -88,13 +89,17 @@ const credentialingWillingOptions = [
 ]
 
 export default function ProfilePage() {
-  const { user } = useAuth()
+  const { user, profile } = useAuth()
   const navigate = useNavigate()
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
   
-  const [state, setState] = useState('')
+  // Personal info
+  const [fullName, setFullName] = useState('')
+  const [usState, setUsState] = useState('')
+  
+  // Quiz/practice data
   const [hoursPerWeek, setHoursPerWeek] = useState('')
   const [budget, setBudget] = useState('')
   const [incomeGoal, setIncomeGoal] = useState('')
@@ -117,10 +122,14 @@ export default function ProfilePage() {
 
   async function loadProfile() {
     try {
+      // Load personal info from profile
+      setFullName(profile?.full_name || '')
+      setUsState(profile?.state || '')
+      
+      // Load quiz responses
       const responses = await getQuizResponses(user.id)
       
       if (responses) {
-        setState(responses.state || '')
         setHoursPerWeek(responses.hours_per_week || '')
         setBudget(responses.budget || '')
         setIncomeGoal(responses.income_goal || '')
@@ -146,6 +155,17 @@ export default function ProfilePage() {
     setSaved(false)
 
     try {
+      // Save personal info to profiles table
+      const { error: profileError } = await supabase
+        .from('profiles')
+        .update({
+          full_name: fullName,
+          state: usState
+        })
+        .eq('id', user.id)
+      
+      if (profileError) throw profileError
+
       // Convert camelCase to snake_case for database
       const responsesForDb = {
         hoursPerWeek: hoursPerWeek,
@@ -165,7 +185,7 @@ export default function ProfilePage() {
 
       // mapProfileToStrategicAnswers expects snake_case, so convert
       const profileForScoring = {
-        state: state,
+        state: usState,
         hours_per_week: hoursPerWeek,
         budget: budget,
         income_goal: incomeGoal,
@@ -228,8 +248,8 @@ export default function ProfilePage() {
           <ChevronLeft className="w-4 h-4" />
           Back to Dashboard
         </Link>
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">Business Profile</h1>
-        <p className="text-sm text-gray-600">Set your business profile to get personalized idea recommendations.</p>
+        <h1 className="text-2xl font-bold text-gray-900 mb-2">Profile & Settings</h1>
+        <p className="text-sm text-gray-600">Manage your account information and practice preferences.</p>
       </div>
 
       {/* Success Message */}
@@ -240,9 +260,6 @@ export default function ProfilePage() {
         </div>
       )}
 
-      <form onSubmit={handleSave} className="space-y-6">
-          {/* Time & Resources */}
-          <div className="bg-white border border-gray-200 rounded-xl p-6">
             <h2 className="text-base font-semibold text-gray-900 mb-2">Business Preferences</h2>
             <p className="text-sm text-gray-600 mb-4">Your budget, time commitment, and constraints that match your situation.</p>
             
