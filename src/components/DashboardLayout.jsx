@@ -1,62 +1,10 @@
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
-import { useEffect, useState } from 'react'
-import { getQuizResponses, getTrackScores, getProgress } from '../lib/db/quiz'
 import { User, Settings, LogOut } from 'lucide-react'
 
 export default function DashboardLayout() {
   const { user, userTier, signOut } = useAuth()
   const location = useLocation()
-  const [profile, setProfile] = useState(null)
-  const [practiceModel, setPracticeModel] = useState(null)
-  const [completion, setCompletion] = useState(0)
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    loadProfileData()
-  }, [user])
-
-  async function loadProfileData() {
-    if (!user) {
-      setLoading(false)
-      return
-    }
-
-    try {
-      const [responses, scores, progress] = await Promise.all([
-        getQuizResponses(user.id),
-        getTrackScores(user.id),
-        getProgress(user.id)
-      ])
-
-      if (responses) {
-        setProfile({
-          businessStage: responses.business_stage,
-          experienceLevel: responses.experience_level
-        })
-      }
-
-      if (scores) {
-        setPracticeModel(scores.top_track)
-      }
-
-      if (progress) {
-        setCompletion(progress.progress_percentage || 0)
-      }
-    } catch (error) {
-      console.error('Error loading profile data:', error)
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin"></div>
-      </div>
-    )
-  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -80,20 +28,6 @@ export default function DashboardLayout() {
                 <p className="text-sm text-gray-500 truncate">
                   {user?.email}
                 </p>
-              </div>
-
-              {/* Profile Completion */}
-              <div className="mb-6">
-                <div className="flex items-center justify-between mb-2">
-                  <p className="text-xs text-gray-500">Profile Complete</p>
-                  <p className="text-xs font-semibold text-gray-900">{completion}%</p>
-                </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div
-                    className="h-full bg-green-600 rounded-full transition-all"
-                    style={{ width: `${completion}%` }}
-                  />
-                </div>
               </div>
 
               {/* Edit Profile Button */}
@@ -131,7 +65,7 @@ export default function DashboardLayout() {
 
           {/* Main Content Area */}
           <main className="col-span-12 lg:col-span-9">
-            <Outlet context={{ practiceModel, completion, profile }} />
+            <Outlet />
           </main>
         </div>
       </div>
