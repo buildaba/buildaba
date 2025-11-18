@@ -120,7 +120,7 @@ export default function HomePage() {
     }
     
     if (trackSlug === "parent-coaching") {
-      return "View Dashboard";
+      return userTier === "free" ? "Access Free Dashboard" : "View Dashboard";
     }
 
     if (userTier === "premium") {
@@ -319,7 +319,7 @@ export default function HomePage() {
                 <button
                   onClick={() => handleModelCardClick(track.slug)}
                   className={`w-full px-4 py-3 text-sm font-medium rounded transition ${
-                    track.slug === "parent-coaching" && !user
+                    track.slug === "parent-coaching" && (!user || userTier === "free")
                       ? "bg-[#f8d481] text-gray-900 hover:bg-[#f5c961] active:bg-[#f5c961]"
                       : "border border-gray-200 text-gray-700 hover:bg-gray-50 active:bg-gray-100"
                   }`}
@@ -373,7 +373,7 @@ export default function HomePage() {
                 <button
                   onClick={handleToolkitClick}
                   className={`w-full px-4 py-3 text-sm font-medium rounded transition ${
-                    !user
+                    !user || userTier === "free"
                       ? "bg-[#f8d481] text-gray-900 hover:bg-[#f5c961] active:bg-[#f5c961]"
                       : "border border-gray-200 text-gray-700 hover:bg-gray-50 active:bg-gray-100"
                   }`}
