@@ -88,6 +88,21 @@ The frontend is built with React 19, Vite 7, and React Router DOM v7 for client-
 - Streamlined flow: Popup → SignupModal → Dashboard (toolkit ready), no quiz required
 - Technical: Sets `signup_intent='toolkit'` in localStorage, SignupModal detects and redirects to dashboard, skipping quiz flow entirely
 
+**Navigation Bar Optimization (Nov 18, 2025):**
+- **Goal:** Drive signups, demonstrate immediate value, and optimize conversion to paid memberships
+- **Anonymous Users:** Features | Tools | Templates | Pricing with "Start Free Assessment" as primary CTA (drives quiz signups)
+- **Free Users:** Dashboard | Tools | Templates with prominent "Upgrade" button and simplified dropdown (Account Settings, Sign Out)
+- **Paid Users:** Dashboard | Community (Skool link) | Tools | Templates with "Premium" badge and dropdown (Account Settings, Billing & Membership, Sign Out)
+- **Key Changes:**
+  - Removed Skool links (Community, Classroom, Calendar) from main nav for anonymous/free users - only visible to paid members
+  - Removed Dashboard button duplication (was in both nav and dropdown)
+  - Changed anonymous CTA from "Membership" to "Start Free Assessment" to drive quiz conversion
+  - Made upgrade path prominent for free users (visible button vs. hidden in dropdown)
+  - Simplified user dropdown to account management only (no feature navigation)
+  - Created `/settings` placeholder page for account management
+  - Mobile navigation mirrors desktop structure for all user states
+- **Conversion Flow:** Anonymous → Quiz CTA → Signup → Dashboard (value) → Upgrade (monetization) → Community (retention)
+
 ### Feature Specifications
 
 Key features include an 8-question Practice Model Assessment at `/quiz` which captures user data, stores responses, and recommends top 3 practice models. This assessment is part of an optimized conversion funnel, incorporating a quiz landing page, enhanced UX, an AI processing screen, archetype assignment, and a slides-based results page. The Practice Command Center Dashboard (`/dashboard`) provides a personalized experience based on quiz results. Core functionalities include Practice Model Analysis, an LLM-optimized `/tools` directory, and a filterable Template Library (`/templates`). The Practice Launch Toolkit is the primary free value driver on the dashboard, offering state-specific compliance checklists and affiliate recommendations across 5 essential setup categories (LLC Formation, Business Banking, Insurance Coverage, BCBA Licensing, Telehealth Setup). The platform also includes a Hierarchical Compliance System (Compliance Operating System and Audit Defense Toolkit) with paid access, and a Freemium CEU Tracker for BACB recertification compliance, offering both free tracking features and premium services like certificate vaults and audit packet generation. Product and feature naming prioritize clarity and professional trust, using terms like "Practice Model" and "Assessment" to resonate with BCBAs.
