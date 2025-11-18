@@ -83,6 +83,39 @@ export default function PricingPage() {
       ]
     },
     {
+      name: 'Dashboard Tools & Widgets',
+      features: [
+        { 
+          name: 'Revenue Calculator', 
+          tooltip: 'Interactive tool to model pricing and client load scenarios',
+          free: 'Parent Coaching Only', 
+          premium: 'All 6 Practice Models', 
+          annual: 'All 6 Practice Models' 
+        },
+        { 
+          name: 'Client Capacity Planner', 
+          tooltip: 'Calculate optimal caseload based on your availability and revenue goals',
+          free: 'Parent Coaching Only', 
+          premium: 'All 6 Practice Models', 
+          annual: 'All 6 Practice Models' 
+        },
+        { 
+          name: 'Setup Timeline Estimator', 
+          tooltip: 'Week-by-week breakdown of launch tasks and milestones',
+          free: 'Parent Coaching Only', 
+          premium: 'All 6 Practice Models', 
+          annual: 'All 6 Practice Models' 
+        },
+        { 
+          name: 'Cost Analysis Widget', 
+          tooltip: 'Track startup costs and monthly operating expenses',
+          free: 'Parent Coaching Only', 
+          premium: 'All 6 Practice Models', 
+          annual: 'All 6 Practice Models' 
+        }
+      ]
+    },
+    {
       name: 'Access & Support',
       features: [
         { 
