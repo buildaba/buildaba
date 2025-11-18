@@ -1,12 +1,14 @@
-import { useState, useEffect } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { useAuth } from '../contexts/AuthContext'
 import { 
-  getCurrentCycle, 
-  createCycle, 
-  getCEUEntries, 
-  createCEUEntry, 
-  updateCEUEntry, 
-  deleteCEUEntry,
+  useCurrentCycle,
+  useCEUEntries,
+  useCreateCycle,
+  useCreateCEUEntry,
+  useUpdateCEUEntry,
+  useDeleteCEUEntry
+} from '../hooks/useUserData'
+import { 
   calculateCEUProgress,
   getDaysUntilRenewal,
   exportCEUToCSV,
@@ -29,47 +31,29 @@ import UpgradeModal from '../components/UpgradeModal'
 
 export default function CEUTrackerPage() {
   const { user, userTier } = useAuth()
-  const [loading, setLoading] = useState(true)
-  const [cycle, setCycle] = useState(null)
-  const [entries, setEntries] = useState([])
-  const [progress, setProgress] = useState(null)
+  const { data: cycle, isLoading: cycleLoading } = useCurrentCycle()
+  const { data: entries = [], isLoading: entriesLoading } = useCEUEntries(cycle?.id)
+  const deleteCEUMutation = useDeleteCEUEntry()
+  
   const [showAddModal, setShowAddModal] = useState(false)
   const [showEditModal, setShowEditModal] = useState(false)
   const [showSetupModal, setShowSetupModal] = useState(false)
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
   const [editingEntry, setEditingEntry] = useState(null)
 
+  const loading = cycleLoading || (cycle && entriesLoading)
+  
+  const progress = useMemo(() => {
+    if (!cycle || !entries) return null
+    return calculateCEUProgress(entries, cycle)
+  }, [cycle, entries])
+  
+  // Show setup modal if no cycle exists after loading
   useEffect(() => {
-    if (user) {
-      loadData()
-    } else {
-      setLoading(false)
+    if (!cycleLoading && !cycle && user) {
+      setShowSetupModal(true)
     }
-  }, [user])
-
-  async function loadData() {
-    try {
-      setLoading(true)
-      const currentCycle = await getCurrentCycle(user.id)
-      
-      if (!currentCycle) {
-        setShowSetupModal(true)
-        setLoading(false)
-        return
-      }
-
-      setCycle(currentCycle)
-      const ceuEntries = await getCEUEntries(currentCycle.id)
-      setEntries(ceuEntries)
-      
-      const calculatedProgress = calculateCEUProgress(ceuEntries, currentCycle)
-      setProgress(calculatedProgress)
-    } catch (error) {
-      console.error('Error loading CEU data:', error)
-    } finally {
-      setLoading(false)
-    }
-  }
+  }, [cycleLoading, cycle, user])
 
   function handleExportCSV() {
     const csvContent = exportCEUToCSV(entries, cycle)
@@ -84,13 +68,15 @@ export default function CEUTrackerPage() {
   async function handleDeleteEntry(entryId) {
     if (!confirm('Are you sure you want to delete this CEU entry?')) return
     
-    try {
-      await deleteCEUEntry(entryId)
-      await loadData()
-    } catch (error) {
-      console.error('Error deleting entry:', error)
-      alert('Failed to delete entry. Please try again.')
-    }
+    deleteCEUMutation.mutate(
+      { entryId, cycleId: cycle.id },
+      {
+        onError: (error) => {
+          console.error('Error deleting entry:', error)
+          alert('Failed to delete entry. Please try again.')
+        }
+      }
+    )
   }
 
   if (loading) {
@@ -481,18 +467,14 @@ export default function CEUTrackerPage() {
       {/* Modals */}
       {showSetupModal && (
         <SetupCycleModal 
-          userId={user.id}
           onClose={() => setShowSetupModal(false)}
-          onSuccess={loadData}
         />
       )}
 
       {showAddModal && cycle && (
         <AddCEUModal
-          userId={user.id}
           cycleId={cycle.id}
           onClose={() => setShowAddModal(false)}
-          onSuccess={loadData}
         />
       )}
 
@@ -503,7 +485,6 @@ export default function CEUTrackerPage() {
             setShowEditModal(false)
             setEditingEntry(null)
           }}
-          onSuccess={loadData}
         />
       )}
 
@@ -531,8 +512,8 @@ function CategoryBadge({ category }) {
 }
 
 // Setup Cycle Modal Component
-function SetupCycleModal({ userId, onClose, onSuccess }) {
-  const [loading, setLoading] = useState(false)
+function SetupCycleModal({ onClose }) {
+  const createCycleMutation = useCreateCycle()
   const [formData, setFormData] = useState({
     credential_type: 'BACB_BCBA',
     credential_name: 'BCBA Certification',
@@ -555,18 +536,16 @@ function SetupCycleModal({ userId, onClose, onSuccess }) {
 
   async function handleSubmit(e) {
     e.preventDefault()
-    setLoading(true)
 
-    try {
-      await createCycle(userId, formData)
-      onSuccess()
-      onClose()
-    } catch (error) {
-      console.error('Error creating cycle:', error)
-      alert('Failed to create cycle. Please try again.')
-    } finally {
-      setLoading(false)
-    }
+    createCycleMutation.mutate(formData, {
+      onSuccess: () => {
+        onClose()
+      },
+      onError: (error) => {
+        console.error('Error creating cycle:', error)
+        alert('Failed to create cycle. Please try again.')
+      }
+    })
   }
 
   return (
@@ -636,10 +615,10 @@ function SetupCycleModal({ userId, onClose, onSuccess }) {
             </button>
             <button
               type="submit"
-              disabled={loading}
+              disabled={createCycleMutation.isPending}
               className="flex-1 px-4 py-2 bg-[#f8d481] text-gray-900 font-medium rounded-lg hover:bg-[#f5c961] transition disabled:opacity-50"
             >
-              {loading ? 'Creating...' : 'Start Tracking'}
+              {createCycleMutation.isPending ? 'Creating...' : 'Start Tracking'}
             </button>
           </div>
         </form>
@@ -649,8 +628,8 @@ function SetupCycleModal({ userId, onClose, onSuccess }) {
 }
 
 // Add CEU Modal Component
-function AddCEUModal({ userId, cycleId, onClose, onSuccess }) {
-  const [loading, setLoading] = useState(false)
+function AddCEUModal({ cycleId, onClose }) {
+  const createCEUMutation = useCreateCEUEntry()
   const [formData, setFormData] = useState({
     course_name: '',
     provider_name: '',
@@ -665,18 +644,19 @@ function AddCEUModal({ userId, cycleId, onClose, onSuccess }) {
 
   async function handleSubmit(e) {
     e.preventDefault()
-    setLoading(true)
 
-    try {
-      await createCEUEntry(userId, cycleId, formData)
-      onSuccess()
-      onClose()
-    } catch (error) {
-      console.error('Error creating CEU entry:', error)
-      alert('Failed to add CEU. Please try again.')
-    } finally {
-      setLoading(false)
-    }
+    createCEUMutation.mutate(
+      { cycleId, entryData: formData },
+      {
+        onSuccess: () => {
+          onClose()
+        },
+        onError: (error) => {
+          console.error('Error creating CEU entry:', error)
+          alert('Failed to add CEU. Please try again.')
+        }
+      }
+    )
   }
 
   return (
@@ -826,10 +806,10 @@ function AddCEUModal({ userId, cycleId, onClose, onSuccess }) {
             </button>
             <button
               type="submit"
-              disabled={loading}
+              disabled={createCEUMutation.isPending}
               className="flex-1 px-4 py-2 bg-[#f8d481] text-gray-900 font-medium rounded-lg hover:bg-[#f5c961] transition disabled:opacity-50"
             >
-              {loading ? 'Adding...' : 'Add CEU'}
+              {createCEUMutation.isPending ? 'Adding...' : 'Add CEU'}
             </button>
           </div>
         </form>
@@ -839,8 +819,8 @@ function AddCEUModal({ userId, cycleId, onClose, onSuccess }) {
 }
 
 // Edit CEU Modal Component
-function EditCEUModal({ entry, onClose, onSuccess }) {
-  const [loading, setLoading] = useState(false)
+function EditCEUModal({ entry, onClose }) {
+  const updateCEUMutation = useUpdateCEUEntry()
   const [formData, setFormData] = useState({
     course_name: entry.course_name,
     provider_name: entry.provider_name,
@@ -855,18 +835,19 @@ function EditCEUModal({ entry, onClose, onSuccess }) {
 
   async function handleSubmit(e) {
     e.preventDefault()
-    setLoading(true)
 
-    try {
-      await updateCEUEntry(entry.id, formData)
-      onSuccess()
-      onClose()
-    } catch (error) {
-      console.error('Error updating CEU entry:', error)
-      alert('Failed to update CEU. Please try again.')
-    } finally {
-      setLoading(false)
-    }
+    updateCEUMutation.mutate(
+      { entryId: entry.id, updates: formData },
+      {
+        onSuccess: () => {
+          onClose()
+        },
+        onError: (error) => {
+          console.error('Error updating CEU entry:', error)
+          alert('Failed to update CEU. Please try again.')
+        }
+      }
+    )
   }
 
   return (
@@ -1009,10 +990,10 @@ function EditCEUModal({ entry, onClose, onSuccess }) {
             </button>
             <button
               type="submit"
-              disabled={loading}
+              disabled={updateCEUMutation.isPending}
               className="flex-1 px-4 py-2 bg-[#f8d481] text-gray-900 font-medium rounded-lg hover:bg-[#f5c961] transition disabled:opacity-50"
             >
-              {loading ? 'Updating...' : 'Update CEU'}
+              {updateCEUMutation.isPending ? 'Updating...' : 'Update CEU'}
             </button>
           </div>
         </form>
