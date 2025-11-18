@@ -262,12 +262,20 @@ export default function HomePage() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
-            {tracks.map((track) => (
-              <div
-                key={track.id}
-                onClick={() => handleModelCardClick(track.slug)}
-                className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-lg transition-all cursor-pointer hover:-translate-y-1 duration-200"
-              >
+            {tracks.map((track) => {
+              const targetPath = (() => {
+                if (!user) return "/quiz/start";
+                if (track.slug === "parent-coaching") return `/track/${track.slug}`;
+                if (userTier === "premium") return `/track/${track.slug}`;
+                return "/pricing";
+              })();
+
+              return (
+                <Link
+                  key={track.id}
+                  to={targetPath}
+                  className="block bg-white border border-gray-200 rounded-lg p-5 hover:shadow-lg transition-all hover:-translate-y-1 duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+                >
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex items-start gap-3">
                     <span className="text-3xl">{track.iconEmoji}</span>
@@ -323,22 +331,21 @@ export default function HomePage() {
                 </div>
 
                 {track.slug === "parent-coaching" && (
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleModelCardClick(track.slug);
-                    }}
-                    className={`w-full px-4 py-3 text-sm font-medium rounded transition ${
+                  <Link
+                    to={targetPath}
+                    onClick={(e) => e.stopPropagation()}
+                    className={`block w-full px-4 py-3 text-sm font-medium text-center rounded transition ${
                       (!user || userTier === "free")
                         ? "bg-[#f8d481] text-gray-900 hover:bg-[#f5c961] active:bg-[#f5c961]"
                         : "border border-gray-200 text-gray-700 hover:bg-gray-50 active:bg-gray-100"
                     }`}
                   >
                     Preview Model
-                  </button>
+                  </Link>
                 )}
-              </div>
-            ))}
+              </Link>
+              );
+            })}
           </div>
 
           <div className="text-center">
@@ -368,10 +375,10 @@ export default function HomePage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
             {TOOLKIT_CATEGORIES.map((category) => (
-              <div
+              <Link
                 key={category.id}
-                onClick={handleToolkitClick}
-                className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-lg transition-all cursor-pointer hover:-translate-y-1 duration-200"
+                to={!user ? "/quiz/start" : "/toolkit"}
+                className="block bg-white border border-gray-200 rounded-lg p-5 hover:shadow-lg transition-all hover:-translate-y-1 duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
               >
                 <div className="flex items-start justify-between mb-3">
                   <span className="text-3xl">
@@ -392,13 +399,13 @@ export default function HomePage() {
                   {category.steps.length} essential steps with state-specific
                   guidance
                 </p>
-              </div>
+              </Link>
             ))}
 
             {/* AI Assistant Card */}
-            <div 
-              onClick={handleAIAssistantClick}
-              className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-lg transition-all cursor-pointer hover:-translate-y-1 duration-200"
+            <Link
+              to={!user ? "/quiz/start" : userTier === "premium" ? "/toolkit" : "/pricing"}
+              className="block bg-white border border-gray-200 rounded-lg p-5 hover:shadow-lg transition-all hover:-translate-y-1 duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
             >
               <div className="flex items-start justify-between mb-3">
                 <span className="text-3xl">✨</span>
@@ -413,7 +420,7 @@ export default function HomePage() {
                 Get instant answers about LLC formation, insurance requirements,
                 state compliance, and more
               </p>
-            </div>
+            </Link>
           </div>
 
           <div className="text-center">
@@ -452,10 +459,10 @@ export default function HomePage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
             {featuredTemplates.map((template) => (
-              <div
+              <Link
                 key={template.id}
-                onClick={handleTemplateClick}
-                className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-lg transition-all cursor-pointer hover:-translate-y-1 duration-200"
+                to={!user ? "/quiz/start" : "/templates"}
+                className="block bg-white border border-gray-200 rounded-lg p-5 hover:shadow-lg transition-all hover:-translate-y-1 duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
               >
                 <div className="flex items-start justify-between mb-3">
                   <span className="text-3xl">📄</span>
@@ -471,7 +478,7 @@ export default function HomePage() {
                 <p className="text-sm text-gray-600 mb-3 line-clamp-2">
                   {template.previewContent}
                 </p>
-              </div>
+              </Link>
             ))}
           </div>
 
@@ -501,9 +508,9 @@ export default function HomePage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-6 mb-6">
-            <div 
-              onClick={handleComplianceSystemClick}
-              className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all cursor-pointer hover:-translate-y-1 duration-200"
+            <Link
+              to={!user ? "/quiz/start" : userTier === "premium" ? "/compliance-system" : "/pricing"}
+              className="block bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all hover:-translate-y-1 duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
             >
               <div className="flex items-center justify-between mb-4">
                 <span className="text-3xl">🗂️</span>
@@ -518,11 +525,11 @@ export default function HomePage() {
                 Hierarchical compliance framework with state-specific
                 requirements, audit checklists, and risk assessments
               </p>
-            </div>
+            </Link>
 
-            <div 
-              onClick={handleAuditDefenseClick}
-              className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all cursor-pointer hover:-translate-y-1 duration-200"
+            <Link
+              to={!user ? "/quiz/start" : userTier === "premium" ? "/audit-defense" : "/pricing"}
+              className="block bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all hover:-translate-y-1 duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
             >
               <div className="flex items-center justify-between mb-4">
                 <span className="text-3xl">🛡️</span>
@@ -537,11 +544,11 @@ export default function HomePage() {
                 Prepare for BACB ethics complaints with evidence checklists,
                 documentation guides, and response templates
               </p>
-            </div>
+            </Link>
 
-            <div 
-              onClick={handleCEUTrackerClick}
-              className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all cursor-pointer hover:-translate-y-1 duration-200"
+            <Link
+              to={!user ? "/quiz/start" : "/ceu-tracker"}
+              className="block bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all hover:-translate-y-1 duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
             >
               <div className="flex items-center justify-between mb-4">
                 <span className="text-3xl">🎓</span>
@@ -556,7 +563,7 @@ export default function HomePage() {
                 Certificate vault, automatic audit packet generation, and
                 compliance tracking for BACB recertification
               </p>
-            </div>
+            </Link>
           </div>
 
           <div className="text-center">
