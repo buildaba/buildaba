@@ -86,10 +86,10 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/help-center"
+                  to="/frequently-asked-questions"
                   className="text-gray-400 hover:text-white transition"
                 >
-                  Help Center
+                  FAQ
                 </Link>
               </li>
             </ul>
@@ -241,10 +241,10 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    to="/help-center"
+                    to="/frequently-asked-questions"
                     className="text-gray-400 hover:text-white transition"
                   >
-                    Help Center
+                    FAQ
                   </Link>
                 </li>
               </ul>

@@ -33,6 +33,7 @@ import AffiliateProgramPage from "./pages/AffiliateProgramPage";
 import AboutPage from "./pages/AboutPage";
 import HowItWorksPage from "./pages/HowItWorksPage";
 import HelpCenterPage from "./pages/HelpCenterPage";
+import FrequentlyAskedQuestionsPage from "./pages/FrequentlyAskedQuestionsPage";
 
 function App() {
   return (
@@ -78,6 +79,7 @@ function App() {
         <Route path="about" element={<AboutPage />} />
         <Route path="how-it-works" element={<HowItWorksPage />} />
         <Route path="help-center" element={<HelpCenterPage />} />
+        <Route path="frequently-asked-questions" element={<FrequentlyAskedQuestionsPage />} />
       </Route>
     </Routes>
   );
