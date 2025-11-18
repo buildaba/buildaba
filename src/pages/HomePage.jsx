@@ -202,16 +202,38 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="bg-white border border-gray-200 rounded-lg p-8 text-center">
-            <p className="text-gray-700 mb-4">
-              Get state-specific compliance checklists, recommended vendors, and step-by-step implementation guides
-            </p>
-            <button
-              onClick={handleToolkitClick}
-              className="px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 transition"
-            >
-              Sign Up to Access
-            </button>
+          <div className="bg-white border border-gray-200 rounded-lg p-8">
+            <div className="text-center mb-6">
+              <p className="text-gray-700 mb-1">
+                Get state-specific compliance checklists, recommended vendors, and step-by-step implementation guides
+              </p>
+            </div>
+            
+            {/* AI Assistant Teaser */}
+            <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg p-6 border border-blue-100 mb-6">
+              <div className="flex items-start gap-3 mb-3">
+                <span className="text-2xl">✨</span>
+                <div className="flex-1">
+                  <h4 className="font-semibold text-gray-900 mb-1">Practice Launch AI Assistant</h4>
+                  <p className="text-sm text-gray-600 mb-3">
+                    Get instant answers about LLC formation, insurance requirements, state compliance, and more
+                  </p>
+                  <div className="flex items-center gap-2 text-xs text-gray-500">
+                    <Lock className="w-3 h-3" />
+                    <span>Premium Feature</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="text-center">
+              <button
+                onClick={handleToolkitClick}
+                className="px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 transition"
+              >
+                Sign Up to Access
+              </button>
+            </div>
           </div>
         </div>
       </section>

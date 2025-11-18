@@ -280,10 +280,10 @@ export const featureCategories = [
     features: [
       {
         id: 'ai-assistant',
-        name: 'Build ABA AI Assistant',
-        description: 'Instant answers on setup, ethics, billing, and business questions. Chat interface trained on BACB ethics code and practice-building best practices.',
+        name: 'Practice Launch AI Assistant',
+        description: 'Get instant, personalized answers about LLC formation, state compliance, insurance, banking, and licensing. Powered by AI trained on your practice model and state—no more searching through generic business advice.',
         tier: 'premium',
-        icon: '🤖',
+        icon: '✨',
         color: 'bg-blue-100',
         scope: null
       },

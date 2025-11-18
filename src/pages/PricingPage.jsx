@@ -19,6 +19,7 @@ export default function PricingPage() {
         'Full access to Parent Coaching dashboard with revenue roadmap',
         'Launch toolkit: 22 steps to get from idea to first client',
         'State-specific compliance checklists and vendor recommendations',
+        'Preview of Practice Launch AI Assistant (popular questions only)',
         'Personalized practice model recommendations based on your quiz'
       ],
       cta: 'Start Free',
@@ -34,6 +35,7 @@ export default function PricingPage() {
       features: [
         'Everything in Free',
         'Unlock all 6 practice model dashboards (Coaching, Consulting, Clinical, Product, Training, Research)',
+        'Practice Launch AI Assistant: instant answers about LLC, insurance, compliance personalized to your state',
         '100+ done-for-you templates: contracts, emails, SOPs, workflows',
         'Compliance OS: HIPAA, ethics, and scope guidance',
         'Audit Defense Toolkit: prepare for BACB investigations',
@@ -273,11 +275,11 @@ export default function PricingPage() {
       name: 'AI & Automation',
       features: [
         { 
-          name: 'Build ABA AI Assistant', 
-          tooltip: 'Instant answers on setup, ethics, billing',
-          free: false, 
-          premium: true, 
-          annual: true 
+          name: 'Practice Launch AI Assistant', 
+          tooltip: 'Get instant, personalized answers about LLC formation, state compliance, insurance, banking, and licensing based on your practice model and state',
+          free: 'Popular Questions Preview', 
+          premium: 'Full Chat Access', 
+          annual: 'Full Chat Access' 
         },
         { 
           name: 'Smart Recommendations', 
