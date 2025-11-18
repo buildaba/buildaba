@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Check, X, Info } from 'lucide-react'
 import { useAuth } from '../contexts/AuthContext'
 
