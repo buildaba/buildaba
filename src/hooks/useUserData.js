@@ -146,7 +146,7 @@ export function useUpdatePracticeProfile() {
 
 // NOTE: This mutation uses a read-modify-write pattern which creates a theoretical
 // race condition if users rapidly click multiple checkboxes simultaneously (within ~100ms).
-// Mitigation: UI disables all checkboxes while mutation is pending.
+// Mitigation: UI disables all checkboxes while mutation is pending + optimistic UI with rollback.
 // Future improvement: Use Supabase RPC with Postgres array operators for atomic updates.
 export function useUpdateCompletedSteps() {
   const { user } = useAuth()
@@ -154,7 +154,43 @@ export function useUpdateCompletedSteps() {
   
   return useMutation({
     mutationFn: (stepId) => updateCompletedSteps(user.id, stepId),
-    onSuccess: () => {
+    
+    // Optimistic update: update UI immediately
+    onMutate: async (stepId) => {
+      // Cancel outgoing refetches
+      await queryClient.cancelQueries({ queryKey: ['practiceSetupProfile', user.id] })
+      
+      // Snapshot the previous value
+      const previousProfile = queryClient.getQueryData(['practiceSetupProfile', user.id])
+      
+      // Optimistically update the cache
+      queryClient.setQueryData(['practiceSetupProfile', user.id], (old) => {
+        if (!old) return old
+        
+        const currentSteps = old.completed_steps || []
+        const isCompleted = currentSteps.includes(stepId)
+        
+        return {
+          ...old,
+          completed_steps: isCompleted
+            ? currentSteps.filter(id => id !== stepId) // Remove if exists
+            : [...currentSteps, stepId] // Add if doesn't exist
+        }
+      })
+      
+      // Return context with previous value for rollback
+      return { previousProfile }
+    },
+    
+    // Rollback on error
+    onError: (err, stepId, context) => {
+      if (context?.previousProfile) {
+        queryClient.setQueryData(['practiceSetupProfile', user.id], context.previousProfile)
+      }
+    },
+    
+    // Always refetch after error or success
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['practiceSetupProfile', user.id] })
     },
   })

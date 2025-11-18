@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
-import { getQuizResponses, saveQuizResponses, saveTrackScores } from '../lib/db/quiz'
+import { useQuizResponses, useSaveQuizData } from '../hooks/useUserData'
 import { calculateStrategicTrackScores, mapProfileToStrategicAnswers } from '../utils/strategicScoring'
 import { ChevronLeft, Save, Check } from 'lucide-react'
 
@@ -90,113 +90,107 @@ const credentialingWillingOptions = [
 export default function ProfilePage() {
   const { user } = useAuth()
   const navigate = useNavigate()
-  const [loading, setLoading] = useState(true)
-  const [saving, setSaving] = useState(false)
+  const { data: responses, isLoading: loading } = useQuizResponses()
+  const saveQuizMutation = useSaveQuizData()
   const [saved, setSaved] = useState(false)
   
-  const [state, setState] = useState('')
-  const [hoursPerWeek, setHoursPerWeek] = useState('')
-  const [budget, setBudget] = useState('')
-  const [incomeGoal, setIncomeGoal] = useState('')
-  const [experienceLevel, setExperienceLevel] = useState('')
-  const [constraints, setConstraints] = useState([])
-  const [challenges, setChallenges] = useState([])
-  const [buyerPreference, setBuyerPreference] = useState('')
-  const [deliveryStyle, setDeliveryStyle] = useState('')
-  const [hipaaComfort, setHipaaComfort] = useState('')
-  const [speedToRevenue, setSpeedToRevenue] = useState('')
-  const [credentialingWilling, setCredentialingWilling] = useState('')
+  // Initialize state from query data
+  const [state, setState] = useState(responses?.state || '')
+  const [hoursPerWeek, setHoursPerWeek] = useState(responses?.hours_per_week || '')
+  const [budget, setBudget] = useState(responses?.budget || '')
+  const [incomeGoal, setIncomeGoal] = useState(responses?.income_goal || '')
+  const [experienceLevel, setExperienceLevel] = useState(responses?.experience_level || '')
+  const [constraints, setConstraints] = useState(responses?.constraints || [])
+  const [challenges, setChallenges] = useState(responses?.challenges || [])
+  const [buyerPreference, setBuyerPreference] = useState(responses?.buyer_preference || '')
+  const [deliveryStyle, setDeliveryStyle] = useState(responses?.delivery_style || '')
+  const [hipaaComfort, setHipaaComfort] = useState(responses?.hipaa_comfort || '')
+  const [speedToRevenue, setSpeedToRevenue] = useState(responses?.speed_to_revenue || '')
+  const [credentialingWilling, setCredentialingWilling] = useState(responses?.credentialing_willing || '')
 
+  // Update state when responses load
   useEffect(() => {
-    if (!user) {
-      navigate('/login')
-      return
+    if (responses) {
+      setState(responses.state || '')
+      setHoursPerWeek(responses.hours_per_week || '')
+      setBudget(responses.budget || '')
+      setIncomeGoal(responses.income_goal || '')
+      setExperienceLevel(responses.experience_level || '')
+      setConstraints(responses.constraints || [])
+      setChallenges(responses.challenges || [])
+      setBuyerPreference(responses.buyer_preference || '')
+      setDeliveryStyle(responses.delivery_style || '')
+      setHipaaComfort(responses.hipaa_comfort || '')
+      setSpeedToRevenue(responses.speed_to_revenue || '')
+      setCredentialingWilling(responses.credentialing_willing || '')
     }
-    loadProfile()
-  }, [user, navigate])
+  }, [responses])
 
-  async function loadProfile() {
-    try {
-      const responses = await getQuizResponses(user.id)
-      
-      if (responses) {
-        setState(responses.state || '')
-        setHoursPerWeek(responses.hours_per_week || '')
-        setBudget(responses.budget || '')
-        setIncomeGoal(responses.income_goal || '')
-        setExperienceLevel(responses.experience_level || '')
-        setConstraints(responses.constraints || [])
-        setChallenges(responses.challenges || [])
-        setBuyerPreference(responses.buyer_preference || '')
-        setDeliveryStyle(responses.delivery_style || '')
-        setHipaaComfort(responses.hipaa_comfort || '')
-        setSpeedToRevenue(responses.speed_to_revenue || '')
-        setCredentialingWilling(responses.credentialing_willing || '')
-      }
-    } catch (error) {
-      console.error('Error loading profile:', error)
-    } finally {
-      setLoading(false)
-    }
+  // Redirect if not logged in
+  if (!user) {
+    navigate('/login')
+    return null
   }
 
   async function handleSave(e) {
     e.preventDefault()
-    setSaving(true)
     setSaved(false)
 
-    try {
-      // Convert camelCase to snake_case for database
-      const responsesForDb = {
-        hoursPerWeek: hoursPerWeek,
-        budget: budget,
-        incomeGoal: incomeGoal,
-        experienceLevel: experienceLevel,
-        constraints: constraints,
-        challenges: challenges,
-        buyerPreference: buyerPreference,
-        deliveryStyle: deliveryStyle,
-        hipaaComfort: hipaaComfort,
-        speedToRevenue: speedToRevenue,
-        credentialingWilling: credentialingWilling
-      }
-
-      await saveQuizResponses(user.id, responsesForDb)
-
-      // mapProfileToStrategicAnswers expects snake_case, so convert
-      const profileForScoring = {
-        state: state,
-        hours_per_week: hoursPerWeek,
-        budget: budget,
-        income_goal: incomeGoal,
-        experience_level: experienceLevel,
-        constraints: constraints,
-        challenges: challenges,
-        buyer_preference: buyerPreference,
-        delivery_style: deliveryStyle,
-        hipaa_comfort: hipaaComfort,
-        speed_to_revenue: speedToRevenue,
-        credentialing_willing: credentialingWilling
-      }
-
-      const quizAnswers = mapProfileToStrategicAnswers(profileForScoring)
-      const trackScores = calculateStrategicTrackScores(quizAnswers)
-      
-      await saveTrackScores(user.id, {
-        topTrack: trackScores.topTrack,
-        secondTrack: trackScores.secondTrack,
-        thirdTrack: trackScores.thirdTrack,
-        allTracks: trackScores.allTracks
-      })
-
-      setSaved(true)
-      setTimeout(() => setSaved(false), 3000)
-    } catch (error) {
-      console.error('Error saving profile:', error)
-      alert('Error saving your preferences. Please try again.')
-    } finally {
-      setSaving(false)
+    // Convert camelCase to snake_case for database
+    const responsesForDb = {
+      hoursPerWeek: hoursPerWeek,
+      budget: budget,
+      incomeGoal: incomeGoal,
+      experienceLevel: experienceLevel,
+      constraints: constraints,
+      challenges: challenges,
+      buyerPreference: buyerPreference,
+      deliveryStyle: deliveryStyle,
+      hipaaComfort: hipaaComfort,
+      speedToRevenue: speedToRevenue,
+      credentialingWilling: credentialingWilling
     }
+
+    // mapProfileToStrategicAnswers expects snake_case, so convert
+    const profileForScoring = {
+      state: state,
+      hours_per_week: hoursPerWeek,
+      budget: budget,
+      income_goal: incomeGoal,
+      experience_level: experienceLevel,
+      constraints: constraints,
+      challenges: challenges,
+      buyer_preference: buyerPreference,
+      delivery_style: deliveryStyle,
+      hipaa_comfort: hipaaComfort,
+      speed_to_revenue: speedToRevenue,
+      credentialing_willing: credentialingWilling
+    }
+
+    const quizAnswers = mapProfileToStrategicAnswers(profileForScoring)
+    const trackScores = calculateStrategicTrackScores(quizAnswers)
+
+    saveQuizMutation.mutate(
+      {
+        responses: responsesForDb,
+        scores: {
+          topTrack: trackScores.topTrack,
+          secondTrack: trackScores.secondTrack,
+          thirdTrack: trackScores.thirdTrack,
+          allTracks: trackScores.allTracks
+        }
+      },
+      {
+        onSuccess: () => {
+          setSaved(true)
+          setTimeout(() => setSaved(false), 3000)
+        },
+        onError: (error) => {
+          console.error('Error saving profile:', error)
+          alert('Error saving your preferences. Please try again.')
+        }
+      }
+    )
   }
 
   const toggleArrayValue = (array, setter, value, max = 3) => {
@@ -491,10 +485,10 @@ export default function ProfilePage() {
           </Link>
           <button
             type="submit"
-            disabled={saving}
+            disabled={saveQuizMutation.isPending}
             className="flex items-center gap-2 px-6 py-3 bg-gray-900 text-white text-sm rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {saving ? (
+            {saveQuizMutation.isPending ? (
               <>
                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                 Saving...
