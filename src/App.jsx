@@ -24,10 +24,16 @@ import FeaturesPage from './pages/FeaturesPage'
 import CEUTrackerPage from './pages/CEUTrackerPage'
 import CommunityPage from './pages/CommunityPage'
 import SettingsPage from './pages/SettingsPage'
+import LoginPage from './pages/LoginPage'
+import SignupPage from './pages/SignupPage'
 
 function App() {
   return (
     <Routes>
+      {/* Auth Pages - No Layout */}
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/sign-up" element={<SignupPage />} />
+      
       {/* Quiz Flow - No Layout (contained experience) */}
       <Route path="/quiz/start" element={<QuizLandingPage />} />
       <Route path="/quiz" element={<NewQuizPage />} />

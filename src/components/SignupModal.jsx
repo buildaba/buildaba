@@ -326,6 +326,15 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
           <X className="w-5 h-5" />
         </button>
 
+        {/* Logo */}
+        <div className="flex justify-center mb-6">
+          <img 
+            src="/assets/build-aba-logo.png" 
+            alt="Build ABA" 
+            className="h-10 w-auto"
+          />
+        </div>
+
         {isQuizSignup && (
           <div className="mb-6">
             <div className="flex items-center justify-between mb-2">
@@ -348,7 +357,7 @@ export default function SignupModal({ isOpen, onClose, featureName, onSignInClic
           <p className="text-sm text-gray-600">
             {isQuizSignup 
               ? "One final step to unlock your personalized practice roadmap."
-              : 'Access your personalized Practice Command Center'}
+              : 'Start building your independent BCBA practice today'}
           </p>
         </div>
 
