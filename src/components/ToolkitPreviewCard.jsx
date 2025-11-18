@@ -90,7 +90,7 @@ export default function ToolkitPreviewCard() {
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-lg font-bold text-gray-900">Practice Launch Toolkit</h3>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-green-50 text-green-700 text-xs font-semibold rounded border border-green-200">
-            FREE
+            STANDARD
           </span>
         </div>
         <p className="text-sm text-gray-600">

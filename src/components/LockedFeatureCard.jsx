@@ -10,8 +10,7 @@ export default function LockedFeatureCard({
     <div className="bg-white border-2 border-gray-200 rounded-xl p-6 relative overflow-hidden hover:border-yellow-300 transition-all group">
       {/* Premium Badge */}
       <div className="absolute top-4 right-4">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-yellow-100 text-yellow-700 text-xs font-semibold rounded-full">
-          <Lock className="w-3 h-3" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gray-100 text-gray-700 text-xs font-semibold rounded">
           PREMIUM
         </span>
       </div>

@@ -84,8 +84,8 @@ export default function MRRCalculator({
             <p className="text-sm text-gray-600">Estimate your monthly recurring revenue</p>
           </div>
         </div>
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full flex-shrink-0">
-          FREE
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-green-50 text-green-700 text-xs font-semibold rounded border border-green-200 flex-shrink-0">
+          STANDARD
         </span>
       </div>
 

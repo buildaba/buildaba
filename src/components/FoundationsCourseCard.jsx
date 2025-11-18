@@ -8,10 +8,10 @@ export default function FoundationsCourseCard() {
       rel="noopener noreferrer"
       className="bg-white border-2 border-gray-200 rounded-xl p-6 hover:border-green-300 hover:shadow-lg transition-all group block"
     >
-      {/* Free Badge */}
+      {/* Standard Badge */}
       <div className="flex items-center justify-between mb-4">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">
-          FREE
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-green-50 text-green-700 text-xs font-semibold rounded border border-green-200">
+          STANDARD
         </span>
         <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-green-600 transition" />
       </div>

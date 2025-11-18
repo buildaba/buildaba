@@ -240,8 +240,8 @@ function CourseCard({ title, description, isFree, isPaid, link, onUpgrade }) {
         className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition block"
       >
         <div className="flex items-center justify-between mb-3">
-          <span className="text-xs font-semibold text-green-600 bg-green-100 px-2 py-1 rounded">
-            FREE
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-green-50 text-green-700 text-xs font-semibold rounded border border-green-200">
+            STANDARD
           </span>
           <ExternalLink className="w-4 h-4 text-gray-400" />
         </div>
