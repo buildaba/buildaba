@@ -1,34 +1,34 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight } from "lucide-react";
 
 export default function WhyNowSection({ track }) {
   // Generate track-specific timing narrative based on market timing score
   const getTimingContent = () => {
     if (track.isClinical) {
       return {
-        headline: 'The perfect storm for clinical BCBA services',
+        headline: "The perfect storm for clinical BCBA services",
         points: [
-          'Autism diagnosis rates continue climbing—CDC reports 1 in 36 children now on spectrum',
-          'Insurance mandate expansion in 45+ states drives unprecedented demand for clinical services',
-          'BCBA shortage persists with 6-12 month therapy waitlists in most markets',
-          'Post-pandemic acceptance of virtual services opened new geographic markets',
-          'Families prioritizing early intervention spending despite economic uncertainty'
-        ]
-      }
+          "Autism diagnosis rates continue climbing—CDC reports 1 in 36 children now on spectrum",
+          "Insurance mandate expansion in 45+ states drives unprecedented demand for clinical services",
+          "BCBA shortage persists with 6-12 month therapy waitlists in most markets",
+          "Post-pandemic acceptance of virtual services opened new geographic markets",
+          "Families prioritizing early intervention spending despite economic uncertainty",
+        ],
+      };
     } else {
       return {
-        headline: 'Market timing favors non-clinical BCBA entrepreneurs',
+        headline: "Market timing favors non-clinical BCBA entrepreneurs",
         points: [
-          'BCBA burnout wave—65% report high stress, creating demand for alternative revenue models',
-          'Parents desperate for support beyond therapy—waitlists stretch 6-12 months',
-          'Virtual service acceptance eliminates geographic barriers and reduces overhead',
-          'Rising insurance complexities push BCBAs toward direct-pay business models',
-          'Corporate training budgets recovering as schools invest in behavior support'
-        ]
-      }
+          "BCBA burnout wave—65% report high stress, creating demand for alternative revenue models",
+          "Parents desperate for support beyond therapy—waitlists stretch 6-12 months",
+          "Virtual service acceptance eliminates geographic barriers and reduces overhead",
+          "Rising insurance complexities push BCBAs toward direct-pay business models",
+          "Corporate training budgets recovering as schools invest in behavior support",
+        ],
+      };
     }
-  }
+  };
 
-  const content = getTimingContent()
+  const content = getTimingContent();
 
   return (
     <section className="mb-12">
@@ -39,7 +39,8 @@ export default function WhyNowSection({ track }) {
       <div
         className="bg-white rounded-xl p-8 transition-all duration-200"
         style={{
-          boxShadow: 'inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)'
+          boxShadow:
+            "inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)",
         }}
       >
         <p className="text-lg text-gray-900 font-medium mb-6 leading-relaxed">
@@ -63,5 +64,5 @@ export default function WhyNowSection({ track }) {
         </button>
       </div>
     </section>
-  )
+  );
 }

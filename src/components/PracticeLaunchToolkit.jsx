@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { useAuth } from '../contexts/AuthContext'
+import { useState } from "react";
+import { useAuth } from "../contexts/AuthContext";
 import {
   CheckCircle2,
   Circle,
@@ -10,69 +10,72 @@ import {
   Shield,
   FileCheck,
   Video,
-  ExternalLink
-} from 'lucide-react'
-import { usePracticeSetupProfile, useUpdateCompletedSteps } from '../hooks/useUserData'
-import { TOOLKIT_CATEGORIES } from '../data/practiceToolkitData'
+  ExternalLink,
+} from "lucide-react";
+import {
+  usePracticeSetupProfile,
+  useUpdateCompletedSteps,
+} from "../hooks/useUserData";
+import { TOOLKIT_CATEGORIES } from "../data/practiceToolkitData";
 
 const CATEGORY_ICONS = {
-  'building': Building2,
-  'credit-card': CreditCard,
-  'shield': Shield,
-  'file-check': FileCheck,
-  'video': Video
-}
+  building: Building2,
+  "credit-card": CreditCard,
+  shield: Shield,
+  "file-check": FileCheck,
+  video: Video,
+};
 
 export default function PracticeLaunchToolkit() {
-  const { user } = useAuth()
-  const { data: setupProfile, isLoading: loading } = usePracticeSetupProfile()
-  const updateSteps = useUpdateCompletedSteps()
-  const [expandedCategories, setExpandedCategories] = useState({})
+  const { user } = useAuth();
+  const { data: setupProfile, isLoading: loading } = usePracticeSetupProfile();
+  const updateSteps = useUpdateCompletedSteps();
+  const [expandedCategories, setExpandedCategories] = useState({});
 
   const toggleCategory = (categoryId) => {
-    setExpandedCategories(prev => ({
+    setExpandedCategories((prev) => ({
       ...prev,
-      [categoryId]: !prev[categoryId]
-    }))
-  }
+      [categoryId]: !prev[categoryId],
+    }));
+  };
 
   const isStepCompleted = (stepId) => {
-    const namespacedId = `practice_toolkit:${stepId}`
-    return setupProfile?.completed_steps?.includes(namespacedId) || false
-  }
+    const namespacedId = `practice_toolkit:${stepId}`;
+    return setupProfile?.completed_steps?.includes(namespacedId) || false;
+  };
 
   const handleStepToggle = async (stepId) => {
-    if (!user || updateSteps.isPending) return
+    if (!user || updateSteps.isPending) return;
 
-    const namespacedId = `practice_toolkit:${stepId}`
-    updateSteps.mutate(namespacedId)
-  }
+    const namespacedId = `practice_toolkit:${stepId}`;
+    updateSteps.mutate(namespacedId);
+  };
 
   const getTotalProgress = () => {
-    let totalSteps = 0
-    let completedSteps = 0
+    let totalSteps = 0;
+    let completedSteps = 0;
 
-    TOOLKIT_CATEGORIES.forEach(category => {
-      totalSteps += category.steps.length
-      category.steps.forEach(step => {
+    TOOLKIT_CATEGORIES.forEach((category) => {
+      totalSteps += category.steps.length;
+      category.steps.forEach((step) => {
         if (isStepCompleted(step.id)) {
-          completedSteps++
+          completedSteps++;
         }
-      })
-    })
+      });
+    });
 
-    return { total: totalSteps, completed: completedSteps }
-  }
+    return { total: totalSteps, completed: completedSteps };
+  };
 
-  const { total, completed } = getTotalProgress()
-  const progressPercent = total > 0 ? Math.round((completed / total) * 100) : 0
+  const { total, completed } = getTotalProgress();
+  const progressPercent = total > 0 ? Math.round((completed / total) * 100) : 0;
 
   if (loading) {
     return (
       <div className="bg-white border border-gray-200 rounded-lg p-6 min-h-[400px] flex items-center justify-center">
         <div className="w-8 h-8 border-4 border-gray-300 border-t-transparent rounded-full animate-spin"></div>
       </div>
-    )
+    );
   }
 
   return (
@@ -80,7 +83,9 @@ export default function PracticeLaunchToolkit() {
       {/* Header */}
       <div className="p-6 border-b border-gray-100">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-lg font-bold text-gray-900">Practice Launch Toolkit</h3>
+          <h3 className="text-lg font-bold text-gray-900">
+            Practice Launch Toolkit
+          </h3>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gray-100 text-gray-700 text-xs font-semibold rounded">
             STANDARD
           </span>
@@ -88,11 +93,15 @@ export default function PracticeLaunchToolkit() {
         <p className="text-sm text-gray-600 mb-4">
           5 essential setup categories for launching your independent practice
         </p>
-        
+
         {/* Progress Bar */}
         <div className="flex items-center justify-between text-xs mb-2">
-          <span className="text-gray-600">{completed} of {total} steps completed</span>
-          <span className="font-semibold text-gray-900">{progressPercent}%</span>
+          <span className="text-gray-600">
+            {completed} of {total} steps completed
+          </span>
+          <span className="font-semibold text-gray-900">
+            {progressPercent}%
+          </span>
         </div>
         <div className="w-full bg-gray-100 rounded-full h-1.5">
           <div
@@ -106,10 +115,15 @@ export default function PracticeLaunchToolkit() {
       <div className="flex-1 overflow-y-auto">
         <div className="divide-y divide-gray-100">
           {TOOLKIT_CATEGORIES.map((category) => {
-            const CategoryIcon = CATEGORY_ICONS[category.icon] || Building2
-            const categoryCompleted = category.steps.filter(s => isStepCompleted(s.id)).length
-            const categoryPercent = category.steps.length > 0 ? Math.round((categoryCompleted / category.steps.length) * 100) : 0
-            const isCategoryExpanded = expandedCategories[category.id]
+            const CategoryIcon = CATEGORY_ICONS[category.icon] || Building2;
+            const categoryCompleted = category.steps.filter((s) =>
+              isStepCompleted(s.id),
+            ).length;
+            const categoryPercent =
+              category.steps.length > 0
+                ? Math.round((categoryCompleted / category.steps.length) * 100)
+                : 0;
+            const isCategoryExpanded = expandedCategories[category.id];
 
             return (
               <div key={category.id}>
@@ -145,15 +159,15 @@ export default function PracticeLaunchToolkit() {
                 {isCategoryExpanded && (
                   <div className="px-6 pb-4 space-y-2 bg-gray-50">
                     {category.steps.map((step) => {
-                      const stepCompleted = isStepCompleted(step.id)
+                      const stepCompleted = isStepCompleted(step.id);
 
                       return (
                         <div
                           key={step.id}
                           className={`p-3 rounded border ${
                             stepCompleted
-                              ? 'border-green-200 bg-green-50'
-                              : 'border-gray-200 bg-white'
+                              ? "border-green-200 bg-green-50"
+                              : "border-gray-200 bg-white"
                           }`}
                         >
                           <div className="flex items-start gap-2">
@@ -175,11 +189,17 @@ export default function PracticeLaunchToolkit() {
                               <p className="text-xs text-gray-600 mt-0.5">
                                 {step.description}
                               </p>
-                              {(step.estimatedTime || step.cost || step.coverage) && (
+                              {(step.estimatedTime ||
+                                step.cost ||
+                                step.coverage) && (
                                 <div className="flex flex-wrap gap-2 text-xs text-gray-500 mt-1">
-                                  {step.estimatedTime && <span>⏱️ {step.estimatedTime}</span>}
+                                  {step.estimatedTime && (
+                                    <span>⏱️ {step.estimatedTime}</span>
+                                  )}
                                   {step.cost && <span>💵 {step.cost}</span>}
-                                  {step.coverage && <span>📋 {step.coverage}</span>}
+                                  {step.coverage && (
+                                    <span>📋 {step.coverage}</span>
+                                  )}
                                 </div>
                               )}
                               {step.resources && step.resources.length > 0 && (
@@ -201,15 +221,15 @@ export default function PracticeLaunchToolkit() {
                             </div>
                           </div>
                         </div>
-                      )
+                      );
                     })}
                   </div>
                 )}
               </div>
-            )
+            );
           })}
         </div>
       </div>
     </div>
-  )
+  );
 }

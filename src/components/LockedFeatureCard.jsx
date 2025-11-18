@@ -1,10 +1,10 @@
-import { Lock } from 'lucide-react'
+import { Lock } from "lucide-react";
 
-export default function LockedFeatureCard({ 
-  title, 
-  description, 
+export default function LockedFeatureCard({
+  title,
+  description,
   features = [],
-  onUpgrade 
+  onUpgrade,
 }) {
   return (
     <div className="bg-white border-2 border-gray-200 rounded-xl p-6 relative overflow-hidden hover:border-yellow-300 transition-all group">
@@ -27,7 +27,10 @@ export default function LockedFeatureCard({
         {features.length > 0 && (
           <ul className="space-y-2 mb-6">
             {features.slice(0, 3).map((feature, idx) => (
-              <li key={idx} className="flex items-start gap-2 text-sm text-gray-700">
+              <li
+                key={idx}
+                className="flex items-start gap-2 text-sm text-gray-700"
+              >
                 <span className="text-yellow-600 mt-0.5">✓</span>
                 <span className="opacity-70">{feature}</span>
               </li>
@@ -44,5 +47,5 @@ export default function LockedFeatureCard({
         </button>
       </div>
     </div>
-  )
+  );
 }

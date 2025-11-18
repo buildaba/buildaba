@@ -1,29 +1,29 @@
-import { useState } from 'react'
-import { ChevronDown, ChevronUp, Check, AlertTriangle } from 'lucide-react'
+import { useState } from "react";
+import { ChevronDown, ChevronUp, Check, AlertTriangle } from "lucide-react";
 
 export default function MatchFactorsAccordion({ matchFactors }) {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
 
   if (!matchFactors || Object.keys(matchFactors).length === 0) {
-    return null
+    return null;
   }
 
   const dimensions = [
-    { key: 'buyerPreference', label: 'Target Buyer' },
-    { key: 'deliveryStyle', label: 'Delivery Format' },
-    { key: 'timeCommitment', label: 'Time Availability' },
-    { key: 'budget', label: 'Startup Budget' },
-    { key: 'revenueTimeline', label: 'Revenue Timeline' },
-    { key: 'credentialing', label: 'Insurance Credentialing' }
-  ]
+    { key: "buyerPreference", label: "Target Buyer" },
+    { key: "deliveryStyle", label: "Delivery Format" },
+    { key: "timeCommitment", label: "Time Availability" },
+    { key: "budget", label: "Startup Budget" },
+    { key: "revenueTimeline", label: "Revenue Timeline" },
+    { key: "credentialing", label: "Insurance Credentialing" },
+  ];
 
-  const visibleDimensions = dimensions.filter(dim => {
-    const factor = matchFactors[dim.key]
-    return factor && factor.label && factor.label.trim() !== ''
-  })
+  const visibleDimensions = dimensions.filter((dim) => {
+    const factor = matchFactors[dim.key];
+    return factor && factor.label && factor.label.trim() !== "";
+  });
 
   if (visibleDimensions.length === 0) {
-    return null
+    return null;
   }
 
   return (
@@ -45,11 +45,11 @@ export default function MatchFactorsAccordion({ matchFactors }) {
       {isOpen && (
         <div className="px-4 py-3 bg-white border-t border-gray-200">
           <div className="space-y-2.5">
-            {visibleDimensions.map(dim => {
-              const factor = matchFactors[dim.key]
-              const matched = factor.matched
-              const IconComponent = matched ? Check : AlertTriangle
-              const iconColor = matched ? 'text-green-600' : 'text-yellow-600'
+            {visibleDimensions.map((dim) => {
+              const factor = matchFactors[dim.key];
+              const matched = factor.matched;
+              const IconComponent = matched ? Check : AlertTriangle;
+              const iconColor = matched ? "text-green-600" : "text-yellow-600";
 
               return (
                 <div key={dim.key} className="flex gap-2.5">
@@ -65,11 +65,11 @@ export default function MatchFactorsAccordion({ matchFactors }) {
                     </div>
                   </div>
                 </div>
-              )
+              );
             })}
           </div>
         </div>
       )}
     </div>
-  )
+  );
 }

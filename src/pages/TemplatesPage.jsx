@@ -1,102 +1,106 @@
-import { useState, useMemo } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { 
-  templatesManifest, 
+import { useState, useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
+import {
+  templatesManifest,
   templateCategories,
   getTemplatesByCategory,
   getTemplatesByTrack,
-  searchTemplates 
-} from '../data/templates/manifest'
-import { tracks } from '../data/tracks'
-import TemplateCard from '../components/TemplateCard'
-import TemplatePreviewModal from '../components/TemplatePreviewModal'
-import { Search } from 'lucide-react'
+  searchTemplates,
+} from "../data/templates/manifest";
+import { tracks } from "../data/tracks";
+import TemplateCard from "../components/TemplateCard";
+import TemplatePreviewModal from "../components/TemplatePreviewModal";
+import { Search } from "lucide-react";
 
 export default function TemplatesPage() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const [selectedTemplate, setSelectedTemplate] = useState(null)
-  const [showPreviewModal, setShowPreviewModal] = useState(false)
-  const [displayCount, setDisplayCount] = useState(24)
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [selectedTemplate, setSelectedTemplate] = useState(null);
+  const [showPreviewModal, setShowPreviewModal] = useState(false);
+  const [displayCount, setDisplayCount] = useState(24);
 
-  const categoryFilter = searchParams.get('category') || 'all'
-  const trackFilter = searchParams.get('track') || ''
-  const searchQuery = searchParams.get('search') || ''
+  const categoryFilter = searchParams.get("category") || "all";
+  const trackFilter = searchParams.get("track") || "";
+  const searchQuery = searchParams.get("search") || "";
 
   const filteredTemplates = useMemo(() => {
-    let results = templatesManifest
+    let results = templatesManifest;
 
-    if (categoryFilter !== 'all') {
-      results = getTemplatesByCategory(categoryFilter)
+    if (categoryFilter !== "all") {
+      results = getTemplatesByCategory(categoryFilter);
     }
 
     if (trackFilter) {
-      results = results.filter(t => t.trackCodes.includes(trackFilter))
+      results = results.filter((t) => t.trackCodes.includes(trackFilter));
     }
 
     if (searchQuery) {
-      const lowerQuery = searchQuery.toLowerCase()
-      results = results.filter(t => 
-        t.title.toLowerCase().includes(lowerQuery) ||
-        t.previewContent.toLowerCase().includes(lowerQuery) ||
-        t.tags.some(tag => tag.toLowerCase().includes(lowerQuery))
-      )
+      const lowerQuery = searchQuery.toLowerCase();
+      results = results.filter(
+        (t) =>
+          t.title.toLowerCase().includes(lowerQuery) ||
+          t.previewContent.toLowerCase().includes(lowerQuery) ||
+          t.tags.some((tag) => tag.toLowerCase().includes(lowerQuery)),
+      );
     }
 
-    return results
-  }, [categoryFilter, trackFilter, searchQuery])
+    return results;
+  }, [categoryFilter, trackFilter, searchQuery]);
 
-  const displayedTemplates = filteredTemplates.slice(0, displayCount)
-  const hasMore = displayedTemplates.length < filteredTemplates.length
+  const displayedTemplates = filteredTemplates.slice(0, displayCount);
+  const hasMore = displayedTemplates.length < filteredTemplates.length;
 
   const handleCategoryChange = (categorySlug) => {
-    const params = new URLSearchParams(searchParams)
-    if (categorySlug === 'all') {
-      params.delete('category')
+    const params = new URLSearchParams(searchParams);
+    if (categorySlug === "all") {
+      params.delete("category");
     } else {
-      params.set('category', categorySlug)
+      params.set("category", categorySlug);
     }
-    setSearchParams(params)
-    setDisplayCount(24)
-  }
+    setSearchParams(params);
+    setDisplayCount(24);
+  };
 
   const handleTrackChange = (trackCode) => {
-    const params = new URLSearchParams(searchParams)
+    const params = new URLSearchParams(searchParams);
     if (trackFilter === trackCode) {
-      params.delete('track')
+      params.delete("track");
     } else {
-      params.set('track', trackCode)
+      params.set("track", trackCode);
     }
-    setSearchParams(params)
-    setDisplayCount(24)
-  }
+    setSearchParams(params);
+    setDisplayCount(24);
+  };
 
   const handleSearchChange = (e) => {
-    const params = new URLSearchParams(searchParams)
+    const params = new URLSearchParams(searchParams);
     if (e.target.value) {
-      params.set('search', e.target.value)
+      params.set("search", e.target.value);
     } else {
-      params.delete('search')
+      params.delete("search");
     }
-    setSearchParams(params)
-    setDisplayCount(24)
-  }
+    setSearchParams(params);
+    setDisplayCount(24);
+  };
 
   const handlePreview = (template) => {
-    setSelectedTemplate(template)
-    setShowPreviewModal(true)
-  }
+    setSelectedTemplate(template);
+    setShowPreviewModal(true);
+  };
 
   const handleLoadMore = () => {
-    setDisplayCount(prev => prev + 24)
-  }
+    setDisplayCount((prev) => prev + 24);
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="bg-white border-b border-gray-200 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Template Library</h1>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+            Template Library
+          </h1>
           <p className="text-lg text-gray-600">
-            {templatesManifest.length}+ professional templates to launch and grow your BCBA practice
+            {templatesManifest.length}+ professional templates to launch and
+            grow your BCBA practice
           </p>
         </div>
       </div>
@@ -115,14 +119,15 @@ export default function TemplatesPage() {
           </div>
 
           <div className="flex flex-wrap gap-2 mb-4">
-            {templateCategories.map(category => (
+            {templateCategories.map((category) => (
               <button
                 key={category.id}
                 onClick={() => handleCategoryChange(category.slug)}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
-                  (categoryFilter === category.slug || (categoryFilter === '' && category.slug === 'all'))
-                    ? 'bg-accent text-gray-900'
-                    : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
+                  categoryFilter === category.slug ||
+                  (categoryFilter === "" && category.slug === "all")
+                    ? "bg-accent text-gray-900"
+                    : "bg-white border border-gray-200 text-gray-700 hover:bg-gray-50"
                 }`}
               >
                 {category.name}
@@ -132,14 +137,14 @@ export default function TemplatesPage() {
 
           <div className="flex flex-wrap gap-2">
             <span className="text-sm text-gray-500 py-2">Filter by track:</span>
-            {tracks.slice(0, 6).map(track => (
+            {tracks.slice(0, 6).map((track) => (
               <button
                 key={track.code}
                 onClick={() => handleTrackChange(track.code)}
                 className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
                   trackFilter === track.code
-                    ? 'bg-accent text-gray-900'
-                    : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
+                    ? "bg-accent text-gray-900"
+                    : "bg-white border border-gray-200 text-gray-700 hover:bg-gray-50"
                 }`}
               >
                 {track.code}
@@ -150,12 +155,13 @@ export default function TemplatesPage() {
 
         <div className="mb-4">
           <p className="text-sm text-gray-600">
-            Showing {displayedTemplates.length} of {filteredTemplates.length} templates
+            Showing {displayedTemplates.length} of {filteredTemplates.length}{" "}
+            templates
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-          {displayedTemplates.map(template => (
+          {displayedTemplates.map((template) => (
             <TemplateCard
               key={template.id}
               template={template}
@@ -166,7 +172,9 @@ export default function TemplatesPage() {
 
         {displayedTemplates.length === 0 && (
           <div className="text-center py-12">
-            <p className="text-gray-500">No templates found matching your criteria.</p>
+            <p className="text-gray-500">
+              No templates found matching your criteria.
+            </p>
           </div>
         )}
 
@@ -189,5 +197,5 @@ export default function TemplatesPage() {
         />
       )}
     </div>
-  )
+  );
 }

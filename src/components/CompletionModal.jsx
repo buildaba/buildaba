@@ -1,7 +1,7 @@
-import { CheckCircle2, Eye, Share2 } from 'lucide-react'
+import { CheckCircle2, Eye, Share2 } from "lucide-react";
 
 export default function CompletionModal({ isOpen, onViewResults, onShare }) {
-  if (!isOpen) return null
+  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
@@ -18,7 +18,8 @@ export default function CompletionModal({ isOpen, onViewResults, onShare }) {
 
         {/* Subtext */}
         <p className="text-sm text-gray-600 mb-5">
-          We've analyzed your responses and created a personalized BCBA practice roadmap just for you.
+          We've analyzed your responses and created a personalized BCBA practice
+          roadmap just for you.
         </p>
 
         {/* CTAs */}
@@ -30,7 +31,7 @@ export default function CompletionModal({ isOpen, onViewResults, onShare }) {
             <Eye className="w-4 h-4" />
             View Your Roadmap
           </button>
-          
+
           <button
             onClick={onShare}
             className="w-full border border-gray-300 hover:bg-gray-50 text-gray-700 text-sm font-semibold py-2.5 px-6 rounded-lg transition flex items-center justify-center gap-2"
@@ -46,5 +47,5 @@ export default function CompletionModal({ isOpen, onViewResults, onShare }) {
         </p>
       </div>
     </div>
-  )
+  );
 }

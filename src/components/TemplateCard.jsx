@@ -1,7 +1,7 @@
-import { templateFormats } from '../data/templates/manifest'
+import { templateFormats } from "../data/templates/manifest";
 
 export default function TemplateCard({ template, onPreview }) {
-  const formatInfo = templateFormats[template.format]
+  const formatInfo = templateFormats[template.format];
 
   return (
     <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition">
@@ -44,5 +44,5 @@ export default function TemplateCard({ template, onPreview }) {
         </button>
       </div>
     </div>
-  )
+  );
 }

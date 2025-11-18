@@ -1,50 +1,66 @@
-import { useParams, Link } from 'react-router-dom'
-import { useState, useMemo, useEffect } from 'react'
-import { useAuth } from '../contexts/AuthContext'
-import { tracks } from '../data/tracks'
-import { getWidgetsByTrackCode, getCoreWidgets, getBusinessFitWidgets, getDeepDiveWidgets } from '../data/widgetsData'
-import ScoreWidget from '../components/ScoreWidget'
-import BusinessFitCard from '../components/BusinessFitCard'
-import SignupModal from '../components/SignupModal'
-import UpgradeModal from '../components/UpgradeModal'
-import MarketSignalsGrid from '../components/MarketSignalsGrid'
-import ShapeOfTrackWidget from '../components/ShapeOfTrackWidget'
-import BuildingPromptsWidget from '../components/BuildingPromptsWidget'
-import CategorizationWidget from '../components/CategorizationWidget'
-import CommunitySignalsWidget from '../components/CommunitySignalsWidget'
-import FrameworkFitGrid from '../components/FrameworkFitGrid'
-import OfferSection from '../components/OfferSection'
-import WhyNowSection from '../components/WhyNowSection'
-import ProofSignalsSection from '../components/ProofSignalsSection'
-import MarketGapSection from '../components/MarketGapSection'
-import ExecutionPlanSection from '../components/ExecutionPlanSection'
+import { useParams, Link } from "react-router-dom";
+import { useState, useMemo, useEffect } from "react";
+import { useAuth } from "../contexts/AuthContext";
+import { tracks } from "../data/tracks";
+import {
+  getWidgetsByTrackCode,
+  getCoreWidgets,
+  getBusinessFitWidgets,
+  getDeepDiveWidgets,
+} from "../data/widgetsData";
+import ScoreWidget from "../components/ScoreWidget";
+import BusinessFitCard from "../components/BusinessFitCard";
+import SignupModal from "../components/SignupModal";
+import UpgradeModal from "../components/UpgradeModal";
+import MarketSignalsGrid from "../components/MarketSignalsGrid";
+import ShapeOfTrackWidget from "../components/ShapeOfTrackWidget";
+import BuildingPromptsWidget from "../components/BuildingPromptsWidget";
+import CategorizationWidget from "../components/CategorizationWidget";
+import CommunitySignalsWidget from "../components/CommunitySignalsWidget";
+import FrameworkFitGrid from "../components/FrameworkFitGrid";
+import OfferSection from "../components/OfferSection";
+import WhyNowSection from "../components/WhyNowSection";
+import ProofSignalsSection from "../components/ProofSignalsSection";
+import MarketGapSection from "../components/MarketGapSection";
+import ExecutionPlanSection from "../components/ExecutionPlanSection";
 
 export default function TrackDashboard() {
-  const { trackSlug } = useParams()
-  const { user, userTier, authLoading } = useAuth()
-  const track = tracks.find(t => t.slug === trackSlug)
-  const [showSignupModal, setShowSignupModal] = useState(false)
-  const [showUpgradeModal, setShowUpgradeModal] = useState(false)
-  const [selectedWidget, setSelectedWidget] = useState(null)
+  const { trackSlug } = useParams();
+  const { user, userTier, authLoading } = useAuth();
+  const track = tracks.find((t) => t.slug === trackSlug);
+  const [showSignupModal, setShowSignupModal] = useState(false);
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
+  const [selectedWidget, setSelectedWidget] = useState(null);
 
   // Parent Coaching is free tier (requires signup), others are premium tier
-  const isFreeTrack = trackSlug === 'parent-coaching'
+  const isFreeTrack = trackSlug === "parent-coaching";
 
-  const coreWidgets = useMemo(() => track ? getCoreWidgets(track.code) : [], [track?.code])
-  const businessFitWidgets = useMemo(() => track ? getBusinessFitWidgets(track.code) : [], [track?.code])
-  const deepDiveWidgets = useMemo(() => track ? getDeepDiveWidgets(track.code) : [], [track?.code])
+  const coreWidgets = useMemo(
+    () => (track ? getCoreWidgets(track.code) : []),
+    [track?.code],
+  );
+  const businessFitWidgets = useMemo(
+    () => (track ? getBusinessFitWidgets(track.code) : []),
+    [track?.code],
+  );
+  const deepDiveWidgets = useMemo(
+    () => (track ? getDeepDiveWidgets(track.code) : []),
+    [track?.code],
+  );
 
   if (!track) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">Track not found</h1>
+          <h1 className="text-2xl font-bold text-gray-900 mb-4">
+            Track not found
+          </h1>
           <Link to="/tracks" className="text-accent hover:underline">
             Back to all tracks
           </Link>
         </div>
       </div>
-    )
+    );
   }
 
   if (authLoading) {
@@ -55,7 +71,7 @@ export default function TrackDashboard() {
           <p className="text-gray-600">Loading...</p>
         </div>
       </div>
-    )
+    );
   }
 
   // Require signup for all tracks
@@ -68,10 +84,9 @@ export default function TrackDashboard() {
             {track.name}
           </h1>
           <p className="text-gray-600 mb-6">
-            {isFreeTrack 
-              ? 'Sign up free to explore this practice model, including revenue projections, market analysis, and implementation roadmaps.'
-              : 'Upgrade to premium to access this practice model dashboard with detailed revenue projections, market analysis, and implementation roadmaps.'
-            }
+            {isFreeTrack
+              ? "Sign up free to explore this practice model, including revenue projections, market analysis, and implementation roadmaps."
+              : "Upgrade to premium to access this practice model dashboard with detailed revenue projections, market analysis, and implementation roadmaps."}
           </p>
           {isFreeTrack ? (
             <button
@@ -92,17 +107,17 @@ export default function TrackDashboard() {
             ← Back to homepage
           </Link>
         </div>
-        <SignupModal 
+        <SignupModal
           isOpen={showSignupModal}
           onClose={() => setShowSignupModal(false)}
           featureName={`${track.name} Dashboard`}
         />
       </div>
-    )
+    );
   }
 
   // Require premium for non-free tracks
-  if (!isFreeTrack && userTier === 'free') {
+  if (!isFreeTrack && userTier === "free") {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="bg-white border border-gray-200 rounded-lg p-8 max-w-md mx-4 text-center shadow-sm">
@@ -111,7 +126,9 @@ export default function TrackDashboard() {
             {track.name}
           </h1>
           <p className="text-gray-600 mb-6">
-            Upgrade to premium to unlock this practice model dashboard with detailed revenue projections, market analysis, and implementation roadmaps.
+            Upgrade to premium to unlock this practice model dashboard with
+            detailed revenue projections, market analysis, and implementation
+            roadmaps.
           </p>
           <Link
             to="/pricing"
@@ -124,39 +141,45 @@ export default function TrackDashboard() {
           </Link>
         </div>
       </div>
-    )
+    );
   }
 
   const handleWidgetClick = (widget) => {
-    if (widget.accessLevel === 'free') {
-      return
+    if (widget.accessLevel === "free") {
+      return;
     }
 
     if (!user) {
-      setSelectedWidget(widget)
-      setShowSignupModal(true)
-      return
+      setSelectedWidget(widget);
+      setShowSignupModal(true);
+      return;
     }
 
-    if ((widget.accessLevel === 'premium' || widget.accessLevel === 'preview') && userTier === 'free') {
-      setSelectedWidget(widget)
-      setShowUpgradeModal(true)
-      return
+    if (
+      (widget.accessLevel === "premium" || widget.accessLevel === "preview") &&
+      userTier === "free"
+    ) {
+      setSelectedWidget(widget);
+      setShowUpgradeModal(true);
+      return;
     }
-  }
+  };
 
   const getScoreColor = (score) => {
-    if (score >= 90) return 'text-green-600'
-    if (score >= 75) return 'text-blue-600'
-    if (score >= 60) return 'text-yellow-600'
-    return 'text-gray-600'
-  }
+    if (score >= 90) return "text-green-600";
+    if (score >= 75) return "text-blue-600";
+    if (score >= 60) return "text-yellow-600";
+    return "text-gray-600";
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="bg-white border-b border-gray-200 py-8">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link to="/tracks" className="text-accent hover:text-accent-dark mb-4 inline-block">
+          <Link
+            to="/tracks"
+            className="text-accent hover:text-accent-dark mb-4 inline-block"
+          >
             ← Back to all tracks
           </Link>
 
@@ -165,17 +188,23 @@ export default function TrackDashboard() {
               <div className="flex items-center gap-3 mb-3">
                 <span className="text-4xl">{track.iconEmoji}</span>
                 <div>
-                  <h1 className="text-3xl font-bold text-gray-900">{track.name}</h1>
-                  <span className={`inline-block mt-1 px-3 py-1 rounded text-sm font-medium ${
-                    track.isClinical 
-                      ? 'bg-amber-100 text-amber-800' 
-                      : 'bg-green-100 text-green-800'
-                  }`}>
-                    {track.isClinical ? 'Clinical Track' : 'Non-Clinical Track'}
+                  <h1 className="text-3xl font-bold text-gray-900">
+                    {track.name}
+                  </h1>
+                  <span
+                    className={`inline-block mt-1 px-3 py-1 rounded text-sm font-medium ${
+                      track.isClinical
+                        ? "bg-amber-100 text-amber-800"
+                        : "bg-green-100 text-green-800"
+                    }`}
+                  >
+                    {track.isClinical ? "Clinical Track" : "Non-Clinical Track"}
                   </span>
                 </div>
               </div>
-              <p className="text-lg text-gray-700 mt-3">{track.heroDescription}</p>
+              <p className="text-lg text-gray-700 mt-3">
+                {track.heroDescription}
+              </p>
             </div>
           </div>
 
@@ -183,8 +212,9 @@ export default function TrackDashboard() {
             <div className="mt-6 bg-amber-50 border border-amber-200 text-amber-900 p-4 rounded-lg">
               <h3 className="font-semibold mb-1">⚠️ Compliance Warning</h3>
               <p className="text-sm">
-                This track involves clinical services and requires strict adherence to BACB Ethics Code, 
-                HIPAA regulations, and state licensing requirements.
+                This track involves clinical services and requires strict
+                adherence to BACB Ethics Code, HIPAA regulations, and state
+                licensing requirements.
               </p>
             </div>
           )}
@@ -204,31 +234,42 @@ export default function TrackDashboard() {
             <h2 className="text-xl font-bold text-gray-900">BUSINESS FIT</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
-            {businessFitWidgets.slice(0, 3).map(widget => (
-              <div 
-                key={widget.widgetID} 
+            {businessFitWidgets.slice(0, 3).map((widget) => (
+              <div
+                key={widget.widgetID}
                 className="bg-white rounded-xl p-6 transition-all duration-200"
                 style={{
-                  boxShadow: 'inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)'
+                  boxShadow:
+                    "inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)",
                 }}
               >
-                <h3 className="font-semibold text-gray-900 mb-2">{widget.widgetName}</h3>
-                <p className="text-sm text-gray-600 mb-3">{widget.scoreLabel}</p>
-                {widget.widgetID === 'rev-potential' && (
+                <h3 className="font-semibold text-gray-900 mb-2">
+                  {widget.widgetName}
+                </h3>
+                <p className="text-sm text-gray-600 mb-3">
+                  {widget.scoreLabel}
+                </p>
+                {widget.widgetID === "rev-potential" && (
                   <div className="text-3xl font-bold text-gray-900">
-                    {track.revenueRangeMax >= 200000 ? '$$$' : track.revenueRangeMax >= 100000 ? '$$' : '$'}
+                    {track.revenueRangeMax >= 200000
+                      ? "$$$"
+                      : track.revenueRangeMax >= 100000
+                        ? "$$"
+                        : "$"}
                   </div>
                 )}
-                {widget.widgetID === 'setup-complexity' && widget.score !== null && (
-                  <div className="text-3xl font-bold text-gray-900">
-                    {widget.score}/10
-                  </div>
-                )}
-                {widget.widgetID === 'client-acquisition' && widget.score !== null && (
-                  <div className="text-3xl font-bold text-gray-900">
-                    {widget.score}/10
-                  </div>
-                )}
+                {widget.widgetID === "setup-complexity" &&
+                  widget.score !== null && (
+                    <div className="text-3xl font-bold text-gray-900">
+                      {widget.score}/10
+                    </div>
+                  )}
+                {widget.widgetID === "client-acquisition" &&
+                  widget.score !== null && (
+                    <div className="text-3xl font-bold text-gray-900">
+                      {widget.score}/10
+                    </div>
+                  )}
               </div>
             ))}
           </div>
@@ -258,20 +299,25 @@ export default function TrackDashboard() {
 
             {/* Deep-Dive Analysis */}
             <section>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Deep-Dive Analysis</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+                Deep-Dive Analysis
+              </h2>
               <div className="grid md:grid-cols-2 gap-4">
-                {deepDiveWidgets.map(widget => (
+                {deepDiveWidgets.map((widget) => (
                   <div
                     key={widget.widgetID}
                     onClick={() => handleWidgetClick(widget)}
                     className="bg-white rounded-xl p-5 hover:shadow-md transition-all duration-200 cursor-pointer"
                     style={{
-                      boxShadow: 'inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)'
+                      boxShadow:
+                        "inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)",
                     }}
                   >
                     <div className="flex items-center gap-3 mb-2">
                       <span className="text-2xl">{widget.iconEmoji}</span>
-                      <h3 className="text-base font-semibold text-gray-900">{widget.widgetName}</h3>
+                      <h3 className="text-base font-semibold text-gray-900">
+                        {widget.widgetName}
+                      </h3>
                     </div>
                     <p className="text-sm text-gray-600 mb-3">
                       {widget.shortSummary}
@@ -280,12 +326,12 @@ export default function TrackDashboard() {
                       <span className="text-accent text-sm font-medium">
                         {widget.ctaText} →
                       </span>
-                      {widget.accessLevel === 'premium' && (
+                      {widget.accessLevel === "premium" && (
                         <span className="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded">
                           Premium
                         </span>
                       )}
-                      {widget.accessLevel === 'preview' && (
+                      {widget.accessLevel === "preview" && (
                         <span className="text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
                           Preview
                         </span>
@@ -313,10 +359,11 @@ export default function TrackDashboard() {
               <CommunitySignalsWidget />
 
               {/* Conversion CTA */}
-              <div 
+              <div
                 className="bg-[#f8d481] text-gray-900 rounded-xl p-6 transition-all duration-200"
                 style={{
-                  boxShadow: 'inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)'
+                  boxShadow:
+                    "inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)",
                 }}
               >
                 <h3 className="text-lg font-bold mb-2">Ready to Launch?</h3>
@@ -337,21 +384,21 @@ export default function TrackDashboard() {
         </div>
       </div>
 
-      <SignupModal 
+      <SignupModal
         isOpen={showSignupModal}
         onClose={() => {
-          setShowSignupModal(false)
-          setSelectedWidget(null)
+          setShowSignupModal(false);
+          setSelectedWidget(null);
         }}
       />
-      
-      <UpgradeModal 
+
+      <UpgradeModal
         isOpen={showUpgradeModal}
         onClose={() => {
-          setShowUpgradeModal(false)
-          setSelectedWidget(null)
+          setShowUpgradeModal(false);
+          setSelectedWidget(null);
         }}
       />
     </div>
-  )
+  );
 }

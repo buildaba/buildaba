@@ -1,46 +1,46 @@
-import { Link, useNavigate } from 'react-router-dom'
-import { useState } from 'react'
-import { useAuth } from '../contexts/AuthContext'
-import { tracks } from '../data/tracks'
-import { templatesManifest } from '../data/templates/manifest'
-import { TOOLKIT_CATEGORIES } from '../data/practiceToolkitData'
-import { CheckCircle2, Clock, Zap, Lock, ChevronRight } from 'lucide-react'
-import ExitIntentPopup from '../components/ExitIntentPopup'
-import SignupModal from '../components/SignupModal'
-import heroImage from '@assets/images/hero-roadmap.png'
+import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useAuth } from "../contexts/AuthContext";
+import { tracks } from "../data/tracks";
+import { templatesManifest } from "../data/templates/manifest";
+import { TOOLKIT_CATEGORIES } from "../data/practiceToolkitData";
+import { CheckCircle2, Clock, Zap, Lock, ChevronRight } from "lucide-react";
+import ExitIntentPopup from "../components/ExitIntentPopup";
+import SignupModal from "../components/SignupModal";
+import heroImage from "@assets/images/hero-roadmap.png";
 
 export default function HomePage() {
-  const navigate = useNavigate()
-  const { user } = useAuth()
-  const [showSignupModal, setShowSignupModal] = useState(false)
-  const [signupContext, setSignupContext] = useState('') // 'models', 'toolkit', or ''
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const [showSignupModal, setShowSignupModal] = useState(false);
+  const [signupContext, setSignupContext] = useState(""); // 'models', 'toolkit', or ''
 
-  const featuredTemplates = templatesManifest.slice(0, 6)
+  const featuredTemplates = templatesManifest.slice(0, 6);
 
   const handleModelCardClick = (trackSlug) => {
-    if (trackSlug === 'parent-coaching') {
+    if (trackSlug === "parent-coaching") {
       // Parent coaching is free tier - navigate if logged in, else show signup
       if (user) {
-        navigate(`/track/${trackSlug}`)
+        navigate(`/track/${trackSlug}`);
       } else {
-        setSignupContext('models')
-        setShowSignupModal(true)
+        setSignupContext("models");
+        setShowSignupModal(true);
       }
     } else {
       // Other models require premium
-      navigate('/pricing')
+      navigate("/pricing");
     }
-  }
+  };
 
   const handleToolkitClick = () => {
-    setSignupContext('toolkit')
-    setShowSignupModal(true)
-  }
+    setSignupContext("toolkit");
+    setShowSignupModal(true);
+  };
 
   return (
     <div className="min-h-screen">
       <ExitIntentPopup />
-      
+
       {/* Hero Section */}
       <section className="bg-white py-16 md:py-24 border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -49,32 +49,45 @@ export default function HomePage() {
               <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-3 leading-tight">
                 Find Your Path to Independent BCBA Practice
               </h1>
-              
+
               <p className="text-lg text-gray-600 mb-6">
-                Take our 3-minute assessment to discover which practice model fits your goals, timeline, and budget.
+                Take our 3-minute assessment to discover which practice model
+                fits your goals, timeline, and budget.
               </p>
-              
+
               <div className="space-y-2 mb-8 text-base text-gray-700">
                 <p className="flex items-start gap-2">
-                  <span className="font-medium text-gray-900">Unsure if private practice is right for you?</span>
+                  <span className="font-medium text-gray-900">
+                    Unsure if private practice is right for you?
+                  </span>
                   <span className="text-gray-400">→</span>
-                  <span>This helps you <strong>decide</strong>.</span>
+                  <span>
+                    This helps you <strong>decide</strong>.
+                  </span>
                 </p>
                 <p className="flex items-start gap-2">
-                  <span className="font-medium text-gray-900">Have a practice model in mind?</span>
+                  <span className="font-medium text-gray-900">
+                    Have a practice model in mind?
+                  </span>
                   <span className="text-gray-400">→</span>
-                  <span>This helps you <strong>launch</strong>.</span>
+                  <span>
+                    This helps you <strong>launch</strong>.
+                  </span>
                 </p>
                 <p className="flex items-start gap-2">
-                  <span className="font-medium text-gray-900">Already running a business?</span>
+                  <span className="font-medium text-gray-900">
+                    Already running a business?
+                  </span>
                   <span className="text-gray-400">→</span>
-                  <span>This helps you <strong>scale</strong>.</span>
+                  <span>
+                    This helps you <strong>scale</strong>.
+                  </span>
                 </p>
               </div>
 
               <div className="mb-6">
-                <Link 
-                  to="/quiz/start" 
+                <Link
+                  to="/quiz/start"
                   className="inline-block bg-[#f8d481] text-gray-900 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-[#f5c961] transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 duration-200"
                 >
                   Get My Personalized Practice Roadmap
@@ -99,9 +112,9 @@ export default function HomePage() {
 
             <div className="hidden md:block">
               <div className="rounded-lg overflow-hidden shadow-lg">
-                <img 
-                  src={heroImage} 
-                  alt="BCBA Practice Development Roadmap: Journey from Idea to Revenue" 
+                <img
+                  src={heroImage}
+                  alt="BCBA Practice Development Roadmap: Journey from Idea to Revenue"
                   className="w-full h-auto"
                 />
               </div>
@@ -118,12 +131,13 @@ export default function HomePage() {
               Six Proven Practice Models
             </h2>
             <p className="text-lg text-gray-600">
-              Each model comes with detailed revenue projections, market analysis, and implementation roadmaps
+              Each model comes with detailed revenue projections, market
+              analysis, and implementation roadmaps
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {tracks.map(track => (
+            {tracks.map((track) => (
               <div
                 key={track.id}
                 className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition"
@@ -132,39 +146,53 @@ export default function HomePage() {
                   <div className="flex items-start gap-3">
                     <span className="text-3xl">{track.iconEmoji}</span>
                     <div className="flex-1">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-1">{track.name}</h3>
-                      <span className={`inline-block px-2 py-0.5 rounded text-xs font-medium ${
-                        track.isClinical 
-                          ? 'bg-amber-100 text-amber-800' 
-                          : 'bg-green-100 text-green-800'
-                      }`}>
-                        {track.isClinical ? 'Clinical' : 'Non-Clinical'}
+                      <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                        {track.name}
+                      </h3>
+                      <span
+                        className={`inline-block px-2 py-0.5 rounded text-xs font-medium ${
+                          track.isClinical
+                            ? "bg-amber-100 text-amber-800"
+                            : "bg-green-100 text-green-800"
+                        }`}
+                      >
+                        {track.isClinical ? "Clinical" : "Non-Clinical"}
                       </span>
                     </div>
                   </div>
-                  <span className={`px-2 py-1 text-xs font-medium rounded ${
-                    track.slug === 'parent-coaching'
-                      ? 'bg-gray-100 text-gray-700'
-                      : 'bg-green-50 text-green-700'
-                  }`}>
-                    {track.slug === 'parent-coaching' ? 'STANDARD' : 'PREMIUM'}
+                  <span
+                    className={`px-2 py-1 text-xs font-medium rounded ${
+                      track.slug === "parent-coaching"
+                        ? "bg-gray-100 text-gray-700"
+                        : "bg-green-50 text-green-700"
+                    }`}
+                  >
+                    {track.slug === "parent-coaching" ? "STANDARD" : "PREMIUM"}
                   </span>
                 </div>
-                
-                <p className="text-sm text-gray-600 mb-4 line-clamp-2">{track.description}</p>
+
+                <p className="text-sm text-gray-600 mb-4 line-clamp-2">
+                  {track.description}
+                </p>
 
                 <div className="space-y-2 text-sm mb-4">
                   <div className="flex justify-between">
                     <span className="text-gray-500">Overall Fit</span>
-                    <span className="font-semibold text-gray-900">{track.overallFitScore}/100</span>
+                    <span className="font-semibold text-gray-900">
+                      {track.overallFitScore}/100
+                    </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-500">Revenue Range</span>
-                    <span className="font-medium text-gray-900">{track.revenueRangeDisplay}</span>
+                    <span className="font-medium text-gray-900">
+                      {track.revenueRangeDisplay}
+                    </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-500">Time to Revenue</span>
-                    <span className="font-medium text-gray-900">{track.timeToRevenue}</span>
+                    <span className="font-medium text-gray-900">
+                      {track.timeToRevenue}
+                    </span>
                   </div>
                 </div>
 
@@ -172,7 +200,9 @@ export default function HomePage() {
                   onClick={() => handleModelCardClick(track.slug)}
                   className="w-full px-4 py-2 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 transition"
                 >
-                  {track.slug === 'parent-coaching' ? 'Sign Up to View' : 'Upgrade to Premium'}
+                  {track.slug === "parent-coaching"
+                    ? "Sign Up to View"
+                    : "Upgrade to Premium"}
                 </button>
               </div>
             ))}
@@ -188,31 +218,35 @@ export default function HomePage() {
               Practice Launch Toolkit
             </h2>
             <p className="text-lg text-gray-600">
-              22 actionable steps across 5 essential categories to launch your practice
+              22 actionable steps across 5 essential categories to launch your
+              practice
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
-            {TOOLKIT_CATEGORIES.map(category => (
+            {TOOLKIT_CATEGORIES.map((category) => (
               <div
                 key={category.id}
                 className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition"
               >
                 <div className="flex items-start justify-between mb-3">
                   <span className="text-3xl">
-                    {category.icon === 'building' && '🏢'}
-                    {category.icon === 'credit-card' && '💳'}
-                    {category.icon === 'shield' && '🛡️'}
-                    {category.icon === 'user-check' && '✅'}
-                    {category.icon === 'monitor' && '💻'}
+                    {category.icon === "building" && "🏢"}
+                    {category.icon === "credit-card" && "💳"}
+                    {category.icon === "shield" && "🛡️"}
+                    {category.icon === "user-check" && "✅"}
+                    {category.icon === "monitor" && "💻"}
                   </span>
                   <span className="px-2 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded">
                     STANDARD
                   </span>
                 </div>
-                <h3 className="font-semibold text-gray-900 mb-2">{category.title}</h3>
+                <h3 className="font-semibold text-gray-900 mb-2">
+                  {category.title}
+                </h3>
                 <p className="text-sm text-gray-600 mb-3">
-                  {category.steps.length} essential steps with state-specific guidance
+                  {category.steps.length} essential steps with state-specific
+                  guidance
                 </p>
                 <button
                   onClick={handleToolkitClick}
@@ -222,7 +256,7 @@ export default function HomePage() {
                 </button>
               </div>
             ))}
-            
+
             {/* AI Assistant Card */}
             <div className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition">
               <div className="flex items-start justify-between mb-3">
@@ -231,9 +265,12 @@ export default function HomePage() {
                   PREMIUM
                 </span>
               </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Practice Launch AI Assistant</h3>
+              <h3 className="font-semibold text-gray-900 mb-2">
+                Practice Launch AI Assistant
+              </h3>
               <p className="text-sm text-gray-600 mb-3">
-                Get instant answers about LLC formation, insurance requirements, state compliance, and more
+                Get instant answers about LLC formation, insurance requirements,
+                state compliance, and more
               </p>
               <Link
                 to="/pricing"
@@ -255,7 +292,8 @@ export default function HomePage() {
                 Professional Templates
               </h2>
               <p className="text-lg text-gray-600">
-                Browse {templatesManifest.length}+ templates to launch and grow your practice
+                Browse {templatesManifest.length}+ templates to launch and grow
+                your practice
               </p>
             </div>
             <Link
@@ -268,7 +306,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredTemplates.map(template => (
+            {featuredTemplates.map((template) => (
               <div
                 key={template.id}
                 className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition"
@@ -308,7 +346,8 @@ export default function HomePage() {
               Premium Features
             </h2>
             <p className="text-lg text-gray-600">
-              Advanced tools for compliance, audit defense, and professional development
+              Advanced tools for compliance, audit defense, and professional
+              development
             </p>
           </div>
 
@@ -324,7 +363,8 @@ export default function HomePage() {
                 Compliance Operating System
               </h3>
               <p className="text-gray-600 mb-4">
-                Hierarchical compliance framework with state-specific requirements, audit checklists, and risk assessments
+                Hierarchical compliance framework with state-specific
+                requirements, audit checklists, and risk assessments
               </p>
               <Link
                 to="/pricing"
@@ -345,7 +385,8 @@ export default function HomePage() {
                 Audit Defense Toolkit
               </h3>
               <p className="text-gray-600 mb-4">
-                Prepare for BACB ethics complaints with evidence checklists, documentation guides, and response templates
+                Prepare for BACB ethics complaints with evidence checklists,
+                documentation guides, and response templates
               </p>
               <Link
                 to="/pricing"
@@ -366,7 +407,8 @@ export default function HomePage() {
                 Advanced CEU Features
               </h3>
               <p className="text-gray-600 mb-4">
-                Certificate vault, automatic audit packet generation, and compliance tracking for BACB recertification
+                Certificate vault, automatic audit packet generation, and
+                compliance tracking for BACB recertification
               </p>
               <Link
                 to="/pricing"
@@ -379,14 +421,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      <SignupModal 
+      <SignupModal
         isOpen={showSignupModal}
         onClose={() => {
-          setShowSignupModal(false)
-          setSignupContext('')
+          setShowSignupModal(false);
+          setSignupContext("");
         }}
-        featureName={signupContext === 'models' ? 'Practice Model Comparison' : signupContext === 'toolkit' ? 'Practice Launch Toolkit' : 'Build ABA'}
+        featureName={
+          signupContext === "models"
+            ? "Practice Model Comparison"
+            : signupContext === "toolkit"
+              ? "Practice Launch Toolkit"
+              : "Build ABA"
+        }
       />
     </div>
-  )
+  );
 }

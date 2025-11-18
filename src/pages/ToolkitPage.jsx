@@ -1,5 +1,5 @@
-import PracticeLaunchToolkit from '../components/PracticeLaunchToolkit'
-import PracticeAIChat from '../components/PracticeAIChat'
+import PracticeLaunchToolkit from "../components/PracticeLaunchToolkit";
+import PracticeAIChat from "../components/PracticeAIChat";
 
 export default function ToolkitPage() {
   return (
@@ -10,7 +10,8 @@ export default function ToolkitPage() {
             Practice Launch Toolkit
           </h1>
           <p className="text-gray-600">
-            Complete these 22 essential steps to launch your independent BCBA practice
+            Complete these 22 essential steps to launch your independent BCBA
+            practice
           </p>
         </div>
 
@@ -21,5 +22,5 @@ export default function ToolkitPage() {
         </div>
       </div>
     </div>
-  )
+  );
 }

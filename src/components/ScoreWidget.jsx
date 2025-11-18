@@ -8,5 +8,5 @@ export default function ScoreWidget({ title, score, description }) {
       </div>
       <p className="text-sm text-gray-600">{description}</p>
     </div>
-  )
+  );
 }

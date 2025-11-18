@@ -1,35 +1,35 @@
-const isDevelopment = import.meta.env.MODE === 'development'
+const isDevelopment = import.meta.env.MODE === "development";
 
 class Logger {
   log(...args) {
     if (isDevelopment) {
-      console.log(...args)
+      console.log(...args);
     }
   }
 
   error(...args) {
     if (isDevelopment) {
-      console.error(...args)
+      console.error(...args);
     }
   }
 
   warn(...args) {
     if (isDevelopment) {
-      console.warn(...args)
+      console.warn(...args);
     }
   }
 
   info(...args) {
     if (isDevelopment) {
-      console.info(...args)
+      console.info(...args);
     }
   }
 
   debug(...args) {
     if (isDevelopment) {
-      console.debug(...args)
+      console.debug(...args);
     }
   }
 }
 
-export const logger = new Logger()
+export const logger = new Logger();

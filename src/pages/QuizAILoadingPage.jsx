@@ -1,128 +1,132 @@
-import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { CheckCircle2 } from 'lucide-react'
-import { supabase } from '../lib/supabase'
-import { useAuth } from '../contexts/AuthContext'
-import { calculateQuizResults } from '../utils/quizMapping'
-import { assignArchetype } from '../utils/archetypeMapping'
-import SignupModal from '../components/SignupModal'
-import SignInModal from '../components/SignInModal'
-import CompletionModal from '../components/CompletionModal'
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { CheckCircle2 } from "lucide-react";
+import { supabase } from "../lib/supabase";
+import { useAuth } from "../contexts/AuthContext";
+import { calculateQuizResults } from "../utils/quizMapping";
+import { assignArchetype } from "../utils/archetypeMapping";
+import SignupModal from "../components/SignupModal";
+import SignInModal from "../components/SignInModal";
+import CompletionModal from "../components/CompletionModal";
 
 export default function QuizAILoadingPage() {
-  const navigate = useNavigate()
-  const { user } = useAuth()
-  const [showSignupModal, setShowSignupModal] = useState(false)
-  const [showSignInModal, setShowSignInModal] = useState(false)
-  const [showCompletionModal, setShowCompletionModal] = useState(false)
-  const [quizResultId, setQuizResultId] = useState(null)
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const [showSignupModal, setShowSignupModal] = useState(false);
+  const [showSignInModal, setShowSignInModal] = useState(false);
+  const [showCompletionModal, setShowCompletionModal] = useState(false);
+  const [quizResultId, setQuizResultId] = useState(null);
 
   useEffect(() => {
     if (!quizResultId) {
       // Initial run - save quiz results
-      saveQuizResultsAndRedirect()
+      saveQuizResultsAndRedirect();
     } else if (user && quizResultId) {
       // User just authenticated, show completion modal
-      const pendingResultId = localStorage.getItem('pendingQuizResultId')
+      const pendingResultId = localStorage.getItem("pendingQuizResultId");
       if (pendingResultId) {
         // Don't remove pendingQuizResultId here - let CompletionModal handlers do it when user clicks a button
-        setShowCompletionModal(true)
+        setShowCompletionModal(true);
       }
     }
-  }, [navigate, user, quizResultId])
+  }, [navigate, user, quizResultId]);
 
   const saveQuizResultsAndRedirect = async () => {
     try {
       // Get quiz answers from localStorage
-      const quizAnswersJson = localStorage.getItem('quizAnswers')
+      const quizAnswersJson = localStorage.getItem("quizAnswers");
       if (!quizAnswersJson) {
-        navigate('/quiz', { replace: true })
-        return
+        navigate("/quiz", { replace: true });
+        return;
       }
 
-      const data = JSON.parse(quizAnswersJson)
-      console.log('Parsed quiz data:', data)
-      
-      const answersObj = data.answers || data
-      console.log('Answers object:', answersObj)
+      const data = JSON.parse(quizAnswersJson);
+      console.log("Parsed quiz data:", data);
+
+      const answersObj = data.answers || data;
+      console.log("Answers object:", answersObj);
 
       // Ensure answersObj is properly formatted
-      if (!answersObj || typeof answersObj !== 'object') {
-        throw new Error('Invalid quiz answers format')
+      if (!answersObj || typeof answersObj !== "object") {
+        throw new Error("Invalid quiz answers format");
       }
 
       // Calculate results
-      console.log('Calculating quiz results...')
-      const answers = Array.isArray(answersObj) ? answersObj : Object.values(answersObj)
-      console.log('Answers array for calculation:', answers)
-      
-      const tracksArray = calculateQuizResults(answers)
-      console.log('Track scores array:', tracksArray)
-      
+      console.log("Calculating quiz results...");
+      const answers = Array.isArray(answersObj)
+        ? answersObj
+        : Object.values(answersObj);
+      console.log("Answers array for calculation:", answers);
+
+      const tracksArray = calculateQuizResults(answers);
+      console.log("Track scores array:", tracksArray);
+
       // Convert tracks array to object format for database storage
-      const practiceModelScores = {}
-      tracksArray.forEach(track => {
+      const practiceModelScores = {};
+      tracksArray.forEach((track) => {
         practiceModelScores[track.code] = {
           score: track.score,
           normalizedScore: track.percentage,
           name: track.name,
           slug: track.slug,
-          category: track.category
-        }
-      })
-      console.log('Practice model scores object:', practiceModelScores)
-      
-      const archetypeResult = assignArchetype(answersObj)
-      console.log('Archetype result:', archetypeResult)
+          category: track.category,
+        };
+      });
+      console.log("Practice model scores object:", practiceModelScores);
+
+      const archetypeResult = assignArchetype(answersObj);
+      console.log("Archetype result:", archetypeResult);
 
       // Save to quiz_results table (shareable)
       const { data: quizResult, error } = await supabase
-        .from('quiz_results')
+        .from("quiz_results")
         .insert({
           user_id: user?.id || null,
           answers: answersObj,
           archetype_id: archetypeResult?.archetypeId || null,
-          practice_model_scores: practiceModelScores
+          practice_model_scores: practiceModelScores,
         })
-        .select('id')
-        .single()
+        .select("id")
+        .single();
 
       if (error) {
-        console.error('Error saving quiz results:', error)
-        alert(`Failed to save quiz results: ${error.message}. Please try again.`)
-        navigate('/quiz/start', { replace: true })
-        return
+        console.error("Error saving quiz results:", error);
+        alert(
+          `Failed to save quiz results: ${error.message}. Please try again.`,
+        );
+        navigate("/quiz/start", { replace: true });
+        return;
       }
 
       // Wait for animation to complete (3 seconds)
-      await new Promise(resolve => setTimeout(resolve, 3000))
+      await new Promise((resolve) => setTimeout(resolve, 3000));
 
       // Store result ID
-      setQuizResultId(quizResult.id)
+      setQuizResultId(quizResult.id);
 
       // Check if user is authenticated
       if (!user) {
         // Store result ID in localStorage for post-signup redirect
-        localStorage.setItem('pendingQuizResultId', quizResult.id)
+        localStorage.setItem("pendingQuizResultId", quizResult.id);
         // Show signup modal
-        setShowSignupModal(true)
+        setShowSignupModal(true);
       } else {
         // User is authenticated, clear any stale pending IDs and show completion modal
-        localStorage.removeItem('pendingQuizResultId')
-        setShowCompletionModal(true)
+        localStorage.removeItem("pendingQuizResultId");
+        setShowCompletionModal(true);
       }
     } catch (error) {
-      console.error('Error in saveQuizResultsAndRedirect:', error)
-      alert(`An error occurred: ${error.message}. Please try again.`)
-      navigate('/quiz/start', { replace: true })
+      console.error("Error in saveQuizResultsAndRedirect:", error);
+      alert(`An error occurred: ${error.message}. Please try again.`);
+      navigate("/quiz/start", { replace: true });
     }
-  }
+  };
 
   const steps = [
-    { text: 'Analyzing your business stage and goals', delay: 0 },
-    { text: 'Identifying optimal strategies for your situation', delay: 800 },
-    { text: 'Generating your personalized action plan', delay: 1600 }
-  ]
+    { text: "Analyzing your business stage and goals", delay: 0 },
+    { text: "Identifying optimal strategies for your situation", delay: 800 },
+    { text: "Generating your personalized action plan", delay: 1600 },
+  ];
 
   return (
     <>
@@ -143,13 +147,14 @@ export default function QuizAILoadingPage() {
             </h1>
 
             <p className="text-sm text-gray-600 text-center mb-8">
-              Our AI is analyzing your responses to create a custom business strategy tailored specifically to your goals and situation.
+              Our AI is analyzing your responses to create a custom business
+              strategy tailored specifically to your goals and situation.
             </p>
 
             {/* Progress Steps */}
             <div className="space-y-3">
               {steps.map((step, index) => (
-                <AnimatedStep 
+                <AnimatedStep
                   key={index}
                   text={step.text}
                   delay={step.delay}
@@ -172,18 +177,18 @@ export default function QuizAILoadingPage() {
       <SignupModal
         isOpen={showSignupModal}
         onClose={() => {
-          setShowSignupModal(false)
+          setShowSignupModal(false);
           // Clear pending result ID and quiz answers to prevent bypass
-          localStorage.removeItem('pendingQuizResultId')
-          localStorage.removeItem('quizAnswers')
+          localStorage.removeItem("pendingQuizResultId");
+          localStorage.removeItem("quizAnswers");
           // After closing without signup, go to quiz start
           if (!user) {
-            navigate('/quiz/start', { replace: true })
+            navigate("/quiz/start", { replace: true });
           }
         }}
         onSignInClick={() => {
-          setShowSignupModal(false)
-          setShowSignInModal(true)
+          setShowSignupModal(false);
+          setShowSignInModal(true);
         }}
       />
 
@@ -191,18 +196,18 @@ export default function QuizAILoadingPage() {
       <SignInModal
         isOpen={showSignInModal}
         onClose={() => {
-          setShowSignInModal(false)
+          setShowSignInModal(false);
           // Clear pending result ID and quiz answers to prevent bypass
-          localStorage.removeItem('pendingQuizResultId')
-          localStorage.removeItem('quizAnswers')
+          localStorage.removeItem("pendingQuizResultId");
+          localStorage.removeItem("quizAnswers");
           // After closing without signin, go to quiz start
           if (!user) {
-            navigate('/quiz/start', { replace: true })
+            navigate("/quiz/start", { replace: true });
           }
         }}
         onSignUpClick={() => {
-          setShowSignInModal(false)
-          setShowSignupModal(true)
+          setShowSignInModal(false);
+          setShowSignupModal(true);
         }}
       />
 
@@ -210,48 +215,50 @@ export default function QuizAILoadingPage() {
       <CompletionModal
         isOpen={showCompletionModal}
         onViewResults={() => {
-          setShowCompletionModal(false)
+          setShowCompletionModal(false);
           // Prefer fresh quizResultId over stale pendingQuizResultId
-          const resultId = quizResultId || localStorage.getItem('pendingQuizResultId')
+          const resultId =
+            quizResultId || localStorage.getItem("pendingQuizResultId");
           if (resultId) {
-            localStorage.removeItem('pendingQuizResultId')
-            navigate(`/quiz/results/${resultId}`, { replace: true })
+            localStorage.removeItem("pendingQuizResultId");
+            navigate(`/quiz/results/${resultId}`, { replace: true });
           }
         }}
         onShare={() => {
-          setShowCompletionModal(false)
+          setShowCompletionModal(false);
           // Prefer fresh quizResultId over stale pendingQuizResultId
-          const resultId = quizResultId || localStorage.getItem('pendingQuizResultId')
+          const resultId =
+            quizResultId || localStorage.getItem("pendingQuizResultId");
           if (resultId) {
-            const shareUrl = `${window.location.origin}/quiz/results/${resultId}`
-            navigator.clipboard.writeText(shareUrl)
-            localStorage.removeItem('pendingQuizResultId')
-            navigate(`/quiz/results/${resultId}`, { replace: true })
+            const shareUrl = `${window.location.origin}/quiz/results/${resultId}`;
+            navigator.clipboard.writeText(shareUrl);
+            localStorage.removeItem("pendingQuizResultId");
+            navigate(`/quiz/results/${resultId}`, { replace: true });
           }
         }}
       />
     </>
-  )
+  );
 }
 
 function AnimatedStep({ text, delay, index }) {
-  const [isVisible, setIsVisible] = useState(false)
-  const [isComplete, setIsComplete] = useState(false)
+  const [isVisible, setIsVisible] = useState(false);
+  const [isComplete, setIsComplete] = useState(false);
 
   useEffect(() => {
     const visibleTimer = setTimeout(() => {
-      setIsVisible(true)
-    }, delay)
+      setIsVisible(true);
+    }, delay);
 
     const completeTimer = setTimeout(() => {
-      setIsComplete(true)
-    }, delay + 1200)
+      setIsComplete(true);
+    }, delay + 1200);
 
     return () => {
-      clearTimeout(visibleTimer)
-      clearTimeout(completeTimer)
-    }
-  }, [delay])
+      clearTimeout(visibleTimer);
+      clearTimeout(completeTimer);
+    };
+  }, [delay]);
 
   if (!isVisible) {
     return (
@@ -259,11 +266,13 @@ function AnimatedStep({ text, delay, index }) {
         <div className="w-5 h-5" />
         <span className="text-sm text-gray-600">{text}</span>
       </div>
-    )
+    );
   }
 
   return (
-    <div className={`flex items-center gap-2.5 transition-opacity duration-500 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
+    <div
+      className={`flex items-center gap-2.5 transition-opacity duration-500 ${isVisible ? "opacity-100" : "opacity-0"}`}
+    >
       {isComplete ? (
         <CheckCircle2 className="w-5 h-5 text-[#FF6B58] flex-shrink-0" />
       ) : (
@@ -271,9 +280,11 @@ function AnimatedStep({ text, delay, index }) {
           <div className="w-2.5 h-2.5 bg-[#FF6B58] rounded-full animate-pulse" />
         </div>
       )}
-      <span className={`text-sm ${isComplete ? 'text-gray-900 font-medium' : 'text-gray-600'}`}>
+      <span
+        className={`text-sm ${isComplete ? "text-gray-900 font-medium" : "text-gray-600"}`}
+      >
         {text}
       </span>
     </div>
-  )
+  );
 }

@@ -9,5 +9,5 @@ export default function BusinessFitCard({ title, value, icon }) {
         <div className="text-2xl">{icon}</div>
       </div>
     </div>
-  )
+  );
 }

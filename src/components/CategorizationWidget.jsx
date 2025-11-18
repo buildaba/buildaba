@@ -3,7 +3,8 @@ export default function CategorizationWidget({ track }) {
     <div
       className="bg-white rounded-xl p-6 transition-all duration-200"
       style={{
-        boxShadow: 'inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)'
+        boxShadow:
+          "inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)",
       }}
     >
       {/* Header */}
@@ -19,15 +20,17 @@ export default function CategorizationWidget({ track }) {
           <div>
             <h3 className="text-sm font-bold text-gray-900 mb-2">Type</h3>
             <p className="text-sm text-gray-700">
-              {track.isClinical ? 'Clinical Service' : 'Educational Service'}
+              {track.isClinical ? "Clinical Service" : "Educational Service"}
             </p>
           </div>
           <div>
             <h3 className="text-sm font-bold text-gray-900 mb-2">Market</h3>
             <p className="text-sm text-gray-700">
-              {track.code === 'PC' ? 'B2C (Direct to Parent)' : 
-               track.code === 'SC' ? 'B2B (Schools & Districts)' : 
-               'B2C/B2B Hybrid'}
+              {track.code === "PC"
+                ? "B2C (Direct to Parent)"
+                : track.code === "SC"
+                  ? "B2B (Schools & Districts)"
+                  : "B2C/B2B Hybrid"}
             </p>
           </div>
         </div>
@@ -37,22 +40,30 @@ export default function CategorizationWidget({ track }) {
           <div>
             <h3 className="text-sm font-bold text-gray-900 mb-2">Target</h3>
             <p className="text-sm text-gray-700">
-              {track.code === 'PC' ? 'Parents & Caregivers' : 
-               track.code === 'SC' ? 'School Administrators' : 
-               'Families & Providers'}
+              {track.code === "PC"
+                ? "Parents & Caregivers"
+                : track.code === "SC"
+                  ? "School Administrators"
+                  : "Families & Providers"}
             </p>
           </div>
           <div>
-            <h3 className="text-sm font-bold text-gray-900 mb-2">Revenue Model</h3>
+            <h3 className="text-sm font-bold text-gray-900 mb-2">
+              Revenue Model
+            </h3>
             <p className="text-sm text-gray-700">
-              {track.isClinical ? 'Insurance + Private Pay' : 'Subscription + Services'}
+              {track.isClinical
+                ? "Insurance + Private Pay"
+                : "Subscription + Services"}
             </p>
           </div>
         </div>
 
         {/* Track Overview */}
         <div>
-          <h3 className="text-sm font-bold text-gray-900 mb-2">Track Overview</h3>
+          <h3 className="text-sm font-bold text-gray-900 mb-2">
+            Track Overview
+          </h3>
           <p className="text-sm text-gray-700 leading-relaxed">
             {track.description}
           </p>
@@ -60,15 +71,17 @@ export default function CategorizationWidget({ track }) {
 
         {/* Clinical Classification */}
         <div>
-          <h3 className="text-sm font-bold text-gray-900 mb-3">Clinical Classification</h3>
+          <h3 className="text-sm font-bold text-gray-900 mb-3">
+            Clinical Classification
+          </h3>
           <div className="inline-flex items-center gap-2 px-3 py-2 bg-gray-50 rounded-lg border border-gray-200">
-            <span className="text-lg">{track.isClinical ? '📋' : '✅'}</span>
+            <span className="text-lg">{track.isClinical ? "📋" : "✅"}</span>
             <span className="text-sm font-medium text-gray-900">
-              {track.isClinical ? 'Clinical' : 'Non-Clinical'}
+              {track.isClinical ? "Clinical" : "Non-Clinical"}
             </span>
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }

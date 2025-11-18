@@ -1,8 +1,8 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { useAuth } from '../contexts/AuthContext'
-import { 
-  Target, 
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
+import {
+  Target,
   Shield,
   Rocket,
   GraduationCap,
@@ -10,22 +10,22 @@ import {
   ExternalLink,
   Users,
   ChevronRight,
-  Lock
-} from 'lucide-react'
-import CEUProgressWidget from '../components/CEUProgressWidget'
-import ComplianceSystem from '../components/ComplianceSystem'
-import AuditDefenseToolkit from '../components/AuditDefenseToolkit'
-import ToolkitPreviewCard from '../components/ToolkitPreviewCard'
-import UpgradeModal from '../components/UpgradeModal'
-import LockedFeatureCard from '../components/LockedFeatureCard'
-import FoundationsCourseCard from '../components/FoundationsCourseCard'
-import PracticeAIChat from '../components/PracticeAIChat'
+  Lock,
+} from "lucide-react";
+import CEUProgressWidget from "../components/CEUProgressWidget";
+import ComplianceSystem from "../components/ComplianceSystem";
+import AuditDefenseToolkit from "../components/AuditDefenseToolkit";
+import ToolkitPreviewCard from "../components/ToolkitPreviewCard";
+import UpgradeModal from "../components/UpgradeModal";
+import LockedFeatureCard from "../components/LockedFeatureCard";
+import FoundationsCourseCard from "../components/FoundationsCourseCard";
+import PracticeAIChat from "../components/PracticeAIChat";
 
 export default function DashboardHome() {
-  const { userTier } = useAuth()
-  const [showUpgradeModal, setShowUpgradeModal] = useState(false)
+  const { userTier } = useAuth();
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
-  const isPaid = userTier === 'paid'
+  const isPaid = userTier === "paid";
 
   return (
     <div>
@@ -35,7 +35,8 @@ export default function DashboardHome() {
           Your Practice Launch Toolkit
         </h1>
         <p className="text-sm text-gray-600">
-          Fast-track your independent practice launch with essential guides and calculators — no guesswork
+          Fast-track your independent practice launch with essential guides and
+          calculators — no guesswork
         </p>
       </div>
 
@@ -55,7 +56,8 @@ export default function DashboardHome() {
           Complete Your 3-Minute Practice Model Assessment
         </h2>
         <p className="text-sm text-gray-600 mb-4">
-          Get personalized recommendations for your top 3 practice models based on your goals, experience, and constraints.
+          Get personalized recommendations for your top 3 practice models based
+          on your goals, experience, and constraints.
         </p>
         <Link
           to="/quiz/start"
@@ -71,11 +73,16 @@ export default function DashboardHome() {
         {!isPaid && (
           <div className="mb-6">
             <div className="flex items-center gap-3 mb-2">
-              <h2 className="text-base font-semibold text-gray-900">Skip the Line</h2>
-              <span className="text-sm text-gray-600">→ Fast-track with expert guidance</span>
+              <h2 className="text-base font-semibold text-gray-900">
+                Skip the Line
+              </h2>
+              <span className="text-sm text-gray-600">
+                → Fast-track with expert guidance
+              </span>
             </div>
             <p className="text-sm text-gray-600">
-              Join 200+ BCBAs who are building independent practices with complete systems
+              Join 200+ BCBAs who are building independent practices with
+              complete systems
             </p>
           </div>
         )}
@@ -91,7 +98,9 @@ export default function DashboardHome() {
 
             {/* Learning Path */}
             <div>
-              <h3 className="text-base font-semibold text-gray-900 mb-2">Learning Path</h3>
+              <h3 className="text-base font-semibold text-gray-900 mb-2">
+                Learning Path
+              </h3>
               <p className="text-sm text-gray-600 mb-6">
                 Launch your independent practice in 6 months
               </p>
@@ -148,9 +157,9 @@ export default function DashboardHome() {
                 title="CEU Tracker"
                 description="Never miss a BACB recertification deadline"
                 features={[
-                  'Track 32 CEU hours across 4 categories',
-                  'Auto-generate BACB audit packets',
-                  'Certificate vault with secure storage'
+                  "Track 32 CEU hours across 4 categories",
+                  "Auto-generate BACB audit packets",
+                  "Certificate vault with secure storage",
                 ]}
                 onUpgrade={() => setShowUpgradeModal(true)}
               />
@@ -159,9 +168,9 @@ export default function DashboardHome() {
                 title="Compliance Operating System"
                 description="4 essential frameworks to protect your practice"
                 features={[
-                  'HIPAA-ready operations kit',
-                  'Ethics guardrails with BACB scenarios',
-                  'Client agreements & money systems'
+                  "HIPAA-ready operations kit",
+                  "Ethics guardrails with BACB scenarios",
+                  "Client agreements & money systems",
                 ]}
                 onUpgrade={() => setShowUpgradeModal(true)}
               />
@@ -170,9 +179,9 @@ export default function DashboardHome() {
                 title="Audit Defense Toolkit"
                 description="Stay audit-ready with documentation systems"
                 features={[
-                  'Medicaid audit prep & triggers',
-                  'Payer credentialing shortcuts',
-                  'Clinical documentation templates'
+                  "Medicaid audit prep & triggers",
+                  "Payer credentialing shortcuts",
+                  "Clinical documentation templates",
                 ]}
                 onUpgrade={() => setShowUpgradeModal(true)}
               />
@@ -192,7 +201,9 @@ export default function DashboardHome() {
 
       {/* Quick Links - Full Width */}
       <section className="mb-10">
-        <h2 className="text-base font-semibold text-gray-900 mb-2">Quick Links</h2>
+        <h2 className="text-base font-semibold text-gray-900 mb-2">
+          Quick Links
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <QuickLink
             title="Template Library"
@@ -227,12 +238,12 @@ export default function DashboardHome() {
         <UpgradeModal onClose={() => setShowUpgradeModal(false)} />
       )}
     </div>
-  )
+  );
 }
 
 // Course Card
 function CourseCard({ title, description, isFree, isPaid, link, onUpgrade }) {
-  const canAccess = isFree || isPaid
+  const canAccess = isFree || isPaid;
 
   if (isFree && link) {
     return (
@@ -255,7 +266,7 @@ function CourseCard({ title, description, isFree, isPaid, link, onUpgrade }) {
           <ChevronRight className="w-4 h-4 ml-1" />
         </div>
       </a>
-    )
+    );
   }
 
   return (
@@ -272,21 +283,23 @@ function CourseCard({ title, description, isFree, isPaid, link, onUpgrade }) {
         onClick={canAccess ? undefined : onUpgrade}
         className={`w-full px-4 py-2 rounded-lg text-sm font-medium transition ${
           canAccess
-            ? 'bg-accent text-gray-900 hover:bg-yellow-400'
-            : 'bg-gray-100 text-gray-500 cursor-not-allowed'
+            ? "bg-accent text-gray-900 hover:bg-yellow-400"
+            : "bg-gray-100 text-gray-500 cursor-not-allowed"
         }`}
         disabled={!canAccess}
       >
-        {canAccess ? 'Start Course' : 'Upgrade to Access'}
+        {canAccess ? "Start Course" : "Upgrade to Access"}
       </button>
     </div>
-  )
+  );
 }
 
 // Quick Link
 function QuickLink({ title, description, link, icon: Icon, external }) {
-  const Component = external ? 'a' : Link
-  const linkProps = external ? { href: link, target: "_blank", rel: "noopener noreferrer" } : { to: link }
+  const Component = external ? "a" : Link;
+  const linkProps = external
+    ? { href: link, target: "_blank", rel: "noopener noreferrer" }
+    : { to: link };
 
   return (
     <Component
@@ -304,5 +317,5 @@ function QuickLink({ title, description, link, icon: Icon, external }) {
       </div>
       <p className="text-xs text-gray-600 leading-relaxed">{description}</p>
     </Component>
-  )
+  );
 }

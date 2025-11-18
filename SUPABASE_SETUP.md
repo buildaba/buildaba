@@ -46,6 +46,7 @@
 ### Migration Order (run in this exact sequence):
 
 #### 1. Initial Schema (Core Tables)
+
 1. Go to your Supabase project dashboard
 2. Navigate to **SQL Editor**
 3. Copy the contents of `supabase/migrations/001_initial_schema.sql`
@@ -55,6 +56,7 @@
 **Creates:** `profiles`, `memberships`, `profile_specializations`, `profile_preferences`, `profile_constraints`, `user_activity` tables with RLS policies.
 
 #### 2. Quiz & Progress System
+
 1. In the same SQL Editor
 2. Copy the contents of `supabase/migrations/001_quiz_and_progress.sql`
 3. Paste and click **Run**
@@ -62,6 +64,7 @@
 **Creates:** `quiz_responses`, `progress_states`, `track_scores` tables with RLS policies.
 
 #### 3. CEU Tracker System
+
 1. In the same SQL Editor
 2. Copy the contents of `supabase/migrations/002_ceu_tracker.sql`
 3. Paste and click **Run**
@@ -69,7 +72,9 @@
 **Creates:** `certification_cycles`, `ceu_entries`, `ceu_certificates` tables with RLS policies, plus helper functions for CEU progress calculation and storage bucket for certificate uploads.
 
 ### Verification:
+
 After running all migrations, verify tables exist:
+
 - Go to **Database** > **Tables** in Supabase dashboard
 - You should see all 12 tables listed above
 - Each table should show RLS enabled (shield icon)
@@ -77,6 +82,7 @@ After running all migrations, verify tables exist:
 ## Database Schema Overview
 
 **Core Tables:**
+
 - `profiles` - BCBA user profile data (linked to Supabase Auth)
 - `memberships` - Free vs paid tier tracking ($87/month Premium, $777/year Annual)
 - `profile_specializations` - User's ABA specializations
@@ -84,11 +90,13 @@ After running all migrations, verify tables exist:
 - `profile_constraints` - Red flags to avoid
 
 **Quiz & Progress:**
+
 - `quiz_responses` - Practice Model Assessment answers
 - `progress_states` - User milestone completion tracking
 - `track_scores` - Practice model recommendations and scores
 
 **CEU Tracker (Freemium Feature):**
+
 - `certification_cycles` - 2-year BACB recertification cycles
 - `ceu_entries` - Individual CEU course entries (unlimited for all users)
 - `ceu_certificates` - Uploaded certificate PDFs (premium feature, 7-year archive)

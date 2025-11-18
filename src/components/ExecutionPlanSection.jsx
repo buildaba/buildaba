@@ -1,124 +1,129 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight } from "lucide-react";
 
 export default function ExecutionPlanSection({ track }) {
   const getExecutionPlan = () => {
-    if (track.trackCode === 'PC') {
+    if (track.trackCode === "PC") {
       return {
-        headline: 'Your 90-day parent coaching launch roadmap',
-        description: 'Build your parent coaching practice systematically—from positioning to first paying clients. Follow our proven framework used by 200+ BCBAs who launched in 90 days or less.',
+        headline: "Your 90-day parent coaching launch roadmap",
+        description:
+          "Build your parent coaching practice systematically—from positioning to first paying clients. Follow our proven framework used by 200+ BCBAs who launched in 90 days or less.",
         phases: [
           {
-            phase: 'Month 1: Foundation',
+            phase: "Month 1: Foundation",
             steps: [
-              'Define your niche (age group, behavior type, or family situation)',
-              'Create your lead magnet (checklist, mini-training, or assessment)',
-              'Build simple landing page and scheduling system',
-              'Set up payment processing and client agreements'
-            ]
+              "Define your niche (age group, behavior type, or family situation)",
+              "Create your lead magnet (checklist, mini-training, or assessment)",
+              "Build simple landing page and scheduling system",
+              "Set up payment processing and client agreements",
+            ],
           },
           {
-            phase: 'Month 2: Marketing',
+            phase: "Month 2: Marketing",
             steps: [
-              'Launch organic social media content strategy (3-5 posts/week)',
-              'Connect with local pediatricians and therapists for referrals',
-              'Join parent Facebook groups and provide value (no selling)',
-              'Test paid ads to 2-3 audience segments ($300-500 budget)'
-            ]
+              "Launch organic social media content strategy (3-5 posts/week)",
+              "Connect with local pediatricians and therapists for referrals",
+              "Join parent Facebook groups and provide value (no selling)",
+              "Test paid ads to 2-3 audience segments ($300-500 budget)",
+            ],
           },
           {
-            phase: 'Month 3: Client Delivery',
+            phase: "Month 3: Client Delivery",
             steps: [
-              'Onboard first 3-5 clients through free consultation offers',
-              'Deliver coaching packages and collect testimonials',
-              'Refine your process based on client feedback',
-              'Build case studies and prepare for scaling'
-            ]
-          }
-        ]
-      }
-    } else if (track.trackCode === 'EDU') {
+              "Onboard first 3-5 clients through free consultation offers",
+              "Deliver coaching packages and collect testimonials",
+              "Refine your process based on client feedback",
+              "Build case studies and prepare for scaling",
+            ],
+          },
+        ],
+      };
+    } else if (track.trackCode === "EDU") {
       return {
-        headline: 'Your school consulting go-to-market strategy',
-        description: 'Land your first district contracts through strategic outreach and positioning. Schools have budgets—you just need to speak their language.',
+        headline: "Your school consulting go-to-market strategy",
+        description:
+          "Land your first district contracts through strategic outreach and positioning. Schools have budgets—you just need to speak their language.",
         phases: [
           {
-            phase: 'Weeks 1-4: Positioning',
+            phase: "Weeks 1-4: Positioning",
             steps: [
-              'Research district pain points and federal IDEA priorities',
-              'Create educator-focused training packages (3-tier pricing)',
-              'Build credibility materials (case studies, certifications)',
-              'Set up invoicing for institutional contracts'
-            ]
+              "Research district pain points and federal IDEA priorities",
+              "Create educator-focused training packages (3-tier pricing)",
+              "Build credibility materials (case studies, certifications)",
+              "Set up invoicing for institutional contracts",
+            ],
           },
           {
-            phase: 'Weeks 5-8: Outreach',
+            phase: "Weeks 5-8: Outreach",
             steps: [
-              'Identify 10-15 target districts in your service area',
-              'Connect with special ed directors via LinkedIn and email',
+              "Identify 10-15 target districts in your service area",
+              "Connect with special ed directors via LinkedIn and email",
               'Offer free 60-minute "lunch & learn" trainings to build relationships',
-              'Attend district professional development planning meetings'
-            ]
+              "Attend district professional development planning meetings",
+            ],
           },
           {
-            phase: 'Weeks 9-12: Contracting',
+            phase: "Weeks 9-12: Contracting",
             steps: [
-              'Propose 3-session pilot program ($2,500-5,000)',
-              'Deliver exceptional value and collect teacher feedback',
-              'Secure annual contract renewal for following school year',
-              'Expand to 2-3 additional districts through referrals'
-            ]
-          }
-        ]
-      }
+              "Propose 3-session pilot program ($2,500-5,000)",
+              "Deliver exceptional value and collect teacher feedback",
+              "Secure annual contract renewal for following school year",
+              "Expand to 2-3 additional districts through referrals",
+            ],
+          },
+        ],
+      };
     } else {
       return {
         headline: `Launch your ${track.name.toLowerCase()} business in 90 days`,
         description: `Follow our proven launch framework adapted specifically for ${track.name.toLowerCase()}. Get from concept to revenue systematically.`,
         phases: [
           {
-            phase: 'Phase 1: Foundation (Weeks 1-4)',
+            phase: "Phase 1: Foundation (Weeks 1-4)",
             steps: [
-              'Define your target market and unique positioning',
-              'Create your core offer and pricing structure',
-              'Set up essential business infrastructure',
-              'Build credibility assets (website, case studies)'
-            ]
+              "Define your target market and unique positioning",
+              "Create your core offer and pricing structure",
+              "Set up essential business infrastructure",
+              "Build credibility assets (website, case studies)",
+            ],
           },
           {
-            phase: 'Phase 2: Marketing (Weeks 5-8)',
+            phase: "Phase 2: Marketing (Weeks 5-8)",
             steps: [
-              'Launch lead generation strategy (organic + paid)',
-              'Build referral partnerships in your network',
-              'Create content that attracts ideal clients',
-              'Test and optimize your messaging'
-            ]
+              "Launch lead generation strategy (organic + paid)",
+              "Build referral partnerships in your network",
+              "Create content that attracts ideal clients",
+              "Test and optimize your messaging",
+            ],
           },
           {
-            phase: 'Phase 3: Client Delivery (Weeks 9-12)',
+            phase: "Phase 3: Client Delivery (Weeks 9-12)",
             steps: [
-              'Onboard first clients and deliver exceptional value',
-              'Collect testimonials and refine your process',
-              'Build systems for consistent delivery',
-              'Plan scaling strategy for month 4 and beyond'
-            ]
-          }
-        ]
-      }
+              "Onboard first clients and deliver exceptional value",
+              "Collect testimonials and refine your process",
+              "Build systems for consistent delivery",
+              "Plan scaling strategy for month 4 and beyond",
+            ],
+          },
+        ],
+      };
     }
-  }
+  };
 
-  const content = getExecutionPlan()
+  const content = getExecutionPlan();
 
   return (
     <section className="mb-12">
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Execution Plan</h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2">
+          Execution Plan
+        </h2>
       </div>
 
       <div
         className="bg-white rounded-xl p-8 transition-all duration-200"
         style={{
-          boxShadow: 'inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)'
+          boxShadow:
+            "inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)",
         }}
       >
         <h3 className="text-lg font-bold text-gray-900 mb-2">
@@ -155,7 +160,11 @@ export default function ExecutionPlanSection({ track }) {
 
         <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
           <p className="text-sm text-gray-800">
-            <span className="font-semibold text-gray-900">💰 Build ABA Guarantee:</span> Follow this roadmap inside our program and get your first paying client within 90 days—or get a full refund. No questions asked.
+            <span className="font-semibold text-gray-900">
+              💰 Build ABA Guarantee:
+            </span>{" "}
+            Follow this roadmap inside our program and get your first paying
+            client within 90 days—or get a full refund. No questions asked.
           </p>
         </div>
 
@@ -165,5 +174,5 @@ export default function ExecutionPlanSection({ track }) {
         </button>
       </div>
     </section>
-  )
+  );
 }

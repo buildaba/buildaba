@@ -1,4 +1,5 @@
 # BUILD ABA TRACK COMPARISON MATRIX
+
 ## Side-by-Side Analysis of All 6 BCBA Revenue Tracks
 
 **Last Updated:** October 17, 2025  
@@ -14,6 +15,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 **Validation Status:** All tracks independently validated against 260+ sources (October 2025). Accuracy scores range from 6/10 to 9/10, with specific corrections incorporated below.
 
 **Track Accuracy Scores:**
+
 - Clinical Therapy (TH): 9/10 - Highest validation
 - Supervision (SUP): 8/10 - Strong structural support
 - Parent Coaching (PC): 7/10 - Core claims validated, revenue adjusted
@@ -22,6 +24,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 - OBM Consulting (OBM): 6/10 - Opportunity real, projections tempered
 
 **Quick Navigation:**
+
 - [Core Metrics Comparison](#core-metrics-comparison)
 - [Business Fit Comparison](#business-fit-comparison)
 - [Clinical vs Non-Clinical Overview](#clinical-vs-non-clinical-overview)
@@ -35,31 +38,35 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 
 ## ðŸ“Š CORE METRICS COMPARISON
 
-| Metric | PC<br/>Parent Coaching | EDU<br/>School Consulting | OBM<br/>Clinic Operations | TH<br/>Clinical Therapy | SUP<br/>Supervision | AS<br/>Assessment |
-|--------|------------------------|---------------------------|---------------------------|------------------------|---------------------|-------------------|
-| **MARKET DEMAND** | 9/10 ðŸ”¥ðŸ”¥ | 7/10 ðŸ”¥ | 92/100 ðŸ”¥ðŸ”¥ | 10/10 ðŸ”¥ðŸ”¥ðŸ”¥ | 10/10 ðŸ”¥ðŸ”¥ðŸ”¥ | 88/100 ðŸ”¥ðŸ”¥ |
-| **PAIN INTENSITY** | 8/10 ðŸ”¥ | 8/10 ðŸ”¥ | 96/100 ðŸ”¥ðŸ”¥ðŸ”¥ | 9/10 ðŸ”¥ðŸ”¥ | 8/10 ðŸ”¥ | 91/100 ðŸ”¥ðŸ”¥ðŸ”¥ |
-| **LAUNCH READINESS** | 8/10 âš¡âš¡ | 8/10 âš¡âš¡ | 71/100 âš¡ | 5/10 âš ï¸ | 8/10 âš¡âš¡ | 6/10 âš¡ |
-| **MARKET TIMING** | 8/10 ðŸš€ | 9/10 ðŸš€ðŸš€ | 94/100 ðŸš€ðŸš€ðŸš€ | 7/10 ðŸš€ | 9/10 ðŸš€ðŸš€ | 87/100 ðŸš€ðŸš€ |
+| Metric               | PC<br/>Parent Coaching | EDU<br/>School Consulting | OBM<br/>Clinic Operations | TH<br/>Clinical Therapy | SUP<br/>Supervision | AS<br/>Assessment   |
+| -------------------- | ---------------------- | ------------------------- | ------------------------- | ----------------------- | ------------------- | ------------------- |
+| **MARKET DEMAND**    | 9/10 ðŸ”¥ðŸ”¥          | 7/10 ðŸ”¥                 | 92/100 ðŸ”¥ðŸ”¥           | 10/10 ðŸ”¥ðŸ”¥ðŸ”¥      | 10/10 ðŸ”¥ðŸ”¥ðŸ”¥  | 88/100 ðŸ”¥ðŸ”¥     |
+| **PAIN INTENSITY**   | 8/10 ðŸ”¥              | 8/10 ðŸ”¥                 | 96/100 ðŸ”¥ðŸ”¥ðŸ”¥       | 9/10 ðŸ”¥ðŸ”¥           | 8/10 ðŸ”¥           | 91/100 ðŸ”¥ðŸ”¥ðŸ”¥ |
+| **LAUNCH READINESS** | 8/10 âš¡âš¡            | 8/10 âš¡âš¡               | 71/100 âš¡                | 5/10 âš ï¸              | 8/10 âš¡âš¡         | 6/10 âš¡            |
+| **MARKET TIMING**    | 8/10 ðŸš€              | 9/10 ðŸš€ðŸš€             | 94/100 ðŸš€ðŸš€ðŸš€       | 7/10 ðŸš€               | 9/10 ðŸš€ðŸš€       | 87/100 ðŸš€ðŸš€     |
 
 ### What These Scores Mean:
 
 **Market Demand (How many people need this?):**
+
 - 10/10 = Extraordinary demand, permanent structural need (SUP, TH)
 - 9/10 = Very strong demand, large underserved market (PC)
 - 8-9/10 = Strong demand, growing market (AS, OBM, EDU)
 - 7/10 = Solid demand, defined market (EDU - revised from 9/10 after validation)
 
 **Pain Intensity (How urgent is the need?):**
+
 - 9-10/10 = Critical, urgent pain with serious consequences (TH, AS, OBM)
 - 8/10 = Significant pain, actively seeking solutions (PC, EDU, SUP)
 
 **Launch Readiness (How fast can you start?):**
+
 - 8/10 = Fast launch, 30-60 days to first client (PC, EDU, SUP)
 - 6-7/10 = Moderate prep, 60-90 days (AS, OBM)
 - 5/10 = Significant prep, 120-180 days (TH)
 
 **Market Timing (Is now the right time?):**
+
 - 9-10/10 = Optimal window, multiple tailwinds (EDU, SUP, OBM)
 - 8/10 = Strong timing, good opportunity (PC, AS)
 - 7/10 = Good timing with some headwinds (TH - saturated in some markets)
@@ -68,26 +75,29 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 
 ## ðŸ’¼ BUSINESS FIT COMPARISON
 
-| Metric | PC | EDU | OBM | TH | SUP | AS |
-|--------|----|----|-----|----|----|-----|
-| **REVENUE RANGE (Annual Year 1-2)** | $75K-$150K | $80K-$180K | $100K-$250K | $80K-$1M+ | $60K-$180K | $90K-$250K |
-| **SETUP COMPLEXITY** | 4/10 âœ… | 5/10 âœ… | 61/100 âš ï¸ | 9/10 âš ï¸âš ï¸âš ï¸ | 6/10 âš ï¸ | 68/100 âš ï¸âš ï¸ |
-| **CLIENT ACQUISITION** | 7/10 ðŸŽ¯ | 7/10 ðŸŽ¯ | 78/100 ðŸŽ¯ðŸŽ¯ | 6/10 âš ï¸ | 8/10 ðŸŽ¯ðŸŽ¯ | 72/100 ðŸŽ¯ |
-| **COMPLIANCE RISK** | 3/10 âœ…âœ… | 3/10 âœ…âœ… | 34/100 âœ… | 8/10 âš ï¸âš ï¸âš ï¸ | 6/10 âš ï¸âš ï¸ | 72/100 âš ï¸âš ï¸âš ï¸ |
+| Metric                              | PC          | EDU         | OBM             | TH                   | SUP             | AS                     |
+| ----------------------------------- | ----------- | ----------- | --------------- | -------------------- | --------------- | ---------------------- |
+| **REVENUE RANGE (Annual Year 1-2)** | $75K-$150K  | $80K-$180K  | $100K-$250K     | $80K-$1M+            | $60K-$180K      | $90K-$250K             |
+| **SETUP COMPLEXITY**                | 4/10 âœ…    | 5/10 âœ…    | 61/100 âš ï¸    | 9/10 âš ï¸âš ï¸âš ï¸ | 6/10 âš ï¸      | 68/100 âš ï¸âš ï¸      |
+| **CLIENT ACQUISITION**              | 7/10 ðŸŽ¯   | 7/10 ðŸŽ¯   | 78/100 ðŸŽ¯ðŸŽ¯ | 6/10 âš ï¸           | 8/10 ðŸŽ¯ðŸŽ¯   | 72/100 ðŸŽ¯            |
+| **COMPLIANCE RISK**                 | 3/10 âœ…âœ… | 3/10 âœ…âœ… | 34/100 âœ…      | 8/10 âš ï¸âš ï¸âš ï¸ | 6/10 âš ï¸âš ï¸ | 72/100 âš ï¸âš ï¸âš ï¸ |
 
 ### What These Scores Mean:
 
 **Setup Complexity (How hard to launch?):**
+
 - 3-5/10 = Low complexity, can start quickly with minimal investment (PC, EDU)
 - 6-7/10 = Moderate complexity, need specific tools/systems (SUP, AS, OBM)
 - 8-9/10 = High complexity, significant infrastructure required (TH)
 
 **Client Acquisition (How easy to get clients?):**
+
 - 8/10 = Relatively easy, clear demand channels (SUP)
 - 7/10 = Moderate effort, proven strategies (PC, EDU, AS, OBM)
 - 6/10 = Challenging, longer sales cycles or higher competition (TH)
 
 **Compliance Risk (Legal/ethical complexity?):**
+
 - 3/10 = Low risk, non-clinical (PC, EDU, OBM)
 - 6/10 = Moderate risk, clinical but simpler (SUP)
 - 7-8/10 = High risk, significant compliance burden (AS, TH)
@@ -98,13 +108,14 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 
 ### NON-CLINICAL TRACKS âœ… (No HIPAA Required)
 
-| Track | Primary Buyer | Service Type | Key Advantage |
-|-------|--------------|--------------|---------------|
-| **PC** | Parents (B2C) | Education & coaching | Fastest to launch, broad appeal |
+| Track   | Primary Buyer           | Service Type          | Key Advantage                       |
+| ------- | ----------------------- | --------------------- | ----------------------------------- |
+| **PC**  | Parents (B2C)           | Education & coaching  | Fastest to launch, broad appeal     |
 | **EDU** | Schools/Districts (B2B) | Training & consulting | Recurring contracts, stable revenue |
-| **OBM** | Clinic owners (B2B) | Business consulting | Highest revenue per project |
+| **OBM** | Clinic owners (B2B)     | Business consulting   | Highest revenue per project         |
 
 **Non-Clinical Benefits:**
+
 - âœ… No HIPAA compliance required
 - âœ… No insurance billing complexity
 - âœ… No state licensure (in most states)
@@ -113,6 +124,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 - âœ… Simpler record-keeping
 
 **Non-Clinical Limitations:**
+
 - âŒ Lower revenue ceiling (vs. some clinical tracks)
 - âŒ May need to build awareness (clients don't always know BCBAs do this)
 - âŒ More marketing effort required
@@ -121,19 +133,21 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 
 ### CLINICAL TRACKS âš ï¸ (HIPAA Required)
 
-| Track | Primary Buyer | Service Type | Key Advantage |
-|-------|--------------|--------------|---------------|
-| **TH** | Families (B2C) | Direct therapy services | Highest revenue ceiling ($1M+) |
-| **SUP** | RBTs/BCaBAs (B2B & B2C) | Professional supervision | Built-in BACB-mandated demand |
-| **AS** | Families, Schools, Legal (B2B & B2C) | Behavioral assessment | High per-project fees ($3K-$15K) |
+| Track   | Primary Buyer                        | Service Type             | Key Advantage                    |
+| ------- | ------------------------------------ | ------------------------ | -------------------------------- |
+| **TH**  | Families (B2C)                       | Direct therapy services  | Highest revenue ceiling ($1M+)   |
+| **SUP** | RBTs/BCaBAs (B2B & B2C)              | Professional supervision | Built-in BACB-mandated demand    |
+| **AS**  | Families, Schools, Legal (B2B & B2C) | Behavioral assessment    | High per-project fees ($3K-$15K) |
 
 **Clinical Benefits:**
+
 - âœ… Higher revenue potential (insurance billing, high-ticket services)
 - âœ… Built-in market awareness (people know to seek these services)
 - âœ… Professional credibility (clinical expertise valued)
 - âœ… Potential for insurance reimbursement
 
 **Clinical Limitations:**
+
 - âŒ HIPAA compliance mandatory
 - âŒ Longer launch timeline (60-180 days)
 - âŒ Higher liability risk
@@ -148,6 +162,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 ### Tier 1: Highest Revenue Potential ($250K-$1M+)
 
 **1. Clinical Therapy (TH)** - $80K-$1M+
+
 - Insurance billing enables scale
 - Can hire RBTs and BCBAs
 - Revenue per client: $2,000-$5,000/month
@@ -156,6 +171,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 - **Validation:** 9/10 accuracy - extensively validated by 260+ sources
 
 **2. OBM/Clinic Operations (OBM)** - $100K-$250K
+
 - High-ticket projects ($25K-$100K for experienced consultants)
 - Retainer clients ($5K-$10K/month - requires proven track record)
 - PE portfolio work (experienced consultants only)
@@ -168,6 +184,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 ### Tier 2: Strong Revenue Potential ($150K-$250K)
 
 **3. Clinical Assessment (AS)** - $90K-$250K
+
 - Per-assessment fees: $3K-$7K (validated via SELPA guidelines)
 - IEEs: $5K-$7K (schools legally required to pay)
 - Forensic work: $10K-$25K per case (requires specialized training)
@@ -178,6 +195,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 - **Validation:** 7/10 accuracy - pricing validated, scope limitations critical
 
 **4. Educator PD & School Consulting (EDU)** - $80K-$180K
+
 - Workshop fees and retainer estimates not independently verified
 - **Realistic estimate** based on consultant hourly rates ($75-$100/hour)
 - Building school contracts takes 3-6 months (budget cycles)
@@ -190,6 +208,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 ### Tier 3: Solid Revenue Potential ($60K-$180K)
 
 **5. Parent/Caregiver Coaching (PC)** - $75K-$150K
+
 - Programs: $500-$2,000 per family
 - Ongoing coaching: $300-$600/month
 - Group programs: $200-$400/person
@@ -199,6 +218,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 - **Validation:** 7/10 accuracy - core claims validated, upper range requires scaling strategies
 
 **6. Clinical Supervision (SUP)** - $60K-$180K
+
 - Per supervisee: $100-$150/hour (validated)
 - Typical: 2-4 hours/month per supervisee
 - Sweet spot: 5-10 supervisees = $60K-$120K
@@ -214,6 +234,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 ### Can Launch in 30-60 Days:
 
 **1. Parent/Caregiver Coaching (PC)** - 30-45 days
+
 - Minimal investment ($400-$2K)
 - No special tools required
 - Start with free consults â†’ paid programs
@@ -222,6 +243,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 - **Week 5-6:** Deliver first programs
 
 **2. Clinical Supervision (SUP)** - 30-60 days
+
 - Low investment ($1K-$3K)
 - Need: Contracts, liability insurance, tracking system
 - BACB registry listing = instant visibility
@@ -230,6 +252,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 - **Week 5-8:** First supervisees start
 
 **3. Educator PD & School Consulting (EDU)** - 30-60 days
+
 - Low-moderate investment ($500-$2K)
 - Need: Workshop materials, outreach system
 - Relationship-driven sales
@@ -242,6 +265,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 ### Launch in 60-90 Days:
 
 **4. Clinical Assessment (AS)** - 60-90 days
+
 - Moderate investment ($3K-$7K)
 - Need: Assessment tools, report templates, HIPAA systems
 - Skills development required
@@ -250,6 +274,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 - **Week 9-12:** First paid assessment
 
 **5. OBM/Clinic Operations (OBM)** - 60-90 days
+
 - Moderate investment ($2K-$5K)
 - Need: Credibility assets, business analysis tools
 - B2B sales longer cycle
@@ -262,6 +287,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 ### Launch in 120-180 Days:
 
 **6. Clinical Therapy (TH)** - 120-180 days
+
 - High investment ($20K-$50K)
 - Need: EHR, insurance credentialing, HIPAA systems, possibly RBTs
 - Complex compliance setup
@@ -276,6 +302,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 ### Low Risk (Non-Clinical):
 
 **1. Parent/Caregiver Coaching (PC)** - 3/10 âœ…âœ…
+
 - No HIPAA
 - No insurance billing
 - No clinical supervision requirements
@@ -283,6 +310,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 - **Mitigation:** Clear contracts stating "education, not treatment"
 
 **2. Educator PD & School Consulting (EDU)** - 3/10 âœ…âœ…
+
 - No HIPAA (consulting, not client services)
 - No insurance
 - No clinical requirements
@@ -290,6 +318,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 - **Mitigation:** Consultant role only, avoid direct student data access
 
 **3. OBM/Clinic Operations (OBM)** - 34/100 âœ…
+
 - No HIPAA (operations, not clinical)
 - No insurance billing
 - Main risk: Scope creep into clinical supervision
@@ -300,6 +329,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 ### Moderate Risk (Clinical - Simpler):
 
 **4. Clinical Supervision (SUP)** - 6/10 âš ï¸âš ï¸
+
 - HIPAA: Sometimes (if dual role with therapy clients)
 - BACB Ethics Code 5.0 compliance critical
 - Main risks: Dual relationships, inadequate supervision
@@ -310,6 +340,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 ### High Risk (Clinical - Complex):
 
 **5. Clinical Assessment (AS)** - 72/100 âš ï¸âš ï¸âš ï¸
+
 - HIPAA: Always (accessing PHI)
 - Diagnostic boundaries critical
 - Reports may be subpoenaed
@@ -317,6 +348,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 - **Mitigation:** Stay within BCBA scope, comprehensive consent, thorough documentation
 
 **6. Clinical Therapy (TH)** - 8/10 âš ï¸âš ï¸âš ï¸
+
 - HIPAA: Always (treating clients)
 - Insurance billing complexity
 - RBT supervision if hiring staff
@@ -331,6 +363,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 ### Parent/Caregiver Coaching (PC)
 
 **You're a great fit if you:**
+
 - âœ… Love working directly with families
 - âœ… Prefer flexibility and work-from-home options
 - âœ… Enjoy creating educational content (courses, guides)
@@ -339,12 +372,14 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 - âœ… Comfortable with B2C marketing
 
 **Skip this track if you:**
+
 - âŒ Want highest possible revenue ($200K+ not enough)
 - âŒ Prefer institutional/B2B relationships
 - âŒ Don't enjoy emotional labor of family support
 - âŒ Want work that feels more "clinical"
 
 **Typical Background:**
+
 - 3-5 years clinical experience
 - Strong parent training skills
 - Comfortable with telehealth
@@ -355,6 +390,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 ### Educator PD & School Consulting (EDU)
 
 **You're a great fit if you:**
+
 - âœ… Enjoy teaching and training adults
 - âœ… Comfortable with B2B sales and relationships
 - âœ… Have experience in school settings
@@ -363,12 +399,14 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 - âœ… Patient with longer sales cycles (4-8 weeks)
 
 **Skip this track if you:**
+
 - âŒ Prefer individual client work
 - âŒ Dislike bureaucracy and institutional processes
 - âŒ Want fastest possible revenue (PC launches faster)
 - âŒ Uncomfortable presenting to groups
 
 **Typical Background:**
+
 - School-based BCBA experience helpful
 - Curriculum development skills
 - Comfortable with public speaking
@@ -379,6 +417,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 ### OBM/Clinic Operations (OBM)
 
 **You're a great fit if you:**
+
 - âœ… Have business/operations experience
 - âœ… Enjoy data analysis and systems thinking
 - âœ… Comfortable with financial metrics (P&L, margins)
@@ -387,12 +426,14 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 - âœ… Have clinic management or leadership experience
 
 **Skip this track if you:**
+
 - âŒ Lack business/operations background
 - âŒ Prefer clinical work over business work
 - âŒ Uncomfortable with B2B sales
 - âŒ Don't enjoy problem-solving complex organizational issues
 
 **Typical Background:**
+
 - Former clinic director or manager
 - MBA or business training (helpful but not required)
 - 5+ years ABA field experience
@@ -403,6 +444,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 ### Clinical Therapy (TH)
 
 **You're a great fit if you:**
+
 - âœ… Want to build a traditional ABA practice
 - âœ… Comfortable with high complexity and regulations
 - âœ… Have $20K-$50K startup capital
@@ -411,6 +453,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 - âœ… Comfortable managing staff (RBTs, BCBAs)
 
 **Skip this track if you:**
+
 - âŒ Want simple, fast launch
 - âŒ Limited startup capital (<$20K)
 - âŒ Uncomfortable with insurance billing
@@ -418,6 +461,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 - âŒ Want to avoid complex compliance
 
 **Typical Background:**
+
 - 3+ years clinical ABA experience
 - Previous leadership or management role
 - Business mindset (or willing to learn)
@@ -428,6 +472,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 ### Clinical Supervision (SUP)
 
 **You're a great fit if you:**
+
 - âœ… Enjoy mentoring and teaching
 - âœ… Have 1+ year as BCBA (BACB requirement)
 - âœ… Want recurring revenue (12-18 month relationships)
@@ -436,12 +481,14 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 - âœ… Good at giving constructive feedback
 
 **Skip this track if you:**
+
 - âŒ Don't enjoy teaching or explaining concepts repeatedly
 - âŒ Want highest revenue per hour (supervision caps at ~$150/hr)
 - âŒ Uncomfortable with responsibility of developing professionals
 - âŒ Prefer project-based work (supervision is ongoing)
 
 **Typical Background:**
+
 - Strong clinical skills to teach
 - Experience across multiple settings/populations
 - Good at documentation and organization
@@ -452,6 +499,7 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 ### Clinical Assessment (AS)
 
 **You're a great fit if you:**
+
 - âœ… Strong report-writing skills
 - âœ… Comfortable with assessment tools and standardized protocols
 - âœ… Enjoy detective work (synthesizing data)
@@ -460,12 +508,14 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 - âœ… Comfortable with high-stakes situations (reports used in legal/educational decisions)
 
 **Skip this track if you:**
+
 - âŒ Dislike writing or paperwork
 - âŒ Prefer ongoing client relationships
 - âŒ Uncomfortable with diagnostic complexity
 - âŒ Don't want to invest in assessment tools ($3K-$7K)
 
 **Typical Background:**
+
 - Experience with FBAs and skill assessments
 - Strong analytical and interpretation skills
 - Comfortable with data synthesis
@@ -478,12 +528,14 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 ### Step 1: Clinical or Non-Clinical?
 
 **Choose Non-Clinical (PC, EDU, OBM) if:**
+
 - You want simpler compliance and faster launch
 - You prefer education/consulting over direct clinical work
 - You want to avoid HIPAA and insurance complexity
 - You value flexibility and lower liability risk
 
 **Choose Clinical (TH, SUP, AS) if:**
+
 - You want to leverage your clinical expertise directly
 - You're comfortable with HIPAA and regulatory compliance
 - You want higher revenue potential (in some cases)
@@ -494,17 +546,20 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 ### Step 2: Individual or Institutional Clients?
 
 **Individual Clients (B2C):**
+
 - **PC** - Parents
 - **TH** - Families seeking therapy
 - **SUP** - Individual supervisees (though some B2B)
 - **AS** - Families (though also schools/legal)
 
 **Institutional Clients (B2B):**
+
 - **EDU** - School districts, youth programs
 - **OBM** - ABA clinics, healthcare orgs
 - **AS** - School districts (IEEs), legal teams
 
 **Ask yourself:**
+
 - Do I prefer deep relationships with individual families or broader impact on organizations?
 - Am I comfortable with B2B sales cycles (longer but higher $)?
 - Do I want recurring contracts or one-time projects?
@@ -531,14 +586,14 @@ Use this matrix to compare all 6 Build ABA tracks at a glance. Each track repres
 
 **Rate yourself 1-10 on these skills:**
 
-| Skill | High Score â†’ Track |
-|-------|-------------------|
-| Parent training & family support | â†’ PC |
-| Teaching & presenting to groups | â†’ EDU |
-| Business analysis & systems thinking | â†’ OBM |
-| Clinical intervention & program design | â†’ TH |
-| Mentoring & professional development | â†’ SUP |
-| Assessment & report writing | â†’ AS |
+| Skill                                  | High Score â†’ Track |
+| -------------------------------------- | -------------------- |
+| Parent training & family support       | â†’ PC               |
+| Teaching & presenting to groups        | â†’ EDU              |
+| Business analysis & systems thinking   | â†’ OBM              |
+| Clinical intervention & program design | â†’ TH               |
+| Mentoring & professional development   | â†’ SUP              |
+| Assessment & report writing            | â†’ AS               |
 
 **Choose the track where you score 7+ and enjoy the work.**
 
@@ -612,6 +667,7 @@ START HERE: What matters most to you?
 ## ðŸ“‹ QUICK COMPARISON SUMMARY
 
 ### Parent Coaching (PC)
+
 **Best for:** Fast launch, family-focused, flexibility  
 **Revenue:** $75K-$150K (solo); $150K+ requires scaling  
 **Launch:** 30-45 days  
@@ -620,6 +676,7 @@ START HERE: What matters most to you?
 **Validation:** 7/10
 
 ### Educator PD (EDU)
+
 **Best for:** Teaching, B2B contracts, recurring revenue  
 **Revenue:** $80K-$180K (based on consultant rates)  
 **Launch:** 30-60 days (plus 3-6 months for contracts)  
@@ -628,6 +685,7 @@ START HERE: What matters most to you?
 **Validation:** 6/10 (market size overstated)
 
 ### OBM Consulting (OBM)
+
 **Best for:** Business minds, high-ticket projects, 5+ years ops experience  
 **Revenue:** $100K-$250K (experienced consultants)  
 **Launch:** 60-90 days  
@@ -636,6 +694,7 @@ START HERE: What matters most to you?
 **Validation:** 6/10 (requires extensive experience)
 
 ### Clinical Therapy (TH)
+
 **Best for:** Traditional practice, highest ceiling  
 **Revenue:** $80K-$1M+  
 **Launch:** 120-180 days  
@@ -644,6 +703,7 @@ START HERE: What matters most to you?
 **Validation:** 9/10 (most validated)
 
 ### Supervision (SUP)
+
 **Best for:** Mentoring, recurring income, flexibility  
 **Revenue:** $60K-$180K ($180K = 15-20 supervisees)  
 **Launch:** 30-60 days  
@@ -652,6 +712,7 @@ START HERE: What matters most to you?
 **Validation:** 8/10
 
 ### Assessment (AS)
+
 **Best for:** High-ticket projects, report writers  
 **Revenue:** $90K-$250K  
 **Launch:** 90-180 days (referral network building)  
@@ -668,24 +729,28 @@ START HERE: What matters most to you?
 ### Recommended Combinations:
 
 **Combo 1: PC + SUP** (Complementary, both B2C)
+
 - Fast double launch (both 30-60 days)
 - Shared marketing (families + grad students both in similar networks)
 - Low complexity across both
 - Combined revenue: $135K-$380K
 
 **Combo 2: EDU + OBM** (Both B2B institutional)
+
 - Shared sales skills (B2B relationship building)
 - Natural upsell (school consulting â†’ operations consulting)
 - Higher revenue: $300K-$650K
 - Requires strong business acumen
 
 **Combo 3: SUP + AS** (Both clinical but complementary)
+
 - Use same professional network
 - Assessment expertise strengthens supervision teaching
 - Combined revenue: $150K-$480K
 - Moderate complexity, manageable together
 
 **Combo 4: PC + Niche Specialization** (Maximize Parent Coaching)
+
 - PC as foundation ($75K-$200K)
 - Add feeding, sleep, or toilet training specialty (adds $30K-$100K)
 - Combined: $105K-$300K
@@ -694,10 +759,12 @@ START HERE: What matters most to you?
 **Combos to AVOID:**
 
 âŒ **TH + Any Other Track** (in first 2 years)
+
 - TH is too complex and time-intensive
 - Launch TH alone first, add other tracks later if desired
 
 âŒ **Three or More Tracks Simultaneously**
+
 - Spreads focus too thin
 - Better to master one, then add second
 
@@ -706,16 +773,19 @@ START HERE: What matters most to you?
 ## ðŸš€ RECOMMENDED PATH FOR NEW ENTREPRENEURS
 
 **Phase 1 (Months 1-6): Launch Primary Track**
+
 - Choose ONE track based on decision framework
 - Focus 100% on launch and first clients
 - Goal: Consistent revenue, proven system
 
 **Phase 2 (Months 7-12): Optimize Primary Track**
+
 - Refine processes and increase efficiency
 - Raise prices as you gain experience
 - Build referral systems and recurring revenue
 
 **Phase 3 (Year 2+): Add Secondary Track (Optional)**
+
 - Choose complementary track from recommended combos
 - Leverage existing systems and network
 - Goal: Diversify income, increase total revenue
@@ -741,7 +811,7 @@ START HERE: What matters most to you?
 **If you can only remember ONE thing:**
 
 - **Want fast, simple, family-focused?** â†’ Start with **Parent Coaching (PC)**
-- **Want institutional contracts?** â†’ Start with **Educator PD (EDU)**  
+- **Want institutional contracts?** â†’ Start with **Educator PD (EDU)**
 - **Want highest revenue potential and willing to accept complexity?** â†’ Start with **Clinical Therapy (TH)** or **OBM Consulting**
 - **Want to mentor?** â†’ Start with **Supervision (SUP)**
 - **Want high-ticket projects?** â†’ Start with **Assessment (AS)** or **OBM**
@@ -758,6 +828,7 @@ START HERE: What matters most to you?
 **Methodology:** Independent steelman/strawman analysis of all claims
 
 **Key Data Sources:**
+
 - CDC (autism prevalence, ADDM Network data)
 - U.S. Bureau of Labor Statistics (employment, salaries)
 - BACB Certificant Data (workforce statistics)
@@ -766,6 +837,7 @@ START HERE: What matters most to you?
 - Academic literature (behavior analysis journals, education research)
 
 **Corrections Made Based on Validation:**
+
 - **EDU:** Market size corrected from 7.2M to 1-2M professionals
 - **EDU:** Demand score lowered from 9/10 to 7/10
 - **PC:** Revenue ceiling lowered from $200K to $150K for solo practitioners
@@ -776,6 +848,7 @@ START HERE: What matters most to you?
 - **SUP:** Upper revenue ($180K) clarified as requiring full-time commitment
 
 **Tracks Requiring No Major Revisions:**
+
 - **Clinical Therapy (9/10)** - Most extensively validated
 - **Supervision (8/10)** - Strong structural validation
 
@@ -787,8 +860,8 @@ Independent validation ensures BCBAs receive accurate, data-backed information f
 **Ready to choose your track and launch?**
 
 **[Join Build ABA â†’](https://buildaba.com/join)** to get:
+
 - Complete track-specific accelerator program (12 lessons)
 - Templates, scripts, and frameworks
 - Weekly coaching and community support
 - 90-day guarantee: Launch and get clients or full refund
-

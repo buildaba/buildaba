@@ -1,4 +1,4 @@
-import { CheckCircle2 } from 'lucide-react'
+import { CheckCircle2 } from "lucide-react";
 
 export default function PreviewRow({ children }) {
   return (
@@ -8,5 +8,5 @@ export default function PreviewRow({ children }) {
         <span className="text-sm text-gray-700 flex-1">{children}</span>
       </div>
     </div>
-  )
+  );
 }

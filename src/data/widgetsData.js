@@ -13,11 +13,12 @@ export const widgetsData = [
     iconEmoji: "📈",
     score: 90,
     scoreLabel: "High Demand",
-    shortSummary: "Parents are desperate for guidance. Therapy waitlists stretch 6-12 months, leaving families scrambling for support. Parent coaching fills this gap immediately—no diagnosis required.",
+    shortSummary:
+      "Parents are desperate for guidance. Therapy waitlists stretch 6-12 months, leaving families scrambling for support. Parent coaching fills this gap immediately—no diagnosis required.",
     displayOrder: 1,
     accessLevel: "preview", // Short summary free, full page premium
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "PC-painIntensity",
@@ -29,11 +30,12 @@ export const widgetsData = [
     iconEmoji: "🔥",
     score: 80,
     scoreLabel: "Acute Pain",
-    shortSummary: "Families struggle daily with challenging behaviors—tantrums, sleep issues, mealtime battles. They've tried everything and feel defeated. Parent coaching offers immediate relief.",
+    shortSummary:
+      "Families struggle daily with challenging behaviors—tantrums, sleep issues, mealtime battles. They've tried everything and feel defeated. Parent coaching offers immediate relief.",
     displayOrder: 2,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "PC-launchReadiness",
@@ -45,11 +47,12 @@ export const widgetsData = [
     iconEmoji: "🚀",
     score: 70,
     scoreLabel: "60-90 Day Setup",
-    shortSummary: "Low barrier to entry. No insurance credentialing, clinical space, or complex infrastructure. Build your offers, set up systems, and launch in 2-3 months.",
+    shortSummary:
+      "Low barrier to entry. No insurance credentialing, clinical space, or complex infrastructure. Build your offers, set up systems, and launch in 2-3 months.",
     displayOrder: 3,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "PC-marketTiming",
@@ -61,11 +64,12 @@ export const widgetsData = [
     iconEmoji: "⏰",
     score: 90,
     scoreLabel: "Perfect Window",
-    shortSummary: "Post-pandemic shift to virtual services, BCBA burnout wave, therapy waitlist crisis. Multiple tailwinds make now the ideal time to launch.",
+    shortSummary:
+      "Post-pandemic shift to virtual services, BCBA burnout wave, therapy waitlist crisis. Multiple tailwinds make now the ideal time to launch.",
     displayOrder: 4,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "PC-revenueRange",
@@ -77,11 +81,12 @@ export const widgetsData = [
     iconEmoji: "💰",
     score: null,
     scoreLabel: null,
-    shortSummary: "Annual revenue potential: $75K-$150K (solo) to $200K+ (with leverage). Multiple income streams from coaching packages to group programs.",
+    shortSummary:
+      "Annual revenue potential: $75K-$150K (solo) to $200K+ (with leverage). Multiple income streams from coaching packages to group programs.",
     displayOrder: 5,
     accessLevel: "free",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "PC-setupComplexity",
@@ -93,11 +98,12 @@ export const widgetsData = [
     iconEmoji: "⚙️",
     score: 60,
     scoreLabel: "Moderate Complexity",
-    shortSummary: "Moderate infrastructure needs. Simple website, scheduling system, payment processor. No insurance billing or clinical documentation.",
+    shortSummary:
+      "Moderate infrastructure needs. Simple website, scheduling system, payment processor. No insurance billing or clinical documentation.",
     displayOrder: 6,
     accessLevel: "free",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "PC-clientAcquisition",
@@ -109,11 +115,12 @@ export const widgetsData = [
     iconEmoji: "🎯",
     score: 80,
     scoreLabel: "Multiple Channels",
-    shortSummary: "Organic social media, local parent groups, pediatrician referrals, SEO for common parent searches. Lower cost per client than clinic-based services.",
+    shortSummary:
+      "Organic social media, local parent groups, pediatrician referrals, SEO for common parent searches. Lower cost per client than clinic-based services.",
     displayOrder: 7,
     accessLevel: "free",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "PC-complianceRisk",
@@ -125,11 +132,12 @@ export const widgetsData = [
     iconEmoji: "⚖️",
     score: 30,
     scoreLabel: "Low Risk",
-    shortSummary: "Non-clinical service = lower compliance burden. Follow BACB ethics 2.01, 2.09, 2.15. Provide coaching not therapy. Clear scope boundaries prevent issues.",
+    shortSummary:
+      "Non-clinical service = lower compliance burden. Follow BACB ethics 2.01, 2.09, 2.15. Provide coaching not therapy. Clear scope boundaries prevent issues.",
     displayOrder: 8,
     accessLevel: "free",
     ctaText: "View Compliance Guide",
-    ctaUrl: "https://buildaba.com/compliance"
+    ctaUrl: "https://buildaba.com/compliance",
   },
   {
     widgetID: "PC-valueLadder",
@@ -141,11 +149,12 @@ export const widgetsData = [
     iconEmoji: "💎",
     score: null,
     scoreLabel: null,
-    shortSummary: "5-tier monetization from free lead magnets ($0) to annual retainers ($10K). Strategic pricing creates natural ascension path for families.",
+    shortSummary:
+      "5-tier monetization from free lead magnets ($0) to annual retainers ($10K). Strategic pricing creates natural ascension path for families.",
     displayOrder: 9,
     accessLevel: "premium",
     ctaText: "Get Templates",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "PC-launchRoadmap",
@@ -157,11 +166,12 @@ export const widgetsData = [
     iconEmoji: "🗺️",
     score: null,
     scoreLabel: null,
-    shortSummary: "Complete 90-day plan from positioning to first paying clients. Synced with Build ABA Skool guarantee: get clients in 90 days or refund.",
+    shortSummary:
+      "Complete 90-day plan from positioning to first paying clients. Synced with Build ABA Skool guarantee: get clients in 90 days or refund.",
     displayOrder: 10,
     accessLevel: "premium",
     ctaText: "Get Roadmap",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "PC-marketGaps",
@@ -173,11 +183,12 @@ export const widgetsData = [
     iconEmoji: "🔍",
     score: null,
     scoreLabel: null,
-    shortSummary: "11 underserved segments with profitability ratings. Niche down to specific age groups, behaviors, or family types for faster traction.",
+    shortSummary:
+      "11 underserved segments with profitability ratings. Niche down to specific age groups, behaviors, or family types for faster traction.",
     displayOrder: 11,
     accessLevel: "preview",
     ctaText: "Explore Opportunities",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "PC-demandSignals",
@@ -189,11 +200,12 @@ export const widgetsData = [
     iconEmoji: "📊",
     score: null,
     scoreLabel: null,
-    shortSummary: "Reddit posts, Facebook group activity, Google searches, YouTube views—all pointing to massive unmet demand for parent coaching.",
+    shortSummary:
+      "Reddit posts, Facebook group activity, Google searches, YouTube views—all pointing to massive unmet demand for parent coaching.",
     displayOrder: 12,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
 
   // EDUCATOR PD (EDU) - 12 widgets
@@ -207,11 +219,12 @@ export const widgetsData = [
     iconEmoji: "📈",
     score: 70,
     scoreLabel: "Strong Demand",
-    shortSummary: "Schools need ABA-trained consultants for behavior support. 1-2M teachers work with special needs students. Growing demand for trauma-informed, evidence-based classroom management.",
+    shortSummary:
+      "Schools need ABA-trained consultants for behavior support. 1-2M teachers work with special needs students. Growing demand for trauma-informed, evidence-based classroom management.",
     displayOrder: 1,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "EDU-painIntensity",
@@ -223,11 +236,12 @@ export const widgetsData = [
     iconEmoji: "🔥",
     score: 80,
     scoreLabel: "Acute Pain",
-    shortSummary: "Teachers feel overwhelmed with challenging behaviors and lack training. Districts face lawsuits over restraint/seclusion. Schools desperately need solutions.",
+    shortSummary:
+      "Teachers feel overwhelmed with challenging behaviors and lack training. Districts face lawsuits over restraint/seclusion. Schools desperately need solutions.",
     displayOrder: 2,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "EDU-launchReadiness",
@@ -239,11 +253,12 @@ export const widgetsData = [
     iconEmoji: "🚀",
     score: 80,
     scoreLabel: "60-90 Day Setup",
-    shortSummary: "Moderate setup. Develop workshop content, build district relationships, create proposals. Sales cycles are longer (3-6 months) but predictable.",
+    shortSummary:
+      "Moderate setup. Develop workshop content, build district relationships, create proposals. Sales cycles are longer (3-6 months) but predictable.",
     displayOrder: 3,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "EDU-marketTiming",
@@ -255,11 +270,12 @@ export const widgetsData = [
     iconEmoji: "⏰",
     score: 90,
     scoreLabel: "Optimal Window",
-    shortSummary: "Federal funding for mental health in schools, teacher shortage crisis, post-pandemic behavior surge. Perfect storm of need and budget availability.",
+    shortSummary:
+      "Federal funding for mental health in schools, teacher shortage crisis, post-pandemic behavior surge. Perfect storm of need and budget availability.",
     displayOrder: 4,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "EDU-revenueRange",
@@ -271,11 +287,12 @@ export const widgetsData = [
     iconEmoji: "💰",
     score: null,
     scoreLabel: null,
-    shortSummary: "Annual revenue: $80K-$180K with mix of workshops ($1-3K), PD contracts ($5-15K), and ongoing consulting. School budgets are substantial.",
+    shortSummary:
+      "Annual revenue: $80K-$180K with mix of workshops ($1-3K), PD contracts ($5-15K), and ongoing consulting. School budgets are substantial.",
     displayOrder: 5,
     accessLevel: "free",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "EDU-setupComplexity",
@@ -287,11 +304,12 @@ export const widgetsData = [
     iconEmoji: "⚙️",
     score: 65,
     scoreLabel: "Moderate Complexity",
-    shortSummary: "Need polished materials, proof of impact, references. B2B sales require professional proposal writing and presentation skills.",
+    shortSummary:
+      "Need polished materials, proof of impact, references. B2B sales require professional proposal writing and presentation skills.",
     displayOrder: 6,
     accessLevel: "free",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "EDU-clientAcquisition",
@@ -303,11 +321,12 @@ export const widgetsData = [
     iconEmoji: "🎯",
     score: 70,
     scoreLabel: "Clear Channels",
-    shortSummary: "Network with special ed directors, attend education conferences, leverage LinkedIn. Longer sales cycle but higher contract values and recurring revenue.",
+    shortSummary:
+      "Network with special ed directors, attend education conferences, leverage LinkedIn. Longer sales cycle but higher contract values and recurring revenue.",
     displayOrder: 7,
     accessLevel: "free",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "EDU-complianceRisk",
@@ -319,11 +338,12 @@ export const widgetsData = [
     iconEmoji: "⚖️",
     score: 30,
     scoreLabel: "Low Risk",
-    shortSummary: "Non-clinical consulting = minimal compliance risk. Follow BACB ethics 2.01 (competence boundaries). Ensure clear scope: training not therapy.",
+    shortSummary:
+      "Non-clinical consulting = minimal compliance risk. Follow BACB ethics 2.01 (competence boundaries). Ensure clear scope: training not therapy.",
     displayOrder: 8,
     accessLevel: "free",
     ctaText: "View Compliance Guide",
-    ctaUrl: "https://buildaba.com/compliance"
+    ctaUrl: "https://buildaba.com/compliance",
   },
   {
     widgetID: "EDU-valueLadder",
@@ -335,11 +355,12 @@ export const widgetsData = [
     iconEmoji: "💎",
     score: null,
     scoreLabel: null,
-    shortSummary: "5-tier model from free workshops to annual district contracts. B2B + direct-to-teacher paths create multiple revenue streams.",
+    shortSummary:
+      "5-tier model from free workshops to annual district contracts. B2B + direct-to-teacher paths create multiple revenue streams.",
     displayOrder: 9,
     accessLevel: "premium",
     ctaText: "Get Templates",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "EDU-launchRoadmap",
@@ -351,11 +372,12 @@ export const widgetsData = [
     iconEmoji: "🗺️",
     score: null,
     scoreLabel: null,
-    shortSummary: "120-day roadmap from positioning to first contract. Accounts for longer school district sales cycles and summer planning windows.",
+    shortSummary:
+      "120-day roadmap from positioning to first contract. Accounts for longer school district sales cycles and summer planning windows.",
     displayOrder: 10,
     accessLevel: "premium",
     ctaText: "Get Roadmap",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "EDU-marketGaps",
@@ -367,11 +389,12 @@ export const widgetsData = [
     iconEmoji: "🔍",
     score: null,
     scoreLabel: null,
-    shortSummary: "10 underserved segments: rural districts, charter schools, alternative education, early childhood programs. Niche for faster wins.",
+    shortSummary:
+      "10 underserved segments: rural districts, charter schools, alternative education, early childhood programs. Niche for faster wins.",
     displayOrder: 11,
     accessLevel: "preview",
     ctaText: "Explore Opportunities",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "EDU-demandSignals",
@@ -383,11 +406,12 @@ export const widgetsData = [
     iconEmoji: "📊",
     score: null,
     scoreLabel: null,
-    shortSummary: "Teacher forums, school board meeting transcripts, special ed job postings—all showing acute need for behavior support expertise.",
+    shortSummary:
+      "Teacher forums, school board meeting transcripts, special ed job postings—all showing acute need for behavior support expertise.",
     displayOrder: 12,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
 
   // OBM CONSULTING (OBM) - 12 widgets
@@ -401,11 +425,12 @@ export const widgetsData = [
     iconEmoji: "📈",
     score: 92,
     scoreLabel: "Very High Demand",
-    shortSummary: "15K+ ABA clinics nationwide struggling with operations. Profit margins declining due to insurance cuts. Clinic owners need expert help to survive and scale.",
+    shortSummary:
+      "15K+ ABA clinics nationwide struggling with operations. Profit margins declining due to insurance cuts. Clinic owners need expert help to survive and scale.",
     displayOrder: 1,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "OBM-painIntensity",
@@ -417,11 +442,12 @@ export const widgetsData = [
     iconEmoji: "🔥",
     score: 96,
     scoreLabel: "Critical Pain",
-    shortSummary: "Clinic owners face existential threats: cash flow crises, insurance denials, staffing shortages, compliance violations. They need solutions now.",
+    shortSummary:
+      "Clinic owners face existential threats: cash flow crises, insurance denials, staffing shortages, compliance violations. They need solutions now.",
     displayOrder: 2,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "OBM-launchReadiness",
@@ -433,11 +459,12 @@ export const widgetsData = [
     iconEmoji: "🚀",
     score: 71,
     scoreLabel: "Moderate Setup",
-    shortSummary: "Requires 5+ years clinic operations experience. Build service packages, pricing strategy, case studies. Can launch in 30-60 days if experienced.",
+    shortSummary:
+      "Requires 5+ years clinic operations experience. Build service packages, pricing strategy, case studies. Can launch in 30-60 days if experienced.",
     displayOrder: 3,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "OBM-marketTiming",
@@ -449,11 +476,12 @@ export const widgetsData = [
     iconEmoji: "⏰",
     score: 94,
     scoreLabel: "Perfect Storm",
-    shortSummary: "Insurance reimbursement cuts, PE exits creating distressed clinics, staffing crisis. Clinics must optimize or die. Your expertise is mission-critical.",
+    shortSummary:
+      "Insurance reimbursement cuts, PE exits creating distressed clinics, staffing crisis. Clinics must optimize or die. Your expertise is mission-critical.",
     displayOrder: 4,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "OBM-revenueRange",
@@ -465,11 +493,12 @@ export const widgetsData = [
     iconEmoji: "💰",
     score: null,
     scoreLabel: null,
-    shortSummary: "Annual revenue: $100K-$250K with assessments ($5K), implementation projects ($12-25K), and retainers ($5K/month). High-ticket B2B.",
+    shortSummary:
+      "Annual revenue: $100K-$250K with assessments ($5K), implementation projects ($12-25K), and retainers ($5K/month). High-ticket B2B.",
     displayOrder: 5,
     accessLevel: "free",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "OBM-setupComplexity",
@@ -481,11 +510,12 @@ export const widgetsData = [
     iconEmoji: "⚙️",
     score: 61,
     scoreLabel: "Moderate Complexity",
-    shortSummary: "Need business credibility: LLC, professional liability insurance, polished proposals. No insurance billing but B2B sales requires professionalism.",
+    shortSummary:
+      "Need business credibility: LLC, professional liability insurance, polished proposals. No insurance billing but B2B sales requires professionalism.",
     displayOrder: 6,
     accessLevel: "free",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "OBM-clientAcquisition",
@@ -497,11 +527,12 @@ export const widgetsData = [
     iconEmoji: "🎯",
     score: 78,
     scoreLabel: "Strong Channels",
-    shortSummary: "Network with clinic owners, ABA conferences, LinkedIn thought leadership. Warm referrals from satisfied clients drive growth.",
+    shortSummary:
+      "Network with clinic owners, ABA conferences, LinkedIn thought leadership. Warm referrals from satisfied clients drive growth.",
     displayOrder: 7,
     accessLevel: "free",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "OBM-complianceRisk",
@@ -513,11 +544,12 @@ export const widgetsData = [
     iconEmoji: "⚖️",
     score: 34,
     scoreLabel: "Low-Moderate",
-    shortSummary: "Non-clinical consulting = lower risk. Follow BACB ethics 2.01 (competence). If advising on clinical operations, ensure you're within scope.",
+    shortSummary:
+      "Non-clinical consulting = lower risk. Follow BACB ethics 2.01 (competence). If advising on clinical operations, ensure you're within scope.",
     displayOrder: 8,
     accessLevel: "free",
     ctaText: "View Compliance Guide",
-    ctaUrl: "https://buildaba.com/compliance"
+    ctaUrl: "https://buildaba.com/compliance",
   },
   {
     widgetID: "OBM-valueLadder",
@@ -529,11 +561,12 @@ export const widgetsData = [
     iconEmoji: "💎",
     score: null,
     scoreLabel: null,
-    shortSummary: "5-tier model: free audit → assessment → project work → retainer → enterprise. Value-based pricing tied to ROI.",
+    shortSummary:
+      "5-tier model: free audit → assessment → project work → retainer → enterprise. Value-based pricing tied to ROI.",
     displayOrder: 9,
     accessLevel: "premium",
     ctaText: "Get Templates",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "OBM-launchRoadmap",
@@ -545,11 +578,12 @@ export const widgetsData = [
     iconEmoji: "🗺️",
     score: null,
     scoreLabel: null,
-    shortSummary: "90-day plan from positioning to first retainer client. Build credibility fast with quick-win audits and case studies.",
+    shortSummary:
+      "90-day plan from positioning to first retainer client. Build credibility fast with quick-win audits and case studies.",
     displayOrder: 10,
     accessLevel: "premium",
     ctaText: "Get Roadmap",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "OBM-marketGaps",
@@ -561,11 +595,12 @@ export const widgetsData = [
     iconEmoji: "🔍",
     score: null,
     scoreLabel: null,
-    shortSummary: "8 underserved segments: multi-location clinics, PE-backed rollups, rural solo practices, new clinic launches. High-profit niches.",
+    shortSummary:
+      "8 underserved segments: multi-location clinics, PE-backed rollups, rural solo practices, new clinic launches. High-profit niches.",
     displayOrder: 11,
     accessLevel: "preview",
     ctaText: "Explore Opportunities",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "OBM-demandSignals",
@@ -577,11 +612,12 @@ export const widgetsData = [
     iconEmoji: "📊",
     score: null,
     scoreLabel: null,
-    shortSummary: "Clinic owner forums, LinkedIn discussions, conference topics—all centered on operational survival and profit optimization.",
+    shortSummary:
+      "Clinic owner forums, LinkedIn discussions, conference topics—all centered on operational survival and profit optimization.",
     displayOrder: 12,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
 
   // SUPERVISION (SUP) - 12 widgets
@@ -595,11 +631,12 @@ export const widgetsData = [
     iconEmoji: "📈",
     score: 100,
     scoreLabel: "Extraordinary Demand",
-    shortSummary: "Structural shortage: 10K+ RBTs and BCaBAs need supervision hours annually. Only limited BCBAs provide fieldwork supervision. You will never lack supervisees.",
+    shortSummary:
+      "Structural shortage: 10K+ RBTs and BCaBAs need supervision hours annually. Only limited BCBAs provide fieldwork supervision. You will never lack supervisees.",
     displayOrder: 1,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "SUP-painIntensity",
@@ -611,11 +648,12 @@ export const widgetsData = [
     iconEmoji: "🔥",
     score: 80,
     scoreLabel: "Significant Pain",
-    shortSummary: "Aspiring BCBAs struggle to find supervisors. Many give up on certification due to lack of access. Supervisors are gatekeepers to the profession.",
+    shortSummary:
+      "Aspiring BCBAs struggle to find supervisors. Many give up on certification due to lack of access. Supervisors are gatekeepers to the profession.",
     displayOrder: 2,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "SUP-launchReadiness",
@@ -627,11 +665,12 @@ export const widgetsData = [
     iconEmoji: "🚀",
     score: 80,
     scoreLabel: "Fast Launch",
-    shortSummary: "Minimal setup if you meet BACB requirements (1 year post-cert, 8-hr supervision training). Create contracts, set pricing, market yourself. Launch in 30 days.",
+    shortSummary:
+      "Minimal setup if you meet BACB requirements (1 year post-cert, 8-hr supervision training). Create contracts, set pricing, market yourself. Launch in 30 days.",
     displayOrder: 3,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "SUP-marketTiming",
@@ -643,11 +682,12 @@ export const widgetsData = [
     iconEmoji: "⏰",
     score: 90,
     scoreLabel: "Optimal Window",
-    shortSummary: "BCBA demand growing 8% annually. More RBTs and BCaBAs entering pipeline than ever. Supervision is the bottleneck—you solve it.",
+    shortSummary:
+      "BCBA demand growing 8% annually. More RBTs and BCaBAs entering pipeline than ever. Supervision is the bottleneck—you solve it.",
     displayOrder: 4,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "SUP-revenueRange",
@@ -659,11 +699,12 @@ export const widgetsData = [
     iconEmoji: "💰",
     score: null,
     scoreLabel: null,
-    shortSummary: "Annual revenue: $60K-$180K depending on supervisee load and group vs. individual model. Recurring monthly income, low overhead.",
+    shortSummary:
+      "Annual revenue: $60K-$180K depending on supervisee load and group vs. individual model. Recurring monthly income, low overhead.",
     displayOrder: 5,
     accessLevel: "free",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "SUP-setupComplexity",
@@ -675,11 +716,12 @@ export const widgetsData = [
     iconEmoji: "⚙️",
     score: 55,
     scoreLabel: "Moderate Complexity",
-    shortSummary: "Need supervision contract templates, fieldwork documentation systems, liability insurance. BACB ethics training (8 hours). Manageable setup.",
+    shortSummary:
+      "Need supervision contract templates, fieldwork documentation systems, liability insurance. BACB ethics training (8 hours). Manageable setup.",
     displayOrder: 6,
     accessLevel: "free",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "SUP-clientAcquisition",
@@ -691,11 +733,12 @@ export const widgetsData = [
     iconEmoji: "🎯",
     score: 90,
     scoreLabel: "Easy Acquisition",
-    shortSummary: "Post on BACB supervision directory, local university programs, RBT Facebook groups. Supervisees will find you. Demand >> supply.",
+    shortSummary:
+      "Post on BACB supervision directory, local university programs, RBT Facebook groups. Supervisees will find you. Demand >> supply.",
     displayOrder: 7,
     accessLevel: "free",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "SUP-complianceRisk",
@@ -707,11 +750,12 @@ export const widgetsData = [
     iconEmoji: "⚖️",
     score: 60,
     scoreLabel: "Moderate Risk",
-    shortSummary: "⚠️ Clinical service. Must follow BACB Ethics Code Section 5.0 (Supervision). Documentation-heavy: monthly summaries, evaluations, fieldwork verification.",
+    shortSummary:
+      "⚠️ Clinical service. Must follow BACB Ethics Code Section 5.0 (Supervision). Documentation-heavy: monthly summaries, evaluations, fieldwork verification.",
     displayOrder: 8,
     accessLevel: "free",
     ctaText: "View Compliance Guide",
-    ctaUrl: "https://buildaba.com/compliance"
+    ctaUrl: "https://buildaba.com/compliance",
   },
   {
     widgetID: "SUP-valueLadder",
@@ -723,11 +767,12 @@ export const widgetsData = [
     iconEmoji: "💎",
     score: null,
     scoreLabel: null,
-    shortSummary: "5-tier model from group supervision ($250/month) to 1:1 intensive ($1K/month). B2BCBA opportunities: training other supervisors.",
+    shortSummary:
+      "5-tier model from group supervision ($250/month) to 1:1 intensive ($1K/month). B2BCBA opportunities: training other supervisors.",
     displayOrder: 9,
     accessLevel: "premium",
     ctaText: "Get Templates",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "SUP-launchRoadmap",
@@ -739,11 +784,12 @@ export const widgetsData = [
     iconEmoji: "🗺️",
     score: null,
     scoreLabel: null,
-    shortSummary: "60-day roadmap to 3-5 supervisees. Fast launch due to high demand and low competition. Scale to 15-20 supervisees by year-end.",
+    shortSummary:
+      "60-day roadmap to 3-5 supervisees. Fast launch due to high demand and low competition. Scale to 15-20 supervisees by year-end.",
     displayOrder: 10,
     accessLevel: "premium",
     ctaText: "Get Roadmap",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "SUP-marketGaps",
@@ -755,11 +801,12 @@ export const widgetsData = [
     iconEmoji: "🔍",
     score: null,
     scoreLabel: null,
-    shortSummary: "7 underserved segments: remote supervision, weekend/evening availability, specialization tracks (OBM, assessment), affordable group models.",
+    shortSummary:
+      "7 underserved segments: remote supervision, weekend/evening availability, specialization tracks (OBM, assessment), affordable group models.",
     displayOrder: 11,
     accessLevel: "preview",
     ctaText: "Explore Opportunities",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "SUP-demandSignals",
@@ -771,11 +818,12 @@ export const widgetsData = [
     iconEmoji: "📊",
     score: null,
     scoreLabel: null,
-    shortSummary: "RBT forums flooded with 'need supervisor' posts, university programs can't place students, BACB directory searches up 40% year-over-year.",
+    shortSummary:
+      "RBT forums flooded with 'need supervisor' posts, university programs can't place students, BACB directory searches up 40% year-over-year.",
     displayOrder: 12,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
 
   // CLINICAL THERAPY (TH) - 12 widgets
@@ -789,11 +837,12 @@ export const widgetsData = [
     iconEmoji: "📈",
     score: 100,
     scoreLabel: "Extraordinary Demand",
-    shortSummary: "1 in 36 children with autism, only 1 BCBA per 500 kids. Permanent structural shortage. Clinical therapy will always be in demand.",
+    shortSummary:
+      "1 in 36 children with autism, only 1 BCBA per 500 kids. Permanent structural shortage. Clinical therapy will always be in demand.",
     displayOrder: 1,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "TH-painIntensity",
@@ -805,11 +854,12 @@ export const widgetsData = [
     iconEmoji: "🔥",
     score: 90,
     scoreLabel: "Critical Need",
-    shortSummary: "Families wait 6-12 months for therapy. Children regress without early intervention. Parents desperate, insurance covers services. Life-changing work.",
+    shortSummary:
+      "Families wait 6-12 months for therapy. Children regress without early intervention. Parents desperate, insurance covers services. Life-changing work.",
     displayOrder: 2,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "TH-launchReadiness",
@@ -821,11 +871,12 @@ export const widgetsData = [
     iconEmoji: "🚀",
     score: 50,
     scoreLabel: "120-180 Days",
-    shortSummary: "⚠️ High complexity. Need insurance credentialing (3-6 months), clinical space, liability insurance, EHR system, billing infrastructure. Slow launch.",
+    shortSummary:
+      "⚠️ High complexity. Need insurance credentialing (3-6 months), clinical space, liability insurance, EHR system, billing infrastructure. Slow launch.",
     displayOrder: 3,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "TH-marketTiming",
@@ -837,11 +888,12 @@ export const widgetsData = [
     iconEmoji: "⏰",
     score: 70,
     scoreLabel: "Good Timing",
-    shortSummary: "Autism prevalence rising, but market saturation in major metros. Rural and private-pay opportunities remain strong. Competition increasing.",
+    shortSummary:
+      "Autism prevalence rising, but market saturation in major metros. Rural and private-pay opportunities remain strong. Competition increasing.",
     displayOrder: 4,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "TH-revenueRange",
@@ -853,11 +905,12 @@ export const widgetsData = [
     iconEmoji: "💰",
     score: null,
     scoreLabel: null,
-    shortSummary: "Annual revenue: $80K-$1M+ depending on scale. Solo practice: $150-250K. With RBTs/clinic: $500K-$1M+. Highest ceiling but requires infrastructure.",
+    shortSummary:
+      "Annual revenue: $80K-$1M+ depending on scale. Solo practice: $150-250K. With RBTs/clinic: $500K-$1M+. Highest ceiling but requires infrastructure.",
     displayOrder: 5,
     accessLevel: "free",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "TH-setupComplexity",
@@ -869,11 +922,12 @@ export const widgetsData = [
     iconEmoji: "⚙️",
     score: 85,
     scoreLabel: "High Complexity",
-    shortSummary: "⚠️ Major infrastructure: insurance contracts, clinical documentation, HIPAA compliance, billing systems, clinical space. Significant upfront investment ($10-30K).",
+    shortSummary:
+      "⚠️ Major infrastructure: insurance contracts, clinical documentation, HIPAA compliance, billing systems, clinical space. Significant upfront investment ($10-30K).",
     displayOrder: 6,
     accessLevel: "free",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "TH-clientAcquisition",
@@ -885,11 +939,12 @@ export const widgetsData = [
     iconEmoji: "🎯",
     score: 60,
     scoreLabel: "Moderate Challenge",
-    shortSummary: "Insurance panels, physician referrals, school partnerships. Longer sales cycle, competitive markets. Need strong clinical reputation and marketing.",
+    shortSummary:
+      "Insurance panels, physician referrals, school partnerships. Longer sales cycle, competitive markets. Need strong clinical reputation and marketing.",
     displayOrder: 7,
     accessLevel: "free",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "TH-complianceRisk",
@@ -901,11 +956,12 @@ export const widgetsData = [
     iconEmoji: "⚖️",
     score: 80,
     scoreLabel: "High Risk",
-    shortSummary: "⚠️ Clinical service. Full HIPAA compliance, insurance audits, BACB ethics, state licensing, treatment plans, progress documentation. Highest compliance burden.",
+    shortSummary:
+      "⚠️ Clinical service. Full HIPAA compliance, insurance audits, BACB ethics, state licensing, treatment plans, progress documentation. Highest compliance burden.",
     displayOrder: 8,
     accessLevel: "free",
     ctaText: "View Compliance Guide",
-    ctaUrl: "https://buildaba.com/compliance"
+    ctaUrl: "https://buildaba.com/compliance",
   },
   {
     widgetID: "TH-valueLadder",
@@ -917,11 +973,12 @@ export const widgetsData = [
     iconEmoji: "💎",
     score: null,
     scoreLabel: null,
-    shortSummary: "3-tier model: insurance-funded therapy (core), private pay intensive, parent training add-on. Scale with RBT team or stay boutique.",
+    shortSummary:
+      "3-tier model: insurance-funded therapy (core), private pay intensive, parent training add-on. Scale with RBT team or stay boutique.",
     displayOrder: 9,
     accessLevel: "premium",
     ctaText: "Get Templates",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "TH-launchRoadmap",
@@ -933,11 +990,12 @@ export const widgetsData = [
     iconEmoji: "🗺️",
     score: null,
     scoreLabel: null,
-    shortSummary: "180-day plan from credentialing to first client. Accounts for insurance delays, space setup, hiring. Most complex launch but proven model.",
+    shortSummary:
+      "180-day plan from credentialing to first client. Accounts for insurance delays, space setup, hiring. Most complex launch but proven model.",
     displayOrder: 10,
     accessLevel: "premium",
     ctaText: "Get Roadmap",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "TH-marketGaps",
@@ -949,11 +1007,12 @@ export const widgetsData = [
     iconEmoji: "🔍",
     score: null,
     scoreLabel: null,
-    shortSummary: "6 underserved segments: rural areas, private-pay concierge, telehealth-only, older kids/adults, feeding therapy, school-based services.",
+    shortSummary:
+      "6 underserved segments: rural areas, private-pay concierge, telehealth-only, older kids/adults, feeding therapy, school-based services.",
     displayOrder: 11,
     accessLevel: "preview",
     ctaText: "Explore Opportunities",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "TH-demandSignals",
@@ -965,11 +1024,12 @@ export const widgetsData = [
     iconEmoji: "📊",
     score: null,
     scoreLabel: null,
-    shortSummary: "Parent waitlist surveys, insurance authorization data, CDC prevalence reports—all confirming permanent structural demand for clinical therapy.",
+    shortSummary:
+      "Parent waitlist surveys, insurance authorization data, CDC prevalence reports—all confirming permanent structural demand for clinical therapy.",
     displayOrder: 12,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
 
   // ASSESSMENT (AS) - 12 widgets
@@ -983,11 +1043,12 @@ export const widgetsData = [
     iconEmoji: "📈",
     score: 88,
     scoreLabel: "Very High Demand",
-    shortSummary: "Schools need IEEs, families need second opinions, clinics need comprehensive assessments. Growing demand as autism prevalence rises and diagnostic clarity becomes critical.",
+    shortSummary:
+      "Schools need IEEs, families need second opinions, clinics need comprehensive assessments. Growing demand as autism prevalence rises and diagnostic clarity becomes critical.",
     displayOrder: 1,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "AS-painIntensity",
@@ -999,11 +1060,12 @@ export const widgetsData = [
     iconEmoji: "🔥",
     score: 91,
     scoreLabel: "Critical Pain",
-    shortSummary: "Families desperate for answers: Is it autism? ADHD? Both? Wrong diagnosis = wrong intervention = years lost. Schools face lawsuits without proper assessments.",
+    shortSummary:
+      "Families desperate for answers: Is it autism? ADHD? Both? Wrong diagnosis = wrong intervention = years lost. Schools face lawsuits without proper assessments.",
     displayOrder: 2,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "AS-launchReadiness",
@@ -1015,11 +1077,12 @@ export const widgetsData = [
     iconEmoji: "🚀",
     score: 60,
     scoreLabel: "90-120 Days",
-    shortSummary: "⚠️ Requires specialized training in assessment tools (VB-MAPP, ABLLS-R, AFLS). Build materials, standardized protocols, report templates. 3-6 months to build referral network.",
+    shortSummary:
+      "⚠️ Requires specialized training in assessment tools (VB-MAPP, ABLLS-R, AFLS). Build materials, standardized protocols, report templates. 3-6 months to build referral network.",
     displayOrder: 3,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "AS-marketTiming",
@@ -1031,11 +1094,12 @@ export const widgetsData = [
     iconEmoji: "⏰",
     score: 87,
     scoreLabel: "Strong Window",
-    shortSummary: "Autism diagnoses rising, insurance requires functional assessments, schools legally obligated to provide IEEs. Regulatory and prevalence tailwinds.",
+    shortSummary:
+      "Autism diagnoses rising, insurance requires functional assessments, schools legally obligated to provide IEEs. Regulatory and prevalence tailwinds.",
     displayOrder: 4,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "AS-revenueRange",
@@ -1047,11 +1111,12 @@ export const widgetsData = [
     iconEmoji: "💰",
     score: null,
     scoreLabel: null,
-    shortSummary: "Annual revenue: $90K-$250K with project-based fees. IEEs: $3-6K. Comprehensive evals: $4-8K. Re-assessments: $2-3K. High-ticket services.",
+    shortSummary:
+      "Annual revenue: $90K-$250K with project-based fees. IEEs: $3-6K. Comprehensive evals: $4-8K. Re-assessments: $2-3K. High-ticket services.",
     displayOrder: 5,
     accessLevel: "free",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "AS-setupComplexity",
@@ -1063,11 +1128,12 @@ export const widgetsData = [
     iconEmoji: "⚙️",
     score: 78,
     scoreLabel: "Moderate-High",
-    shortSummary: "Need assessment materials ($2-5K), testing space, standardized scoring systems, comprehensive report templates. Liability insurance. Professional setup required.",
+    shortSummary:
+      "Need assessment materials ($2-5K), testing space, standardized scoring systems, comprehensive report templates. Liability insurance. Professional setup required.",
     displayOrder: 6,
     accessLevel: "free",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "AS-clientAcquisition",
@@ -1079,11 +1145,12 @@ export const widgetsData = [
     iconEmoji: "🎯",
     score: 72,
     scoreLabel: "Multiple Channels",
-    shortSummary: "Relationships with schools (IEE referrals), pediatricians, therapy clinics, parent advocacy groups. Word-of-mouth strong once established.",
+    shortSummary:
+      "Relationships with schools (IEE referrals), pediatricians, therapy clinics, parent advocacy groups. Word-of-mouth strong once established.",
     displayOrder: 7,
     accessLevel: "free",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "AS-complianceRisk",
@@ -1095,11 +1162,12 @@ export const widgetsData = [
     iconEmoji: "⚖️",
     score: 72,
     scoreLabel: "Moderate-High Risk",
-    shortSummary: "⚠️ Clinical service. CRITICAL: BCBAs cannot diagnose autism or intellectual disability. Must stay within BACB scope (functional assessment only). High liability exposure.",
+    shortSummary:
+      "⚠️ Clinical service. CRITICAL: BCBAs cannot diagnose autism or intellectual disability. Must stay within BACB scope (functional assessment only). High liability exposure.",
     displayOrder: 8,
     accessLevel: "free",
     ctaText: "View Compliance Guide",
-    ctaUrl: "https://buildaba.com/compliance"
+    ctaUrl: "https://buildaba.com/compliance",
   },
   {
     widgetID: "AS-valueLadder",
@@ -1111,11 +1179,12 @@ export const widgetsData = [
     iconEmoji: "💎",
     score: null,
     scoreLabel: null,
-    shortSummary: "4-tier model: screening ($500) → comprehensive assessment ($4-8K) → re-assessment ($2K) → ongoing consultation ($200/hr). Add training layer for B2BCBA revenue.",
+    shortSummary:
+      "4-tier model: screening ($500) → comprehensive assessment ($4-8K) → re-assessment ($2K) → ongoing consultation ($200/hr). Add training layer for B2BCBA revenue.",
     displayOrder: 9,
     accessLevel: "premium",
     ctaText: "Get Templates",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "AS-launchRoadmap",
@@ -1127,11 +1196,12 @@ export const widgetsData = [
     iconEmoji: "🗺️",
     score: null,
     scoreLabel: null,
-    shortSummary: "90-120 day roadmap from training to first paid assessment. Build credibility through free/discounted early cases to generate testimonials and referrals.",
+    shortSummary:
+      "90-120 day roadmap from training to first paid assessment. Build credibility through free/discounted early cases to generate testimonials and referrals.",
     displayOrder: 10,
     accessLevel: "premium",
     ctaText: "Get Roadmap",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "AS-marketGaps",
@@ -1143,11 +1213,12 @@ export const widgetsData = [
     iconEmoji: "🔍",
     score: null,
     scoreLabel: null,
-    shortSummary: "7 underserved segments: IEEs, adult assessments, telehealth evals, rural markets, second opinions, transition assessments. Niche for faster growth.",
+    shortSummary:
+      "7 underserved segments: IEEs, adult assessments, telehealth evals, rural markets, second opinions, transition assessments. Niche for faster growth.",
     displayOrder: 11,
     accessLevel: "preview",
     ctaText: "Explore Opportunities",
-    ctaUrl: "https://skool.com/buildaba"
+    ctaUrl: "https://skool.com/buildaba",
   },
   {
     widgetID: "AS-demandSignals",
@@ -1159,55 +1230,60 @@ export const widgetsData = [
     iconEmoji: "📊",
     score: null,
     scoreLabel: null,
-    shortSummary: "Parent forums seeking second opinions, school IEE request data, insurance authorization requirements—all pointing to sustained high demand for assessment services.",
+    shortSummary:
+      "Parent forums seeking second opinions, school IEE request data, insurance authorization requirements—all pointing to sustained high demand for assessment services.",
     displayOrder: 12,
     accessLevel: "preview",
     ctaText: "Join Build ABA Skool",
-    ctaUrl: "https://skool.com/buildaba"
-  }
+    ctaUrl: "https://skool.com/buildaba",
+  },
 ];
 
 // Helper functions
 export const getWidgetsByTrackCode = (trackCode) => {
-  return widgetsData.filter(widget => widget.trackCode === trackCode);
+  return widgetsData.filter((widget) => widget.trackCode === trackCode);
 };
 
 export const getWidgetById = (widgetID) => {
-  return widgetsData.find(widget => widget.widgetID === widgetID);
+  return widgetsData.find((widget) => widget.widgetID === widgetID);
 };
 
 export const getCoreWidgets = (trackCode) => {
-  return widgetsData.filter(widget => 
-    widget.trackCode === trackCode && widget.widgetType === "Core"
+  return widgetsData.filter(
+    (widget) => widget.trackCode === trackCode && widget.widgetType === "Core",
   );
 };
 
 export const getBusinessFitWidgets = (trackCode) => {
-  return widgetsData.filter(widget => 
-    widget.trackCode === trackCode && widget.widgetType === "Business Fit"
+  return widgetsData.filter(
+    (widget) =>
+      widget.trackCode === trackCode && widget.widgetType === "Business Fit",
   );
 };
 
 export const getDeepDiveWidgets = (trackCode) => {
-  return widgetsData.filter(widget => 
-    widget.trackCode === trackCode && widget.widgetType === "Deep-Dive"
+  return widgetsData.filter(
+    (widget) =>
+      widget.trackCode === trackCode && widget.widgetType === "Deep-Dive",
   );
 };
 
 export const getFreeWidgets = (trackCode) => {
-  return widgetsData.filter(widget => 
-    widget.trackCode === trackCode && widget.accessLevel === "free"
+  return widgetsData.filter(
+    (widget) => widget.trackCode === trackCode && widget.accessLevel === "free",
   );
 };
 
 export const getPreviewWidgets = (trackCode) => {
-  return widgetsData.filter(widget => 
-    widget.trackCode === trackCode && widget.accessLevel === "preview"
+  return widgetsData.filter(
+    (widget) =>
+      widget.trackCode === trackCode && widget.accessLevel === "preview",
   );
 };
 
 export const getPremiumWidgets = (trackCode) => {
-  return widgetsData.filter(widget => 
-    widget.trackCode === trackCode && widget.accessLevel === "premium"
+  return widgetsData.filter(
+    (widget) =>
+      widget.trackCode === trackCode && widget.accessLevel === "premium",
   );
 };

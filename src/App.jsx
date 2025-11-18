@@ -1,31 +1,31 @@
-import { Routes, Route } from 'react-router-dom'
-import Layout from './components/Layout'
-import DashboardLayout from './components/DashboardLayout'
-import HomePage from './pages/HomePage'
-import TracksPage from './pages/TracksPage'
-import TrackDashboard from './pages/TrackDashboard'
-import TemplatesPage from './pages/TemplatesPage'
-import ToolsPage from './pages/ToolsPage'
-import QuizLandingPage from './pages/QuizLandingPage'
-import NewQuizPage from './pages/NewQuizPage'
-import QuizAILoadingPage from './pages/QuizAILoadingPage'
-import QuizLoadingPage from './pages/QuizLoadingPage'
-import QuizResults from './pages/QuizResults'
-import QuizResultsSlides from './pages/QuizResultsSlides'
-import PricingPage from './pages/PricingPage'
-import DashboardHome from './pages/DashboardHome'
-import ProfilePage from './pages/ProfilePage'
-import ComplianceSystemPage from './pages/ComplianceSystemPage'
-import AuditDefenseToolkitPage from './pages/AuditDefenseToolkitPage'
-import ToolkitPage from './pages/ToolkitPage'
-import ConversionSignupScreen from './components/ConversionSignupScreen'
-import JoinPage from './pages/JoinPage'
-import FeaturesPage from './pages/FeaturesPage'
-import CEUTrackerPage from './pages/CEUTrackerPage'
-import CommunityPage from './pages/CommunityPage'
-import SettingsPage from './pages/SettingsPage'
-import LoginPage from './pages/LoginPage'
-import SignupPage from './pages/SignupPage'
+import { Routes, Route } from "react-router-dom";
+import Layout from "./components/Layout";
+import DashboardLayout from "./components/DashboardLayout";
+import HomePage from "./pages/HomePage";
+import TracksPage from "./pages/TracksPage";
+import TrackDashboard from "./pages/TrackDashboard";
+import TemplatesPage from "./pages/TemplatesPage";
+import ToolsPage from "./pages/ToolsPage";
+import QuizLandingPage from "./pages/QuizLandingPage";
+import NewQuizPage from "./pages/NewQuizPage";
+import QuizAILoadingPage from "./pages/QuizAILoadingPage";
+import QuizLoadingPage from "./pages/QuizLoadingPage";
+import QuizResults from "./pages/QuizResults";
+import QuizResultsSlides from "./pages/QuizResultsSlides";
+import PricingPage from "./pages/PricingPage";
+import DashboardHome from "./pages/DashboardHome";
+import ProfilePage from "./pages/ProfilePage";
+import ComplianceSystemPage from "./pages/ComplianceSystemPage";
+import AuditDefenseToolkitPage from "./pages/AuditDefenseToolkitPage";
+import ToolkitPage from "./pages/ToolkitPage";
+import ConversionSignupScreen from "./components/ConversionSignupScreen";
+import JoinPage from "./pages/JoinPage";
+import FeaturesPage from "./pages/FeaturesPage";
+import CEUTrackerPage from "./pages/CEUTrackerPage";
+import CommunityPage from "./pages/CommunityPage";
+import SettingsPage from "./pages/SettingsPage";
+import LoginPage from "./pages/LoginPage";
+import SignupPage from "./pages/SignupPage";
 
 function App() {
   return (
@@ -33,7 +33,7 @@ function App() {
       {/* Auth Pages - No Layout */}
       <Route path="/login" element={<LoginPage />} />
       <Route path="/sign-up" element={<SignupPage />} />
-      
+
       {/* Quiz Flow - No Layout (contained experience) */}
       <Route path="/quiz/start" element={<QuizLandingPage />} />
       <Route path="/quiz" element={<NewQuizPage />} />
@@ -42,7 +42,7 @@ function App() {
       <Route path="/quiz/signup" element={<ConversionSignupScreen />} />
       <Route path="/quiz/results/:resultId" element={<QuizResultsSlides />} />
       <Route path="/quiz/results-old" element={<QuizResults />} />
-      
+
       {/* Main App with Layout */}
       <Route path="/" element={<Layout />}>
         <Route index element={<HomePage />} />
@@ -66,7 +66,7 @@ function App() {
         <Route path="settings" element={<SettingsPage />} />
       </Route>
     </Routes>
-  )
+  );
 }
 
-export default App
+export default App;

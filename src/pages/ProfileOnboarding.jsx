@@ -1,60 +1,60 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { useAuth } from '../contexts/AuthContext'
-import { supabase } from '../lib/supabase'
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
+import { supabase } from "../lib/supabase";
 
 export default function ProfileOnboarding() {
-  const navigate = useNavigate()
-  const { user, loading: authLoading } = useAuth()
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
-  
+  const navigate = useNavigate();
+  const { user, loading: authLoading } = useAuth();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
   const [formData, setFormData] = useState({
-    bcbaCertNumber: '',
-    employmentStatus: '',
-    yearsInAba: ''
-  })
+    bcbaCertNumber: "",
+    employmentStatus: "",
+    yearsInAba: "",
+  });
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
-    
+    e.preventDefault();
+
     if (!user) {
-      setError('You must be logged in to complete your profile')
-      return
+      setError("You must be logged in to complete your profile");
+      return;
     }
-    
-    setError(null)
-    setLoading(true)
+
+    setError(null);
+    setLoading(true);
 
     try {
       const { error: profileError } = await supabase
-        .from('profiles')
+        .from("profiles")
         .update({
           bcba_cert_number: formData.bcbaCertNumber,
           employment_status: formData.employmentStatus,
-          years_in_aba: parseInt(formData.yearsInAba)
+          years_in_aba: parseInt(formData.yearsInAba),
         })
-        .eq('id', user.id)
+        .eq("id", user.id);
 
-      if (profileError) throw profileError
+      if (profileError) throw profileError;
 
       // Check for stored intent (where user wanted to go before signup)
-      const { intentManager } = await import('../contexts/AuthContext')
-      const intent = intentManager.getIntent()
-      intentManager.clearIntent()
-      
-      if (intent === 'quiz_results') {
+      const { intentManager } = await import("../contexts/AuthContext");
+      const intent = intentManager.getIntent();
+      intentManager.clearIntent();
+
+      if (intent === "quiz_results") {
         // User came from quiz - redirect to results
-        navigate('/quiz/results', { replace: true })
+        navigate("/quiz/results", { replace: true });
       } else {
         // Regular signup - go to dashboard
-        navigate('/dashboard', { replace: true })
+        navigate("/dashboard", { replace: true });
       }
     } catch (err) {
-      setError(err.message || 'Failed to save profile')
-      setLoading(false)
+      setError(err.message || "Failed to save profile");
+      setLoading(false);
     }
-  }
+  };
 
   if (authLoading) {
     return (
@@ -64,7 +64,7 @@ export default function ProfileOnboarding() {
           <p className="text-gray-600">Loading...</p>
         </div>
       </div>
-    )
+    );
   }
 
   if (!user) {
@@ -79,7 +79,7 @@ export default function ProfileOnboarding() {
               Please sign in to complete your profile
             </p>
             <button
-              onClick={() => navigate('/quiz')}
+              onClick={() => navigate("/quiz")}
               className="w-full bg-accent text-gray-900 font-semibold py-3 rounded-lg hover:bg-accent-dark transition shadow-sm hover:shadow-md"
             >
               Go to Quiz
@@ -87,7 +87,7 @@ export default function ProfileOnboarding() {
           </div>
         </div>
       </div>
-    )
+    );
   }
 
   return (
@@ -96,8 +96,18 @@ export default function ProfileOnboarding() {
         <div className="bg-white rounded-lg border border-gray-200 shadow-md p-8">
           <div className="mb-6 text-center">
             <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg className="w-8 h-8 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              <svg
+                className="w-8 h-8 text-gray-900"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                />
               </svg>
             </div>
             <h1 className="text-2xl font-bold text-gray-900 mb-2">
@@ -116,14 +126,19 @@ export default function ProfileOnboarding() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="bcbaCertNumber" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="bcbaCertNumber"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 BCBA Certification Number
               </label>
               <input
                 type="text"
                 id="bcbaCertNumber"
                 value={formData.bcbaCertNumber}
-                onChange={(e) => setFormData({ ...formData, bcbaCertNumber: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, bcbaCertNumber: e.target.value })
+                }
                 required
                 placeholder="e.g., 1-23-12345"
                 className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
@@ -131,32 +146,46 @@ export default function ProfileOnboarding() {
             </div>
 
             <div>
-              <label htmlFor="employmentStatus" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="employmentStatus"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Current Employment Status
               </label>
               <select
                 id="employmentStatus"
                 value={formData.employmentStatus}
-                onChange={(e) => setFormData({ ...formData, employmentStatus: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, employmentStatus: e.target.value })
+                }
                 required
                 className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
               >
                 <option value="">Select status</option>
-                <option value="employed">Employed (Full-Time or Part-Time)</option>
+                <option value="employed">
+                  Employed (Full-Time or Part-Time)
+                </option>
                 <option value="independent">Independent Practice</option>
-                <option value="transitioning">Transitioning to Independent Practice</option>
+                <option value="transitioning">
+                  Transitioning to Independent Practice
+                </option>
                 <option value="other">Other</option>
               </select>
             </div>
 
             <div>
-              <label htmlFor="yearsInAba" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="yearsInAba"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Years of Experience in ABA
               </label>
               <select
                 id="yearsInAba"
                 value={formData.yearsInAba}
-                onChange={(e) => setFormData({ ...formData, yearsInAba: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, yearsInAba: e.target.value })
+                }
                 required
                 className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
               >
@@ -174,7 +203,7 @@ export default function ProfileOnboarding() {
               disabled={loading}
               className="w-full bg-accent text-gray-900 font-semibold py-3 rounded-lg hover:bg-accent-dark transition shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed mt-6"
             >
-              {loading ? 'Saving...' : 'Complete Setup'}
+              {loading ? "Saving..." : "Complete Setup"}
             </button>
           </form>
         </div>
@@ -184,5 +213,5 @@ export default function ProfileOnboarding() {
         </p>
       </div>
     </div>
-  )
+  );
 }

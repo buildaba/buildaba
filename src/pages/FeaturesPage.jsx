@@ -1,22 +1,21 @@
-import { useState } from 'react'
-import { featureCategories } from '../data/featuresData'
-import FeatureCard from '../components/FeatureCard'
-import FeaturesSidebar from '../components/FeaturesSidebar'
-import FeatureModal from '../components/FeatureModal'
+import { useState } from "react";
+import { featureCategories } from "../data/featuresData";
+import FeatureCard from "../components/FeatureCard";
+import FeaturesSidebar from "../components/FeaturesSidebar";
+import FeatureModal from "../components/FeatureModal";
 
 export default function FeaturesPage() {
-  const [selectedFeature, setSelectedFeature] = useState(null)
+  const [selectedFeature, setSelectedFeature] = useState(null);
 
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Simplified Header */}
       <section className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6 py-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-3">
-            Features
-          </h1>
+          <h1 className="text-4xl font-bold text-gray-900 mb-3">Features</h1>
           <p className="text-lg text-gray-600">
-            Everything you need to launch and scale your independent BCBA practice
+            Everything you need to launch and scale your independent BCBA
+            practice
           </p>
         </div>
       </section>
@@ -32,8 +31,8 @@ export default function FeaturesPage() {
           {/* Features Grid */}
           <main className="flex-1">
             {featureCategories.map((category) => (
-              <section 
-                key={category.id} 
+              <section
+                key={category.id}
                 id={category.id}
                 className="mb-20 scroll-mt-24"
               >
@@ -42,9 +41,7 @@ export default function FeaturesPage() {
                   <h2 className="text-3xl font-bold text-gray-900 mb-2">
                     {category.name}
                   </h2>
-                  <p className="text-gray-600 mb-4">
-                    {category.description}
-                  </p>
+                  <p className="text-gray-600 mb-4">{category.description}</p>
                 </div>
 
                 {/* Features Grid - 3 columns */}
@@ -53,7 +50,10 @@ export default function FeaturesPage() {
                     <FeatureCard
                       key={feature.id}
                       feature={feature}
-                      onClick={() => feature.tier !== 'comingSoon' && setSelectedFeature(feature)}
+                      onClick={() =>
+                        feature.tier !== "comingSoon" &&
+                        setSelectedFeature(feature)
+                      }
                     />
                   ))}
                 </div>
@@ -71,5 +71,5 @@ export default function FeaturesPage() {
         />
       )}
     </div>
-  )
+  );
 }

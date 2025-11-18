@@ -44,19 +44,19 @@ The **Practice Launch AI Assistant** is a premium-gated chat feature positioned 
 
 ### Frontend Libraries
 
--   `react`
--   `react-dom`
--   `react-router-dom`
--   `@tanstack/react-query`
--   `vite`
--   `@vitejs/plugin-react`
--   `tailwindcss`
--   `postcss`
--   `autoprefixer`
--   `lucide-react`
+- `react`
+- `react-dom`
+- `react-router-dom`
+- `@tanstack/react-query`
+- `vite`
+- `@vitejs/plugin-react`
+- `tailwindcss`
+- `postcss`
+- `autoprefixer`
+- `lucide-react`
 
 ### Third-Party Services
 
--   **Supabase:** Used for authentication (Google SSO, email/password), PostgreSQL database, and Edge Functions for serverless backend logic.
--   **Google Fonts API:** Utilized for the "Inter" font family.
--   **OpenAI API:** Powers the Practice Launch AI Assistant with GPT-4o mini for cost-effective, personalized practice guidance.
+- **Supabase:** Used for authentication (Google SSO, email/password), PostgreSQL database, and Edge Functions for serverless backend logic.
+- **Google Fonts API:** Utilized for the "Inter" font family.
+- **OpenAI API:** Powers the Practice Launch AI Assistant with GPT-4o mini for cost-effective, personalized practice guidance.

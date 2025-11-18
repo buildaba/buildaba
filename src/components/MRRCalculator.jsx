@@ -1,76 +1,78 @@
-import { useState, useEffect } from 'react'
-import { DollarSign, TrendingUp, Lock, Clock } from 'lucide-react'
-import { tracksData } from '../data/tracksData'
+import { useState, useEffect } from "react";
+import { DollarSign, TrendingUp, Lock, Clock } from "lucide-react";
+import { tracksData } from "../data/tracksData";
 
 const HOURLY_RATES = {
-  beginner: { min: 75, max: 95, label: 'New BCBA (0-2 years)' },
-  intermediate: { min: 95, max: 120, label: 'Experienced (3-5 years)' },
-  advanced: { min: 120, max: 150, label: 'Senior (6+ years)' }
-}
+  beginner: { min: 75, max: 95, label: "New BCBA (0-2 years)" },
+  intermediate: { min: 95, max: 120, label: "Experienced (3-5 years)" },
+  advanced: { min: 120, max: 150, label: "Senior (6+ years)" },
+};
 
-export default function MRRCalculator({ 
-  defaultTrackSlug = null, 
+export default function MRRCalculator({
+  defaultTrackSlug = null,
   defaultHours = 20,
   onUpgradeClick = () => {},
-  userTier = 'free'
+  userTier = "free",
 }) {
-  const [selectedTrack, setSelectedTrack] = useState(defaultTrackSlug || tracksData[0].trackSlug)
-  const [hoursPerWeek, setHoursPerWeek] = useState(defaultHours)
-  const [experienceLevel, setExperienceLevel] = useState('intermediate')
+  const [selectedTrack, setSelectedTrack] = useState(
+    defaultTrackSlug || tracksData[0].trackSlug,
+  );
+  const [hoursPerWeek, setHoursPerWeek] = useState(defaultHours);
+  const [experienceLevel, setExperienceLevel] = useState("intermediate");
 
   useEffect(() => {
     if (defaultTrackSlug && defaultTrackSlug !== selectedTrack) {
-      setSelectedTrack(defaultTrackSlug)
+      setSelectedTrack(defaultTrackSlug);
     }
-  }, [defaultTrackSlug])
+  }, [defaultTrackSlug]);
 
   useEffect(() => {
     if (defaultHours && defaultHours !== hoursPerWeek) {
-      setHoursPerWeek(defaultHours)
+      setHoursPerWeek(defaultHours);
     }
-  }, [defaultHours])
+  }, [defaultHours]);
 
-  const track = tracksData.find(t => t.trackSlug === selectedTrack)
-  const billableHoursPerMonth = hoursPerWeek * 4.33
-  
+  const track = tracksData.find((t) => t.trackSlug === selectedTrack);
+  const billableHoursPerMonth = hoursPerWeek * 4.33;
+
   const getTrackBasedRates = () => {
-    if (!track) return HOURLY_RATES[experienceLevel]
-    
-    const annualMin = track.revenueRangeMin
-    const annualMax = track.revenueRangeMax
-    const monthlyMin = annualMin / 12
-    const monthlyMax = annualMax / 12
-    
-    const baseMinRate = monthlyMin / (20 * 4.33)
-    const baseMaxRate = monthlyMax / (20 * 4.33)
-    
+    if (!track) return HOURLY_RATES[experienceLevel];
+
+    const annualMin = track.revenueRangeMin;
+    const annualMax = track.revenueRangeMax;
+    const monthlyMin = annualMin / 12;
+    const monthlyMax = annualMax / 12;
+
+    const baseMinRate = monthlyMin / (20 * 4.33);
+    const baseMaxRate = monthlyMax / (20 * 4.33);
+
     const experienceMultipliers = {
-      beginner: { min: 0.85, max: 0.90 },
+      beginner: { min: 0.85, max: 0.9 },
       intermediate: { min: 0.95, max: 1.05 },
-      advanced: { min: 1.15, max: 1.25 }
-    }
-    
-    const multiplier = experienceMultipliers[experienceLevel]
-    
+      advanced: { min: 1.15, max: 1.25 },
+    };
+
+    const multiplier = experienceMultipliers[experienceLevel];
+
     return {
       min: Math.round(baseMinRate * multiplier.min),
       max: Math.round(baseMaxRate * multiplier.max),
-      label: HOURLY_RATES[experienceLevel].label
-    }
-  }
+      label: HOURLY_RATES[experienceLevel].label,
+    };
+  };
 
-  const rates = getTrackBasedRates()
-  const mrrMin = Math.round(billableHoursPerMonth * rates.min)
-  const mrrMax = Math.round(billableHoursPerMonth * rates.max)
+  const rates = getTrackBasedRates();
+  const mrrMin = Math.round(billableHoursPerMonth * rates.min);
+  const mrrMax = Math.round(billableHoursPerMonth * rates.max);
 
   const formatCurrency = (amount) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
-    }).format(amount)
-  }
+    }).format(amount);
+  };
 
   return (
     <div className="bg-white border-2 border-gray-200 rounded-xl shadow-sm p-6 hover:border-green-300 transition-all">
@@ -80,8 +82,12 @@ export default function MRRCalculator({
             <DollarSign className="w-5 h-5 text-green-600" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-gray-900">Revenue Potential Calculator</h2>
-            <p className="text-sm text-gray-600">Estimate your monthly recurring revenue</p>
+            <h2 className="text-lg font-bold text-gray-900">
+              Revenue Potential Calculator
+            </h2>
+            <p className="text-sm text-gray-600">
+              Estimate your monthly recurring revenue
+            </p>
           </div>
         </div>
         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gray-100 text-gray-700 text-xs font-semibold rounded flex-shrink-0">
@@ -114,7 +120,9 @@ export default function MRRCalculator({
             <label className="text-sm font-semibold text-gray-700">
               Billable Hours Per Week
             </label>
-            <span className="text-sm font-bold text-gray-900">{hoursPerWeek} hrs</span>
+            <span className="text-sm font-bold text-gray-900">
+              {hoursPerWeek} hrs
+            </span>
           </div>
           <input
             type="range"
@@ -143,16 +151,21 @@ export default function MRRCalculator({
                 onClick={() => setExperienceLevel(key)}
                 className={`px-3 py-2 text-sm font-medium rounded-lg border transition ${
                   experienceLevel === key
-                    ? 'bg-accent border-accent text-gray-900'
-                    : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+                    ? "bg-accent border-accent text-gray-900"
+                    : "bg-white border-gray-200 text-gray-700 hover:bg-gray-50"
                 }`}
               >
-                {key === 'beginner' ? 'New' : key === 'intermediate' ? 'Mid' : 'Senior'}
+                {key === "beginner"
+                  ? "New"
+                  : key === "intermediate"
+                    ? "Mid"
+                    : "Senior"}
               </button>
             ))}
           </div>
           <p className="text-xs text-gray-500 mt-2">
-            {rates.label} • {formatCurrency(rates.min)}-{formatCurrency(rates.max)}/hr
+            {rates.label} • {formatCurrency(rates.min)}-
+            {formatCurrency(rates.max)}/hr
           </p>
         </div>
 
@@ -160,23 +173,30 @@ export default function MRRCalculator({
         <div className="bg-green-50 border border-gray-200 rounded-lg p-6">
           <div className="flex items-center gap-2 mb-2">
             <TrendingUp className="w-5 h-5 text-green-600" />
-            <span className="text-sm font-semibold text-gray-900">Estimated Monthly Revenue</span>
+            <span className="text-sm font-semibold text-gray-900">
+              Estimated Monthly Revenue
+            </span>
           </div>
           <div className="text-3xl font-bold text-gray-900 mb-1">
             {formatCurrency(mrrMin)} - {formatCurrency(mrrMax)}
           </div>
           <p className="text-sm text-gray-600">
-            Based on {Math.round(billableHoursPerMonth)} billable hours/month × {formatCurrency(rates.min)}-{formatCurrency(rates.max)}/hr
+            Based on {Math.round(billableHoursPerMonth)} billable hours/month ×{" "}
+            {formatCurrency(rates.min)}-{formatCurrency(rates.max)}/hr
           </p>
           <div className="mt-4 pt-4 border-t border-gray-200">
             <div className="flex items-center gap-2 text-sm text-gray-700">
               <Clock className="w-4 h-4" />
-              <span>Annual projection: <span className="font-bold">{formatCurrency(mrrMin * 12)} - {formatCurrency(mrrMax * 12)}</span></span>
+              <span>
+                Annual projection:{" "}
+                <span className="font-bold">
+                  {formatCurrency(mrrMin * 12)} - {formatCurrency(mrrMax * 12)}
+                </span>
+              </span>
             </div>
           </div>
         </div>
-
       </div>
     </div>
-  )
+  );
 }

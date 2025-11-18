@@ -5,6 +5,7 @@ This guide explains how to set up the database tables and seed data for the Prac
 ## Overview
 
 The Practice Launch Assistant adds three new database tables:
+
 - **compliance_content**: State-specific setup guides and compliance checklists
 - **practice_setup_profile**: User progress tracking and personalization
 - **affiliate_tracking**: Click and conversion tracking for partner referrals
@@ -22,6 +23,7 @@ The Practice Launch Assistant adds three new database tables:
 7. Click "Run" (or press Cmd/Ctrl + Enter)
 
 **Expected Result:** You should see a success message. The following will be created:
+
 - 3 new tables with Row-Level Security enabled
 - RLS policies for secure data access
 - Triggers for automatic timestamp updates and state syncing
@@ -35,6 +37,7 @@ The Practice Launch Assistant adds three new database tables:
 4. Click "Run"
 
 **Expected Result:** You should see 5 rows inserted (one for each category):
+
 - LLC Formation
 - Business Banking
 - Insurance Coverage
@@ -47,23 +50,24 @@ Run this query to verify everything is set up correctly:
 
 ```sql
 -- Check table creation
-SELECT table_name 
-FROM information_schema.tables 
-WHERE table_schema = 'public' 
+SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = 'public'
   AND table_name IN ('compliance_content', 'practice_setup_profile', 'affiliate_tracking');
 
 -- Check Florida content was seeded
-SELECT category, title 
-FROM compliance_content 
+SELECT category, title
+FROM compliance_content
 WHERE state = 'FL';
 
 -- Verify RLS policies are enabled
-SELECT tablename, policyname 
-FROM pg_policies 
+SELECT tablename, policyname
+FROM pg_policies
 WHERE tablename IN ('compliance_content', 'practice_setup_profile', 'affiliate_tracking');
 ```
 
 **Expected Output:**
+
 - 3 tables in the first query
 - 5 rows (categories) in the second query
 - Multiple RLS policies in the third query
@@ -73,18 +77,21 @@ WHERE tablename IN ('compliance_content', 'practice_setup_profile', 'affiliate_t
 ### Database Schema
 
 **compliance_content**
+
 - Stores state-specific setup guides with JSON content
 - Includes affiliate partner links and commission details
 - Supports content versioning for updates
 - Status field for active/archived content
 
 **practice_setup_profile**
+
 - One row per user tracking their setup progress
 - `completed_steps` array stores step IDs as user checks them off
 - `state` field auto-syncs from quiz_responses
 - `custom_notes` for user personalization
 
 **affiliate_tracking**
+
 - Tracks every affiliate link click
 - Supports anonymous clicks (user_id can be NULL)
 - Marks conversions when users complete signup/purchase
@@ -146,16 +153,21 @@ INSERT INTO compliance_content (
 ## Troubleshooting
 
 ### Error: "relation already exists"
+
 **Solution:** The tables are already created. Skip Step 1 and proceed to Step 2.
 
 ### Error: "duplicate key value violates unique constraint"
+
 **Solution:** The Florida content is already seeded. This is fine - you can skip Step 2.
 
 ### RLS Policy Errors During SELECT
+
 **Solution:** Make sure you're authenticated in your app. RLS policies restrict access based on user authentication.
 
 ### Content Not Showing in UI
-**Solution:** 
+
+**Solution:**
+
 1. Verify the content was inserted: `SELECT * FROM compliance_content WHERE state = 'FL';`
 2. Check browser console for errors
 3. Ensure you selected Florida (FL) in the quiz
@@ -163,6 +175,7 @@ INSERT INTO compliance_content (
 ## Next Steps
 
 After running the migrations:
+
 1. Take the quiz at `/quiz` and select Florida as your state
 2. Visit `/launch-assistant` to see your personalized setup checklist
 3. Check off steps as you complete them
@@ -171,6 +184,7 @@ After running the migrations:
 ## Support
 
 If you encounter issues:
+
 1. Check the browser console for error messages
 2. Verify your Supabase connection is working
 3. Ensure you have the latest code from the repository

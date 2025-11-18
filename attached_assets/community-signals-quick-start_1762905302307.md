@@ -1,4 +1,5 @@
 # COMMUNITY SIGNALS QUICK-START GUIDE
+
 ## Paste-Ready Copy & Implementation Instructions
 
 ---
@@ -8,6 +9,7 @@
 This guide provides copy-paste ready content for implementing Community Signals widgets across Build ABA track dashboards, based on the IdeaBrowser model but adapted for BCBA-specific needs.
 
 **Contents:**
+
 1. Dashboard widget copy (ready to paste into Framer CMS)
 2. CMS field structure (exact field names and types)
 3. Parent Coaching example (fully written, ready to implement)
@@ -21,6 +23,7 @@ This guide provides copy-paste ready content for implementing Community Signals 
 **Paste into:** Main dashboard or track comparison page
 
 ### Widget Headline
+
 ```
 ðŸŒ Community Signals
 Uncover where BCBAs find clients and build authority
@@ -29,6 +32,7 @@ Uncover where BCBAs find clients and build authority
 ### Widget Body (Per Track Cards)
 
 #### PARENT COACHING (PC)
+
 ```
 ðŸŽ¯ Parent Coaching (PC)                            8/10
 
@@ -41,6 +45,7 @@ View detailed breakdown â†’
 ```
 
 #### EDUCATOR PD (EDU)
+
 ```
 ðŸ“š Educator PD (EDU)                               7/10
 
@@ -53,6 +58,7 @@ View detailed breakdown â†’
 ```
 
 #### OBM CONSULTING (OBM)
+
 ```
 ðŸ’¼ OBM Consulting (OBM)                            7/10
 
@@ -65,6 +71,7 @@ View detailed breakdown â†’
 ```
 
 #### CLINICAL THERAPY (TH)
+
 ```
 ðŸ©º Clinical Therapy (TH)                           9/10
 
@@ -77,6 +84,7 @@ View detailed breakdown â†’
 ```
 
 #### CLINICAL SUPERVISION (SUP)
+
 ```
 ðŸ‘¨â€ðŸ« Clinical Supervision (SUP)                     8/10
 
@@ -89,6 +97,7 @@ View detailed breakdown â†’
 ```
 
 #### CLINICAL ASSESSMENT (AS)
+
 ```
 ðŸ“‹ Clinical Assessment (AS)                        6/10
 
@@ -108,24 +117,24 @@ View detailed breakdown â†’
 
 **Create New Collection:** CommunitySignals
 
-| Field Name | Type | Required | Settings |
-|-----------|------|----------|----------|
-| `signalID` | Plain Text | YES | Unique ID (e.g., "PC-reddit-autismparenting") |
-| `trackCode` | Plain Text | YES | PC, EDU, OBM, TH, SUP, AS |
-| `platform` | Option Set | YES | Reddit, Facebook, YouTube, LinkedIn, Other |
-| `communityName` | Plain Text | YES | r/Autism_Parenting, etc. |
-| `communityURL` | Plain Text | NO | Direct link |
-| `memberCount` | Number | NO | Total members |
-| `activityLevel` | Option Set | NO | Low, Medium, High, Very High |
-| `relevanceScore` | Number | NO | 1-10 score |
-| `publicPrivate` | Option Set | NO | Public, Private, Request |
-| `painPoints` | Long Text | NO | Markdown bullet list |
-| `engagementOpportunity` | Long Text | NO | Markdown paragraph |
-| `complianceNotes` | Long Text | NO | Rules and restrictions |
-| `contentGaps` | Long Text | NO | What's missing |
-| `partnershipPotential` | Option Set | NO | Low, Medium, High |
-| `lastUpdated` | Date | YES | When data was last checked |
-| `displayOrder` | Number | YES | Sort order 1-100 |
+| Field Name              | Type       | Required | Settings                                      |
+| ----------------------- | ---------- | -------- | --------------------------------------------- |
+| `signalID`              | Plain Text | YES      | Unique ID (e.g., "PC-reddit-autismparenting") |
+| `trackCode`             | Plain Text | YES      | PC, EDU, OBM, TH, SUP, AS                     |
+| `platform`              | Option Set | YES      | Reddit, Facebook, YouTube, LinkedIn, Other    |
+| `communityName`         | Plain Text | YES      | r/Autism_Parenting, etc.                      |
+| `communityURL`          | Plain Text | NO       | Direct link                                   |
+| `memberCount`           | Number     | NO       | Total members                                 |
+| `activityLevel`         | Option Set | NO       | Low, Medium, High, Very High                  |
+| `relevanceScore`        | Number     | NO       | 1-10 score                                    |
+| `publicPrivate`         | Option Set | NO       | Public, Private, Request                      |
+| `painPoints`            | Long Text  | NO       | Markdown bullet list                          |
+| `engagementOpportunity` | Long Text  | NO       | Markdown paragraph                            |
+| `complianceNotes`       | Long Text  | NO       | Rules and restrictions                        |
+| `contentGaps`           | Long Text  | NO       | What's missing                                |
+| `partnershipPotential`  | Option Set | NO       | Low, Medium, High                             |
+| `lastUpdated`           | Date       | YES      | When data was last checked                    |
+| `displayOrder`          | Number     | YES      | Sort order 1-100                              |
 
 **Total Fields:** 15
 
@@ -135,17 +144,17 @@ View detailed breakdown â†’
 
 **Create New Collection:** CommunitySegments
 
-| Field Name | Type | Required | Settings |
-|-----------|------|----------|----------|
-| `segmentID` | Plain Text | YES | Unique ID (e.g., "PC-overwhelmed-parents") |
-| `trackCode` | Plain Text | YES | Links to parent track |
-| `segmentName` | Plain Text | YES | Overwhelmed Autism Parents, etc. |
-| `description` | Long Text | NO | Who they are |
-| `painPoints` | Long Text | YES | Markdown bullet list |
-| `interests` | Long Text | YES | Markdown bullet list |
-| `engagementTactics` | Long Text | YES | Markdown bullet list |
-| `estimatedSize` | Option Set | NO | Small, Medium, Large |
-| `displayOrder` | Number | YES | Sort order within track |
+| Field Name          | Type       | Required | Settings                                   |
+| ------------------- | ---------- | -------- | ------------------------------------------ |
+| `segmentID`         | Plain Text | YES      | Unique ID (e.g., "PC-overwhelmed-parents") |
+| `trackCode`         | Plain Text | YES      | Links to parent track                      |
+| `segmentName`       | Plain Text | YES      | Overwhelmed Autism Parents, etc.           |
+| `description`       | Long Text  | NO       | Who they are                               |
+| `painPoints`        | Long Text  | YES      | Markdown bullet list                       |
+| `interests`         | Long Text  | YES      | Markdown bullet list                       |
+| `engagementTactics` | Long Text  | YES      | Markdown bullet list                       |
+| `estimatedSize`     | Option Set | NO       | Small, Medium, Large                       |
+| `displayOrder`      | Number     | YES      | Sort order within track                    |
 
 **Total Fields:** 9
 
@@ -156,6 +165,7 @@ View detailed breakdown â†’
 ### URL: `/track/parent-coaching/community-signals`
 
 ### PAGE HEADER
+
 ```markdown
 # Community Signals
 
@@ -167,6 +177,7 @@ Overall Score: **8/10**
 ```
 
 ### SUMMARY SECTION
+
 ```markdown
 ## Summary of Community Analysis
 
@@ -188,8 +199,9 @@ The parent coaching community signals are exceptionally strong, with clear deman
 ### REDDIT SECTION (Expandable)
 
 #### Section Header
+
 ```markdown
-## ðŸ“Š Reddit                                      8/10
+## ðŸ“Š Reddit 8/10
 
 **Total Communities Found:** 5  
 **Relevant Communities:** 5  
@@ -199,6 +211,7 @@ The parent coaching community signals are exceptionally strong, with clear deman
 ```
 
 #### Expanded Content
+
 ```markdown
 ### Key Findings
 
@@ -211,7 +224,8 @@ Pain points align directly with BCBA parent coaching services: specialized behav
 ### Relevant Communities (5 Found)
 
 #### r/Autism_Parenting
-**ðŸ‘¥ 100,000+ members  â€¢  Public**
+
+**ðŸ‘¥ 100,000+ members â€¢ Public**
 
 **Description:**  
 Primary community for parents of autistic children seeking behavior management strategies and emotional support. Daily posts about tantrums, meltdowns, sleep, toilet training, feeding, and aggression.
@@ -240,7 +254,8 @@ Provide evidence-based answers to specific behavior questions. Share free resour
 ---
 
 #### r/autism
-**ðŸ‘¥ 1,000,000+ members  â€¢  Public**
+
+**ðŸ‘¥ 1,000,000+ members â€¢ Public**
 
 **Description:**  
 Large community of autistic adults and parents discussing behaviors, sensory issues, communication challenges. Mix of perspectives on ABA (both supportive and critical).
@@ -275,6 +290,7 @@ Share neurodiversity-affirming behavior strategies. Focus on consent, communicat
 ### Community Segments
 
 #### Overwhelmed Autism Parents
+
 **First-time autism parents seeking behavior strategies**
 
 **Pain Points:**
@@ -290,6 +306,7 @@ Share neurodiversity-affirming behavior strategies. Focus on consent, communicat
 â€¢ Affordable private-pay options
 
 **Engagement Tactics:**
+
 - Share "5 strategies to reduce meltdowns" posts
 - Offer free behavior tracking sheets
 - Create "Parent Coaching Quick Start" guide
@@ -298,6 +315,7 @@ Share neurodiversity-affirming behavior strategies. Focus on consent, communicat
 ---
 
 #### Veteran Autism Parents
+
 **Parents of older children managing complex behaviors**
 
 **Pain Points:**
@@ -313,6 +331,7 @@ Share neurodiversity-affirming behavior strategies. Focus on consent, communicat
 â€¢ Self-advocacy teaching
 
 **Engagement Tactics:**
+
 - Share advanced behavior protocols
 - Offer "Behavior Clinic" office hours
 - Create specialized niche programs
@@ -327,6 +346,7 @@ Share neurodiversity-affirming behavior strategies. Focus on consent, communicat
 ### Content Strategies
 
 #### Industry Insights
+
 **Weekly behavior trend analysis**
 
 **Tactics:**
@@ -338,6 +358,7 @@ Share neurodiversity-affirming behavior strategies. Focus on consent, communicat
 ---
 
 #### Educational Content
+
 **Evidence-based strategies and myth-busting**
 
 **Tactics:**
@@ -355,9 +376,11 @@ Share neurodiversity-affirming behavior strategies. Focus on consent, communicat
 ### Partnership Opportunities
 
 #### Collaborate with Reddit Moderators
+
 **Build relationships with community leaders**
 
 **Strategy:**
+
 - Offer to create FAQ resources for subreddits
 - Provide verified expert answers (with mod approval)
 - Host "Ask a BCBA" AMAs quarterly
@@ -373,7 +396,7 @@ Share neurodiversity-affirming behavior strategies. Focus on consent, communicat
 ### FACEBOOK SECTION
 
 ```markdown
-## ðŸ‘¥ Facebook                                    7/10
+## ðŸ‘¥ Facebook 7/10
 
 **Groups Found:** 7  
 **Relevant Groups:** 7  
@@ -392,7 +415,8 @@ Unlike Reddit's more skeptical community, Facebook groups demonstrate high trust
 ### Relevant Groups (7 Found)
 
 #### Autism Parents Support Group
-**ðŸ‘¥ 540,000+ members  â€¢  Public**
+
+**ðŸ‘¥ 540,000+ members â€¢ Public**
 
 [Full community profile with same structure as Reddit communities above]
 
@@ -405,6 +429,7 @@ Unlike Reddit's more skeptical community, Facebook groups demonstrate high trust
 ### Community Segments
 
 #### Newly Diagnosed Parents
+
 **Recently received autism diagnosis, seeking direction**
 
 [Same structure as Reddit community segments]
@@ -431,7 +456,7 @@ Unlike Reddit's more skeptical community, Facebook groups demonstrate high trust
 ### YOUTUBE SECTION
 
 ```markdown
-## ðŸ“º YouTube                                     7/10
+## ðŸ“º YouTube 7/10
 
 **Channels Analyzed:** 8  
 **Content Themes:** 6  
@@ -469,7 +494,7 @@ Families demonstrate high engagement with authentic, practical content showing r
 ### OTHER COMMUNITIES SECTION
 
 ```markdown
-## ðŸŒ Other Communities                          8/10
+## ðŸŒ Other Communities 8/10
 
 **Community Segments:** 3  
 **Community Types:** 4  
@@ -507,6 +532,7 @@ LinkedIn shows growing interest in autism advocacy in the workplace, creating op
 ## ðŸ” PERPLEXITY RESEARCH PROMPTS
 
 ### Fill Missing LinkedIn Groups Data
+
 ```
 Find the top 10 most active LinkedIn groups for BCBAs to engage with potential clients in the following categories:
 
@@ -543,6 +569,7 @@ For each group, provide:
 ---
 
 ### ABA Sentiment Analysis
+
 ```
 Analyze sentiment toward ABA therapy and BCBAs across these communities:
 
@@ -576,6 +603,7 @@ Provide specific examples of:
 ---
 
 ### Content Performance Analysis
+
 ```
 Analyze what types of posts get the most engagement in autism parent communities on Reddit and Facebook. Focus on:
 
@@ -613,6 +641,7 @@ Provide:
 ---
 
 ### Therapy Provider Network Research
+
 ```
 Identify formal referral networks and professional associations where BCBAs can build partnerships for parent coaching, educator consulting, and OBM services:
 
@@ -649,18 +678,21 @@ For each organization/network:
 ## âœ… 7-DAY IMPLEMENTATION CHECKLIST
 
 ### Day 1: CMS Setup
+
 - [ ] Create `CommunitySignals` collection in Framer (15 fields)
 - [ ] Create `CommunitySegments` collection in Framer (9 fields)
 - [ ] Import Perplexity data into CSV format
 - [ ] Upload CSV to Framer CMS
 
 ### Day 2: Dashboard Widget
+
 - [ ] Build Level 1 widget (all tracks overview)
 - [ ] Add platform icons and scores
 - [ ] Link to individual track pages
 - [ ] Test mobile responsiveness
 
 ### Day 3: Parent Coaching Page
+
 - [ ] Create `/track/parent-coaching/community-signals` page
 - [ ] Add Reddit section with 5 communities
 - [ ] Add Facebook section with 7 groups
@@ -668,18 +700,21 @@ For each organization/network:
 - [ ] Add Other Communities section
 
 ### Day 4: Community Segments & Tactics
+
 - [ ] Add 3 community segments to PC page
 - [ ] Add content strategies section
 - [ ] Add partnership opportunities section
 - [ ] Add compliance notes throughout
 
 ### Day 5: Run Perplexity Research
+
 - [ ] LinkedIn groups research (run prompt)
 - [ ] ABA sentiment analysis (run prompt)
 - [ ] Content performance research (run prompt)
 - [ ] Update CMS with new findings
 
 ### Day 6: Replicate for Other Tracks
+
 - [ ] EDU track community signals page
 - [ ] OBM track community signals page
 - [ ] TH track community signals page
@@ -687,6 +722,7 @@ For each organization/network:
 - [ ] AS track community signals page
 
 ### Day 7: Testing & Launch
+
 - [ ] BACB ethics compliance review
 - [ ] Test all links and CTAs
 - [ ] Mobile responsiveness check

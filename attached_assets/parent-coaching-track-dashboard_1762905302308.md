@@ -23,6 +23,7 @@ Help parents implement ABA strategies at homeâ€”no diagnosis needed. Guide 
 ### 1. MARKET DEMAND
 
 **Pop-up Preview:**
+
 ```
 ðŸ“ˆ 9/10
 High Demand
@@ -48,12 +49,14 @@ The parent coaching market is exploding. With therapy waitlists averaging 6-12 m
 **Score: 9/10**
 
 The market is massive and growing:
+
 - **1 in 36 children** diagnosed with autism (CDC, 2023)
 - **6.5 million families** in the U.S. with autistic children
 - **85% of families** report waiting 3+ months for ABA therapy services
 - **$60 billion** spent annually on autism services (most going to clinical therapy)
 
 Parent coaching captures families who:
+
 - Can't afford $50k/year ABA therapy
 - Live in rural areas with no providers
 - Are on therapy waitlists
@@ -65,6 +68,7 @@ Parent coaching captures families who:
 **Score: 8/10**
 
 Monthly search data shows consistent, high-intent demand:
+
 - "ABA parent coaching": 2,400 searches/month
 - "autism parent support": 8,100 searches/month
 - "behavior strategies for parents": 5,900 searches/month
@@ -77,6 +81,7 @@ Peak search times: January (New Year), June (summer planning), September (back t
 **Score: 7/10**
 
 Competition exists but is highly fragmented:
+
 - **Large players:** Few national brands (mostly therapy clinics offering parent training as add-on)
 - **Solo BCBAs:** Hundreds doing this locally, but most lack marketing/systems
 - **Non-credentialed coaches:** Many parent coaches with no ABA training (your BCBA credential = instant credibility)
@@ -88,6 +93,7 @@ Competition exists but is highly fragmented:
 **Score: 10/10**
 
 Overwhelming evidence of demand:
+
 - **Facebook groups:** 50+ parent support groups with 500k+ combined members
 - **Reddit r/autism:** 400k+ members, daily posts asking "how do I handle X behavior?"
 - **Local parent groups:** Every city has 5-10 autism/special needs parent groups
@@ -112,6 +118,7 @@ Overwhelming evidence of demand:
 ### 2. PAIN POINT INTENSITY
 
 **Pop-up Preview:**
+
 ```
 ðŸ”¥ 8/10
 Acute Pain
@@ -137,6 +144,7 @@ Parents of children with behavioral challenges experience daily stress that impa
 **Score: 9/10**
 
 The pain is constant and multifaceted:
+
 - **Sleep disruption:** 67% of parents report <5 hours/night due to child's behavior
 - **Work impact:** 54% have reduced hours or quit jobs to manage behaviors
 - **Relationship strain:** 48% report marital stress related to child's needs
@@ -150,6 +158,7 @@ Parents describe feeling "trapped," "exhausted," and "out of options." This is n
 **Score: 8/10**
 
 Multiple triggers create immediate need:
+
 - **Crisis moments:** Aggressive behavior, school suspension, sibling safety concerns
 - **Transitions:** Starting school, puberty, new sibling, moving
 - **Therapy waitlists:** 6-12 month wait times = parents need help NOW
@@ -157,6 +166,7 @@ Multiple triggers create immediate need:
 - **Developmental windows:** Fear of "missing" early intervention period (0-5 years)
 
 Common trigger phrases in parent groups:
+
 - "I'm at my breaking point"
 - "Nothing is working"
 - "I don't know what else to try"
@@ -167,6 +177,7 @@ Common trigger phrases in parent groups:
 **Score: 7/10**
 
 Despite financial stress, parents prioritize behavior solutions:
+
 - **61% of families** spend >$500/month on autism-related services
 - **Parent coaching rates:** $100-$300/session (comparable to therapy co-pays)
 - **Course/program rates:** $497-$2,000 (parents invest in structured solutions)
@@ -179,6 +190,7 @@ Parents view this as **investment in family survival**, not discretionary spendi
 **Score: 8/10**
 
 Data validates the pain:
+
 - **Parenting stress index:** 85th percentile for autism parents vs. 50th for typical
 - **Mental health impact:** 2x higher rates of anxiety/depression in autism parents
 - **Google Trends:** "autism parent burnout" searches up 340% since 2020
@@ -189,6 +201,7 @@ Data validates the pain:
 **Score: 8/10**
 
 Existing providers prove the model works:
+
 - **Successful coaches:** Many solo BCBAs charge $150-$250/hour for parent coaching
 - **Course creators:** "Autism parent courses" regularly hit 6-figure launches
 - **Therapy upsells:** Clinics successfully add parent training at $100-$200/session
@@ -213,6 +226,7 @@ Existing providers prove the model works:
 ### 3. LAUNCH READINESS
 
 **Pop-up Preview:**
+
 ```
 ðŸš€ 7/10
 Moderate Setup
@@ -238,6 +252,7 @@ Parent coaching is one of the fastest BCBA tracks to launch. No clinic lease, no
 **Score: 8/10 (Low Complexity)**
 
 Minimal requirements to start:
+
 - **Business structure:** LLC ($100-$500, 1-2 weeks)
 - **Insurance:** General liability ($300-$800/year, instant online)
 - **Website:** Simple 1-page site ($0-$500, 1 week with templates)
@@ -253,6 +268,7 @@ Minimal requirements to start:
 **Score: 7/10**
 
 Realistic time to first client:
+
 - **Weeks 1-4:** Business setup, positioning, offer design (10-15 hours/week)
 - **Weeks 5-8:** Website, content creation, outreach launch (8-12 hours/week)
 - **Weeks 9-12:** Sales conversations, close first clients (5-10 hours/week)
@@ -267,11 +283,13 @@ Build ABA's 90-day Skool program provides templates, checklists, and accountabil
 **Score: 6/10**
 
 What you already have:
+
 - âœ… BCBA certification (you're credentialed)
 - âœ… ABA expertise (you know the science)
 - âœ… Parent interaction experience (most BCBAs have done parent training)
 
 What you need to learn:
+
 - âš ï¸ **Offer design:** Structuring coaching packages vs. hourly sessions
 - âš ï¸ **Sales conversations:** Consultative selling (not pushy, but confident)
 - âš ï¸ **Marketing basics:** Where to find clients, how to position yourself
@@ -284,6 +302,7 @@ What you need to learn:
 **Score: 9/10 (Very Low)**
 
 This is where parent coaching shines:
+
 - âœ… **No HIPAA compliance** (not treating a diagnosis)
 - âœ… **No insurance credentialing** (private pay only)
 - âœ… **No state clinical licensure** (coaching, not therapy)
@@ -298,6 +317,7 @@ This is where parent coaching shines:
 **Score: 7/10**
 
 How long until break-even:
+
 - **Month 1-2:** $400-$2,000 startup costs
 - **Month 3-4:** First 1-3 clients at $500-$1,500/client/month
 - **Month 5-6:** 5-8 clients, $2,500-$6,000/month revenue
@@ -328,6 +348,7 @@ Most BCBAs start part-time while keeping their job, then transition when they hi
 ### 4. MARKET TIMING
 
 **Pop-up Preview:**
+
 ```
 â° 9/10
 Perfect Window
@@ -353,6 +374,7 @@ Multiple macro trends are converging to make NOW the ideal time to launch parent
 **Score: 10/10**
 
 Major forces driving demand:
+
 - **Autism prevalence:** 1 in 36 children (up from 1 in 150 in 2000)â€”178% increase
 - **Provider shortage:** 1 BCBA per 500 kids needing services (should be 1 per 50)
 - **Waitlist crisis:** Average 6-12 months to start ABA therapy (pre-pandemic was 2-4 months)
@@ -364,6 +386,7 @@ Major forces driving demand:
 **Score: 9/10**
 
 Specific 2024-2025 factors:
+
 - **BCBA burnout wave:** 45% of BCBAs considering leaving clinic work (BACB workforce survey)
 - **Private equity exits:** PE-backed ABA clinics laying off staff, creating free agent BCBAs
 - **Parent advocacy shift:** FB groups, Reddit communities organizing around "parent-led strategies"
@@ -375,6 +398,7 @@ Specific 2024-2025 factors:
 **Score: 8/10**
 
 You're early, but not too early:
+
 - **Market validation:** Enough successful parent coaches to prove the model works
 - **Fragmentation:** No dominant national brand (yet)
 - **Low barriers:** Easy to differentiate with your BCBA credential + niche
@@ -387,6 +411,7 @@ You're early, but not too early:
 **Score: 9/10**
 
 Tools make remote delivery seamless:
+
 - **Zoom/video:** Normalized for therapy/coaching (no longer "weird")
 - **Parent tech adoption:** 89% of parents comfortable with virtual services post-pandemic
 - **Scheduling/payments:** Stripe, Calendly, Notionâ€”simple stack, no custom dev needed
@@ -398,6 +423,7 @@ Tools make remote delivery seamless:
 **Score: 9/10**
 
 Parents think differently now:
+
 - **Proactive vs. reactive:** Seeking strategies BEFORE formal diagnosis
 - **Coaching acceptance:** Personal coaching is mainstream (fitness, business, parenting)
 - **Pay-for-expertise:** Willing to pay premium for credentialed experts (BCBA = gold standard)
@@ -425,6 +451,7 @@ Parents think differently now:
 ### 5. REVENUE POTENTIAL
 
 **Pop-up Only (No Full Page):**
+
 ```
 ðŸ’° Revenue Potential
 $75k - $200k/year
@@ -447,6 +474,7 @@ Based on 2024 BCBA private practice survey data and parent coaching market rates
 ### 6. SETUP COMPLEXITY
 
 **Pop-up Only (No Full Page):**
+
 ```
 ðŸ› ï¸ 6/10
 Moderate Setup
@@ -476,6 +504,7 @@ Based on average BCBA launch timelines in Build ABA 90-day program.
 ### 7. CLIENT ACQUISITION
 
 **Pop-up Only (No Full Page):**
+
 ```
 ðŸ“¢ 8/10
 Multiple Channels
@@ -501,6 +530,7 @@ Based on 2024 Build ABA member data and BCBA practice surveys.
 ### 8. COMPLIANCE RISK âš–ï¸ (Build ABA-Specific)
 
 **Pop-up Preview:**
+
 ```
 âš–ï¸ 3/10
 Low Risk - Non-Clinical
@@ -528,9 +558,11 @@ Parent coaching is one of the safest BCBA tracks from a compliance perspective. 
 ## BACB Ethics Code Considerations
 
 ### Section 2.01: Professional Competence âœ…
+
 **Requirement:** Provide services only within your scope of competence.
 
 **Compliance Strategy:**
+
 - âœ… You ARE competent: ABA principles, behavior strategies, parent training
 - âœ… Frame as "coaching on ABA strategies" not "behavior therapy"
 - âœ… Disclose: "I teach parents strategies; I do not diagnose or treat"
@@ -538,9 +570,11 @@ Parent coaching is one of the safest BCBA tracks from a compliance perspective. 
 **Risk: LOW** â€” This is literally what BCBAs do in parent training sessions within therapy.
 
 ### Section 2.09: Treatment/Intervention Efficacy âœ…
+
 **Requirement:** Base interventions on scientific evidence.
 
 **Compliance Strategy:**
+
 - âœ… Use evidence-based ABA strategies (differential reinforcement, visual supports, etc.)
 - âœ… Reference peer-reviewed literature in your materials
 - âœ… Avoid untested "miracle cures" or pseudoscience
@@ -548,9 +582,11 @@ Parent coaching is one of the safest BCBA tracks from a compliance perspective. 
 **Risk: LOW** â€” You're using the same strategies as clinical ABA, just in a non-clinical context.
 
 ### Section 2.15: Interrupting or Discontinuing Services âš ï¸
+
 **Requirement:** Don't abandon clients; provide reasonable notice and referrals.
 
 **Compliance Strategy:**
+
 - âš ï¸ Have a clear termination policy in your service agreement
 - âš ï¸ Maintain a referral list (therapists, diagnosticians, medical providers)
 - âš ï¸ Use the decline script (below) when someone needs more than coaching
@@ -558,9 +594,11 @@ Parent coaching is one of the safest BCBA tracks from a compliance perspective. 
 **Risk: MODERATE** â€” Plan ahead for how you'll handle clients who need clinical services.
 
 ### Section 2.04: Dual Relationships âš ï¸
+
 **Requirement:** Avoid relationships that could impair objectivity or harm the client.
 
 **Compliance Strategy:**
+
 - âš ï¸ **DO NOT coach parents of kids you provide therapy for** (clear dual relationship)
 - âš ï¸ **DO NOT coach colleagues, supervisees, or their family members**
 - âš ï¸ Be cautious with friends-of-friends (disclose potential conflicts)
@@ -574,17 +612,20 @@ Parent coaching is one of the safest BCBA tracks from a compliance perspective. 
 ### Does HIPAA Apply to Parent Coaching? âœ… NO (Usually)
 
 **HIPAA applies IF:**
+
 - You're diagnosing or treating a medical condition
 - You're billing insurance
 - You're part of a "covered entity" (clinic, hospital, insurer)
 
 **Parent coaching typically does NOT involve:**
+
 - âŒ Diagnosis (you're not diagnosing autism/ADHD/etc.)
 - âŒ Treatment (you're not providing behavior therapy)
 - âŒ Insurance billing (private pay only)
 - âŒ Protected health information (you're working with parenting strategies, not medical records)
 
 **Best Practices:**
+
 - âœ… Use a privacy policy (even if HIPAA doesn't technically apply)
 - âœ… Store client data securely (encrypted email, HIPAA-compliant video like Zoom with BAA)
 - âœ… Get consent for any recordings or testimonials
@@ -599,11 +640,13 @@ Parent coaching is one of the safest BCBA tracks from a compliance perspective. 
 ### Do You Need a Clinical License? âœ… NO (Usually)
 
 **Most states do NOT require licensure for:**
+
 - Coaching (vs. therapy)
 - Educational services (vs. clinical services)
 - Consultative services (vs. direct treatment)
 
 **You DO need:**
+
 - âœ… **Business license** (most cities/counties, $50-$200/year)
 - âœ… **Active BCBA certification** (maintain CEUs, ethics compliance)
 - âš ï¸ **State-specific rules** (some states have "life coaching" regulations; rare but check)
@@ -617,11 +660,13 @@ Parent coaching is one of the safest BCBA tracks from a compliance perspective. 
 ### Can You Bill Insurance for Parent Coaching? âŒ NO
 
 **Why not:**
+
 - CPT codes for "parent training" (97156) require active treatment plan for diagnosed child
 - Parent coaching â‰  parent training within ABA therapy
 - Insurance requires medical necessity, diagnosis, prior auth
 
 **Good news:**
+
 - âœ… **Private pay = simpler, faster, more profitable**
 - âœ… No insurance audits, no denied claims, no 90-day payment delays
 - âœ… Charge your full rate ($100-$300/session vs. $30-$80 insurance reimbursement)
@@ -634,17 +679,18 @@ Parent coaching is one of the safest BCBA tracks from a compliance perspective. 
 
 ### Critical Distinction
 
-| Parent Coaching (Non-Clinical) | ABA Therapy (Clinical) |
-|-------------------------------|------------------------|
-| Teaching parents strategies | Treating diagnosed condition |
-| No diagnosis required | Requires autism/behavioral diagnosis |
-| Educational/consultative | Medical/therapeutic |
-| Private pay | Insurance billable |
-| NOT HIPAA-covered | HIPAA-covered |
+| Parent Coaching (Non-Clinical) | ABA Therapy (Clinical)               |
+| ------------------------------ | ------------------------------------ |
+| Teaching parents strategies    | Treating diagnosed condition         |
+| No diagnosis required          | Requires autism/behavioral diagnosis |
+| Educational/consultative       | Medical/therapeutic                  |
+| Private pay                    | Insurance billable                   |
+| NOT HIPAA-covered              | HIPAA-covered                        |
 
 ### Disclosure Language (Use in Contracts/Website)
 
 **Example Disclosure:**
+
 > "Parent coaching is an educational service, not therapy or treatment. I do not diagnose or treat medical or behavioral conditions. If your child requires a diagnosis, behavioral assessment, or therapy services, I will provide appropriate referrals. Coaching is private pay and is not covered by insurance or HIPAA."
 
 ---
@@ -654,19 +700,27 @@ Parent coaching is one of the safest BCBA tracks from a compliance perspective. 
 **Use this when a parent asks for something outside your scope:**
 
 ### Scenario 1: Parent asks you to diagnose their child
+
 **Your response:**
+
 > "I appreciate you asking, but I need to be transparent: as a parent coach, I don't provide diagnostic services. What I can do is teach you ABA strategies to address [specific behavior], and I can also refer you to a qualified diagnostician if you'd like to pursue a formal evaluation. Would you like those referrals?"
 
 ### Scenario 2: Parent wants therapy, not coaching
+
 **Your response:**
+
 > "It sounds like your child might benefit from direct ABA therapy rather than parent coaching. Therapy involves a BCBA working directly with your child, whereas coaching is me teaching you strategies to use at home. I can refer you to local therapy providers, or if waitlists are long, we could start coaching in the meantime to give you immediate tools. What makes the most sense for you?"
 
 ### Scenario 3: Child has severe/dangerous behaviors (aggression, self-injury)
+
 **Your response:**
+
 > "I want to make sure your family gets the right level of support. What you're describing sounds like behaviors that would benefit from direct ABA therapy with a full assessment and treatment plan. I can absolutely teach you strategies to use at home, but I'd also strongly recommend connecting with a therapy provider and possibly a medical professional to rule out underlying issues. Can I share some referrals with you?"
 
 ### Scenario 4: Parent is currently your therapy client
+
 **Your response:**
+
 > "I'd love to support you, but ethically, I can't provide coaching for families where I'm also the child's therapist. It creates a dual relationship that could compromise my objectivity. However, I can refer you to another excellent BCBA who offers parent coaching. Would that work?"
 
 ---
@@ -712,12 +766,15 @@ Build a sustainable coaching business by stacking offers from free entry points 
 **Goal:** Build email list + demonstrate value
 
 ### Example Lead Magnets:
+
 1. **"7-Day Behavior Tracking Sheet"** (Google Sheet or PDF)
+
    - Simple ABC data form
    - Parent-friendly instructions
    - Includes video tutorial (3-5 min)
 
 2. **"5 ABA Strategies for Bedtime Battles"** (PDF guide)
+
    - Quick-win strategies
    - Visual supports included
    - Positions you as the expert
@@ -738,13 +795,16 @@ Build a sustainable coaching business by stacking offers from free entry points 
 **Goal:** Convert cold leads to buyers, cover ad spend
 
 ### Example Offers:
+
 1. **"5 ABA Strategies to Stop Tantrums" (Mini-Course)**
+
    - $47 one-time
    - 5 video lessons (10-15 min each)
    - Includes workbook + scripts
    - Upsell to Tier 3 at end
 
 2. **"Parent Toolkit: Mealtime Mastery"** (Digital Product)
+
    - $67 one-time
    - Visual supports pack (Canva templates)
    - 3 video strategy breakdowns
@@ -767,7 +827,9 @@ Build a sustainable coaching business by stacking offers from free entry points 
 **Goal:** Core revenue driver, most clients land here
 
 ### Example Offers:
+
 1. **"8-Week Parent Coaching Intensive" ($697)**
+
    - Weekly 45-min Zoom calls (8 sessions)
    - Custom behavior plan for top 3 challenges
    - Email support between sessions
@@ -775,6 +837,7 @@ Build a sustainable coaching business by stacking offers from free entry points 
    - Bonus: Parent toolkit (Tier 2 materials included free)
 
 2. **"Behavior Breakthrough Program" ($997)**
+
    - 12 weeks, bi-weekly calls (6 sessions)
    - Comprehensive behavior assessment
    - Step-by-step implementation plan
@@ -799,7 +862,9 @@ Build a sustainable coaching business by stacking offers from free entry points 
 **Goal:** High-touch, high-value clients (10-20% of client base)
 
 ### Example Offers:
+
 1. **"VIP 1:1 Intensive" ($2,497 one-time or $997/month x 3)**
+
    - 3-month commitment
    - Weekly 60-min Zoom calls (12 sessions)
    - Unlimited Voxer/text support M-F
@@ -826,7 +891,9 @@ Build a sustainable coaching business by stacking offers from free entry points 
 **Goal:** Long-term recurring revenue, reduce client churn
 
 ### Example Offers:
+
 1. **"Family Retainer" ($997/month, 6-month minimum)**
+
    - 1 Zoom call per month (maintenance mode)
    - Unlimited email support
    - Priority scheduling for crisis calls
@@ -849,14 +916,14 @@ Build a sustainable coaching business by stacking offers from free entry points 
 
 ## Value Ladder Economics
 
-| Tier | Price | Conversion Rate | Annual Revenue (Example) |
-|------|-------|-----------------|--------------------------|
-| Tier 1 (Free) | $0 | 1,000 leads | $0 |
-| Tier 2 ($47) | $47-$97 | 10% (100 buyers) | $4,700-$9,700 |
-| Tier 3 ($697) | $497-$997 | 30% (30 clients) | $14,910-$29,910 |
-| Tier 4 ($2,497) | $2,000-$5,000 | 20% (6 clients) | $12,000-$30,000 |
-| Tier 5 ($997/mo) | $997/mo | 50% (3 retainers) | $35,892 |
-| **TOTAL** | â€” | â€” | **$67,502-$105,502** |
+| Tier             | Price         | Conversion Rate   | Annual Revenue (Example) |
+| ---------------- | ------------- | ----------------- | ------------------------ |
+| Tier 1 (Free)    | $0            | 1,000 leads       | $0                       |
+| Tier 2 ($47)     | $47-$97       | 10% (100 buyers)  | $4,700-$9,700            |
+| Tier 3 ($697)    | $497-$997     | 30% (30 clients)  | $14,910-$29,910          |
+| Tier 4 ($2,497)  | $2,000-$5,000 | 20% (6 clients)   | $12,000-$30,000          |
+| Tier 5 ($997/mo) | $997/mo       | 50% (3 retainers) | $35,892                  |
+| **TOTAL**        | â€”           | â€”               | **$67,502-$105,502**     |
 
 **Key Insight:** You don't need hundreds of clients. With a tight value ladder, 50-100 total clients can generate $75k-$150k/year.
 
@@ -865,20 +932,24 @@ Build a sustainable coaching business by stacking offers from free entry points 
 ## Implementation Roadmap
 
 ### Phase 1 (Months 1-3): Build Foundation
+
 - Create Tier 1 lead magnet
 - Set up email automation
 - Launch Tier 2 offer to validate demand
 
 ### Phase 2 (Months 4-6): Core Offer
+
 - Design + launch Tier 3 program
 - Enroll 5-10 clients
 - Refine based on feedback
 
 ### Phase 3 (Months 7-12): Ascension
+
 - Add Tier 4 VIP option for best-fit clients
 - Test Tier 5 retainer with 1-2 graduates
 
 ### Phase 4 (Year 2+): Scale + Automate
+
 - Evergreen funnel (Tier 1 â†’ 2 â†’ 3 on autopilot)
 - Group coaching option (leverage your time)
 - Course platform / membership site for Tier 2-3
@@ -909,6 +980,7 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 **Goal:** Business setup + positioning clarity
 
 ### Week 1: Legal & Admin
+
 - [ ] Form LLC (use LegalZoom, Northwest, or local attorney)
 - [ ] Get EIN from IRS (free, 5 minutes online)
 - [ ] Open business bank account
@@ -917,6 +989,7 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 **Build ABA Provides:** LLC state-by-state guide, insurance vendor recs
 
 ### Week 2: Positioning & Niche
+
 - [ ] Define your ideal client (exhausted moms of 3-7 year olds? School-aged kids with ADHD?)
 - [ ] Craft your "I help..." statement (positioning one-liner)
 - [ ] Choose your primary behavior focus (sleep? aggression? mealtime? school refusal?)
@@ -924,6 +997,7 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 **Build ABA Provides:** Positioning workshop, niche selection matrix, example statements
 
 ### Week 3: Offer Design
+
 - [ ] Design Tier 1 lead magnet (choose from templates)
 - [ ] Design Tier 2 low-ticket offer ($47-$97)
 - [ ] Design Tier 3 core coaching package ($497-$997)
@@ -932,6 +1006,7 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 **Build ABA Provides:** Offer templates, pricing calculator, market rate data
 
 ### Week 4: Systems Setup
+
 - [ ] Domain + hosting (Wix, Squarespace, Framer, or Carrd)
 - [ ] 1-page website (landing page with lead magnet opt-in)
 - [ ] Email platform (ConvertKit, MailerLite, or Mailchimp)
@@ -947,6 +1022,7 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 **Goal:** Get in front of parents, build trust, generate leads
 
 ### Week 5: Content Creation
+
 - [ ] Write 3-5 blog posts OR record 3-5 YouTube videos (topics = common parent questions)
 - [ ] Create 10-15 Instagram/Facebook posts (carousel posts with tips)
 - [ ] Design Tier 1 lead magnet (finalize + upload)
@@ -954,6 +1030,7 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 **Build ABA Provides:** Content calendar, post templates, video scripting guide
 
 ### Week 6: Outreach Launch
+
 - [ ] Join 10-15 local parent Facebook groups (lurk, provide value, NO selling)
 - [ ] Comment/engage on 5-10 posts per day (be helpful, not spammy)
 - [ ] Connect with 20-30 local therapists/teachers on LinkedIn (warm intros)
@@ -961,6 +1038,7 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 **Build ABA Provides:** Outreach scripts, engagement templates, networking strategy
 
 ### Week 7: Speaking/Workshops
+
 - [ ] Pitch 3-5 parent groups to do a free workshop (Zoom or in-person)
 - [ ] Create 20-30 min presentation (ABA 101, bedtime strategies, etc.)
 - [ ] Offer Tier 1 lead magnet at end of workshop
@@ -968,6 +1046,7 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 **Build ABA Provides:** Workshop outline, slide deck template, pitch email script
 
 ### Week 8: Lead Magnet Promotion
+
 - [ ] Post lead magnet in all relevant groups (with permission)
 - [ ] Run simple Facebook ad ($5-$10/day) to lead magnet landing page
 - [ ] Email personal network ("I'm launching coaching, here's a free resource")
@@ -983,6 +1062,7 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 **Goal:** Close first 3-5 clients
 
 ### Week 9: Sales Conversations
+
 - [ ] Conduct 5-10 discovery calls (free 15-20 min consultations)
 - [ ] Use consultative sales script (listen, diagnose, offer solution)
 - [ ] Send proposal/service agreement within 24 hours
@@ -990,6 +1070,7 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 **Build ABA Provides:** Discovery call script, objection handling guide, proposal template
 
 ### Week 10: Close First Clients
+
 - [ ] Follow up with leads who said "maybe" (2-3 touch points)
 - [ ] Offer payment plan if needed (3-month split)
 - [ ] Onboard clients (send welcome packet, schedule first session)
@@ -997,6 +1078,7 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 **Build ABA Provides:** Follow-up email sequence, payment plan terms, onboarding checklist
 
 ### Week 11: Deliver + Refine
+
 - [ ] Complete first 2-3 coaching sessions with each client
 - [ ] Ask for feedback ("What's working? What could be better?")
 - [ ] Refine your program based on real client needs
@@ -1004,6 +1086,7 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 **Build ABA Provides:** Session outline templates, feedback survey, program iteration guide
 
 ### Week 12: Testimonials + Referrals
+
 - [ ] Request testimonials from first clients (even if program isn't complete)
 - [ ] Ask for referrals ("Who else do you know struggling with X?")
 - [ ] Add testimonials to website + sales materials
@@ -1019,6 +1102,7 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 **Goal:** Systematize client acquisition, grow to $5k-$10k/month
 
 ### Month 4: Marketing Automation
+
 - [ ] Build email funnel (Tier 1 â†’ Tier 2 â†’ Tier 3)
 - [ ] Set up evergreen webinar OR challenge (automated lead gen)
 - [ ] Scale ads to $10-$20/day (if profitable)
@@ -1026,6 +1110,7 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 **Build ABA Provides:** Funnel templates, webinar outline, ad scaling checklist
 
 ### Month 5: Client Experience
+
 - [ ] Create client portal (Notion, Kajabi, or Google Drive)
 - [ ] Develop resource library (templates, worksheets, video trainings)
 - [ ] Introduce group Q&A calls (leverage your time)
@@ -1033,6 +1118,7 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 **Build ABA Provides:** Portal setup guide, resource library structure, group call facilitation tips
 
 ### Month 6: Upsell + Retain
+
 - [ ] Offer Tier 4 VIP to best-fit clients
 - [ ] Launch Tier 5 retainer for graduates
 - [ ] Run referral campaign (incentivize current clients)
@@ -1048,6 +1134,7 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 **Goal:** Predictable revenue, sustainable workload
 
 ### Month 7-9: Hiring/Delegation
+
 - [ ] Hire VA for admin tasks (scheduling, email, invoicing) â€” $10-$20/hour
 - [ ] Hire content creator OR use AI tools (ChatGPT, Canva, Descript)
 - [ ] Build SOPs for recurring tasks
@@ -1055,6 +1142,7 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 **Build ABA Provides:** VA job description, SOP templates, delegation checklist
 
 ### Month 10-12: Business Model Refinement
+
 - [ ] Evaluate what's working (which offers, which marketing channels)
 - [ ] Sunset low-ROI activities (e.g., if Instagram isn't converting, stop posting)
 - [ ] Double down on high-ROI activities (e.g., if referrals are 80% of leads, build referral program)
@@ -1070,6 +1158,7 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 **Goal:** Transition to full-time OR maximize part-time income
 
 ### Month 13-15: Product Expansion
+
 - [ ] Launch group coaching program (6-10 parents, $297/month each = $1,800-$3,000/month)
 - [ ] Create flagship course (Tier 2-3 hybrid, sell for $497-$997)
 - [ ] Add done-for-you services (custom behavior plans, $500-$1,000 one-time)
@@ -1077,6 +1166,7 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 **Build ABA Provides:** Group program outline, course creation guide, DFY service templates
 
 ### Month 16-18: Scale or Exit Prep
+
 - [ ] Decide: Go full-time? Stay part-time? Build to sell?
 - [ ] If full-time: Quit job when 6 months of revenue saved + consistent $10k/month
 - [ ] If part-time: Optimize for 10-15 hours/week, $5k-$8k/month
@@ -1090,12 +1180,12 @@ This roadmap syncs with the Build ABA 90-day Skool program. Follow each phase to
 
 ## Key Milestones Recap
 
-| Timeframe | Milestone | Revenue Goal |
-|-----------|-----------|--------------|
-| **Week 12** | First 3-5 clients | $1,500-$5,000/month |
-| **Month 6** | Systematized client acquisition | $5,000-$10,000/month |
-| **Month 12** | Predictable, sustainable business | $8,000-$15,000/month |
-| **Month 18** | Full-time OR leveraged part-time | $10,000-$20,000/month |
+| Timeframe    | Milestone                         | Revenue Goal          |
+| ------------ | --------------------------------- | --------------------- |
+| **Week 12**  | First 3-5 clients                 | $1,500-$5,000/month   |
+| **Month 6**  | Systematized client acquisition   | $5,000-$10,000/month  |
+| **Month 12** | Predictable, sustainable business | $8,000-$15,000/month  |
+| **Month 18** | Full-time OR leveraged part-time  | $10,000-$20,000/month |
 
 ---
 
@@ -1121,21 +1211,26 @@ Most parent coaches target the same broad audience: "parents of kids with autism
 ## Geographic Gaps
 
 ### Rural / Remote Families â­â­â­â­â­
+
 **Why underserved:**
+
 - No local ABA providers (nearest clinic 1-2 hours away)
 - Limited access to BCBAs for consultations
 - Virtual coaching is only option besides driving long distances
 
 **Why profitable:**
+
 - Less price sensitivity (no other options)
 - High desperation (waitlists even longer in rural areas)
 - Willing to pay premium for credentialed expert
 
 **Positioning:**
+
 - "Virtual Parent Coaching for Rural Families"
 - "ABA Strategies for Families Without Local Therapy Access"
 
 **Marketing strategy:**
+
 - Facebook ads targeted to rural zip codes
 - Partner with rural school districts (workshop presenter)
 - Rural parent Facebook groups (highly engaged, tight-knit)
@@ -1145,25 +1240,31 @@ Most parent coaches target the same broad audience: "parents of kids with autism
 ## Demographic Gaps
 
 ### Non-English Speaking Families â­â­â­â­â­
+
 **Why underserved:**
+
 - 90% of BCBA-led coaching is in English only
 - Huge demand in Spanish, Mandarin, Arabic-speaking communities
 - Cultural differences make standard approaches less effective
 
 **Why profitable:**
+
 - Virtually no competition if you're bilingual
 - Can charge premium (specialty positioning)
 - Word-of-mouth spreads fast in tight-knit cultural communities
 
 **Positioning:**
+
 - "Parent Coaching in Spanish for Latino Families"
 - "Culturally Responsive ABA for [X] Community"
 
 **Requirements:**
+
 - Bilingual fluency (or hire bilingual coach/translator)
 - Cultural competency (understand family dynamics, values, stigma)
 
 **Marketing strategy:**
+
 - Partner with culturally-specific parent organizations
 - Spanish-language Facebook groups, WhatsApp communities
 - Churches, cultural centers, ESL programs
@@ -1171,21 +1272,26 @@ Most parent coaches target the same broad audience: "parents of kids with autism
 ---
 
 ### Single Parents â­â­â­â­
+
 **Why underserved:**
+
 - Most programs assume two-parent household
 - Single parents have less time, money, and support
 - Need ultra-practical, fast-win strategies
 
 **Why profitable:**
+
 - Highly motivated (no co-parent to share load)
 - Will pay for done-for-you solutions (no time to DIY)
 - Less price-sensitive than expected (prioritize survival)
 
 **Positioning:**
+
 - "Parent Coaching for Single Moms/Dads"
 - "Quick-Win ABA Strategies When You're Doing It Alone"
 
 **Marketing strategy:**
+
 - Single parent support groups (Facebook, Meetup)
 - Partnering with family law attorneys (post-divorce referrals)
 - Childcare centers, YMCA programs
@@ -1193,21 +1299,26 @@ Most parent coaches target the same broad audience: "parents of kids with autism
 ---
 
 ### Grandparents Raising Grandchildren â­â­â­â­
+
 **Why underserved:**
+
 - Most content is geared toward 25-40 year old parents
 - Grandparents often don't know where to start
 - May have guardianship but no formal parental rights (complicates therapy access)
 
 **Why profitable:**
+
 - Often have more disposable income than young parents
 - Value expert guidance highly (less DIY mentality)
 - Desperate for support (didn't expect to be parenting again)
 
 **Positioning:**
+
 - "ABA Parent Coaching for Grandparents"
 - "Supporting Grandchildren with Behavioral Challenges"
 
 **Marketing strategy:**
+
 - Grandparent support groups (AARP, local senior centers)
 - Family court referrals (guardianship cases)
 - Senior-focused Facebook groups
@@ -1217,21 +1328,26 @@ Most parent coaches target the same broad audience: "parents of kids with autism
 ## Behavioral Niche Gaps
 
 ### Sleep Issues â­â­â­â­â­
+
 **Why underserved:**
+
 - Most parent coaches do "general behavior"
 - Sleep is THE #1 pain point for parents (exhaustion = desperation)
 - Clear, specific problem = easier to market
 
 **Why profitable:**
+
 - Urgent pain (parents will pay premium for immediate relief)
 - Short engagement (8-12 weeks to fix sleep = fast wins, testimonials)
 - Upsell to general coaching if other behaviors emerge
 
 **Positioning:**
+
 - "ABA Sleep Coaching for Kids with Autism/ADHD"
 - "End Bedtime Battles in 8 Weeks"
 
 **Marketing strategy:**
+
 - Search ads ("ABA sleep coaching", "autism sleep consultant")
 - Sleep-focused parent groups (Facebook, Reddit)
 - Partner with pediatric sleep consultants (referral network)
@@ -1239,21 +1355,26 @@ Most parent coaches target the same broad audience: "parents of kids with autism
 ---
 
 ### Mealtime / Feeding Issues â­â­â­â­
+
 **Why underserved:**
+
 - Feeding therapy (OT/SLP) often has waitlists
 - Parents want behavioral strategies, not just sensory interventions
 - Picky eating = major family stress
 
 **Why profitable:**
+
 - Every parent struggles with this (large market)
 - Recurring revenue potential (takes months to expand diet)
 - Can partner with feeding therapists (complementary services)
 
 **Positioning:**
+
 - "ABA Mealtime Coaching for Picky Eaters"
 - "From 3 Foods to 30: Expand Your Child's Diet"
 
 **Marketing strategy:**
+
 - Feeding therapy waitlists (reach out to OT/SLP clinics for referrals)
 - Picky eater parent groups (Facebook, Instagram)
 - Pediatrician referrals
@@ -1261,21 +1382,26 @@ Most parent coaches target the same broad audience: "parents of kids with autism
 ---
 
 ### School Refusal / Anxiety â­â­â­â­
+
 **Why underserved:**
+
 - Schools often label this "anxiety" and refer to therapy (long waitlists)
 - ABA strategies work but aren't widely known for this issue
 - Parents need immediate solutions (can't wait months for therapy)
 
 **Why profitable:**
+
 - Urgent, time-sensitive (school year is happening NOW)
 - Parents highly motivated (school truancy = legal issues)
 - Can charge premium for "school refusal specialist"
 
 **Positioning:**
+
 - "ABA Strategies for School Refusal & Anxiety"
 - "Get Your Child Back to School in 6 Weeks"
 
 **Marketing strategy:**
+
 - School counselor referrals (many don't know BCBA can help)
 - School refusal parent groups (Facebook, online forums)
 - Back-to-school timing (August-September, January)
@@ -1283,21 +1409,26 @@ Most parent coaches target the same broad audience: "parents of kids with autism
 ---
 
 ### Aggression / Safety Concerns â­â­â­â­â­
+
 **Why underserved:**
+
 - Most parent coaches avoid this (liability concerns, intensity)
 - Families are often in crisis (hitting, biting, property destruction)
 - This is where BCBAs shine (functional behavior assessment skills)
 
 **Why profitable:**
+
 - Acute desperation (parents will pay anything for safety)
 - Short timeline to see results (immediate behavior reduction strategies)
 - Can charge 2-3x normal rates (crisis = premium pricing)
 
 **Positioning:**
+
 - "Crisis Behavior Coaching for Aggressive Behaviors"
 - "Safety-First ABA Strategies for High-Risk Behaviors"
 
 **Marketing strategy:**
+
 - Crisis hotline partnerships (referral source)
 - Therapy clinic waitlists (families desperate for immediate help)
 - School behavior specialists (kids suspended, need urgent support)
@@ -1309,21 +1440,26 @@ Most parent coaches target the same broad audience: "parents of kids with autism
 ## Situational Gaps
 
 ### Newly Diagnosed Families â­â­â­â­â­
+
 **Why underserved:**
+
 - Diagnosis â†’ therapy can be 6-12 month gap
 - Parents overwhelmed, don't know where to start
 - Most early intervention resources are medical (less practical)
 
 **Why profitable:**
+
 - High urgency ("Early intervention is critical!" messaging)
 - Motivated to invest (just got diagnosis, in action mode)
 - Can upsell to long-term coaching (relationship starts early)
 
 **Positioning:**
+
 - "First 90 Days After Diagnosis: ABA Parent Coaching"
 - "What to Do While You Wait for Therapy"
 
 **Marketing strategy:**
+
 - Partner with diagnosticians (pediatric neurologists, psychologists)
 - Newly diagnosed parent groups (Facebook, hospital support groups)
 - Early intervention programs (state-funded, often have waitlists)
@@ -1331,21 +1467,26 @@ Most parent coaches target the same broad audience: "parents of kids with autism
 ---
 
 ### Transition Periods â­â­â­â­
+
 **Why underserved:**
+
 - Most coaches focus on "ongoing support", not transitions
 - Transitions = behavior spikes (starting school, moving, new sibling, puberty)
 - Families need short-term intensive support
 
 **Why profitable:**
+
 - Time-limited engagement (8-12 weeks = less intimidating price)
 - Urgent pain (transition happening NOW)
 - Can package as specialty offer (premium pricing)
 
 **Positioning:**
+
 - "Starting Kindergarten: ABA Strategies for a Smooth Transition"
 - "Puberty & Autism: Behavior Support for Teens"
 
 **Marketing strategy:**
+
 - Timing-based marketing (August for school, January for new year)
 - Partner with schools (transition planning meetings)
 - IEP advocacy groups (families with upcoming transitions)
@@ -1353,21 +1494,26 @@ Most parent coaches target the same broad audience: "parents of kids with autism
 ---
 
 ### Siblings of Kids with Autism â­â­â­â­
+
 **Why underserved:**
+
 - Almost no resources for parents of neurotypical siblings
 - Siblings often have behavioral spillover (attention-seeking, anxiety)
 - Parents feel guilty focusing on one child
 
 **Why profitable:**
+
 - Untapped market (nobody is doing this)
 - Can charge for "whole family" approach (multiple kids = higher rates)
 - Recurring revenue (siblings' needs change as autistic sibling's needs change)
 
 **Positioning:**
+
 - "Supporting the Whole Family: ABA for Siblings Too"
 - "Balancing Attention: Strategies for Siblings of Kids with Autism"
 
 **Marketing strategy:**
+
 - Sibling support groups (many autism orgs have sibling programs)
 - Family therapy referrals (therapists see this issue constantly)
 - Autism parent groups (mention sibling struggles frequently)
@@ -1376,19 +1522,19 @@ Most parent coaches target the same broad audience: "parents of kids with autism
 
 ## Competitive Advantage by Segment
 
-| Segment | Competition Level | Price Sensitivity | Urgency | Recommended for New BCBAs? |
-|---------|------------------|-------------------|---------|---------------------------|
-| Rural families | Low | Low | High | âœ… YES (easy to market) |
-| Non-English speaking | Very Low | Medium | High | âœ… YES (if bilingual) |
-| Single parents | Low | Medium | High | âœ… YES (clear positioning) |
-| Grandparents | Very Low | Low | Medium | âœ… YES (less tech-savvy, value in-person) |
-| Sleep issues | Medium | Low | Very High | âœ… YES (fastest wins) |
-| Mealtime issues | Medium | Medium | Medium | âš ï¸ MAYBE (longer engagement) |
-| School refusal | Low | Low | Very High | âš ï¸ MAYBE (complex cases) |
-| Aggression | Low | Very Low | Very High | âŒ NOT FOR BEGINNERS (liability) |
-| Newly diagnosed | Medium | Low | Very High | âœ… YES (huge market) |
-| Transitions | Low | Low | High | âœ… YES (easy to package) |
-| Siblings | Very Low | Medium | Medium | âš ï¸ MAYBE (requires broad expertise) |
+| Segment              | Competition Level | Price Sensitivity | Urgency   | Recommended for New BCBAs?                 |
+| -------------------- | ----------------- | ----------------- | --------- | ------------------------------------------ |
+| Rural families       | Low               | Low               | High      | âœ… YES (easy to market)                   |
+| Non-English speaking | Very Low          | Medium            | High      | âœ… YES (if bilingual)                     |
+| Single parents       | Low               | Medium            | High      | âœ… YES (clear positioning)                |
+| Grandparents         | Very Low          | Low               | Medium    | âœ… YES (less tech-savvy, value in-person) |
+| Sleep issues         | Medium            | Low               | Very High | âœ… YES (fastest wins)                     |
+| Mealtime issues      | Medium            | Medium            | Medium    | âš ï¸ MAYBE (longer engagement)            |
+| School refusal       | Low               | Low               | Very High | âš ï¸ MAYBE (complex cases)                |
+| Aggression           | Low               | Very Low          | Very High | âŒ NOT FOR BEGINNERS (liability)           |
+| Newly diagnosed      | Medium            | Low               | Very High | âœ… YES (huge market)                      |
+| Transitions          | Low               | Low               | High      | âœ… YES (easy to package)                  |
+| Siblings             | Very Low          | Medium            | Medium    | âš ï¸ MAYBE (requires broad expertise)     |
 
 ---
 
@@ -1416,15 +1562,18 @@ Parent coaching isn't a "maybe someday" marketâ€”it's on fire RIGHT NOW. He
 ## Reddit Community Analysis
 
 ### r/autism (400k+ members) â­â­â­â­â­
+
 **Activity level:** 100-200 posts per day
 
 **Common themes:**
+
 - "How do I handle X behavior?" (daily)
 - "Waiting 12 months for ABA therapy, what can I do NOW?"
 - "Are there parent coaches who can help with [sleep/aggression/potty training]?"
 - "ABA therapy is $1,500/month after insurance, can't afford it"
 
 **Sample posts:**
+
 - "My 5yo has meltdowns at bedtime every single night. We're on a waitlist for therapy but it's 8 months away. Anyone know a parent coach who can help?" (87 comments, 234 upvotes)
 - "Is it worth hiring a BCBA for parent coaching while we wait for services?" (62 comments, mostly YES)
 
@@ -1433,15 +1582,18 @@ Parent coaching isn't a "maybe someday" marketâ€”it's on fire RIGHT NOW. He
 ---
 
 ### r/Parenting (7M+ members) â­â­â­â­
+
 **Activity level:** 500+ posts per day
 
 **Common themes:**
+
 - Behavior challenges (tantrums, aggression, not listening)
 - Sleep issues (bedtime battles, night waking)
 - Sibling conflict
 - Parental burnout
 
 **Sample posts:**
+
 - "My 3yo hits his baby sister constantly. Tried everything. Considering hiring a behavior consultantâ€”are they worth it?" (143 comments, 89% say yes)
 - "Does anyone have a parent coach? What do they actually do?" (51 comments, many sharing positive experiences)
 
@@ -1450,15 +1602,18 @@ Parent coaching isn't a "maybe someday" marketâ€”it's on fire RIGHT NOW. He
 ---
 
 ### r/specialneedschildren (25k+ members) â­â­â­â­â­
+
 **Activity level:** 20-30 posts per day
 
 **Common themes:**
+
 - IEP battles / school refusal
 - Waitlists for therapy (OT, SLP, ABA)
 - Mealtime issues
 - Behavioral regression
 
 **Sample posts:**
+
 - "We've been on the waitlist for 6 months. I'm losing my mind. Is there a BCBA I can hire privately just for coaching?" (34 comments, multiple BCBA referrals shared)
 
 **Key insight:** High intent. Parents in this sub are beyond "curious"â€”they're actively seeking solutions and willing to pay.
@@ -1468,9 +1623,11 @@ Parent coaching isn't a "maybe someday" marketâ€”it's on fire RIGHT NOW. He
 ## Facebook Group Analysis
 
 ### "Parents of Children with Autism" (250k+ members) â­â­â­â­â­
+
 **Activity level:** 50-100 posts per day
 
 **Common themes:**
+
 - Daily behavior questions ("Help! My son won't stop [behavior]")
 - Therapy waitlist frustrations
 - Requests for BCBA recommendations
@@ -1481,9 +1638,11 @@ Parent coaching isn't a "maybe someday" marketâ€”it's on fire RIGHT NOW. He
 ---
 
 ### Local Parent Groups (City-Specific) â­â­â­â­â­
+
 **Activity level:** 10-30 posts per day (per group)
 
 **Common themes:**
+
 - "Anyone know a good BCBA for parent coaching?"
 - "My kiddo was just diagnosed, what do I do while we wait for therapy?"
 - "Recommendations for sleep consultants?"
@@ -1495,9 +1654,11 @@ Parent coaching isn't a "maybe someday" marketâ€”it's on fire RIGHT NOW. He
 ## LinkedIn Signal Analysis
 
 ### BCBA Posts About Burnout â­â­â­â­
+
 **Frequency:** Daily posts from BCBAs saying "I'm leaving clinic work"
 
 **Sample posts:**
+
 - "After 8 years in ABA therapy, I'm burnt out. Thinking about starting a parent coaching business. Anyone doing this successfully?"
 - "Left my clinic job to do parent coaching full-time. Best decision ever." (200+ likes, 40+ comments asking how)
 
@@ -1506,9 +1667,11 @@ Parent coaching isn't a "maybe someday" marketâ€”it's on fire RIGHT NOW. He
 ---
 
 ### Parent-Facing Posts â­â­â­â­â­
+
 **Frequency:** Weekly posts from parents seeking help
 
 **Sample posts:**
+
 - "Our son was just diagnosed. Therapy waitlist is 10 months. Can anyone recommend a BCBA for parent coaching?" (30+ comments, mostly referrals or "I wish I knew one")
 
 **Key insight:** Demand outstrips supply. Many parents asking, few BCBAs publicly offering coaching.
@@ -1518,6 +1681,7 @@ Parent coaching isn't a "maybe someday" marketâ€”it's on fire RIGHT NOW. He
 ## Google Search Volume Analysis
 
 ### High-Intent Keywords (Monthly Searches)
+
 - "ABA parent coaching": 2,400/month â­â­â­â­â­
 - "autism parent coach": 1,900/month â­â­â­â­â­
 - "behavior consultant for parents": 1,600/month â­â­â­â­
@@ -1525,6 +1689,7 @@ Parent coaching isn't a "maybe someday" marketâ€”it's on fire RIGHT NOW. He
 - "BCBA parent coaching near me": 880/month â­â­â­â­â­
 
 ### Problem-Based Keywords (Monthly Searches)
+
 - "autism sleep issues": 9,100/month â­â­â­â­â­
 - "aggressive behavior in autism": 6,600/month â­â­â­â­â­
 - "autism mealtime problems": 4,400/month â­â­â­â­
@@ -1537,6 +1702,7 @@ Parent coaching isn't a "maybe someday" marketâ€”it's on fire RIGHT NOW. He
 ## YouTube Demand Analysis
 
 ### Top-Performing Content â­â­â­â­â­
+
 - "How to Stop Tantrums Using ABA" (500k+ views, 12k+ likes)
 - "ABA Sleep Strategies for Kids with Autism" (320k+ views, 8k+ likes)
 - "Parent Training 101: What BCBAs Teach Families" (180k+ views, 3k+ likes)
@@ -1548,6 +1714,7 @@ Parent coaching isn't a "maybe someday" marketâ€”it's on fire RIGHT NOW. He
 ## Competitive Landscape Signals
 
 ### Successful Parent Coaches (Public Revenue Data)
+
 - **Ashley Olds** (Instagram: @autismadventures) â€” 6-figure/year parent coaching + courses
 - **Behavior Babe** â€” $250k+/year from parent coaching + digital products
 - **The Autism Cafe** â€” 7-figure business (mostly courses, but started with 1:1 coaching)
@@ -1557,6 +1724,7 @@ Parent coaching isn't a "maybe someday" marketâ€”it's on fire RIGHT NOW. He
 ---
 
 ### Franchise Models Emerging âš ï¸
+
 - **Behavior Breakthrough** (franchise launching 2025, non-BCBA)
 - **Parent Partner** (national parent coaching service, hiring BCBAs)
 
@@ -1567,6 +1735,7 @@ Parent coaching isn't a "maybe someday" marketâ€”it's on fire RIGHT NOW. He
 ## Proof of Willingness to Pay
 
 ### Pricing Benchmarks from Active Coaches
+
 - **Hourly coaching:** $100-$300/hour (median $150)
 - **Monthly packages:** $500-$1,500/month (median $800)
 - **8-12 week programs:** $1,500-$3,000 (median $2,000)
@@ -1581,11 +1750,13 @@ Parent coaching isn't a "maybe someday" marketâ€”it's on fire RIGHT NOW. He
 ## Crisis Indicators (Urgency Signals)
 
 ### Parental Stress Research
+
 - **85th percentile:** Parenting stress index for autism parents vs. 50th for neurotypical
 - **2x higher:** Rates of anxiety/depression in autism parents
 - **67% report:** Sleep deprivation (<5 hours/night)
 
 ### Google Trends (2020-2024)
+
 - "autism parent burnout": **+340%** search growth
 - "ABA parent coaching": **+210%** search growth
 - "autism behavior crisis": **+180%** search growth
@@ -1597,6 +1768,7 @@ Parent coaching isn't a "maybe someday" marketâ€”it's on fire RIGHT NOW. He
 ## Market Size Estimates
 
 ### Addressable Market (U.S. Only)
+
 - **6.5M families** with autistic children
 - **10M+ families** with behavioral concerns (ADHD, ODD, anxiety)
 - **Total addressable market:** 15-20M families
@@ -1610,6 +1782,7 @@ Parent coaching isn't a "maybe someday" marketâ€”it's on fire RIGHT NOW. He
 ## Build ABA Member Data (2024)
 
 ### BCBAs Who Launched Parent Coaching (n=47)
+
 - **87%** landed first client within 90 days
 - **68%** hit $5k/month revenue by month 6
 - **34%** hit $10k/month revenue by month 12
@@ -1629,6 +1802,7 @@ Demand is real, urgent, and measurable. Parents are actively searching, asking, 
 ## BCBA FIT CHECK (Wrapifai Quiz)
 
 **Pop-up Preview:**
+
 ```
 ðŸŽ¯ Right for You?
 
@@ -1642,54 +1816,63 @@ About this tool: Analyzes your background, preferences, and constraints to recom
 **Quiz Structure (Embed via Wrapifai):**
 
 ### Question 1: Credentials
+
 - Active BCBA certification?
   - Yes â†’ Continue
   - No (BCBA in progress) â†’ Flag: "Wait until certified"
   - No (not pursuing BCBA) â†’ End quiz: "This track requires BCBA"
 
 ### Question 2: Experience Level
+
 - How many years as a BCBA?
   - 0-2 years â†’ Score +5 (great for new BCBAs)
   - 3-5 years â†’ Score +10 (ideal sweet spot)
   - 6+ years â†’ Score +8 (may want higher complexity track)
 
 ### Question 3: Work Preference
+
 - Preferred work style?
   - Remote/virtual â†’ Score +10 (perfect fit)
   - In-person â†’ Score +5 (can work, but mostly virtual)
   - Hybrid â†’ Score +8
 
 ### Question 4: Income Goal
+
 - Target annual income?
   - $50k-$75k â†’ Score +10 (achievable part-time)
   - $75k-$150k â†’ Score +10 (full-time or leveraged part-time)
   - $150k+ â†’ Score +5 (possible, but may need product scaling)
 
 ### Question 5: Risk Tolerance
+
 - Comfort with non-clinical work?
   - Very comfortable â†’ Score +10
   - Somewhat comfortable â†’ Score +5
   - Prefer clinical work â†’ Score -5 (consider therapy track instead)
 
 ### Question 6: Time Availability
+
 - Hours per week to build business?
   - 5-10 hours â†’ Score +5 (slow build, but doable)
   - 10-20 hours â†’ Score +10 (ideal)
   - 20+ hours â†’ Score +8 (risk of burnout if too aggressive)
 
 ### Question 7: Marketing Comfort
+
 - Comfort with marketing/sales?
   - Comfortable â†’ Score +10
   - Willing to learn â†’ Score +8
   - Very uncomfortable â†’ Score +3 (may struggle initially)
 
 ### Scoring:
+
 - **70-80 points:** Excellent fit! Parent coaching aligns with your skills, goals, and preferences.
 - **50-69 points:** Good fit. You may need to build comfort in 1-2 areas (we provide training).
 - **30-49 points:** Moderate fit. Consider hybrid approach (parent coaching + another track).
 - **<30 points:** Weak fit. Explore other Build ABA tracks (OBM, Supervision, Therapy).
 
 **Result Output (Email Capture):**
+
 - Overall fit score
 - Top 3 strengths for this track
 - Top 2 growth areas (with Build ABA resource links)
@@ -1706,7 +1889,7 @@ About this tool: Analyzes your background, preferences, and constraints to recom
 
 ### Value Equation (Hormozi Framework)
 
-*Full breakdown available inside Build ABA Skool*
+_Full breakdown available inside Build ABA Skool_
 
 - Dream Outcome: "My child's behaviors are manageable, I'm not exhausted"
 - Perceived Likelihood: "I believe this will work for my family"
@@ -1715,7 +1898,7 @@ About this tool: Analyzes your background, preferences, and constraints to recom
 
 ### First Client Scripts
 
-*Available inside Build ABA Skool*
+_Available inside Build ABA Skool_
 
 - Discovery call script (15-20 min)
 - Objection handling ("I can't afford it", "I want to try free resources first")
@@ -1724,7 +1907,7 @@ About this tool: Analyzes your background, preferences, and constraints to recom
 
 ### Lead Magnet Templates (Built for You)
 
-*Available inside Build ABA Skool*
+_Available inside Build ABA Skool_
 
 - Canva templates (7-Day Behavior Tracking Sheet, 5 ABA Strategies Guide)
 - Google Sheet templates (ABC data, behavior tracking, reinforcement schedules)
@@ -1742,29 +1925,35 @@ About this tool: Analyzes your background, preferences, and constraints to recom
 All pages live under: `/track/parent-coaching/`
 
 **Dashboard View:**
+
 - `/track/parent-coaching/` (main hub)
 
 **Core Widgets (Full Pages):**
+
 - `/track/parent-coaching/market-demand`
 - `/track/parent-coaching/pain-intensity`
 - `/track/parent-coaching/launch-readiness`
 - `/track/parent-coaching/market-timing`
 
 **Business Fit (Compliance has full page):**
+
 - `/track/parent-coaching/compliance-guide`
 
 **Deep-Dive Pages:**
+
 - `/track/parent-coaching/value-ladder`
 - `/track/parent-coaching/launch-roadmap`
 - `/track/parent-coaching/market-gaps`
 - `/track/parent-coaching/demand-signals`
 
 **Quiz (External Embed):**
+
 - `/track/parent-coaching/bcba-fit-check` (Wrapifai embed)
 
 ---
 
 **Next Steps:**
+
 1. Copy this content into Framer CMS
 2. Design dashboard UI (modeled after IdeaBrowser screenshots)
 3. Build Wrapifai quiz + email automation

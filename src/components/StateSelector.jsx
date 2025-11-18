@@ -1,124 +1,135 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect } from "react";
 
 const US_STATES = [
-  { text: 'Alabama', value: 'AL' },
-  { text: 'Alaska', value: 'AK' },
-  { text: 'Arizona', value: 'AZ' },
-  { text: 'Arkansas', value: 'AR' },
-  { text: 'California', value: 'CA' },
-  { text: 'Colorado', value: 'CO' },
-  { text: 'Connecticut', value: 'CT' },
-  { text: 'Delaware', value: 'DE' },
-  { text: 'Florida', value: 'FL' },
-  { text: 'Georgia', value: 'GA' },
-  { text: 'Hawaii', value: 'HI' },
-  { text: 'Idaho', value: 'ID' },
-  { text: 'Illinois', value: 'IL' },
-  { text: 'Indiana', value: 'IN' },
-  { text: 'Iowa', value: 'IA' },
-  { text: 'Kansas', value: 'KS' },
-  { text: 'Kentucky', value: 'KY' },
-  { text: 'Louisiana', value: 'LA' },
-  { text: 'Maine', value: 'ME' },
-  { text: 'Maryland', value: 'MD' },
-  { text: 'Massachusetts', value: 'MA' },
-  { text: 'Michigan', value: 'MI' },
-  { text: 'Minnesota', value: 'MN' },
-  { text: 'Mississippi', value: 'MS' },
-  { text: 'Missouri', value: 'MO' },
-  { text: 'Montana', value: 'MT' },
-  { text: 'Nebraska', value: 'NE' },
-  { text: 'Nevada', value: 'NV' },
-  { text: 'New Hampshire', value: 'NH' },
-  { text: 'New Jersey', value: 'NJ' },
-  { text: 'New Mexico', value: 'NM' },
-  { text: 'New York', value: 'NY' },
-  { text: 'North Carolina', value: 'NC' },
-  { text: 'North Dakota', value: 'ND' },
-  { text: 'Ohio', value: 'OH' },
-  { text: 'Oklahoma', value: 'OK' },
-  { text: 'Oregon', value: 'OR' },
-  { text: 'Pennsylvania', value: 'PA' },
-  { text: 'Rhode Island', value: 'RI' },
-  { text: 'South Carolina', value: 'SC' },
-  { text: 'South Dakota', value: 'SD' },
-  { text: 'Tennessee', value: 'TN' },
-  { text: 'Texas', value: 'TX' },
-  { text: 'Utah', value: 'UT' },
-  { text: 'Vermont', value: 'VT' },
-  { text: 'Virginia', value: 'VA' },
-  { text: 'Washington', value: 'WA' },
-  { text: 'West Virginia', value: 'WV' },
-  { text: 'Wisconsin', value: 'WI' },
-  { text: 'Wyoming', value: 'WY' }
-]
+  { text: "Alabama", value: "AL" },
+  { text: "Alaska", value: "AK" },
+  { text: "Arizona", value: "AZ" },
+  { text: "Arkansas", value: "AR" },
+  { text: "California", value: "CA" },
+  { text: "Colorado", value: "CO" },
+  { text: "Connecticut", value: "CT" },
+  { text: "Delaware", value: "DE" },
+  { text: "Florida", value: "FL" },
+  { text: "Georgia", value: "GA" },
+  { text: "Hawaii", value: "HI" },
+  { text: "Idaho", value: "ID" },
+  { text: "Illinois", value: "IL" },
+  { text: "Indiana", value: "IN" },
+  { text: "Iowa", value: "IA" },
+  { text: "Kansas", value: "KS" },
+  { text: "Kentucky", value: "KY" },
+  { text: "Louisiana", value: "LA" },
+  { text: "Maine", value: "ME" },
+  { text: "Maryland", value: "MD" },
+  { text: "Massachusetts", value: "MA" },
+  { text: "Michigan", value: "MI" },
+  { text: "Minnesota", value: "MN" },
+  { text: "Mississippi", value: "MS" },
+  { text: "Missouri", value: "MO" },
+  { text: "Montana", value: "MT" },
+  { text: "Nebraska", value: "NE" },
+  { text: "Nevada", value: "NV" },
+  { text: "New Hampshire", value: "NH" },
+  { text: "New Jersey", value: "NJ" },
+  { text: "New Mexico", value: "NM" },
+  { text: "New York", value: "NY" },
+  { text: "North Carolina", value: "NC" },
+  { text: "North Dakota", value: "ND" },
+  { text: "Ohio", value: "OH" },
+  { text: "Oklahoma", value: "OK" },
+  { text: "Oregon", value: "OR" },
+  { text: "Pennsylvania", value: "PA" },
+  { text: "Rhode Island", value: "RI" },
+  { text: "South Carolina", value: "SC" },
+  { text: "South Dakota", value: "SD" },
+  { text: "Tennessee", value: "TN" },
+  { text: "Texas", value: "TX" },
+  { text: "Utah", value: "UT" },
+  { text: "Vermont", value: "VT" },
+  { text: "Virginia", value: "VA" },
+  { text: "Washington", value: "WA" },
+  { text: "West Virginia", value: "WV" },
+  { text: "Wisconsin", value: "WI" },
+  { text: "Wyoming", value: "WY" },
+];
 
-const POPULAR_STATES = ['CA', 'TX', 'FL', 'NY', 'PA', 'IL', 'OH']
+const POPULAR_STATES = ["CA", "TX", "FL", "NY", "PA", "IL", "OH"];
 
 export default function StateSelector({ onSelect }) {
-  const [searchTerm, setSearchTerm] = useState('')
-  const [isOpen, setIsOpen] = useState(false)
-  const [highlightedIndex, setHighlightedIndex] = useState(0)
-  const inputRef = useRef(null)
-  const dropdownRef = useRef(null)
+  const [searchTerm, setSearchTerm] = useState("");
+  const [isOpen, setIsOpen] = useState(false);
+  const [highlightedIndex, setHighlightedIndex] = useState(0);
+  const inputRef = useRef(null);
+  const dropdownRef = useRef(null);
 
   const filteredStates = searchTerm.trim()
-    ? US_STATES.filter(state =>
-        state.text.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        state.value.toLowerCase().includes(searchTerm.toLowerCase())
+    ? US_STATES.filter(
+        (state) =>
+          state.text.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          state.value.toLowerCase().includes(searchTerm.toLowerCase()),
       )
-    : US_STATES
+    : US_STATES;
 
-  const popularStates = US_STATES.filter(state => POPULAR_STATES.includes(state.value))
-  const displayStates = searchTerm.trim() ? filteredStates : [...popularStates, ...US_STATES.filter(s => !POPULAR_STATES.includes(s.value))]
+  const popularStates = US_STATES.filter((state) =>
+    POPULAR_STATES.includes(state.value),
+  );
+  const displayStates = searchTerm.trim()
+    ? filteredStates
+    : [
+        ...popularStates,
+        ...US_STATES.filter((s) => !POPULAR_STATES.includes(s.value)),
+      ];
 
   useEffect(() => {
     function handleClickOutside(event) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setIsOpen(false)
+        setIsOpen(false);
       }
     }
 
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const handleSelect = (state) => {
-    setSearchTerm(state.text)
-    setIsOpen(false)
-    onSelect({ text: state.text, value: state.value, scores: {} })
-  }
+    setSearchTerm(state.text);
+    setIsOpen(false);
+    onSelect({ text: state.text, value: state.value, scores: {} });
+  };
 
   const handleKeyDown = (e) => {
-    if (!isOpen && (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter')) {
-      setIsOpen(true)
-      return
+    if (
+      !isOpen &&
+      (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter")
+    ) {
+      setIsOpen(true);
+      return;
     }
 
     switch (e.key) {
-      case 'ArrowDown':
-        e.preventDefault()
-        setHighlightedIndex(prev => 
-          prev < displayStates.length - 1 ? prev + 1 : prev
-        )
-        break
-      case 'ArrowUp':
-        e.preventDefault()
-        setHighlightedIndex(prev => prev > 0 ? prev - 1 : 0)
-        break
-      case 'Enter':
-        e.preventDefault()
+      case "ArrowDown":
+        e.preventDefault();
+        setHighlightedIndex((prev) =>
+          prev < displayStates.length - 1 ? prev + 1 : prev,
+        );
+        break;
+      case "ArrowUp":
+        e.preventDefault();
+        setHighlightedIndex((prev) => (prev > 0 ? prev - 1 : 0));
+        break;
+      case "Enter":
+        e.preventDefault();
         if (displayStates[highlightedIndex]) {
-          handleSelect(displayStates[highlightedIndex])
+          handleSelect(displayStates[highlightedIndex]);
         }
-        break
-      case 'Escape':
-        setIsOpen(false)
-        break
+        break;
+      case "Escape":
+        setIsOpen(false);
+        break;
       default:
-        break
+        break;
     }
-  }
+  };
 
   return (
     <div className="relative" ref={dropdownRef}>
@@ -127,9 +138,9 @@ export default function StateSelector({ onSelect }) {
         type="text"
         value={searchTerm}
         onChange={(e) => {
-          setSearchTerm(e.target.value)
-          setIsOpen(true)
-          setHighlightedIndex(0)
+          setSearchTerm(e.target.value);
+          setIsOpen(true);
+          setHighlightedIndex(0);
         }}
         onFocus={() => setIsOpen(true)}
         onKeyDown={handleKeyDown}
@@ -140,7 +151,7 @@ export default function StateSelector({ onSelect }) {
         aria-expanded={isOpen}
         aria-controls="state-dropdown"
       />
-      
+
       {isOpen && (
         <div
           id="state-dropdown"
@@ -152,11 +163,13 @@ export default function StateSelector({ onSelect }) {
               Popular States
             </div>
           )}
-          
+
           {displayStates.map((state, index) => {
-            const isPopular = !searchTerm.trim() && POPULAR_STATES.includes(state.value)
-            const showDivider = !searchTerm.trim() && index === popularStates.length - 1
-            
+            const isPopular =
+              !searchTerm.trim() && POPULAR_STATES.includes(state.value);
+            const showDivider =
+              !searchTerm.trim() && index === popularStates.length - 1;
+
             return (
               <div key={state.value}>
                 <button
@@ -165,7 +178,7 @@ export default function StateSelector({ onSelect }) {
                   onClick={() => handleSelect(state)}
                   onMouseEnter={() => setHighlightedIndex(index)}
                   className={`w-full text-left px-4 py-3 hover:bg-indigo-50 transition ${
-                    index === highlightedIndex ? 'bg-indigo-50' : ''
+                    index === highlightedIndex ? "bg-indigo-50" : ""
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -179,17 +192,19 @@ export default function StateSelector({ onSelect }) {
                   </div>
                 )}
               </div>
-            )
+            );
           })}
-          
+
           {filteredStates.length === 0 && (
             <div className="px-4 py-8 text-center text-gray-500">
               <p className="mb-1">No states found</p>
-              <p className="text-sm">Try searching by state name or abbreviation</p>
+              <p className="text-sm">
+                Try searching by state name or abbreviation
+              </p>
             </div>
           )}
         </div>
       )}
     </div>
-  )
+  );
 }

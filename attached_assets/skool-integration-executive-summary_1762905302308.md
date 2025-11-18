@@ -1,4 +1,5 @@
 # SKOOL INTEGRATION: EXECUTIVE SUMMARY
+
 ## How Freemium Community Economics Transform Build ABA Tracks
 
 **Date:** October 18, 2025  
@@ -22,14 +23,14 @@
 
 ## ðŸ’° REVENUE IMPACT BY TRACK
 
-| Track | Old Model | Skool Model | Increase | Primary Driver |
-|-------|-----------|-------------|----------|----------------|
-| **PC** | $75K-$150K | **$150K-$300K** | +2x | Group coaching scales |
-| **EDU** | $80K-$180K | **$180K-$500K+** | +2.5x | B2C + B2B hybrid |
-| **OBM** | $100K-$250K | **$200K-$420K** | +1.7x | MRR stabilizes projects |
-| **SUP** | $60K-$180K | **$150K-$240K** | +1.5x | Group supervision pods |
-| **AS** | $90K-$250K | **$230K-$350K** | +1.4x | Training layer adds MRR |
-| **TH** | $80K-$1M+ | *Same* | â€” | Skool = funnel, not revenue |
+| Track   | Old Model   | Skool Model      | Increase | Primary Driver              |
+| ------- | ----------- | ---------------- | -------- | --------------------------- |
+| **PC**  | $75K-$150K  | **$150K-$300K**  | +2x      | Group coaching scales       |
+| **EDU** | $80K-$180K  | **$180K-$500K+** | +2.5x    | B2C + B2B hybrid            |
+| **OBM** | $100K-$250K | **$200K-$420K**  | +1.7x    | MRR stabilizes projects     |
+| **SUP** | $60K-$180K  | **$150K-$240K**  | +1.5x    | Group supervision pods      |
+| **AS**  | $90K-$250K  | **$230K-$350K**  | +1.4x    | Training layer adds MRR     |
+| **TH**  | $80K-$1M+   | _Same_           | â€”      | Skool = funnel, not revenue |
 
 ---
 
@@ -61,6 +62,7 @@ UPSELLS ($197-$1,497)
 ```
 
 ### **Clinical Track (TH):**
+
 - Skool community = client acquisition funnel
 - Primary revenue = insurance billing
 - Community keeps families engaged during waitlist
@@ -71,19 +73,20 @@ UPSELLS ($197-$1,497)
 
 ### **Key Metrics (2025 Benchmarks):**
 
-| Metric | Benchmark | What It Means |
-|--------|-----------|---------------|
-| **Free-to-Paid Conversion** | 3-7% | Of free members who upgrade |
-| **Monthly Subscription** | $30-$150 | Average ARPU (avg revenue per user) |
-| **Annual Subscribers** | 15-30% | Pay annually = cashflow surge |
-| **Monthly Churn** | 3-6% | % who cancel each month |
-| **LTV (Lifetime Value)** | $600-$3,600 | Total revenue per member |
-| **Average MRR** | $5K-$25K+ | Solo creator baseline |
-| **Top 5% MRR** | $50K-$300K/mo | With team/scale |
+| Metric                      | Benchmark     | What It Means                       |
+| --------------------------- | ------------- | ----------------------------------- |
+| **Free-to-Paid Conversion** | 3-7%          | Of free members who upgrade         |
+| **Monthly Subscription**    | $30-$150      | Average ARPU (avg revenue per user) |
+| **Annual Subscribers**      | 15-30%        | Pay annually = cashflow surge       |
+| **Monthly Churn**           | 3-6%          | % who cancel each month             |
+| **LTV (Lifetime Value)**    | $600-$3,600   | Total revenue per member            |
+| **Average MRR**             | $5K-$25K+     | Solo creator baseline               |
+| **Top 5% MRR**              | $50K-$300K/mo | With team/scale                     |
 
 ### **Example Economics (PC Track):**
 
 **Scenario: Year 2 Mature Community**
+
 - 3,000 free members
 - 120 paid members (4% conversion)
 - Average price: $95/month
@@ -94,12 +97,14 @@ UPSELLS ($197-$1,497)
 - **Total Year 2:** $190,560
 
 **Traditional Model (comparison):**
+
 - 15 coaching clients @ $1,200 each = $18,000
 - Need 60+ clients/year to hit $150K
 - Constant client acquisition required
 - Time-intensive 1:1 delivery
 
 **Skool Advantage:**
+
 - Recurring base ($136K+ predictable)
 - 1:many leverage (group calls)
 - Free tier reduces CAC
@@ -111,16 +116,17 @@ UPSELLS ($197-$1,497)
 
 With Skool integration, track accuracy scores improve:
 
-| Track | Old Score | New Score | Improvement |
-|-------|-----------|-----------|-------------|
-| PC | 7/10 | **8/10** | +1 (Skool parenting communities proven) |
-| EDU | 6/10 | **7/10** | +1 (B2C model validated) |
-| OBM | 6/10 | **7/10** | +1 (Mastermind economics stable) |
-| SUP | 8/10 | **9/10** | +1 (Group supervision BACB-compliant) |
-| AS | 7/10 | **7/10** | = (Training layer adds but complex) |
-| TH | 9/10 | **9/10** | = (Already highly validated) |
+| Track | Old Score | New Score | Improvement                             |
+| ----- | --------- | --------- | --------------------------------------- |
+| PC    | 7/10      | **8/10**  | +1 (Skool parenting communities proven) |
+| EDU   | 6/10      | **7/10**  | +1 (B2C model validated)                |
+| OBM   | 6/10      | **7/10**  | +1 (Mastermind economics stable)        |
+| SUP   | 8/10      | **9/10**  | +1 (Group supervision BACB-compliant)   |
+| AS    | 7/10      | **7/10**  | = (Training layer adds but complex)     |
+| TH    | 9/10      | **9/10**  | = (Already highly validated)            |
 
 **Why scores improve:**
+
 - Creator economy data validates freemium model (2025)
 - MRR predictability reduces revenue projection uncertainty
 - Proven Skool community benchmarks provide grounding
@@ -131,26 +137,31 @@ With Skool integration, track accuracy scores improve:
 ## ðŸ“‹ WHAT'S DIFFERENT IN EACH TRACK
 
 ### **Parent Coaching (PC):**
+
 **Before:** 1:1 coaching at $100-150/hour, hard to scale past $150K  
 **After:** Group coaching tiers ($49-$149/mo), scales to $250K-$300K  
 **Key Change:** Free parenting tips community â†’ paid group programs
 
 ### **Educator PD (EDU):**
+
 **Before:** Workshops ($2K-$4K/day - unverified), long sales cycles  
 **After:** Direct-to-teacher subscriptions ($29-$99/mo) + school licensing  
 **Key Change:** Bypass procurement, build teacher audience directly
 
 ### **OBM Consulting (OBM):**
+
 **Before:** Project volatility ($25K-$100K projects), lumpy cashflow  
 **After:** Mastermind ($197-$497/mo) + project upsells, MRR base  
 **Key Change:** Recurring revenue stabilizes between projects
 
 ### **Supervision (SUP):**
+
 **Before:** 1:1 supervision ($100-150/hr), time-intensive  
 **After:** Group supervision pods ($149-$299/mo), 1:10 ratio  
 **Key Change:** BACB allows group â†’ dramatically better unit economics
 
 ### **Assessment (AS):**
+
 **Before:** 100% project-based (FBAs, IEEs), referral-dependent  
 **After:** Assessment services (60%) + training community (40%)  
 **Key Change:** Training layer diversifies income, reduces volatility
@@ -171,21 +182,25 @@ With Skool integration, track accuracy scores improve:
 ### **Timeline to Launch:**
 
 **Phase 1 (Months 1-3): Foundation**
+
 - Setup Skool community (free tier)
 - Create 4-8 cornerstone resources
 - Grow to 200-500 free members
 
 **Phase 2 (Months 4-6): Monetization**
+
 - Launch Tier 1 ($49-$99/mo)
 - Convert 3-5% of free â†’ paid (10-30 members)
 - Add Tier 2 + annual plans
 
 **Phase 3 (Months 7-12): Scale**
+
 - Grow to 1,000-2,000 free members
 - 50-100 paid members
 - $10K-$25K MRR
 
 **Phase 4 (Months 13-24): Maturity**
+
 - 3,000-5,000 free members
 - 100-250 paid members
 - $25K-$50K+ MRR
@@ -197,6 +212,7 @@ With Skool integration, track accuracy scores improve:
 ### **1. Make Skool THE Primary Model for Non-Clinical Tracks**
 
 Don't position as "add-on" or "alternative"â€”it's the foundation:
+
 - PC: Skool community IS the business
 - EDU: Direct-to-teacher Skool + institutional licensing
 - OBM: Mastermind Skool + high-ticket upsells
@@ -205,6 +221,7 @@ Don't position as "add-on" or "alternative"â€”it's the foundation:
 ### **2. Update All Dashboards with Skool Architecture**
 
 Each track dashboard should show:
+
 - Freemium funnel diagram
 - Tier pricing strategy
 - MRR projections (Launch, Growth, Mature scenarios)
@@ -213,6 +230,7 @@ Each track dashboard should show:
 ### **3. Create Skool Launch Guides**
 
 Practical step-by-step for BCBAs:
+
 - Platform setup walkthrough
 - Content creation templates
 - 90-day launch sequence
@@ -221,6 +239,7 @@ Practical step-by-step for BCBAs:
 ### **4. Build Financial Calculators**
 
 Help BCBAs model their specific scenarios:
+
 - MRR projection tool
 - Free-to-paid conversion calculator
 - Churn impact simulator
@@ -236,20 +255,22 @@ Skool community = relationship-based (retention moat)
 ## ðŸ“Š COMPARISON: OLD vs NEW MODEL
 
 ### **OLD (Traditional Consulting):**
+
 âŒ Linear income (hours = money)  
 âŒ Constant client acquisition  
 âŒ Unpredictable cashflow  
 âŒ Time-intensive 1:1 delivery  
 âŒ Hard ceiling on revenue  
-âŒ Transactional relationships  
+âŒ Transactional relationships
 
 ### **NEW (Skool Freemium):**
+
 âœ… Scalable income (1:many leverage)  
 âœ… Free tier reduces CAC  
 âœ… Predictable MRR base  
 âœ… Group delivery scales  
 âœ… $300K-$500K+ achievable  
-âœ… Community creates retention  
+âœ… Community creates retention
 
 ---
 
@@ -282,21 +303,25 @@ Skool community = relationship-based (retention moat)
 ### **For Build ABA Platform:**
 
 **Week 1:**
+
 - [ ] Update Track Comparison Matrix (DONE)
 - [ ] Revise revenue projections across all non-clinical dashboards
 - [ ] Add Skool model architecture diagrams
 
 **Week 2:**
+
 - [ ] Create Skool Launch Guide (step-by-step for BCBAs)
 - [ ] Build MRR calculator tool
 - [ ] Update marketing messaging ("Build Your BCBA Community")
 
 **Week 3:**
+
 - [ ] Film Skool explainer video
 - [ ] Create tier pricing templates for each track
 - [ ] Develop content creation playbook
 
 **Week 4:**
+
 - [ ] Launch "Skool for BCBAs" mini-course
 - [ ] Update all track-specific resources
 - [ ] Add case studies of successful BCBA communities
@@ -308,6 +333,7 @@ Skool community = relationship-based (retention moat)
 ### **Content to Create:**
 
 1. **Skool Integration Guide** (30 pages)
+
    - Platform walkthrough
    - Funnel architecture
    - Pricing strategy
@@ -315,6 +341,7 @@ Skool community = relationship-based (retention moat)
    - Engagement playbook
 
 2. **Track-Specific Launch Plans** (6 documents)
+
    - PC Skool Launch
    - EDU Skool Launch
    - OBM Skool Launch
@@ -323,6 +350,7 @@ Skool community = relationship-based (retention moat)
    - TH Funnel Strategy
 
 3. **Financial Calculators** (web-based tools)
+
    - MRR projection
    - Free-to-paid conversion
    - LTV calculator
@@ -341,6 +369,7 @@ Skool community = relationship-based (retention moat)
 **The Skool freemium model should be the PRIMARY business model for all non-clinical BCBA tracks, not an add-on or alternative.**
 
 **Why:**
+
 - 2-3x revenue multiplier validated by 2025 creator economy data
 - Predictable MRR vs. unpredictable project income
 - Lower CAC (free tier funnel) vs. constant marketing
@@ -348,6 +377,7 @@ Skool community = relationship-based (retention moat)
 - Scalable 1:many vs. time-bound 1:1
 
 **Update all Build ABA positioning, dashboards, and marketing to reflect:**
+
 - Skool = foundation (not supplementary)
 - MRR = primary metric (not annual consulting revenue)
 - Community-first approach (not just "coaching" or "consulting")
@@ -357,6 +387,7 @@ Skool community = relationship-based (retention moat)
 ---
 
 **Files Created:**
+
 1. âœ… Skool Model Integration Complete (30+ pages)
 2. âœ… Track Comparison Matrix - Skool Integrated
 3. âœ… This Executive Summary

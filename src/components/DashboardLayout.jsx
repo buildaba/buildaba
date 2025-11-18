@@ -1,10 +1,10 @@
-import { Link, Outlet, useLocation } from 'react-router-dom'
-import { useAuth } from '../contexts/AuthContext'
-import { User, Settings, LogOut } from 'lucide-react'
+import { Link, Outlet, useLocation } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
+import { User, Settings, LogOut } from "lucide-react";
 
 export default function DashboardLayout() {
-  const { user, userTier, signOut, loading } = useAuth()
-  const location = useLocation()
+  const { user, userTier, signOut, loading } = useAuth();
+  const location = useLocation();
 
   if (loading) {
     return (
@@ -14,7 +14,7 @@ export default function DashboardLayout() {
           <p className="text-gray-600">Loading your dashboard...</p>
         </div>
       </div>
-    )
+    );
   }
 
   return (
@@ -34,20 +34,20 @@ export default function DashboardLayout() {
               {/* Name & Email */}
               <div className="text-center mb-6">
                 <h3 className="font-semibold text-gray-900 mb-1">
-                  {user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'BCBA'}
+                  {user?.user_metadata?.full_name ||
+                    user?.email?.split("@")[0] ||
+                    "BCBA"}
                 </h3>
-                <p className="text-sm text-gray-500 truncate">
-                  {user?.email}
-                </p>
+                <p className="text-sm text-gray-500 truncate">{user?.email}</p>
               </div>
 
               {/* Edit Profile Button */}
               <Link
                 to="/dashboard/profile"
                 className={`block w-full text-center px-4 py-2 rounded-lg text-sm font-medium transition mb-3 ${
-                  location.pathname === '/dashboard/profile'
-                    ? 'bg-accent text-gray-900'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  location.pathname === "/dashboard/profile"
+                    ? "bg-accent text-gray-900"
+                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                 }`}
               >
                 <Settings className="w-4 h-4 inline-block mr-2" />
@@ -55,12 +55,14 @@ export default function DashboardLayout() {
               </Link>
 
               {/* Tier Badge */}
-              <div className={`text-center py-2 px-4 rounded text-xs font-semibold mb-3 ${
-                userTier === 'paid' 
-                  ? 'bg-green-50 text-green-700' 
-                  : 'bg-gray-100 text-gray-700'
-              }`}>
-                {userTier === 'paid' ? '✓ PREMIUM MEMBER' : 'STANDARD PLAN'}
+              <div
+                className={`text-center py-2 px-4 rounded text-xs font-semibold mb-3 ${
+                  userTier === "paid"
+                    ? "bg-green-50 text-green-700"
+                    : "bg-gray-100 text-gray-700"
+                }`}
+              >
+                {userTier === "paid" ? "✓ PREMIUM MEMBER" : "STANDARD PLAN"}
               </div>
 
               {/* Sign Out */}
@@ -81,5 +83,5 @@ export default function DashboardLayout() {
         </div>
       </div>
     </div>
-  )
+  );
 }

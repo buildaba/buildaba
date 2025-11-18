@@ -1,88 +1,93 @@
-import { useState, useMemo, useEffect } from 'react'
-import { useAuth } from '../contexts/AuthContext'
-import { useToast } from '../components/Toast'
-import { 
+import { useState, useMemo, useEffect } from "react";
+import { useAuth } from "../contexts/AuthContext";
+import { useToast } from "../components/Toast";
+import {
   useCurrentCycle,
   useCEUEntries,
   useCreateCycle,
   useCreateCEUEntry,
   useUpdateCEUEntry,
-  useDeleteCEUEntry
-} from '../hooks/useUserData'
-import { 
+  useDeleteCEUEntry,
+} from "../hooks/useUserData";
+import {
   calculateCEUProgress,
   getDaysUntilRenewal,
   exportCEUToCSV,
   downloadCSV,
-  CEU_CATEGORIES
-} from '../lib/db/ceu'
-import { 
-  Plus, 
-  Download, 
-  Edit2, 
-  Trash2, 
-  AlertCircle, 
+  CEU_CATEGORIES,
+} from "../lib/db/ceu";
+import {
+  Plus,
+  Download,
+  Edit2,
+  Trash2,
+  AlertCircle,
   CheckCircle,
   Calendar,
   Clock,
   Lock,
-  Upload
-} from 'lucide-react'
-import UpgradeModal from '../components/UpgradeModal'
-import { SkeletonDashboard } from '../components/SkeletonLoader'
+  Upload,
+} from "lucide-react";
+import UpgradeModal from "../components/UpgradeModal";
+import { SkeletonDashboard } from "../components/SkeletonLoader";
 
 export default function CEUTrackerPage() {
-  const { user, userTier } = useAuth()
-  const toast = useToast()
-  const { data: cycle, isLoading: cycleLoading } = useCurrentCycle()
-  const { data: entries = [], isLoading: entriesLoading } = useCEUEntries(cycle?.id)
-  const deleteCEUMutation = useDeleteCEUEntry()
-  
-  const [showAddModal, setShowAddModal] = useState(false)
-  const [showEditModal, setShowEditModal] = useState(false)
-  const [showSetupModal, setShowSetupModal] = useState(false)
-  const [showUpgradeModal, setShowUpgradeModal] = useState(false)
-  const [editingEntry, setEditingEntry] = useState(null)
+  const { user, userTier } = useAuth();
+  const toast = useToast();
+  const { data: cycle, isLoading: cycleLoading } = useCurrentCycle();
+  const { data: entries = [], isLoading: entriesLoading } = useCEUEntries(
+    cycle?.id,
+  );
+  const deleteCEUMutation = useDeleteCEUEntry();
 
-  const loading = cycleLoading || (cycle && entriesLoading)
-  
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [showSetupModal, setShowSetupModal] = useState(false);
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
+  const [editingEntry, setEditingEntry] = useState(null);
+
+  const loading = cycleLoading || (cycle && entriesLoading);
+
   const progress = useMemo(() => {
-    if (!cycle || !entries) return null
-    return calculateCEUProgress(entries, cycle)
-  }, [cycle, entries])
-  
+    if (!cycle || !entries) return null;
+    return calculateCEUProgress(entries, cycle);
+  }, [cycle, entries]);
+
   // Show setup modal if no cycle exists after loading
   useEffect(() => {
     if (!cycleLoading && !cycle && user) {
-      setShowSetupModal(true)
+      setShowSetupModal(true);
     }
-  }, [cycleLoading, cycle, user])
+  }, [cycleLoading, cycle, user]);
 
   function handleExportCSV() {
-    const csvContent = exportCEUToCSV(entries, cycle)
-    downloadCSV(csvContent, `ceu_entries_${new Date().toISOString().split('T')[0]}.csv`)
+    const csvContent = exportCEUToCSV(entries, cycle);
+    downloadCSV(
+      csvContent,
+      `ceu_entries_${new Date().toISOString().split("T")[0]}.csv`,
+    );
   }
 
   function handleEditEntry(entry) {
-    setEditingEntry(entry)
-    setShowEditModal(true)
+    setEditingEntry(entry);
+    setShowEditModal(true);
   }
 
   async function handleDeleteEntry(entryId) {
-    if (!confirm('Are you sure you want to delete this CEU entry?')) return
-    
+    if (!confirm("Are you sure you want to delete this CEU entry?")) return;
+
     deleteCEUMutation.mutate(
       { entryId, cycleId: cycle.id },
       {
         onSuccess: () => {
-          toast.success('CEU entry deleted successfully')
+          toast.success("CEU entry deleted successfully");
         },
         onError: (error) => {
-          console.error('Error deleting entry:', error)
-          toast.error('Failed to delete entry. Please try again.')
-        }
-      }
-    )
+          console.error("Error deleting entry:", error);
+          toast.error("Failed to delete entry. Please try again.");
+        },
+      },
+    );
   }
 
   if (loading) {
@@ -92,7 +97,7 @@ export default function CEUTrackerPage() {
           <SkeletonDashboard />
         </div>
       </div>
-    )
+    );
   }
 
   if (!user) {
@@ -107,13 +112,16 @@ export default function CEUTrackerPage() {
               CEU Tracker & Audit Defense
             </h1>
             <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-              Track your 32 CEU requirement across your 2-year BACB certification cycle. 
-              Free for all BCBAs: unlimited entry tracking, automatic category classification, 
-              progress dashboard, and CSV export.
+              Track your 32 CEU requirement across your 2-year BACB
+              certification cycle. Free for all BCBAs: unlimited entry tracking,
+              automatic category classification, progress dashboard, and CSV
+              export.
             </p>
-            
+
             <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 mb-8 text-left max-w-xl mx-auto">
-              <h3 className="font-semibold text-gray-900 mb-3">Free Features:</h3>
+              <h3 className="font-semibold text-gray-900 mb-3">
+                Free Features:
+              </h3>
               <ul className="space-y-2 mb-6">
                 <li className="flex items-start gap-2 text-sm text-gray-700">
                   <span className="text-[#f8d481]">✓</span>
@@ -121,7 +129,8 @@ export default function CEUTrackerPage() {
                 </li>
                 <li className="flex items-start gap-2 text-sm text-gray-700">
                   <span className="text-[#f8d481]">✓</span>
-                  Automatic progress calculation (ethics, supervision, cultural responsiveness, general)
+                  Automatic progress calculation (ethics, supervision, cultural
+                  responsiveness, general)
                 </li>
                 <li className="flex items-start gap-2 text-sm text-gray-700">
                   <span className="text-[#f8d481]">✓</span>
@@ -132,8 +141,10 @@ export default function CEUTrackerPage() {
                   CSV export for your records
                 </li>
               </ul>
-              
-              <h3 className="font-semibold text-gray-900 mb-3">Premium Features ($87/month):</h3>
+
+              <h3 className="font-semibold text-gray-900 mb-3">
+                Premium Features ($87/month):
+              </h3>
               <ul className="space-y-2">
                 <li className="flex items-start gap-2 text-sm text-gray-700">
                   <span className="text-[#f8d481]">✓</span>
@@ -161,20 +172,23 @@ export default function CEUTrackerPage() {
               Sign Up Free to Get Started
             </a>
             <p className="text-sm text-gray-600 mt-4">
-              Already have an account?{' '}
-              <a href="/join" className="text-gray-900 font-medium hover:underline">
+              Already have an account?{" "}
+              <a
+                href="/join"
+                className="text-gray-900 font-medium hover:underline"
+              >
                 Sign in
               </a>
             </p>
           </div>
         </div>
       </div>
-    )
+    );
   }
 
-  const daysUntilRenewal = cycle ? getDaysUntilRenewal(cycle.end_date) : null
-  const isUrgent = daysUntilRenewal !== null && daysUntilRenewal < 90
-  const isComplete = progress?.is_complete
+  const daysUntilRenewal = cycle ? getDaysUntilRenewal(cycle.end_date) : null;
+  const isUrgent = daysUntilRenewal !== null && daysUntilRenewal < 90;
+  const isComplete = progress?.is_complete;
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -188,7 +202,8 @@ export default function CEUTrackerPage() {
               </h1>
               {cycle && (
                 <p className="text-gray-600">
-                  {cycle.credential_name} • Cycle ends {new Date(cycle.end_date).toLocaleDateString()}
+                  {cycle.credential_name} • Cycle ends{" "}
+                  {new Date(cycle.end_date).toLocaleDateString()}
                 </p>
               )}
             </div>
@@ -226,7 +241,7 @@ export default function CEUTrackerPage() {
                     CEU Entries ({entries.length})
                   </h2>
                 </div>
-                
+
                 {entries.length === 0 ? (
                   <div className="p-12 text-center">
                     <Clock className="w-12 h-12 text-gray-400 mx-auto mb-4" />
@@ -234,7 +249,8 @@ export default function CEUTrackerPage() {
                       No CEUs tracked yet
                     </h3>
                     <p className="text-gray-600 mb-6">
-                      Add your first CEU entry to start tracking your progress toward recertification.
+                      Add your first CEU entry to start tracking your progress
+                      toward recertification.
                     </p>
                     <button
                       onClick={() => setShowAddModal(true)}
@@ -286,7 +302,9 @@ export default function CEUTrackerPage() {
                               {entry.provider_name}
                             </td>
                             <td className="px-6 py-4 text-sm text-gray-600">
-                              {new Date(entry.date_completed).toLocaleDateString()}
+                              {new Date(
+                                entry.date_completed,
+                              ).toLocaleDateString()}
                             </td>
                             <td className="px-6 py-4">
                               <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800">
@@ -328,19 +346,24 @@ export default function CEUTrackerPage() {
                 <h3 className="text-lg font-semibold text-gray-900 mb-4">
                   Progress Summary
                 </h3>
-                
+
                 {/* Overall */}
                 <div className="mb-5">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm font-medium text-gray-700">Overall</span>
+                    <span className="text-sm font-medium text-gray-700">
+                      Overall
+                    </span>
                     <span className="text-sm font-semibold text-gray-900">
-                      {progress?.total_hours?.toFixed(1) || 0}/{progress?.required?.total || 32}h
+                      {progress?.total_hours?.toFixed(1) || 0}/
+                      {progress?.required?.total || 32}h
                     </span>
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-3">
                     <div
                       className="h-full bg-[#f8d481] rounded-full transition-all"
-                      style={{ width: `${Math.min(progress?.total_progress || 0, 100)}%` }}
+                      style={{
+                        width: `${Math.min(progress?.total_progress || 0, 100)}%`,
+                      }}
                     />
                   </div>
                 </div>
@@ -348,68 +371,86 @@ export default function CEUTrackerPage() {
                 {/* Category Breakdown */}
                 <div className="space-y-4">
                   {Object.values(CEU_CATEGORIES).map((cat) => {
-                    const key = cat.id
-                    const current = progress?.[`${key}_hours`] || 0
-                    const required = progress?.required?.[key] || 0
-                    const percentage = progress?.[`${key}_progress`] || 0
-                    const isComplete = current >= required
+                    const key = cat.id;
+                    const current = progress?.[`${key}_hours`] || 0;
+                    const required = progress?.required?.[key] || 0;
+                    const percentage = progress?.[`${key}_progress`] || 0;
+                    const isComplete = current >= required;
 
                     return (
                       <div key={key}>
                         <div className="flex items-center justify-between mb-1">
-                          <span className="text-sm text-gray-600">{cat.label}</span>
-                          <span className={`text-sm font-medium ${
-                            isComplete ? 'text-green-600' : 'text-gray-700'
-                          }`}>
-                            {current.toFixed(1)}/{required}h
-                            {isComplete && ' ✓'}
+                          <span className="text-sm text-gray-600">
+                            {cat.label}
+                          </span>
+                          <span
+                            className={`text-sm font-medium ${
+                              isComplete ? "text-green-600" : "text-gray-700"
+                            }`}
+                          >
+                            {current.toFixed(1)}/{required}h{isComplete && " ✓"}
                           </span>
                         </div>
                         <div className="w-full bg-gray-200 rounded-full h-2">
                           <div
                             className={`h-full ${
-                              cat.id === 'ethics' ? 'bg-purple-500' :
-                              cat.id === 'supervision' ? 'bg-blue-500' :
-                              cat.id === 'cultural_responsiveness' ? 'bg-green-500' :
-                              'bg-gray-500'
+                              cat.id === "ethics"
+                                ? "bg-purple-500"
+                                : cat.id === "supervision"
+                                  ? "bg-blue-500"
+                                  : cat.id === "cultural_responsiveness"
+                                    ? "bg-green-500"
+                                    : "bg-gray-500"
                             } rounded-full transition-all`}
                             style={{ width: `${Math.min(percentage, 100)}%` }}
                           />
                         </div>
                       </div>
-                    )
+                    );
                   })}
                 </div>
               </div>
 
               {/* Renewal Status */}
-              <div className={`border rounded-lg p-6 ${
-                isComplete ? 'bg-green-50 border-green-200' : 
-                isUrgent ? 'bg-red-50 border-red-200' : 
-                'bg-gray-50 border-gray-200'
-              }`}>
+              <div
+                className={`border rounded-lg p-6 ${
+                  isComplete
+                    ? "bg-green-50 border-green-200"
+                    : isUrgent
+                      ? "bg-red-50 border-red-200"
+                      : "bg-gray-50 border-gray-200"
+                }`}
+              >
                 <div className="flex items-start gap-3">
                   {isComplete ? (
                     <CheckCircle className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" />
                   ) : (
-                    <AlertCircle className={`w-6 h-6 flex-shrink-0 mt-0.5 ${
-                      isUrgent ? 'text-red-600' : 'text-gray-600'
-                    }`} />
+                    <AlertCircle
+                      className={`w-6 h-6 flex-shrink-0 mt-0.5 ${
+                        isUrgent ? "text-red-600" : "text-gray-600"
+                      }`}
+                    />
                   )}
                   <div>
-                    <h3 className={`font-semibold mb-1 ${
-                      isComplete ? 'text-green-900' :
-                      isUrgent ? 'text-red-900' :
-                      'text-gray-900'
-                    }`}>
-                      {isComplete ? 'Requirements Met!' : 
-                       isUrgent ? 'Renewal Approaching' :
-                       'In Progress'}
+                    <h3
+                      className={`font-semibold mb-1 ${
+                        isComplete
+                          ? "text-green-900"
+                          : isUrgent
+                            ? "text-red-900"
+                            : "text-gray-900"
+                      }`}
+                    >
+                      {isComplete
+                        ? "Requirements Met!"
+                        : isUrgent
+                          ? "Renewal Approaching"
+                          : "In Progress"}
                     </h3>
                     <p className="text-sm text-gray-600">
                       {daysUntilRenewal !== null && daysUntilRenewal > 0
                         ? `${daysUntilRenewal} days until renewal deadline`
-                        : 'Renewal window is open'}
+                        : "Renewal window is open"}
                     </p>
                     {progress?.missing_categories?.length > 0 && (
                       <ul className="mt-3 space-y-1">
@@ -425,7 +466,7 @@ export default function CEUTrackerPage() {
               </div>
 
               {/* Premium Features Teaser (for free users) */}
-              {userTier !== 'paid' && (
+              {userTier !== "paid" && (
                 <div className="bg-white border border-gray-200 rounded-lg p-6">
                   <div className="flex items-start gap-3 mb-4">
                     <Lock className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" />
@@ -471,9 +512,7 @@ export default function CEUTrackerPage() {
 
       {/* Modals */}
       {showSetupModal && (
-        <SetupCycleModal 
-          onClose={() => setShowSetupModal(false)}
-        />
+        <SetupCycleModal onClose={() => setShowSetupModal(false)} />
       )}
 
       {showAddModal && cycle && (
@@ -487,8 +526,8 @@ export default function CEUTrackerPage() {
         <EditCEUModal
           entry={editingEntry}
           onClose={() => {
-            setShowEditModal(false)
-            setEditingEntry(null)
+            setShowEditModal(false);
+            setEditingEntry(null);
           }}
         />
       )}
@@ -497,62 +536,64 @@ export default function CEUTrackerPage() {
         <UpgradeModal onClose={() => setShowUpgradeModal(false)} />
       )}
     </div>
-  )
+  );
 }
 
 // Category Badge Component
 function CategoryBadge({ category }) {
   const colors = {
-    ethics: 'bg-purple-100 text-purple-800',
-    supervision: 'bg-blue-100 text-blue-800',
-    cultural_responsiveness: 'bg-green-100 text-green-800',
-    general: 'bg-gray-100 text-gray-800'
-  }
+    ethics: "bg-purple-100 text-purple-800",
+    supervision: "bg-blue-100 text-blue-800",
+    cultural_responsiveness: "bg-green-100 text-green-800",
+    general: "bg-gray-100 text-gray-800",
+  };
 
   return (
-    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${colors[category] || colors.general}`}>
+    <span
+      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${colors[category] || colors.general}`}
+    >
       {CEU_CATEGORIES[category]?.label || category}
     </span>
-  )
+  );
 }
 
 // Setup Cycle Modal Component
 function SetupCycleModal({ onClose }) {
-  const toast = useToast()
-  const createCycleMutation = useCreateCycle()
+  const toast = useToast();
+  const createCycleMutation = useCreateCycle();
   const [formData, setFormData] = useState({
-    credential_type: 'BACB_BCBA',
-    credential_name: 'BCBA Certification',
-    start_date: '',
-    end_date: ''
-  })
+    credential_type: "BACB_BCBA",
+    credential_name: "BCBA Certification",
+    start_date: "",
+    end_date: "",
+  });
 
   // Calculate end date automatically (2 years from start)
   useEffect(() => {
     if (formData.start_date) {
-      const startDate = new Date(formData.start_date)
-      const endDate = new Date(startDate)
-      endDate.setFullYear(endDate.getFullYear() + 2)
-      setFormData(prev => ({ 
-        ...prev, 
-        end_date: endDate.toISOString().split('T')[0]
-      }))
+      const startDate = new Date(formData.start_date);
+      const endDate = new Date(startDate);
+      endDate.setFullYear(endDate.getFullYear() + 2);
+      setFormData((prev) => ({
+        ...prev,
+        end_date: endDate.toISOString().split("T")[0],
+      }));
     }
-  }, [formData.start_date])
+  }, [formData.start_date]);
 
   async function handleSubmit(e) {
-    e.preventDefault()
+    e.preventDefault();
 
     createCycleMutation.mutate(formData, {
       onSuccess: () => {
-        toast.success('CEU cycle created successfully')
-        onClose()
+        toast.success("CEU cycle created successfully");
+        onClose();
       },
       onError: (error) => {
-        console.error('Error creating cycle:', error)
-        toast.error('Failed to create cycle. Please try again.')
-      }
-    })
+        console.error("Error creating cycle:", error);
+        toast.error("Failed to create cycle. Please try again.");
+      },
+    });
   }
 
   return (
@@ -572,7 +613,9 @@ function SetupCycleModal({ onClose }) {
             </label>
             <select
               value={formData.credential_type}
-              onChange={(e) => setFormData({ ...formData, credential_type: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, credential_type: e.target.value })
+              }
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
               required
             >
@@ -590,7 +633,9 @@ function SetupCycleModal({ onClose }) {
             <input
               type="date"
               value={formData.start_date}
-              onChange={(e) => setFormData({ ...formData, start_date: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, start_date: e.target.value })
+              }
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
               required
             />
@@ -603,7 +648,9 @@ function SetupCycleModal({ onClose }) {
             <input
               type="date"
               value={formData.end_date}
-              onChange={(e) => setFormData({ ...formData, end_date: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, end_date: e.target.value })
+              }
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
               required
             />
@@ -625,55 +672,53 @@ function SetupCycleModal({ onClose }) {
               disabled={createCycleMutation.isPending}
               className="flex-1 px-4 py-2 bg-[#f8d481] text-gray-900 font-medium rounded-lg hover:bg-[#f5c961] transition disabled:opacity-50"
             >
-              {createCycleMutation.isPending ? 'Creating...' : 'Start Tracking'}
+              {createCycleMutation.isPending ? "Creating..." : "Start Tracking"}
             </button>
           </div>
         </form>
       </div>
     </div>
-  )
+  );
 }
 
 // Add CEU Modal Component
 function AddCEUModal({ cycleId, onClose }) {
-  const toast = useToast()
-  const createCEUMutation = useCreateCEUEntry()
+  const toast = useToast();
+  const createCEUMutation = useCreateCEUEntry();
   const [formData, setFormData] = useState({
-    course_name: '',
-    provider_name: '',
-    ace_provider_number: '',
-    instructor_name: '',
-    date_completed: new Date().toISOString().split('T')[0],
-    hours: '',
-    category: 'general',
-    learning_objectives: '',
-    notes: ''
-  })
+    course_name: "",
+    provider_name: "",
+    ace_provider_number: "",
+    instructor_name: "",
+    date_completed: new Date().toISOString().split("T")[0],
+    hours: "",
+    category: "general",
+    learning_objectives: "",
+    notes: "",
+  });
 
   async function handleSubmit(e) {
-    e.preventDefault()
+    e.preventDefault();
 
     createCEUMutation.mutate(
       { cycleId, entryData: formData },
       {
         onSuccess: () => {
-          toast.success('CEU entry added successfully')
-          onClose()
+          toast.success("CEU entry added successfully");
+          onClose();
         },
         onError: (error) => {
-          console.error('Error creating CEU entry:', error)
-          toast.error('Failed to add CEU. Please try again.')
-        }
-      }
-    )
+          console.error("Error creating CEU entry:", error);
+          toast.error("Failed to add CEU. Please try again.");
+        },
+      },
+    );
   }
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 overflow-y-auto">
       <div className="bg-white rounded-lg max-w-2xl w-full p-6 my-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">
-          Add CEU Entry
-        </h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-6">Add CEU Entry</h2>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
@@ -684,7 +729,9 @@ function AddCEUModal({ cycleId, onClose }) {
               <input
                 type="text"
                 value={formData.course_name}
-                onChange={(e) => setFormData({ ...formData, course_name: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, course_name: e.target.value })
+                }
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
                 placeholder="e.g., Ethics in Applied Behavior Analysis"
                 required
@@ -698,7 +745,9 @@ function AddCEUModal({ cycleId, onClose }) {
               <input
                 type="text"
                 value={formData.provider_name}
-                onChange={(e) => setFormData({ ...formData, provider_name: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, provider_name: e.target.value })
+                }
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
                 placeholder="e.g., BACB"
                 required
@@ -712,7 +761,12 @@ function AddCEUModal({ cycleId, onClose }) {
               <input
                 type="text"
                 value={formData.ace_provider_number}
-                onChange={(e) => setFormData({ ...formData, ace_provider_number: e.target.value })}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    ace_provider_number: e.target.value,
+                  })
+                }
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
                 placeholder="e.g., OP-12-3456"
               />
@@ -725,7 +779,9 @@ function AddCEUModal({ cycleId, onClose }) {
               <input
                 type="text"
                 value={formData.instructor_name}
-                onChange={(e) => setFormData({ ...formData, instructor_name: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, instructor_name: e.target.value })
+                }
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
                 placeholder="e.g., Dr. Smith"
               />
@@ -738,7 +794,9 @@ function AddCEUModal({ cycleId, onClose }) {
               <input
                 type="date"
                 value={formData.date_completed}
-                onChange={(e) => setFormData({ ...formData, date_completed: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, date_completed: e.target.value })
+                }
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
                 required
               />
@@ -753,7 +811,9 @@ function AddCEUModal({ cycleId, onClose }) {
                 step="0.5"
                 min="0"
                 value={formData.hours}
-                onChange={(e) => setFormData({ ...formData, hours: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, hours: e.target.value })
+                }
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
                 placeholder="e.g., 2.0"
                 required
@@ -766,7 +826,9 @@ function AddCEUModal({ cycleId, onClose }) {
               </label>
               <select
                 value={formData.category}
-                onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, category: e.target.value })
+                }
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
                 required
               >
@@ -784,7 +846,12 @@ function AddCEUModal({ cycleId, onClose }) {
               </label>
               <textarea
                 value={formData.learning_objectives}
-                onChange={(e) => setFormData({ ...formData, learning_objectives: e.target.value })}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    learning_objectives: e.target.value,
+                  })
+                }
                 rows={3}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
                 placeholder="What did you learn from this course?"
@@ -797,7 +864,9 @@ function AddCEUModal({ cycleId, onClose }) {
               </label>
               <textarea
                 value={formData.notes}
-                onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, notes: e.target.value })
+                }
                 rows={2}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
                 placeholder="Any additional notes or key takeaways"
@@ -818,47 +887,47 @@ function AddCEUModal({ cycleId, onClose }) {
               disabled={createCEUMutation.isPending}
               className="flex-1 px-4 py-2 bg-[#f8d481] text-gray-900 font-medium rounded-lg hover:bg-[#f5c961] transition disabled:opacity-50"
             >
-              {createCEUMutation.isPending ? 'Adding...' : 'Add CEU'}
+              {createCEUMutation.isPending ? "Adding..." : "Add CEU"}
             </button>
           </div>
         </form>
       </div>
     </div>
-  )
+  );
 }
 
 // Edit CEU Modal Component
 function EditCEUModal({ entry, onClose }) {
-  const toast = useToast()
-  const updateCEUMutation = useUpdateCEUEntry()
+  const toast = useToast();
+  const updateCEUMutation = useUpdateCEUEntry();
   const [formData, setFormData] = useState({
     course_name: entry.course_name,
     provider_name: entry.provider_name,
-    ace_provider_number: entry.ace_provider_number || '',
-    instructor_name: entry.instructor_name || '',
+    ace_provider_number: entry.ace_provider_number || "",
+    instructor_name: entry.instructor_name || "",
     date_completed: entry.date_completed,
     hours: entry.hours,
     category: entry.category,
-    learning_objectives: entry.learning_objectives || '',
-    notes: entry.notes || ''
-  })
+    learning_objectives: entry.learning_objectives || "",
+    notes: entry.notes || "",
+  });
 
   async function handleSubmit(e) {
-    e.preventDefault()
+    e.preventDefault();
 
     updateCEUMutation.mutate(
       { entryId: entry.id, updates: formData },
       {
         onSuccess: () => {
-          toast.success('CEU entry updated successfully')
-          onClose()
+          toast.success("CEU entry updated successfully");
+          onClose();
         },
         onError: (error) => {
-          console.error('Error updating CEU entry:', error)
-          toast.error('Failed to update CEU. Please try again.')
-        }
-      }
-    )
+          console.error("Error updating CEU entry:", error);
+          toast.error("Failed to update CEU. Please try again.");
+        },
+      },
+    );
   }
 
   return (
@@ -877,7 +946,9 @@ function EditCEUModal({ entry, onClose }) {
               <input
                 type="text"
                 value={formData.course_name}
-                onChange={(e) => setFormData({ ...formData, course_name: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, course_name: e.target.value })
+                }
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
                 required
               />
@@ -890,7 +961,9 @@ function EditCEUModal({ entry, onClose }) {
               <input
                 type="text"
                 value={formData.provider_name}
-                onChange={(e) => setFormData({ ...formData, provider_name: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, provider_name: e.target.value })
+                }
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
                 required
               />
@@ -903,7 +976,12 @@ function EditCEUModal({ entry, onClose }) {
               <input
                 type="text"
                 value={formData.ace_provider_number}
-                onChange={(e) => setFormData({ ...formData, ace_provider_number: e.target.value })}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    ace_provider_number: e.target.value,
+                  })
+                }
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
               />
             </div>
@@ -915,7 +993,9 @@ function EditCEUModal({ entry, onClose }) {
               <input
                 type="text"
                 value={formData.instructor_name}
-                onChange={(e) => setFormData({ ...formData, instructor_name: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, instructor_name: e.target.value })
+                }
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
               />
             </div>
@@ -927,7 +1007,9 @@ function EditCEUModal({ entry, onClose }) {
               <input
                 type="date"
                 value={formData.date_completed}
-                onChange={(e) => setFormData({ ...formData, date_completed: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, date_completed: e.target.value })
+                }
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
                 required
               />
@@ -942,7 +1024,9 @@ function EditCEUModal({ entry, onClose }) {
                 step="0.5"
                 min="0"
                 value={formData.hours}
-                onChange={(e) => setFormData({ ...formData, hours: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, hours: e.target.value })
+                }
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
                 required
               />
@@ -954,7 +1038,9 @@ function EditCEUModal({ entry, onClose }) {
               </label>
               <select
                 value={formData.category}
-                onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, category: e.target.value })
+                }
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
                 required
               >
@@ -972,7 +1058,12 @@ function EditCEUModal({ entry, onClose }) {
               </label>
               <textarea
                 value={formData.learning_objectives}
-                onChange={(e) => setFormData({ ...formData, learning_objectives: e.target.value })}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    learning_objectives: e.target.value,
+                  })
+                }
                 rows={3}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
               />
@@ -984,7 +1075,9 @@ function EditCEUModal({ entry, onClose }) {
               </label>
               <textarea
                 value={formData.notes}
-                onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, notes: e.target.value })
+                }
                 rows={2}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f8d481] focus:border-transparent"
               />
@@ -1004,11 +1097,11 @@ function EditCEUModal({ entry, onClose }) {
               disabled={updateCEUMutation.isPending}
               className="flex-1 px-4 py-2 bg-[#f8d481] text-gray-900 font-medium rounded-lg hover:bg-[#f5c961] transition disabled:opacity-50"
             >
-              {updateCEUMutation.isPending ? 'Updating...' : 'Update CEU'}
+              {updateCEUMutation.isPending ? "Updating..." : "Update CEU"}
             </button>
           </div>
         </form>
       </div>
     </div>
-  )
+  );
 }

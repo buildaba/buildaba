@@ -1,4 +1,4 @@
-import { ExternalLink, GraduationCap } from 'lucide-react'
+import { ExternalLink, GraduationCap } from "lucide-react";
 
 export default function FoundationsCourseCard() {
   return (
@@ -22,7 +22,9 @@ export default function FoundationsCourseCard() {
       </div>
 
       {/* Content */}
-      <h3 className="text-lg font-bold text-gray-900 mb-2">Foundations Course</h3>
+      <h3 className="text-lg font-bold text-gray-900 mb-2">
+        Foundations Course
+      </h3>
       <p className="text-sm text-gray-600 mb-4">
         BCBA business basics and practice models in our free Skool community
       </p>
@@ -46,8 +48,10 @@ export default function FoundationsCourseCard() {
       {/* CTA */}
       <div className="flex items-center justify-between text-sm font-medium text-green-600 group-hover:text-green-700">
         <span>Start Learning Free</span>
-        <span className="transform group-hover:translate-x-1 transition-transform">→</span>
+        <span className="transform group-hover:translate-x-1 transition-transform">
+          →
+        </span>
       </div>
     </a>
-  )
+  );
 }

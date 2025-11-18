@@ -1,22 +1,22 @@
-export default function EmptyState({ 
-  icon: Icon, 
-  title, 
-  description, 
-  actionLabel, 
+export default function EmptyState({
+  icon: Icon,
+  title,
+  description,
+  actionLabel,
   onAction,
-  size = 'md' 
+  size = "md",
 }) {
   const sizeClasses = {
-    sm: 'py-8',
-    md: 'py-12',
-    lg: 'py-16'
-  }
+    sm: "py-8",
+    md: "py-12",
+    lg: "py-16",
+  };
 
   const iconSizeClasses = {
-    sm: 'w-12 h-12',
-    md: 'w-16 h-16',
-    lg: 'w-20 h-20'
-  }
+    sm: "w-12 h-12",
+    md: "w-16 h-16",
+    lg: "w-20 h-20",
+  };
 
   return (
     <div className={`text-center ${sizeClasses[size]}`}>
@@ -27,19 +27,17 @@ export default function EmptyState({
           </div>
         </div>
       )}
-      
+
       {title && (
-        <h3 className="text-lg font-semibold text-gray-900 mb-2">
-          {title}
-        </h3>
+        <h3 className="text-lg font-semibold text-gray-900 mb-2">{title}</h3>
       )}
-      
+
       {description && (
         <p className="text-sm text-gray-600 mb-6 max-w-md mx-auto">
           {description}
         </p>
       )}
-      
+
       {actionLabel && onAction && (
         <button
           onClick={onAction}
@@ -49,15 +47,15 @@ export default function EmptyState({
         </button>
       )}
     </div>
-  )
+  );
 }
 
-export function EmptyStateCard({ 
-  icon: Icon, 
-  title, 
-  description, 
-  actionLabel, 
-  onAction 
+export function EmptyStateCard({
+  icon: Icon,
+  title,
+  description,
+  actionLabel,
+  onAction,
 }) {
   return (
     <div className="bg-white border border-gray-200 rounded-xl p-8">
@@ -70,15 +68,10 @@ export function EmptyStateCard({
         size="md"
       />
     </div>
-  )
+  );
 }
 
-export function EmptyStateInline({ 
-  icon: Icon, 
-  text,
-  actionLabel,
-  onAction
-}) {
+export function EmptyStateInline({ icon: Icon, text, actionLabel, onAction }) {
   return (
     <div className="flex items-center justify-center gap-3 py-8">
       {Icon && <Icon className="w-5 h-5 text-gray-400" />}
@@ -92,5 +85,5 @@ export function EmptyStateInline({
         </button>
       )}
     </div>
-  )
+  );
 }

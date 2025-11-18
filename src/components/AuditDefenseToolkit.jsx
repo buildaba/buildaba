@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Lock,
   CreditCard,
@@ -7,11 +7,11 @@ import {
   ClipboardList,
   Users,
   UserCheck,
-  AlertTriangle
-} from 'lucide-react'
-import { useAuth } from '../contexts/AuthContext'
-import { AccordionSection } from './dashboard/WorkspaceFeatureCard'
-import PreviewRow from './dashboard/PreviewRow'
+  AlertTriangle,
+} from "lucide-react";
+import { useAuth } from "../contexts/AuthContext";
+import { AccordionSection } from "./dashboard/WorkspaceFeatureCard";
+import PreviewRow from "./dashboard/PreviewRow";
 
 const SECTION_ICONS = {
   payer_credentialing: CreditCard,
@@ -19,105 +19,110 @@ const SECTION_ICONS = {
   clinical_documentation: ClipboardList,
   supervision_risk: Users,
   staff_rbt_compliance: UserCheck,
-  incident_complaint: AlertTriangle
-}
+  incident_complaint: AlertTriangle,
+};
 
 const SECTION_TITLES = {
-  payer_credentialing: 'Payer & Credentialing Kit',
-  medicaid_audit_prep: 'Medicaid & Insurance Audit Prep',
-  clinical_documentation: 'Clinical Documentation Standards',
-  supervision_risk: 'Supervision Risk Management',
-  staff_rbt_compliance: 'Staff & RBT Compliance',
-  incident_complaint: 'Incident & Complaint Response'
-}
+  payer_credentialing: "Payer & Credentialing Kit",
+  medicaid_audit_prep: "Medicaid & Insurance Audit Prep",
+  clinical_documentation: "Clinical Documentation Standards",
+  supervision_risk: "Supervision Risk Management",
+  staff_rbt_compliance: "Staff & RBT Compliance",
+  incident_complaint: "Incident & Complaint Response",
+};
 
 const SECTION_PREVIEWS = {
   payer_credentialing: [
-    '47 Medicaid payer policies analyzed across top 12 states',
-    'Cut credentialing delays from 90 to 30 days with step-by-step guides'
+    "47 Medicaid payer policies analyzed across top 12 states",
+    "Cut credentialing delays from 90 to 30 days with step-by-step guides",
   ],
   medicaid_audit_prep: [
-    'Avoid 18 common audit triggers that flag 80% of denials',
-    'Prebuilt corrective action plans cut appeal prep time by 60%'
+    "Avoid 18 common audit triggers that flag 80% of denials",
+    "Prebuilt corrective action plans cut appeal prep time by 60%",
   ],
   clinical_documentation: [
-    '25+ session note templates reduce charting time by 40%',
-    'Meet supervision note standards while protecting client outcomes'
+    "25+ session note templates reduce charting time by 40%",
+    "Meet supervision note standards while protecting client outcomes",
   ],
   supervision_risk: [
-    'Track BACB supervision hours across 15+ RBTs without spreadsheet chaos',
-    'Reduce supervision compliance gaps with automated monthly logs'
+    "Track BACB supervision hours across 15+ RBTs without spreadsheet chaos",
+    "Reduce supervision compliance gaps with automated monthly logs",
   ],
   staff_rbt_compliance: [
-    '12-point RBT onboarding checklist prevents 90% of compliance violations',
-    'Avoid state-level fines with background check verification forms'
+    "12-point RBT onboarding checklist prevents 90% of compliance violations",
+    "Avoid state-level fines with background check verification forms",
   ],
   incident_complaint: [
-    'De-escalate parent complaints in 48 hours with proven response scripts',
-    'Critical incident templates meet state reporting requirements in all 50 states'
-  ]
-}
+    "De-escalate parent complaints in 48 hours with proven response scripts",
+    "Critical incident templates meet state reporting requirements in all 50 states",
+  ],
+};
 
 const SECTION_ORDER = [
-  'payer_credentialing',
-  'medicaid_audit_prep',
-  'clinical_documentation',
-  'supervision_risk',
-  'staff_rbt_compliance',
-  'incident_complaint'
-]
+  "payer_credentialing",
+  "medicaid_audit_prep",
+  "clinical_documentation",
+  "supervision_risk",
+  "staff_rbt_compliance",
+  "incident_complaint",
+];
 
 export default function AuditDefenseToolkit() {
-  const navigate = useNavigate()
-  const { userTier } = useAuth()
-  const [expandedSection, setExpandedSection] = useState(null)
+  const navigate = useNavigate();
+  const { userTier } = useAuth();
+  const [expandedSection, setExpandedSection] = useState(null);
 
-  const isPaid = userTier === 'paid'
+  const isPaid = userTier === "paid";
 
   const toggleSection = (e, section) => {
-    e.stopPropagation()
-    setExpandedSection(expandedSection === section ? null : section)
-  }
+    e.stopPropagation();
+    setExpandedSection(expandedSection === section ? null : section);
+  };
 
   if (!isPaid) {
     return (
       <div className="bg-white rounded-lg border border-gray-200 shadow-sm w-full h-full flex flex-col">
         <button
-          onClick={() => navigate('/audit-defense')}
+          onClick={() => navigate("/audit-defense")}
           className="w-full p-4 border-b border-gray-200 hover:bg-gray-50 transition text-left flex-shrink-0"
         >
-          <h3 className="font-semibold text-gray-900 mb-1 truncate">Audit Defense Toolkit</h3>
-          <p className="text-xs text-gray-500">Audit-Ready Documentation & Risk Management</p>
+          <h3 className="font-semibold text-gray-900 mb-1 truncate">
+            Audit Defense Toolkit
+          </h3>
+          <p className="text-xs text-gray-500">
+            Audit-Ready Documentation & Risk Management
+          </p>
         </button>
 
         <div className="divide-y divide-gray-100 flex-1">
           {SECTION_ORDER.map((section) => {
-            const Icon = SECTION_ICONS[section]
-            const previewBullets = SECTION_PREVIEWS[section] || []
-            const isExpanded = expandedSection === section
+            const Icon = SECTION_ICONS[section];
+            const previewBullets = SECTION_PREVIEWS[section] || [];
+            const isExpanded = expandedSection === section;
 
             return (
               <AccordionSection
                 key={section}
                 icon={Lock}
                 title={SECTION_TITLES[section]}
-                badge={{ text: 'Premium', className: 'bg-gray-100 text-gray-600' }}
+                badge={{
+                  text: "Premium",
+                  className: "bg-gray-100 text-gray-600",
+                }}
                 isExpanded={isExpanded}
                 onToggle={(e) => toggleSection(e, section)}
                 isLocked={true}
               >
                 {previewBullets.map((bullet, idx) => (
-                  <PreviewRow key={idx}>
-                    {bullet}
-                  </PreviewRow>
+                  <PreviewRow key={idx}>{bullet}</PreviewRow>
                 ))}
               </AccordionSection>
-            )
+            );
           })}
         </div>
-        
+
         <button
-          onClick={() => navigate('/audit-defense')}
+          onClick={() => navigate("/audit-defense")}
           className="w-full bg-[#f8d481] border-t border-gray-200 px-4 py-3 text-center hover:bg-[#f5c961] transition flex-shrink-0"
         >
           <p className="text-sm font-medium text-gray-900">
@@ -125,27 +130,31 @@ export default function AuditDefenseToolkit() {
           </p>
         </button>
       </div>
-    )
+    );
   }
 
   return (
     <div className="bg-white rounded-lg border border-gray-200 shadow-sm w-full">
       <button
-        onClick={() => navigate('/audit-defense')}
+        onClick={() => navigate("/audit-defense")}
         className="w-full p-4 border-b border-gray-200 hover:bg-gray-50 transition text-left"
       >
-        <h3 className="font-semibold text-gray-900 mb-1 truncate">Audit Defense Toolkit</h3>
-        <p className="text-xs text-gray-500">6 specialized audit & compliance frameworks</p>
+        <h3 className="font-semibold text-gray-900 mb-1 truncate">
+          Audit Defense Toolkit
+        </h3>
+        <p className="text-xs text-gray-500">
+          6 specialized audit & compliance frameworks
+        </p>
       </button>
 
       <div className="divide-y divide-gray-100">
         {SECTION_ORDER.map((section) => {
-          const Icon = SECTION_ICONS[section]
+          const Icon = SECTION_ICONS[section];
 
           return (
             <button
               key={section}
-              onClick={() => navigate('/audit-defense')}
+              onClick={() => navigate("/audit-defense")}
               className="w-full px-4 py-3 hover:bg-gray-50 transition flex items-center justify-between text-left"
             >
               <div className="flex items-center gap-2.5 flex-1 min-w-0">
@@ -159,9 +168,9 @@ export default function AuditDefenseToolkit() {
                 </div>
               </div>
             </button>
-          )
+          );
         })}
       </div>
     </div>
-  )
+  );
 }

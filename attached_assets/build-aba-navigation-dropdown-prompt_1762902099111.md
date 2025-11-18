@@ -1,6 +1,7 @@
 # REPLIT PROMPT: Build ABA Navigation Dropdown with Feature Gating
 
 ## COMPONENT OVERVIEW
+
 Create a navigation dropdown menu that appears when hovering/clicking "Business Ideas" or "Features" in the main navigation. This dropdown shows features that are gated—users can see them but must sign up to access them.
 
 ---
@@ -8,6 +9,7 @@ Create a navigation dropdown menu that appears when hovering/clicking "Business 
 ## EXACT DESIGN SPECIFICATIONS
 
 ### Dropdown Container
+
 ```css
 Position: Absolute (appears below nav item)
 Width: 347px
@@ -15,7 +17,7 @@ Padding: 25px 8px
 Background: #FFFFFF
 Border-radius: 16px
 Border: 1px solid rgba(0, 35, 74, 0.1)
-Box-shadow: 
+Box-shadow:
   0px 0.6px 0.6px -1.25px rgba(0, 0, 0, 0.18),
   0px 2.29px 2.29px -2.5px rgba(0, 0, 0, 0.16),
   0px 10px 10px -3.75px rgba(0, 0, 0, 0.06)
@@ -23,6 +25,7 @@ Gap between items: 8px
 ```
 
 ### Section Header (e.g., "Idea Discovery")
+
 ```css
 Display: flex
 Justify-content: center
@@ -36,7 +39,9 @@ Icon: Download icon (left side)
 ```
 
 ### Menu Item Structure
+
 Each item has:
+
 1. Icon (left) - 24x24px
 2. Title + Badge (right of icon)
 3. Description (below title, gray text)
@@ -65,6 +70,7 @@ Icon Container:
 ```
 
 ### Title + Badge Row
+
 ```css
 Display: flex
 Align-items: center
@@ -81,17 +87,18 @@ Badge:
   Font-size: 0.75rem
   Font-weight: 700
   Text-transform: uppercase
-  
+
 Free Badge:
   Background: #C6F6D5
   Color: #22543D
-  
+
 Premium Badge:
   Background: #E9D5FF
   Color: #6B46C1
 ```
 
 ### Description Text
+
 ```css
 Font-size: 0.875rem
 Color: #718096
@@ -104,45 +111,47 @@ Margin-top: 2px
 ## MENU ITEMS CONTENT
 
 ### Business Ideas Dropdown:
+
 ```javascript
 [
   {
     section: "Idea Discovery",
     icon: "Download",
-    items: []
+    items: [],
   },
   {
     title: "Founder Fit Assessment",
     badge: "Free",
     description: "Find your best business model in 2 minutes",
     icon: "BarChart2",
-    link: "/founder-fit" // Gated - requires signup
+    link: "/founder-fit", // Gated - requires signup
   },
   {
     title: "Business Model Matrix",
     badge: "Free",
     description: "Compare all 6 proven BCBA business models",
     icon: "Grid",
-    link: "/business-models" // Gated - requires signup
+    link: "/business-models", // Gated - requires signup
   },
   {
     title: "ABA Niche Database",
     badge: "Premium",
     description: "Explore 50+ validated specialty focuses with research",
     icon: "Lightbulb",
-    link: "/niche-database" // Requires paid membership
+    link: "/niche-database", // Requires paid membership
   },
   {
     title: "Private BCBA Community",
     badge: "Free",
     description: "Network, get your questions answered, and unlock support.",
     icon: "Users",
-    link: "/community" // Requires signup
-  }
-]
+    link: "/community", // Requires signup
+  },
+];
 ```
 
 ### Features Dropdown:
+
 ```javascript
 [
   {
@@ -150,37 +159,37 @@ Margin-top: 2px
     badge: "Free",
     description: "16 widgets per track analyzing market opportunity",
     icon: "Activity",
-    link: "/tracks"
+    link: "/tracks",
   },
   {
     title: "Track Finder Quiz",
     badge: "Free",
     description: "Get your top 3 recommended revenue tracks in 3 minutes",
     icon: "HelpCircle",
-    link: "/quiz"
+    link: "/quiz",
   },
   {
     title: "Revenue Calculators",
     badge: "Free",
     description: "Model your MRR, conversion rates, and revenue projections",
     icon: "Calculator",
-    link: "/calculators" // Gated
+    link: "/calculators", // Gated
   },
   {
     title: "Template Library",
     badge: "Premium",
     description: "100+ scripts, forms, and checklists for each track",
     icon: "FileText",
-    link: "/templates" // Requires paid
+    link: "/templates", // Requires paid
   },
   {
     title: "90-Day Launch Programs",
     badge: "Premium",
     description: "Step-by-step daily action plans to launch your practice",
     icon: "Rocket",
-    link: "/launch-program" // Requires paid
-  }
-]
+    link: "/launch-program", // Requires paid
+  },
+];
 ```
 
 ---
@@ -190,6 +199,7 @@ Margin-top: 2px
 ### When User Clicks a Gated Item:
 
 **If Not Logged In:**
+
 ```
 1. Show modal overlay (dark background, 50% opacity)
 2. Display signup form centered on screen:
@@ -202,6 +212,7 @@ Margin-top: 2px
 ```
 
 **If Logged In (Free Tier) + Item is Premium:**
+
 ```
 1. Show upgrade modal:
    - "Upgrade to access [Feature Name]"
@@ -213,6 +224,7 @@ Margin-top: 2px
 ```
 
 **If Logged In + Has Access:**
+
 ```
 Navigate directly to the page (no interruption)
 ```
@@ -222,16 +234,18 @@ Navigate directly to the page (no interruption)
 ## NAVIGATION BAR STRUCTURE
 
 ### Main Nav Items:
+
 ```javascript
 [
   { label: "Business Ideas", hasDropdown: true },
   { label: "Features", hasDropdown: true },
   { label: "Pricing", link: "/pricing" },
-  { label: "More", hasDropdown: true } // Resources, Blog, About, etc.
-]
+  { label: "More", hasDropdown: true }, // Resources, Blog, About, etc.
+];
 ```
 
 ### Nav Item Styling:
+
 ```css
 Display: flex
 Align-items: center
@@ -261,17 +275,20 @@ Dropdown Icon:
 ## INTERACTION BEHAVIOR
 
 ### Desktop:
+
 - Hover on "Business Ideas" → Dropdown appears after 150ms
 - Move mouse away → Dropdown disappears after 300ms delay
 - Click on menu item → Navigate (or show gate modal)
 - Smooth fade-in animation (opacity 0 → 1, 200ms)
 
 ### Mobile:
+
 - Tap "Business Ideas" → Dropdown slides down
 - Tap outside → Dropdown closes
 - Tap menu item → Navigate (or show gate)
 
 ### Keyboard Navigation:
+
 - Tab through items
 - Enter to activate
 - Escape to close dropdown
@@ -281,6 +298,7 @@ Dropdown Icon:
 ## IMPLEMENTATION IN REACT
 
 ### Component Structure:
+
 ```jsx
 <Navigation>
   <NavItem label="Business Ideas" dropdown={<BusinessIdeasDropdown />} />
@@ -307,6 +325,7 @@ Dropdown Icon:
 ```
 
 ### Gating Logic:
+
 ```javascript
 const handleItemClick = (item) => {
   // Check if user is authenticated
@@ -314,16 +333,16 @@ const handleItemClick = (item) => {
     showSignupModal(item.title);
     return;
   }
-  
+
   // Check if user has paid subscription
-  if (user && item.requiresPaid && user.tier === 'free') {
+  if (user && item.requiresPaid && user.tier === "free") {
     showUpgradeModal(item.title);
     return;
   }
-  
+
   // User has access - navigate
   router.push(item.link);
-}
+};
 ```
 
 ---
@@ -331,6 +350,7 @@ const handleItemClick = (item) => {
 ## ANIMATIONS
 
 ### Dropdown Entrance:
+
 ```css
 @keyframes slideDown {
   from {
@@ -343,15 +363,17 @@ const handleItemClick = (item) => {
   }
 }
 
-Animation: slideDown 200ms ease-out
+animation: slideDown 200ms ease-out;
 ```
 
 ### Item Hover:
+
 ```css
-Transition: background 150ms ease
+transition: background 150ms ease;
 ```
 
 ### Badge Pulse (Premium items):
+
 ```css
 @keyframes pulse {
   0%, 100% { opacity: 1; }
@@ -366,16 +388,19 @@ Premium badge: animation pulse 2s infinite
 ## RESPONSIVE BREAKPOINTS
 
 ### Desktop (1024px+):
+
 - Dropdown appears below nav item
 - Width: 347px
 - Horizontal layout
 
 ### Tablet (768px - 1023px):
+
 - Dropdown appears below nav item
 - Width: 100% of viewport - 32px padding
 - Slightly increased padding
 
 ### Mobile (<768px):
+
 - Hamburger menu replaces nav items
 - Full-screen overlay when open
 - Dropdown slides from right
@@ -388,7 +413,7 @@ Premium badge: animation pulse 2s infinite
 
 **Copy this exact prompt:**
 
-```
+````
 Create a navigation dropdown menu system for Build ABA with these requirements:
 
 1. MAIN NAVIGATION BAR:
@@ -430,7 +455,7 @@ Create a navigation dropdown menu system for Build ABA with these requirements:
 
 7. USE THIS EXACT CSS FOR DROPDOWN CONTAINER:
 ```css
-box-shadow: 
+box-shadow:
   0px 0.6px 0.6px -1.25px rgba(0, 0, 0, 0.18),
   0px 2.29px 2.29px -2.5px rgba(0, 0, 0, 0.16),
   0px 10px 10px -3.75px rgba(0, 0, 0, 0.06);
@@ -439,10 +464,11 @@ border-radius: 16px;
 background: #ffffff;
 padding: 25px 8px;
 gap: 8px;
-```
+````
 
 8. MENU CONTENT:
    "Business Ideas" dropdown:
+
    - Section header: "Idea Discovery" (centered, gray)
    - Founder Fit Assessment (Free) - BarChart2 icon
    - Business Model Matrix (Free) - Grid icon
@@ -450,6 +476,7 @@ gap: 8px;
    - Private BCBA Community (Free) - Users icon
 
    "Features" dropdown:
+
    - Track Intelligence Dashboards (Free)
    - Track Finder Quiz (Free)
    - Revenue Calculators (Free)
@@ -461,6 +488,7 @@ gap: 8px;
    - Upgrade modal (tier comparison, Stripe checkout)
 
 Build this using React components with Tailwind CSS. Use Lucide React for icons. Implement proper state management for dropdown open/close and user authentication checks.
+
 ```
 
 ---
@@ -486,3 +514,4 @@ Your screenshots show:
 Both show the same design - clean, spacious, with clear hierarchy and visual badges for free vs premium features.
 
 The key insight: Users can *see* all features in the nav, creating desire and awareness, but hitting the gate (signup/upgrade) creates conversion moments.
+```

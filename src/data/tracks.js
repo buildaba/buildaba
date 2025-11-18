@@ -1,9 +1,15 @@
 // Re-export from tracksData for backward compatibility
 // This file is now a thin wrapper around the validated data
 
-import { tracksData, getTrackBySlug, getTrackByCode, getNonClinicalTracks, getClinicalTracks } from './tracksData';
+import {
+  tracksData,
+  getTrackBySlug,
+  getTrackByCode,
+  getNonClinicalTracks,
+  getClinicalTracks,
+} from "./tracksData";
 
-export const tracks = tracksData.map(track => ({
+export const tracks = tracksData.map((track) => ({
   id: track.id,
   name: track.trackName,
   slug: track.trackSlug,
@@ -26,8 +32,13 @@ export const tracks = tracksData.map(track => ({
   revenueMax: track.revenueRangeMax,
   setupComplexity: track.setupComplexity,
   clientAcquisition: null, // Not a score in old format
-  complianceRisk: null // Not a score in old format
+  complianceRisk: null, // Not a score in old format
 }));
 
 // Export helper functions
-export { getTrackBySlug, getTrackByCode, getNonClinicalTracks, getClinicalTracks };
+export {
+  getTrackBySlug,
+  getTrackByCode,
+  getNonClinicalTracks,
+  getClinicalTracks,
+};

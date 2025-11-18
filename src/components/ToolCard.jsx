@@ -1,26 +1,26 @@
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink } from "lucide-react";
 
 export default function ToolCard({ tool, onVisitClick }) {
   const handleVisit = () => {
-    const url = tool.affiliateUrl || tool.websiteUrl
+    const url = tool.affiliateUrl || tool.websiteUrl;
     if (onVisitClick) {
-      onVisitClick(tool.id, url)
+      onVisitClick(tool.id, url);
     }
-    window.open(url, '_blank', 'noopener,noreferrer')
-  }
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
 
   const getPricingColor = (model) => {
     switch (model.toLowerCase()) {
-      case 'free':
-        return 'bg-green-100 text-green-800 border-green-200'
-      case 'freemium':
-        return 'bg-blue-100 text-blue-800 border-blue-200'
-      case 'paid':
-        return 'bg-orange-100 text-orange-800 border-orange-200'
+      case "free":
+        return "bg-green-100 text-green-800 border-green-200";
+      case "freemium":
+        return "bg-blue-100 text-blue-800 border-blue-200";
+      case "paid":
+        return "bg-orange-100 text-orange-800 border-orange-200";
       default:
-        return 'bg-gray-100 text-gray-800 border-gray-200'
+        return "bg-gray-100 text-gray-800 border-gray-200";
     }
-  }
+  };
 
   return (
     <article
@@ -34,14 +34,11 @@ export default function ToolCard({ tool, onVisitClick }) {
             {tool.icon}
           </div>
           <div>
-            <h3 
-              itemProp="name"
-              className="font-bold text-lg text-gray-900"
-            >
+            <h3 itemProp="name" className="font-bold text-lg text-gray-900">
               {tool.name}
               {tool.recommended && (
-                <span 
-                  className="ml-2 text-purple-600" 
+                <span
+                  className="ml-2 text-purple-600"
                   title="Build ABA Recommended"
                   aria-label="Build ABA Recommended"
                 >
@@ -54,7 +51,7 @@ export default function ToolCard({ tool, onVisitClick }) {
       </div>
 
       <div className="flex gap-2 mb-3">
-        <span 
+        <span
           className={`px-2 py-1 text-xs font-medium rounded border ${getPricingColor(tool.pricing.model)}`}
           itemProp="offers"
           itemScope
@@ -64,10 +61,7 @@ export default function ToolCard({ tool, onVisitClick }) {
         </span>
       </div>
 
-      <p 
-        itemProp="description"
-        className="text-sm text-gray-600 mb-3"
-      >
+      <p itemProp="description" className="text-sm text-gray-600 mb-3">
         {tool.descriptionShort}
       </p>
 
@@ -75,9 +69,7 @@ export default function ToolCard({ tool, onVisitClick }) {
         <p className="text-xs font-semibold text-gray-700 mb-1">
           Why BCBAs use this:
         </p>
-        <p className="text-sm text-gray-800">
-          {tool.whyBCBAsUse}
-        </p>
+        <p className="text-sm text-gray-800">{tool.whyBCBAsUse}</p>
       </div>
 
       <div className="bg-purple-50 border border-purple-200 rounded-lg p-3 mb-4">
@@ -101,5 +93,5 @@ export default function ToolCard({ tool, onVisitClick }) {
       <meta itemProp="operatingSystem" content="Web" />
       <link itemProp="url" href={tool.websiteUrl} />
     </article>
-  )
+  );
 }

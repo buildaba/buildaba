@@ -1,4 +1,5 @@
 # BUILD ABA TEMPLATE LIBRARY PAGE - REPLIT PROMPT
+
 ## Filterable Template Gallery That Converts BCBAs to Paid Memberships
 
 **Created:** November 11, 2025  
@@ -9,6 +10,7 @@
 ## 🎯 WHY THIS IS A KILLER CONVERSION PAGE
 
 **The Psychology:**
+
 1. **Tease incredible value** - Show BCBAs exactly what they're missing
 2. **Demonstrate completeness** - "Everything you need is already built"
 3. **Reduce decision fatigue** - "We've done the work, you just download"
@@ -16,6 +18,7 @@
 5. **Justify pricing** - "$297/mo = 100+ templates worth $10K+ if bought separately"
 
 **Conversion Flow:**
+
 ```
 Free user lands on /templates page
 → Sees 100+ professional templates (blurred previews)
@@ -32,7 +35,9 @@ Free user lands on /templates page
 ### 🔥 UNIVERSAL TEMPLATES (All BCBAs Need - 25 templates)
 
 **Category: Business Setup (8 templates)**
+
 1. **BCBA Independent Contractor Agreement**
+
    - For: All tracks
    - What it is: Legal contract template between BCBA and client
    - Why BCBAs need it: Required for every client relationship
@@ -40,6 +45,7 @@ Free user lands on /templates page
    - Preview: Show first page, blur rest
 
 2. **Professional Liability Insurance Comparison Guide**
+
    - For: All tracks
    - What it is: Spreadsheet comparing 5 major providers
    - Why BCBAs need it: Required before launching
@@ -47,6 +53,7 @@ Free user lands on /templates page
    - Preview: Show headers, blur details
 
 3. **LLC/S-Corp Formation Checklist by State**
+
    - For: All tracks
    - What it is: Step-by-step business entity setup
    - Why BCBAs need it: Legal protection + tax benefits
@@ -54,6 +61,7 @@ Free user lands on /templates page
    - Preview: Show first 3 steps, blur rest
 
 4. **BACB Ethics Compliance Checklist**
+
    - For: All tracks
    - What it is: Self-audit against Ethics Code 2.0
    - Why BCBAs need it: Avoid violations and complaints
@@ -61,6 +69,7 @@ Free user lands on /templates page
    - Preview: Show 5 out of 30 items
 
 5. **HIPAA Compliance Quick-Start Guide**
+
    - For: Clinical tracks (TH, SUP, AS)
    - What it is: HIPAA requirements for solo BCBAs
    - Why BCBAs need it: Legal requirement for clinical services
@@ -68,6 +77,7 @@ Free user lands on /templates page
    - Preview: Show overview section
 
 6. **Service Rate Calculator (2025)**
+
    - For: All tracks
    - What it is: Excel/Google Sheets pricing model
    - Why BCBAs need it: Ensure profitable pricing
@@ -75,6 +85,7 @@ Free user lands on /templates page
    - Preview: Show sample inputs, blur calculations
 
 7. **Client Intake Form (Universal)**
+
    - For: All tracks
    - What it is: Google Form template for new clients
    - Why BCBAs need it: Professional onboarding process
@@ -93,6 +104,7 @@ Free user lands on /templates page
 **Category: Client Management (7 templates)**
 
 9. **Session Note Template (SOAP Format)**
+
    - For: All tracks
    - What it is: Structured documentation template
    - Why BCBAs need it: Required for every session
@@ -100,6 +112,7 @@ Free user lands on /templates page
    - Preview: Show SOAP structure, blur examples
 
 10. **Progress Report Template (Quarterly)**
+
     - For: All tracks
     - What it is: Client outcome summary
     - Why BCBAs need it: Demonstrates value to clients
@@ -107,6 +120,7 @@ Free user lands on /templates page
     - Preview: Show first section
 
 11. **Informed Consent Form**
+
     - For: All tracks
     - What it is: Legal disclosure of services/risks
     - Why BCBAs need it: Required before service delivery
@@ -114,6 +128,7 @@ Free user lands on /templates page
     - Preview: Show first page
 
 12. **Termination Letter Template (3 versions)**
+
     - For: All tracks
     - What it is: Ethical service discontinuation
     - Why BCBAs need it: BACB requires proper termination
@@ -121,6 +136,7 @@ Free user lands on /templates page
     - Preview: Show version for mutual termination
 
 13. **Client Referral Request Email (5 versions)**
+
     - For: All tracks
     - What it is: Professional referral solicitation
     - Why BCBAs need it: #1 client acquisition source
@@ -128,6 +144,7 @@ Free user lands on /templates page
     - Preview: Show subject line, blur body
 
 14. **Client Feedback Survey (Post-Service)**
+
     - For: All tracks
     - What it is: Google Form for testimonials
     - Why BCBAs need it: Collect social proof
@@ -146,6 +163,7 @@ Free user lands on /templates page
 **Category: Financial & Invoicing (5 templates)**
 
 16. **Invoice Template (Stripe-Compatible)**
+
     - For: All tracks
     - What it is: Professional invoice with payment link
     - Why BCBAs need it: Required for payment
@@ -153,6 +171,7 @@ Free user lands on /templates page
     - Preview: Show header, blur line items
 
 17. **Payment Terms & Late Payment Policy**
+
     - For: All tracks
     - What it is: Financial agreement language
     - Why BCBAs need it: Reduces payment issues
@@ -160,6 +179,7 @@ Free user lands on /templates page
     - Preview: Show first paragraph
 
 18. **Expense Tracking Spreadsheet (Tax-Ready)**
+
     - For: All tracks
     - What it is: Categorized business expense log
     - Why BCBAs need it: Required for quarterly taxes
@@ -167,6 +187,7 @@ Free user lands on /templates page
     - Preview: Show categories, blur entries
 
 19. **Quarterly Tax Payment Calculator**
+
     - For: All tracks
     - What it is: Estimated tax computation
     - Why BCBAs need it: Avoid IRS penalties
@@ -185,6 +206,7 @@ Free user lands on /templates page
 **Category: Marketing & Outreach (5 templates)**
 
 21. **Cold Email Sequence (5 emails)**
+
     - For: All tracks
     - What it is: Proven B2B outreach templates
     - Why BCBAs need it: Client acquisition
@@ -192,6 +214,7 @@ Free user lands on /templates page
     - Preview: Show email 1 subject line
 
 22. **LinkedIn Profile Optimization Guide**
+
     - For: All tracks
     - What it is: BCBA-specific profile templates
     - Why BCBAs need it: #1 professional network
@@ -199,6 +222,7 @@ Free user lands on /templates page
     - Preview: Show headline examples
 
 23. **Google My Business Listing Template**
+
     - For: All tracks (local BCBAs)
     - What it is: Optimized business profile
     - Why BCBAs need it: Local SEO ranking
@@ -206,6 +230,7 @@ Free user lands on /templates page
     - Preview: Show description section
 
 24. **Referral Partner Outreach Script**
+
     - For: All tracks
     - What it is: Partnership pitch to complementary services
     - Why BCBAs need it: Steady referral pipeline
@@ -226,24 +251,28 @@ Free user lands on /templates page
 **Category: Client Onboarding (5 templates)**
 
 26. **Parent Coaching Intake Questionnaire**
+
     - What it is: Comprehensive family assessment
     - Why needed: Understand behavior challenges and goals
     - Value: 30 min intake time saved
     - Preview: Show first 5 questions (out of 25)
 
 27. **Parent Coaching Service Agreement**
+
     - What it is: Non-clinical coaching contract
     - Why needed: Clear scope and expectations
     - Value: Prevents scope creep complaints
     - Preview: Show service description section
 
 28. **Behavior Tracking Sheet for Parents**
+
     - What it is: ABC data collection for home use
     - Why needed: Track behavior before/after coaching
     - Value: Shows coaching impact
     - Preview: Show blank template structure
 
 29. **Parent Coaching Welcome Packet**
+
     - What it is: What to expect, FAQs, resources
     - Why needed: Sets expectations and reduces anxiety
     - Value: Reduces confused client questions
@@ -260,42 +289,49 @@ Free user lands on /templates page
 **Category: Session Delivery (8 templates)**
 
 31. **Parent Coaching Session Agenda (8 session program)**
+
     - What it is: Week-by-week coaching curriculum
     - Why needed: Structured program delivery
     - Value: Plug-and-play curriculum
     - Preview: Show Week 1 agenda
 
 32. **Behavior Function Explanation (for parents)**
+
     - What it is: Simple explanation of escape, attention, tangible, sensory
     - Why needed: Educate parents on why behavior happens
     - Value: Parents understand and implement better
     - Preview: Show "Attention-Seeking" explanation
 
 33. **Antecedent Strategy Handout (10 strategies)**
+
     - What it is: Visual schedules, first-then, choice-making, etc.
     - Why needed: Give parents preventive tools
     - Value: Reduces problem behaviors by 40%
     - Preview: Show visual schedule example
 
 34. **Reinforcement Menu Template (for families)**
+
     - What it is: List of motivating activities/items
     - Why needed: Increase desired behaviors
     - Value: More effective interventions
     - Preview: Show categories (toys, activities, praise)
 
 35. **Crisis De-escalation Protocol (for parents)**
+
     - What it is: Step-by-step safety response
     - Why needed: Parents feel prepared for meltdowns
     - Value: Safety and confidence
     - Preview: Show first 3 steps
 
 36. **Parent Homework Assignment Templates (8 weeks)**
+
     - What it is: Between-session practice activities
     - Why needed: Skill generalization
     - Value: Better outcomes
     - Preview: Show Week 1 assignment
 
 37. **Token Board Templates (3 variations)**
+
     - What it is: Visual reinforcement systems
     - Why needed: Parents implement behavior plans
     - Value: Ready-to-use tools
@@ -312,18 +348,21 @@ Free user lands on /templates page
 **Category: Progress Tracking (4 templates)**
 
 39. **Parent Coaching Progress Report (8-week)**
+
     - What it is: Outcome summary with behavior data
     - Why needed: Show coaching impact
     - Value: Justifies coaching fees
     - Preview: Show executive summary section
 
 40. **Parent Goal Achievement Tracker**
+
     - What it is: Weekly goal progress chart
     - Why needed: Visual motivation for parents
     - Value: Increases engagement
     - Preview: Show sample week
 
 41. **Behavior Trend Graph Template**
+
     - What it is: Line graph of behavior frequency
     - Why needed: Data-based decision making
     - Value: Shows what's working
@@ -340,12 +379,14 @@ Free user lands on /templates page
 **Category: Marketing & Lead Magnets (3 templates)**
 
 43. **"5 ABA Strategies Every Parent Needs" Free Guide**
+
     - What it is: Lead magnet PDF
     - Why needed: Email list building
     - Value: 20%+ conversion rate
     - Preview: Show strategy #1
 
 44. **Parent Coaching Landing Page Copy**
+
     - What it is: High-converting webpage text
     - Why needed: Convert website visitors
     - Value: $1,500 if copywriter-created
@@ -364,24 +405,28 @@ Free user lands on /templates page
 **Category: Supervision Setup (5 templates)**
 
 46. **Supervision Agreement (BACB-Compliant)**
+
     - What it is: Legal supervision contract
     - Why needed: Required by BACB
     - Value: Protects supervisor and supervisee
     - Preview: Show BACB requirements section
 
 47. **Supervisee Intake Assessment**
+
     - What it is: Skills inventory and goals
     - Why needed: Individualize supervision
     - Value: Better supervision outcomes
     - Preview: Show competency checklist
 
 48. **Supervision Fee Structure & Payment Policy**
+
     - What it is: Pricing and payment terms
     - Why needed: Clear financial expectations
     - Value: Prevents payment disputes
     - Preview: Show hourly vs monthly rates
 
 49. **Restricted vs Unrestricted Hours Tracker**
+
     - What it is: BACB hour categorization tool
     - Why needed: Accurate BACB reporting
     - Value: Prevents BACB compliance issues
@@ -398,36 +443,42 @@ Free user lands on /templates page
 **Category: Monthly Supervision (7 templates)**
 
 51. **Monthly Supervision Meeting Agenda**
+
     - What it is: Structured meeting template
     - Why needed: Consistent supervision delivery
     - Value: Meets BACB requirements
     - Preview: Show agenda sections
 
 52. **Supervision Observation Form (Direct/Indirect)**
+
     - What it is: Structured observation notes
     - Why needed: BACB documentation requirement
     - Value: Defensible supervision records
     - Preview: Show observation categories
 
 53. **Supervisee Goal Progress Tracker**
+
     - What it is: Competency development chart
     - Why needed: Track certification readiness
     - Value: Objective progress measurement
     - Preview: Show sample competencies
 
 54. **BACB Ethics Code Training Module (12 scenarios)**
+
     - What it is: Case study discussions
     - Why needed: Required supervision content
     - Value: Plug-and-play curriculum
     - Preview: Show scenario #1
 
 55. **Feedback Delivery Script (Positive & Corrective)**
+
     - What it is: Supervision conversation guide
     - Why needed: Professional feedback delivery
     - Value: Reduces supervisee defensiveness
     - Preview: Show positive feedback example
 
 56. **Supervisee Performance Evaluation (Quarterly)**
+
     - What it is: Competency rating form
     - Why needed: Track readiness for BCBA exam
     - Value: Objective assessment
@@ -444,12 +495,14 @@ Free user lands on /templates page
 **Category: Group Supervision (3 templates)**
 
 58. **Group Supervision Session Template (1:10 ratio)**
+
     - What it is: Facilitation guide for group meetings
     - Why needed: BACB allows group supervision
     - Value: 10x supervision revenue
     - Preview: Show session structure
 
 59. **Case Presentation Template (for supervisees)**
+
     - What it is: Structured case study format
     - Why needed: Professional skill development
     - Value: Better supervision discussions
@@ -466,12 +519,14 @@ Free user lands on /templates page
 **Category: Supervision Completion (3 templates)**
 
 61. **BACB Experience Verification Form (Completion)**
+
     - What it is: Official BACB supervision documentation
     - Why needed: Required for supervisee certification
     - Value: Legal requirement
     - Preview: Show form header
 
 62. **Supervisee Recommendation Letter**
+
     - What it is: Professional reference template
     - Why needed: Support supervisee career
     - Value: Strengthens relationship
@@ -490,18 +545,21 @@ Free user lands on /templates page
 **Category: Client Onboarding (4 templates)**
 
 64. **ABA Therapy Intake Form (Comprehensive)**
+
     - What it is: Medical history, diagnoses, behaviors
     - Why needed: Clinical assessment foundation
     - Value: Insurance-compliant intake
     - Preview: Show demographic section
 
 65. **Insurance Verification Checklist**
+
     - What it is: Coverage and authorization tracking
     - Why needed: Ensure payment before services
     - Value: Prevents denied claims
     - Preview: Show verification steps
 
 66. **ABA Therapy Service Agreement (Clinical)**
+
     - What it is: Legal contract with treatment terms
     - Why needed: Required for insurance billing
     - Value: Defensible in disputes
@@ -518,24 +576,28 @@ Free user lands on /templates page
 **Category: Assessment & Treatment Planning (5 templates)**
 
 68. **Functional Behavior Assessment (FBA) Template**
+
     - What it is: Structured assessment report
     - Why needed: Required for behavior intervention
     - Value: Insurance-billable assessment
     - Preview: Show behavior definition section
 
 69. **Behavior Intervention Plan (BIP) Template**
+
     - What it is: Treatment plan with strategies
     - Why needed: Required documentation
     - Value: BACB-compliant intervention
     - Preview: Show antecedent strategies
 
 70. **Skill Acquisition Program Template (10 domains)**
+
     - What it is: Teaching protocols by domain
     - Why needed: Structured skill teaching
     - Value: Ready-to-implement programs
     - Preview: Show communication domain
 
 71. **Reinforcement Assessment Template**
+
     - What it is: Preference assessment procedures
     - Why needed: Identify effective reinforcers
     - Value: More effective treatment
@@ -552,12 +614,14 @@ Free user lands on /templates page
 **Category: Session Documentation (3 templates)**
 
 73. **ABA Therapy Session Note (Insurance-Compliant)**
+
     - What it is: Billable session documentation
     - Why needed: Required for insurance payment
     - Value: Prevents claim denials
     - Preview: Show note structure
 
 74. **RBT Supervision Note Template**
+
     - What it is: Direct observation documentation
     - Why needed: BACB supervision requirement
     - Value: Compliance protection
@@ -574,12 +638,14 @@ Free user lands on /templates page
 **Category: Insurance & Compliance (3 templates)**
 
 76. **Medicaid Audit Response Packet**
+
     - What it is: Documentation organization for audits
     - Why needed: #1 BCBA fear (audits)
     - Value: Reduces audit risk by 80%
     - Preview: Show required documentation list
 
 77. **Insurance Authorization Tracking Sheet**
+
     - What it is: Coverage and renewal tracker
     - Why needed: Avoid service interruptions
     - Value: Prevents payment gaps
@@ -598,24 +664,28 @@ Free user lands on /templates page
 **Category: Clinic Setup (5 templates)**
 
 79. **ABA Clinic Business Plan Template**
+
     - What it is: Complete startup plan
     - Why needed: Secure financing and guide setup
     - Value: $5,000 if consultant-created
     - Preview: Show executive summary
 
 80. **Medicaid Credentialing Checklist (by state)**
+
     - What it is: Step-by-step provider enrollment
     - Why needed: #1 OBM pain point
     - Value: 3-6 months faster credentialing
     - Preview: Show first 5 steps
 
 81. **RBT Job Description & Hiring Rubric**
+
     - What it is: Job posting and interview scorecard
     - Why needed: #3 pain point (staffing)
     - Value: Better hiring decisions
     - Preview: Show job responsibilities
 
 82. **Clinic Operations Manual Template**
+
     - What it is: SOPs for all clinic processes
     - Why needed: Consistent service delivery
     - Value: $10,000 if consultant-created
@@ -632,18 +702,21 @@ Free user lands on /templates page
 **Category: Billing & Revenue (4 templates)**
 
 84. **ABA Billing Rate Calculator (by payer)**
+
     - What it is: Reimbursement rate comparison
     - Why needed: Maximize revenue per hour
     - Value: Worth $10K+/year in optimized rates
     - Preview: Show payer comparison
 
 85. **Claims Denial Response Template (5 scenarios)**
+
     - What it is: Appeal letter templates
     - Why needed: Recover denied payments
     - Value: Worth $5K+/year in recovered claims
     - Preview: Show denial reason #1 response
 
 86. **Revenue Cycle Management Flowchart**
+
     - What it is: Billing process visualization
     - Why needed: Reduce days to payment
     - Value: 30% faster payment collection
@@ -660,12 +733,14 @@ Free user lands on /templates page
 **Category: HR & Staff Management (3 templates)**
 
 88. **RBT Onboarding Checklist (30-60-90 days)**
+
     - What it is: New hire training plan
     - Why needed: Consistent staff onboarding
     - Value: Reduces turnover by 30%
     - Preview: Show Day 1 checklist
 
 89. **Staff Performance Evaluation (Quarterly)**
+
     - What it is: RBT competency assessment
     - Why needed: Quality assurance
     - Value: Better client outcomes
@@ -682,12 +757,14 @@ Free user lands on /templates page
 **Category: Compliance & Quality (3 templates)**
 
 91. **HIPAA Compliance Audit Checklist**
+
     - What it is: Self-audit for HIPAA violations
     - Why needed: Avoid $50K+ fines
     - Value: Risk mitigation
     - Preview: Show first 5 audit items
 
 92. **Clinical Quality Assurance Plan**
+
     - What it is: Fidelity monitoring system
     - Why needed: Maintain treatment quality
     - Value: Better outcomes, fewer complaints
@@ -706,24 +783,28 @@ Free user lands on /templates page
 **Category: Training Delivery (5 templates)**
 
 94. **Teacher Training Workshop Template (3-hour format)**
+
     - What it is: Behavior management training curriculum
     - Why needed: Structured professional development
     - Value: Plug-and-play training
     - Preview: Show workshop outline
 
 95. **Classroom Behavior Management Toolbox (15 strategies)**
+
     - What it is: Evidence-based teacher strategies
     - Why needed: Immediate classroom application
     - Value: Reduces disruptions by 40%
     - Preview: Show 3 out of 15 strategies
 
 96. **Data Collection Training Module (for teachers)**
+
     - What it is: Simple behavior tracking methods
     - Why needed: Teachers monitor interventions
     - Value: Better IEP documentation
     - Preview: Show data collection example
 
 97. **Positive Behavior Support Training (PBIS)**
+
     - What it is: School-wide PBS curriculum
     - Why needed: District PD requirements
     - Value: $5,000 if purchased from PBIS vendor
@@ -740,18 +821,21 @@ Free user lands on /templates page
 **Category: School Consulting (4 templates)**
 
 99. **Functional Behavior Assessment (School Setting)**
+
     - What it is: FBA adapted for classroom
     - Why needed: IEP behavior assessments
     - Value: Billable consulting service
     - Preview: Show behavior definition
 
 100. **Classroom Behavior Intervention Plan**
+
      - What it is: Teacher-implementable BIP
      - Why needed: IEP requirement
      - Value: School-friendly format
      - Preview: Show antecedent strategies
 
 101. **IEP Goal Writing Template (Behavior & Social)**
+
      - What it is: SMART, measurable IEP goals
      - Why needed: Legally defensible IEPs
      - Value: Saves 30 min per IEP
@@ -768,12 +852,14 @@ Free user lands on /templates page
 **Category: Marketing to Schools (3 templates)**
 
 103. **School District Proposal Template**
+
      - What it is: Professional services bid
      - Why needed: Win district contracts
      - Value: $10K-50K contracts
      - Preview: Show proposal structure
 
 104. **Teacher Training Landing Page Copy**
+
      - What it is: Website text for educators
      - Why needed: Convert school visitors
      - Value: $1,000 if copywriter-created
@@ -792,24 +878,28 @@ Free user lands on /templates page
 **Category: Assessment Delivery (5 templates)**
 
 106. **Comprehensive Diagnostic Evaluation Report Template**
+
      - What it is: Autism/developmental assessment report
      - Why needed: Billable assessment service
      - Value: $2,000 per completed assessment
      - Preview: Show report sections
 
 107. **ABLLS-R/VB-MAPP Scoring Templates**
+
      - What it is: Assessment scoring and graphing
      - Why needed: Skill acquisition planning
      - Value: 1 hour per assessment saved
      - Preview: Show scoring structure
 
 108. **Independent Educational Evaluation (IEE) Template**
+
      - What it is: School-requested evaluation report
      - Why needed: $2,000-5,000 per IEE
      - Value: High-paying consulting
      - Preview: Show IEE format
 
 109. **Parent Interview Protocol (Pre-Assessment)**
+
      - What it is: Structured intake interview
      - Why needed: Comprehensive assessment
      - Value: Defensible diagnostic conclusions
@@ -826,6 +916,7 @@ Free user lands on /templates page
 **Category: Assessment Marketing (2 templates)**
 
 111. **Assessment Services Landing Page Copy**
+
      - What it is: Website text for evaluations
      - Why needed: Convert assessment inquiries
      - Value: $1,500 if copywriter-created
@@ -842,12 +933,14 @@ Free user lands on /templates page
 **Category: Post-Assessment (3 templates)**
 
 113. **Assessment Follow-Up Consultation Package**
+
      - What it is: Post-evaluation support offering
      - Why needed: Recurring revenue from assessments
      - Value: $1,000-3,000 additional per client
      - Preview: Show package tiers
 
 114. **Treatment Provider Referral List (by region)**
+
      - What it is: Vetted ABA providers list
      - Why needed: Help families access services
      - Value: Strengthens reputation
@@ -964,6 +1057,7 @@ Free user lands on /templates page
 ## 🎯 FILTERING & SORTING LOGIC
 
 ### Filter by Track:
+
 - All Tracks (115 templates)
 - Universal (25 templates - all BCBAs need)
 - Parent/Caregiver Coaching (20 templates)
@@ -974,6 +1068,7 @@ Free user lands on /templates page
 - Clinical Assessment (10 templates)
 
 ### Filter by Category:
+
 - Business Setup (25)
 - Client Management (18)
 - Financial & Invoicing (12)
@@ -984,6 +1079,7 @@ Free user lands on /templates page
 - Staff Management (7)
 
 ### Sort By:
+
 - Most Popular (download count)
 - Highest Value ($ value if purchased separately)
 - Recently Added (newest first)
@@ -991,6 +1087,7 @@ Free user lands on /templates page
 - Track (PC → SUP → TH → AS → OBM → EDU)
 
 ### Search:
+
 - Search by keyword (e.g., "invoice", "supervision", "parent coaching")
 - Search by file type (Google Docs, PDF, Excel, Google Sheets)
 - Search by track code (PC, SUP, TH, AS, OBM, EDU)
@@ -1000,7 +1097,9 @@ Free user lands on /templates page
 ## 💡 CONVERSION OPTIMIZATION TACTICS
 
 ### Tactic 1: Value Stacking
+
 Show cumulative value:
+
 ```
 "If you purchased these 115 templates individually:
 - Legal documents: $5,000
@@ -1013,18 +1112,20 @@ Your Price: $297/month (or $87/mo for 50 templates)"
 ```
 
 ### Tactic 2: Social Proof
+
 ```
 "⭐⭐⭐⭐⭐ 4.9/5 from 500+ BCBAs
 
-'These templates saved me 20+ hours my first month.' 
+'These templates saved me 20+ hours my first month.'
 - Sarah M., BCBA (Parent Coaching)
 
-'The supervision agreement template is worth the entire 
+'The supervision agreement template is worth the entire
 membership alone.'
 - David L., BCBA-D (Supervision Practice)"
 ```
 
 ### Tactic 3: Urgency & Scarcity
+
 ```
 "🔥 Founding Member Pricing: Lock in $87/mo forever
 (Regular price: $197/mo starting January 2026)
@@ -1033,6 +1134,7 @@ Only 50 spots remaining at founder pricing."
 ```
 
 ### Tactic 4: Progress Bar
+
 ```
 "You're viewing FREE templates (25 out of 115)
 
@@ -1042,6 +1144,7 @@ Upgrade to unlock:
 ```
 
 ### Tactic 5: Template Bundles
+
 ```
 "Popular Bundles:
 
@@ -1058,6 +1161,7 @@ OR get ALL 115 templates with Pro ($297/mo)"
 ## 📱 MOBILE RESPONSIVE DESIGN
 
 ### Mobile Template Cards:
+
 ```
 ┌──────────────────┐
 │  🔒 Template     │
@@ -1072,6 +1176,7 @@ OR get ALL 115 templates with Pro ($297/mo)"
 ```
 
 ### Mobile Filters:
+
 ```
 [≡ Filters]  [🔍 Search]
 
@@ -1097,11 +1202,11 @@ When clicked:
 Copy this exact prompt for Replit Agent:
 
 ```
-Create a filterable template library page for Build ABA that converts 
+Create a filterable template library page for Build ABA that converts
 free users to paid memberships.
 
 DESIGN INSPIRATION:
-Similar to the /tracks page (which shows 6 revenue track cards in a 
+Similar to the /tracks page (which shows 6 revenue track cards in a
 grid with filtering), but for 115+ professional templates.
 
 PAGE URL: /templates
@@ -1109,7 +1214,7 @@ PAGE URL: /templates
 LAYOUT:
 1. Hero Section:
    - Headline: "115+ Professional Templates for Independent BCBAs"
-   - Subheadline: "Download ready-to-use contracts, forms, and 
+   - Subheadline: "Download ready-to-use contracts, forms, and
      resources that save 10-20 hours/week"
 
 2. Filter Bar (sticky on scroll):
@@ -1235,11 +1340,11 @@ BUILD THIS PAGE TO:
 4. Make upgrading obvious (clear CTAs throughout)
 5. Demonstrate completeness ("Everything you need is here")
 
-This page should make BCBAs think: "For $87-297/month, I get 
-access to templates that would cost me $15,000+ and 100+ hours 
+This page should make BCBAs think: "For $87-297/month, I get
+access to templates that would cost me $15,000+ and 100+ hours
 to create myself? That's a no-brainer."
 
-Build this template library page now, focusing on conversion 
+Build this template library page now, focusing on conversion
 optimization and showcasing value.
 ```
 
@@ -1263,7 +1368,7 @@ optimization and showcasing value.
 
 ---
 
-**This template library page will be your #1 conversion asset.** 
+**This template library page will be your #1 conversion asset.**
 
 BCBAs will see the incredible value, preview templates, realize how much time they'll save, and upgrade to paid tiers immediately.
 

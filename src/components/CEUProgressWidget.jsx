@@ -1,28 +1,30 @@
-import { useMemo } from 'react'
-import { Link } from 'react-router-dom'
-import { useCurrentCycle, useCEUEntries } from '../hooks/useUserData'
-import { calculateCEUProgress, getDaysUntilRenewal } from '../lib/db/ceu'
-import { AlertCircle, CheckCircle } from 'lucide-react'
-import { SkeletonWidget } from './SkeletonLoader'
+import { useMemo } from "react";
+import { Link } from "react-router-dom";
+import { useCurrentCycle, useCEUEntries } from "../hooks/useUserData";
+import { calculateCEUProgress, getDaysUntilRenewal } from "../lib/db/ceu";
+import { AlertCircle, CheckCircle } from "lucide-react";
+import { SkeletonWidget } from "./SkeletonLoader";
 
 export default function CEUProgressWidget() {
-  const { data: cycle, isLoading: cycleLoading } = useCurrentCycle()
-  const { data: entries = [], isLoading: entriesLoading } = useCEUEntries(cycle?.id)
-  
-  const loading = cycleLoading || (cycle && entriesLoading)
-  
+  const { data: cycle, isLoading: cycleLoading } = useCurrentCycle();
+  const { data: entries = [], isLoading: entriesLoading } = useCEUEntries(
+    cycle?.id,
+  );
+
+  const loading = cycleLoading || (cycle && entriesLoading);
+
   const progress = useMemo(() => {
-    if (!cycle || !entries) return null
-    return calculateCEUProgress(entries, cycle)
-  }, [cycle, entries])
-  
+    if (!cycle || !entries) return null;
+    return calculateCEUProgress(entries, cycle);
+  }, [cycle, entries]);
+
   const daysUntilRenewal = useMemo(() => {
-    if (!cycle?.end_date) return null
-    return getDaysUntilRenewal(cycle.end_date)
-  }, [cycle?.end_date])
+    if (!cycle?.end_date) return null;
+    return getDaysUntilRenewal(cycle.end_date);
+  }, [cycle?.end_date]);
 
   if (loading) {
-    return <SkeletonWidget />
+    return <SkeletonWidget />;
   }
 
   // If no cycle exists, show preview with sample data
@@ -47,7 +49,9 @@ export default function CEUProgressWidget() {
         {/* Overall Progress Bar - Sample Data */}
         <div className="mb-5">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-medium text-gray-700">Overall Progress</span>
+            <span className="text-sm font-medium text-gray-700">
+              Overall Progress
+            </span>
             <span className="text-sm font-semibold text-gray-900">
               8.0/32 hours
             </span>
@@ -55,7 +59,7 @@ export default function CEUProgressWidget() {
           <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
             <div
               className="h-full bg-[#f8d481] transition-all duration-300 rounded-full"
-              style={{ width: '25%' }}
+              style={{ width: "25%" }}
             />
           </div>
         </div>
@@ -92,9 +96,7 @@ export default function CEUProgressWidget() {
             <p className="text-sm font-medium text-gray-900">
               365 days until renewal
             </p>
-            <p className="text-xs text-gray-600">
-              3 categories incomplete
-            </p>
+            <p className="text-xs text-gray-600">3 categories incomplete</p>
           </div>
         </div>
 
@@ -106,13 +108,13 @@ export default function CEUProgressWidget() {
           Get Started
         </Link>
       </div>
-    )
+    );
   }
 
   // Calculate urgency status
-  const isUrgent = daysUntilRenewal !== null && daysUntilRenewal < 90
-  const isComplete = progress?.is_complete
-  const hasGaps = progress?.missing_categories?.length > 0
+  const isUrgent = daysUntilRenewal !== null && daysUntilRenewal < 90;
+  const isComplete = progress?.is_complete;
+  const hasGaps = progress?.missing_categories?.length > 0;
 
   return (
     <div className="bg-white border border-gray-200 rounded-lg p-6">
@@ -130,15 +132,20 @@ export default function CEUProgressWidget() {
       {/* Overall Progress Bar */}
       <div className="mb-5">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-sm font-medium text-gray-700">Overall Progress</span>
+          <span className="text-sm font-medium text-gray-700">
+            Overall Progress
+          </span>
           <span className="text-sm font-semibold text-gray-900">
-            {progress?.total_hours?.toFixed(1) || 0}/{progress?.required?.total || 32} hours
+            {progress?.total_hours?.toFixed(1) || 0}/
+            {progress?.required?.total || 32} hours
           </span>
         </div>
         <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
           <div
             className="h-full bg-[#f8d481] transition-all duration-300 rounded-full"
-            style={{ width: `${Math.min(progress?.total_progress || 0, 100)}%` }}
+            style={{
+              width: `${Math.min(progress?.total_progress || 0, 100)}%`,
+            }}
           />
         </div>
       </div>
@@ -174,9 +181,11 @@ export default function CEUProgressWidget() {
       </div>
 
       {/* Renewal Countdown */}
-      <div className={`flex items-center gap-2 p-3 rounded-lg ${
-        isUrgent ? 'bg-red-50' : 'bg-gray-50'
-      }`}>
+      <div
+        className={`flex items-center gap-2 p-3 rounded-lg ${
+          isUrgent ? "bg-red-50" : "bg-gray-50"
+        }`}
+      >
         {isComplete ? (
           <>
             <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0" />
@@ -185,28 +194,36 @@ export default function CEUProgressWidget() {
                 Requirements met!
               </p>
               <p className="text-xs text-gray-600">
-                {daysUntilRenewal !== null && daysUntilRenewal > 0 
+                {daysUntilRenewal !== null && daysUntilRenewal > 0
                   ? `${daysUntilRenewal} days until renewal`
-                  : 'Renewal window open'}
+                  : "Renewal window open"}
               </p>
             </div>
           </>
         ) : (
           <>
-            <AlertCircle className={`w-5 h-5 flex-shrink-0 ${
-              isUrgent ? 'text-red-600' : 'text-gray-600'
-            }`} />
+            <AlertCircle
+              className={`w-5 h-5 flex-shrink-0 ${
+                isUrgent ? "text-red-600" : "text-gray-600"
+              }`}
+            />
             <div className="flex-1">
-              <p className={`text-sm font-medium ${
-                isUrgent ? 'text-red-900' : 'text-gray-900'
-              }`}>
+              <p
+                className={`text-sm font-medium ${
+                  isUrgent ? "text-red-900" : "text-gray-900"
+                }`}
+              >
                 {daysUntilRenewal !== null && daysUntilRenewal > 0
                   ? `${daysUntilRenewal} days until renewal`
-                  : 'Renewal deadline passed'}
+                  : "Renewal deadline passed"}
               </p>
               {hasGaps && (
                 <p className="text-xs text-gray-600">
-                  {progress.missing_categories.length} {progress.missing_categories.length === 1 ? 'category' : 'categories'} incomplete
+                  {progress.missing_categories.length}{" "}
+                  {progress.missing_categories.length === 1
+                    ? "category"
+                    : "categories"}{" "}
+                  incomplete
                 </p>
               )}
             </div>
@@ -214,28 +231,30 @@ export default function CEUProgressWidget() {
         )}
       </div>
     </div>
-  )
+  );
 }
 
 function CategoryProgress({ label, current, required, percentage, color }) {
   const colorClasses = {
-    purple: 'bg-purple-500',
-    blue: 'bg-blue-500',
-    green: 'bg-green-500'
-  }
+    purple: "bg-purple-500",
+    blue: "bg-blue-500",
+    green: "bg-green-500",
+  };
 
-  const isComplete = current >= required
+  const isComplete = current >= required;
 
   return (
     <div className="flex items-center gap-3">
       <div className="flex-1">
         <div className="flex items-center justify-between mb-1">
           <span className="text-xs text-gray-600">{label}</span>
-          <span className={`text-xs font-medium ${
-            isComplete ? 'text-green-600' : 'text-gray-700'
-          }`}>
+          <span
+            className={`text-xs font-medium ${
+              isComplete ? "text-green-600" : "text-gray-700"
+            }`}
+          >
             {current.toFixed(1)}/{required}
-            {isComplete && ' ✓'}
+            {isComplete && " ✓"}
           </span>
         </div>
         <div className="w-full bg-gray-200 rounded-full h-1.5 overflow-hidden">
@@ -246,5 +265,5 @@ function CategoryProgress({ label, current, required, percentage, color }) {
         </div>
       </div>
     </div>
-  )
+  );
 }

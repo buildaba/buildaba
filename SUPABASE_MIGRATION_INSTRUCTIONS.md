@@ -43,11 +43,11 @@ Run this verification query in the SQL Editor:
 
 ```sql
 -- Check that all policies now have WITH CHECK clauses
-SELECT 
+SELECT
   tablename,
   policyname,
   cmd,
-  CASE 
+  CASE
     WHEN with_check IS NOT NULL THEN '✓ Secure'
     WHEN cmd IN ('INSERT', 'UPDATE', 'ALL') THEN '✗ VULNERABLE'
     ELSE 'N/A'
@@ -75,6 +75,7 @@ If you see any errors:
 I've created a rollback migration: `supabase/migrations/006_rollback.sql`
 
 To rollback:
+
 1. Open that file
 2. Copy the contents
 3. Paste into Supabase SQL Editor
@@ -99,16 +100,19 @@ After running the migration:
 ## 📊 What Changed in Your Database
 
 ### Security Changes:
+
 - **16 RLS policies** updated with proper `WITH CHECK` clauses
 - **1 trigger** added to prevent cross-user CEU manipulation
 
 ### New Tables Created:
+
 - `quiz_results` - Stores quiz completion data
 - `practice_setup_profile` - User practice setup information
 - `affiliate_tracking` - Tracks affiliate link clicks/conversions
 - `compliance_content` - State-specific compliance information
 
 ### Performance Improvements:
+
 - **11 new indexes** added for faster queries
 - Optimized lookup for state/category in compliance content
 
@@ -133,6 +137,7 @@ A: 5-10 seconds. Your database will remain available during the migration.
 ## 📞 Need Help?
 
 If you see any errors or unexpected behavior after running the migration, send me:
+
 1. Screenshot of the error
 2. Which step you were on
 3. What happened

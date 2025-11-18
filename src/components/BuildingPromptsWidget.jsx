@@ -1,40 +1,43 @@
-import { Link } from 'react-router-dom'
-import { Sparkles } from 'lucide-react'
+import { Link } from "react-router-dom";
+import { Sparkles } from "lucide-react";
 
 export default function BuildingPromptsWidget() {
   const prompts = [
     {
-      emoji: '📢',
-      title: 'Ad Creatives',
-      description: 'High-converting copy and creative concepts',
-      link: '/templates?category=marketing'
+      emoji: "📢",
+      title: "Ad Creatives",
+      description: "High-converting copy and creative concepts",
+      link: "/templates?category=marketing",
     },
     {
-      emoji: '🎨',
-      title: 'Brand Package',
-      description: 'Complete brand identity with logo, colors, voice',
-      link: '/templates?category=branding'
+      emoji: "🎨",
+      title: "Brand Package",
+      description: "Complete brand identity with logo, colors, voice",
+      link: "/templates?category=branding",
     },
     {
-      emoji: '🌐',
-      title: 'Landing Page',
-      description: 'Copy + wireframe blocks',
-      link: '/templates?category=website'
-    }
-  ]
+      emoji: "🌐",
+      title: "Landing Page",
+      description: "Copy + wireframe blocks",
+      link: "/templates?category=website",
+    },
+  ];
 
   return (
     <div
       className="bg-white rounded-xl p-6 transition-all duration-200"
       style={{
-        boxShadow: 'inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)'
+        boxShadow:
+          "inset 0px -2.4px 0px 0px rgba(62, 62, 62, 0.04), 0px 1px 3px 0px rgba(143, 143, 143, 0.2), 0px 0px 0px 1px rgba(237, 237, 237, 0.6)",
       }}
     >
       {/* Header */}
       <div className="mb-4">
         <div className="flex items-center gap-2 mb-1">
           <Sparkles className="w-4 h-4 text-accent" />
-          <h3 className="text-sm font-semibold text-gray-900">Start Building in 1-click</h3>
+          <h3 className="text-sm font-semibold text-gray-900">
+            Start Building in 1-click
+          </h3>
         </div>
         <p className="text-xs text-gray-600">
           Turn this track into your business with pre-built templates
@@ -63,12 +66,12 @@ export default function BuildingPromptsWidget() {
       </div>
 
       {/* View All CTA */}
-      <Link 
+      <Link
         to="/templates"
         className="block text-center py-2 text-xs font-medium text-accent hover:text-accent-dark transition-colors border-t border-gray-100 pt-3"
       >
         View all templates →
       </Link>
     </div>
-  )
+  );
 }

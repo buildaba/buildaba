@@ -1,397 +1,434 @@
-import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Check, X, Info } from 'lucide-react'
-import { useAuth } from '../contexts/AuthContext'
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { Check, X, Info } from "lucide-react";
+import { useAuth } from "../contexts/AuthContext";
 
 export default function PricingPage() {
-  const { user, userTier } = useAuth()
-  const [billingCycle, setBillingCycle] = useState('monthly')
+  const { user, userTier } = useAuth();
+  const [billingCycle, setBillingCycle] = useState("monthly");
 
   const plans = [
     {
-      id: 'free',
-      name: 'Parent Coaching Starter',
+      id: "free",
+      name: "Parent Coaching Starter",
       monthlyPrice: 0,
       annualPrice: 0,
-      description: 'Perfect for BCBAs exploring parent coaching as their first revenue stream',
+      description:
+        "Perfect for BCBAs exploring parent coaching as their first revenue stream",
       features: [
-        'Discover your best-fit practice model with our 8-question assessment',
-        'Full access to Parent Coaching dashboard with revenue roadmap',
-        'Launch toolkit: 22 steps to get from idea to first client',
-        'State-specific compliance checklists and vendor recommendations',
-        'Preview of Practice Launch AI Assistant (popular questions only)',
-        'Personalized practice model recommendations based on your quiz'
+        "Discover your best-fit practice model with our 8-question assessment",
+        "Full access to Parent Coaching dashboard with revenue roadmap",
+        "Launch toolkit: 22 steps to get from idea to first client",
+        "State-specific compliance checklists and vendor recommendations",
+        "Preview of Practice Launch AI Assistant (popular questions only)",
+        "Personalized practice model recommendations based on your quiz",
       ],
-      cta: 'Start Free',
-      ctaAction: 'signup'
+      cta: "Start Free",
+      ctaAction: "signup",
     },
     {
-      id: 'premium',
-      name: 'Full Practice Suite',
+      id: "premium",
+      name: "Full Practice Suite",
       monthlyPrice: 87,
       annualPrice: 777,
-      description: 'For BCBAs ready to launch and scale across multiple revenue streams',
-      badge: 'Most Popular',
+      description:
+        "For BCBAs ready to launch and scale across multiple revenue streams",
+      badge: "Most Popular",
       features: [
-        'Everything in Free',
-        'Unlock all 6 practice model dashboards (Coaching, Consulting, Clinical, Product, Training, Research)',
-        'Practice Launch AI Assistant: instant answers about LLC, insurance, compliance personalized to your state',
-        '100+ done-for-you templates: contracts, emails, SOPs, workflows',
-        'Compliance OS: HIPAA, ethics, and scope guidance',
-        'Audit Defense Toolkit: prepare for BACB investigations',
-        'Full CEU Tracker with certificate vault and audit packet generator',
-        'Private BCBA Community: network with 1,200+ independent practitioners'
+        "Everything in Free",
+        "Unlock all 6 practice model dashboards (Coaching, Consulting, Clinical, Product, Training, Research)",
+        "Practice Launch AI Assistant: instant answers about LLC, insurance, compliance personalized to your state",
+        "100+ done-for-you templates: contracts, emails, SOPs, workflows",
+        "Compliance OS: HIPAA, ethics, and scope guidance",
+        "Audit Defense Toolkit: prepare for BACB investigations",
+        "Full CEU Tracker with certificate vault and audit packet generator",
+        "Private BCBA Community: network with 1,200+ independent practitioners",
       ],
-      cta: 'Start Premium',
-      ctaAction: 'upgrade'
+      cta: "Start Premium",
+      ctaAction: "upgrade",
     },
     {
-      id: 'annual',
-      name: 'Annual Suite',
+      id: "annual",
+      name: "Annual Suite",
       monthlyPrice: 65,
       annualPrice: 777,
-      description: 'Full access with 2 months free - best value for committed builders',
-      badge: 'Best Value',
+      description:
+        "Full access with 2 months free - best value for committed builders",
+      badge: "Best Value",
       features: [
-        'Everything in Premium',
-        'Save $174 with annual billing (2 months free)',
-        'Priority support: 12-hour response time',
-        'Early access to new features before general release',
-        '1-on-1 annual strategy session with practice advisor',
-        'Exclusive quarterly workshops and member resources'
+        "Everything in Premium",
+        "Save $174 with annual billing (2 months free)",
+        "Priority support: 12-hour response time",
+        "Early access to new features before general release",
+        "1-on-1 annual strategy session with practice advisor",
+        "Exclusive quarterly workshops and member resources",
       ],
-      cta: 'Go Annual',
-      ctaAction: 'upgrade'
-    }
-  ]
+      cta: "Go Annual",
+      ctaAction: "upgrade",
+    },
+  ];
 
   const comparisonCategories = [
     {
-      name: 'Practice Discovery',
+      name: "Practice Discovery",
       features: [
-        { 
-          name: 'Practice Model Assessment', 
-          tooltip: '8-question quiz to identify your best-fit practice model',
-          free: true, 
-          premium: true, 
-          annual: true 
+        {
+          name: "Practice Model Assessment",
+          tooltip: "8-question quiz to identify your best-fit practice model",
+          free: true,
+          premium: true,
+          annual: true,
         },
-        { 
-          name: 'Personalized Results & Roadmap', 
-          tooltip: 'Top 3 practice model recommendations based on your quiz answers',
-          free: true, 
-          premium: true, 
-          annual: true 
+        {
+          name: "Personalized Results & Roadmap",
+          tooltip:
+            "Top 3 practice model recommendations based on your quiz answers",
+          free: true,
+          premium: true,
+          annual: true,
         },
-        { 
-          name: 'Practice Model Dashboards', 
-          tooltip: 'Complete revenue roadmaps for Parent Coaching, Consulting, Clinical Supervision, Product Development, Training & Workshops, and Research',
-          free: 'Parent Coaching Only', 
-          premium: 'All 6 Dashboards', 
-          annual: 'All 6 Dashboards' 
-        }
-      ]
+        {
+          name: "Practice Model Dashboards",
+          tooltip:
+            "Complete revenue roadmaps for Parent Coaching, Consulting, Clinical Supervision, Product Development, Training & Workshops, and Research",
+          free: "Parent Coaching Only",
+          premium: "All 6 Dashboards",
+          annual: "All 6 Dashboards",
+        },
+      ],
     },
     {
-      name: 'Revenue Intelligence',
+      name: "Revenue Intelligence",
       features: [
-        { 
-          name: 'Income Potential Analysis', 
-          tooltip: 'Detailed revenue projections and pricing strategies for each practice model',
-          free: 'Parent Coaching Only', 
-          premium: 'All 6 Practice Models', 
-          annual: 'All 6 Practice Models' 
+        {
+          name: "Income Potential Analysis",
+          tooltip:
+            "Detailed revenue projections and pricing strategies for each practice model",
+          free: "Parent Coaching Only",
+          premium: "All 6 Practice Models",
+          annual: "All 6 Practice Models",
         },
-        { 
-          name: 'Market Fit Analysis', 
-          tooltip: 'Target market sizing, demand signals, and competitive landscape breakdown',
-          free: 'Parent Coaching Only', 
-          premium: 'All 6 Practice Models', 
-          annual: 'All 6 Practice Models' 
+        {
+          name: "Market Fit Analysis",
+          tooltip:
+            "Target market sizing, demand signals, and competitive landscape breakdown",
+          free: "Parent Coaching Only",
+          premium: "All 6 Practice Models",
+          annual: "All 6 Practice Models",
         },
-        { 
-          name: 'Setup Time & Complexity Scoring', 
-          tooltip: 'Estimated timeline and difficulty level to launch each practice model',
-          free: 'Parent Coaching Only', 
-          premium: 'All 6 Practice Models', 
-          annual: 'All 6 Practice Models' 
+        {
+          name: "Setup Time & Complexity Scoring",
+          tooltip:
+            "Estimated timeline and difficulty level to launch each practice model",
+          free: "Parent Coaching Only",
+          premium: "All 6 Practice Models",
+          annual: "All 6 Practice Models",
         },
-        { 
-          name: 'Market Proof Evidence Kit', 
-          tooltip: 'Real market data: Reddit engagement, Facebook groups, YouTube views, conversion rates',
-          free: false, 
-          premium: true, 
-          annual: true 
+        {
+          name: "Market Proof Evidence Kit",
+          tooltip:
+            "Real market data: Reddit engagement, Facebook groups, YouTube views, conversion rates",
+          free: false,
+          premium: true,
+          annual: true,
         },
-        { 
-          name: 'Now-or-Never Opportunity Brief', 
-          tooltip: 'Market timing analysis: autism diagnosis trends, BCBA burnout rates, insurance mandate expansion',
-          free: false, 
-          premium: true, 
-          annual: true 
-        }
-      ]
+        {
+          name: "Now-or-Never Opportunity Brief",
+          tooltip:
+            "Market timing analysis: autism diagnosis trends, BCBA burnout rates, insurance mandate expansion",
+          free: false,
+          premium: true,
+          annual: true,
+        },
+      ],
     },
     {
-      name: 'Dashboard Tools & Widgets',
+      name: "Dashboard Tools & Widgets",
       features: [
-        { 
-          name: 'Revenue Calculator', 
-          tooltip: 'Interactive tool to model pricing and client load scenarios',
-          free: 'Parent Coaching Only', 
-          premium: 'All 6 Practice Models', 
-          annual: 'All 6 Practice Models' 
+        {
+          name: "Revenue Calculator",
+          tooltip:
+            "Interactive tool to model pricing and client load scenarios",
+          free: "Parent Coaching Only",
+          premium: "All 6 Practice Models",
+          annual: "All 6 Practice Models",
         },
-        { 
-          name: 'Client Capacity Planner', 
-          tooltip: 'Calculate optimal caseload based on your availability and revenue goals',
-          free: 'Parent Coaching Only', 
-          premium: 'All 6 Practice Models', 
-          annual: 'All 6 Practice Models' 
+        {
+          name: "Client Capacity Planner",
+          tooltip:
+            "Calculate optimal caseload based on your availability and revenue goals",
+          free: "Parent Coaching Only",
+          premium: "All 6 Practice Models",
+          annual: "All 6 Practice Models",
         },
-        { 
-          name: 'Setup Timeline Estimator', 
-          tooltip: 'Week-by-week breakdown of launch tasks and milestones',
-          free: 'Parent Coaching Only', 
-          premium: 'All 6 Practice Models', 
-          annual: 'All 6 Practice Models' 
+        {
+          name: "Setup Timeline Estimator",
+          tooltip: "Week-by-week breakdown of launch tasks and milestones",
+          free: "Parent Coaching Only",
+          premium: "All 6 Practice Models",
+          annual: "All 6 Practice Models",
         },
-        { 
-          name: 'Cost Analysis Widget', 
-          tooltip: 'Track startup costs and monthly operating expenses',
-          free: 'Parent Coaching Only', 
-          premium: 'All 6 Practice Models', 
-          annual: 'All 6 Practice Models' 
-        }
-      ]
+        {
+          name: "Cost Analysis Widget",
+          tooltip: "Track startup costs and monthly operating expenses",
+          free: "Parent Coaching Only",
+          premium: "All 6 Practice Models",
+          annual: "All 6 Practice Models",
+        },
+      ],
     },
     {
-      name: 'Practice Launch',
+      name: "Practice Launch",
       features: [
-        { 
-          name: 'Practice Launch Toolkit', 
-          tooltip: '22 actionable steps across 5 categories: LLC formation, banking, insurance, licensing, telehealth',
-          free: true, 
-          premium: true, 
-          annual: true 
+        {
+          name: "Practice Launch Toolkit",
+          tooltip:
+            "22 actionable steps across 5 categories: LLC formation, banking, insurance, licensing, telehealth",
+          free: true,
+          premium: true,
+          annual: true,
         },
-        { 
-          name: 'State Compliance Checklists', 
-          tooltip: 'State-by-state requirements for licenses, insurance, and business formation',
-          free: 'State-Specific', 
-          premium: 'Complete + Updates', 
-          annual: 'Complete + Updates' 
+        {
+          name: "State Compliance Checklists",
+          tooltip:
+            "State-by-state requirements for licenses, insurance, and business formation",
+          free: "State-Specific",
+          premium: "Complete + Updates",
+          annual: "Complete + Updates",
         },
-        { 
-          name: 'Launch Toolkit Progress Tracking', 
-          tooltip: 'Visual dashboard showing which setup steps you have completed',
-          free: false, 
-          premium: true, 
-          annual: true 
+        {
+          name: "Launch Toolkit Progress Tracking",
+          tooltip:
+            "Visual dashboard showing which setup steps you have completed",
+          free: false,
+          premium: true,
+          annual: true,
         },
-        { 
-          name: '90-Day Launch Command Plan', 
-          tooltip: 'Month-by-month launch plan with exact action steps for weeks 1-12',
-          free: false, 
-          premium: true, 
-          annual: true 
-        }
-      ]
+        {
+          name: "90-Day Launch Command Plan",
+          tooltip:
+            "Month-by-month launch plan with exact action steps for weeks 1-12",
+          free: false,
+          premium: true,
+          annual: true,
+        },
+      ],
     },
     {
-      name: 'Templates & Resources',
+      name: "Templates & Resources",
       features: [
-        { 
-          name: 'Professional Templates', 
-          tooltip: 'Contracts, emails, SOPs, forms, and workflows',
-          free: 'None', 
-          premium: '100+ templates', 
-          annual: '100+ templates' 
+        {
+          name: "Professional Templates",
+          tooltip: "Contracts, emails, SOPs, forms, and workflows",
+          free: "None",
+          premium: "100+ templates",
+          annual: "100+ templates",
         },
-        { 
-          name: 'Contract Templates', 
-          tooltip: 'Client agreements, service contracts, independent contractor agreements',
-          free: false, 
-          premium: true, 
-          annual: true 
+        {
+          name: "Contract Templates",
+          tooltip:
+            "Client agreements, service contracts, independent contractor agreements",
+          free: false,
+          premium: true,
+          annual: true,
         },
-        { 
-          name: 'Email Sequences', 
-          tooltip: 'Parent onboarding, intake, follow-ups, renewal campaigns',
-          free: false, 
-          premium: true, 
-          annual: true 
+        {
+          name: "Email Sequences",
+          tooltip: "Parent onboarding, intake, follow-ups, renewal campaigns",
+          free: false,
+          premium: true,
+          annual: true,
         },
-        { 
-          name: 'SOPs & Automation Workflows', 
-          tooltip: 'Standard operating procedures for client management, billing, compliance',
-          free: false, 
-          premium: true, 
-          annual: true 
-        }
-      ]
+        {
+          name: "SOPs & Automation Workflows",
+          tooltip:
+            "Standard operating procedures for client management, billing, compliance",
+          free: false,
+          premium: true,
+          annual: true,
+        },
+      ],
     },
     {
-      name: 'Compliance & Legal',
+      name: "Compliance & Legal",
       features: [
-        { 
-          name: 'CEU Tracker', 
-          tooltip: 'Track BACB recertification requirements, upcoming deadlines, and CE hours',
-          free: false, 
-          premium: 'Full CEU Tracker + Certificate Vault + Audit Packet', 
-          annual: 'Full CEU Tracker + Certificate Vault + Audit Packet' 
+        {
+          name: "CEU Tracker",
+          tooltip:
+            "Track BACB recertification requirements, upcoming deadlines, and CE hours",
+          free: false,
+          premium: "Full CEU Tracker + Certificate Vault + Audit Packet",
+          annual: "Full CEU Tracker + Certificate Vault + Audit Packet",
         },
-        { 
-          name: 'Compliance OS', 
-          tooltip: 'Complete operating system for HIPAA, ethics, scope compliance',
-          free: false, 
-          premium: true, 
-          annual: true 
+        {
+          name: "Compliance OS",
+          tooltip:
+            "Complete operating system for HIPAA, ethics, scope compliance",
+          free: false,
+          premium: true,
+          annual: true,
         },
-        { 
-          name: 'Audit Defense Toolkit', 
-          tooltip: 'Structured protocols to prepare for BACB audits and investigations',
-          free: false, 
-          premium: true, 
-          annual: true 
+        {
+          name: "Audit Defense Toolkit",
+          tooltip:
+            "Structured protocols to prepare for BACB audits and investigations",
+          free: false,
+          premium: true,
+          annual: true,
         },
-        { 
-          name: 'Insurance Credentialing Guides', 
-          tooltip: 'Step-by-step instructions for getting paneled with major insurance companies',
-          free: false, 
-          premium: true, 
-          annual: true 
+        {
+          name: "Insurance Credentialing Guides",
+          tooltip:
+            "Step-by-step instructions for getting paneled with major insurance companies",
+          free: false,
+          premium: true,
+          annual: true,
         },
-        { 
-          name: 'HIPAA Business Associate Agreements', 
-          tooltip: 'Required contracts when working with third-party vendors handling PHI',
-          free: false, 
-          premium: true, 
-          annual: true 
-        }
-      ]
+        {
+          name: "HIPAA Business Associate Agreements",
+          tooltip:
+            "Required contracts when working with third-party vendors handling PHI",
+          free: false,
+          premium: true,
+          annual: true,
+        },
+      ],
     },
     {
-      name: 'AI & Automation',
+      name: "AI & Automation",
       features: [
-        { 
-          name: 'Practice Launch AI Assistant', 
-          tooltip: 'Get instant, personalized answers about LLC formation, state compliance, insurance, banking, and licensing based on your practice model and state',
-          free: 'Popular Questions Preview', 
-          premium: 'Full Chat Access', 
-          annual: 'Full Chat Access' 
+        {
+          name: "Practice Launch AI Assistant",
+          tooltip:
+            "Get instant, personalized answers about LLC formation, state compliance, insurance, banking, and licensing based on your practice model and state",
+          free: "Popular Questions Preview",
+          premium: "Full Chat Access",
+          annual: "Full Chat Access",
         },
-        { 
-          name: 'Smart Recommendations', 
-          tooltip: 'AI-powered suggestions for templates, tools, and next steps based on your practice',
-          free: false, 
-          premium: true, 
-          annual: true 
+        {
+          name: "Smart Recommendations",
+          tooltip:
+            "AI-powered suggestions for templates, tools, and next steps based on your practice",
+          free: false,
+          premium: true,
+          annual: true,
         },
-        { 
-          name: 'AI Offer Builder Scripts', 
-          tooltip: 'AI-generated prompts and templates for offer creation, positioning, and go-to-market strategy',
-          free: false, 
-          premium: true, 
-          annual: true 
+        {
+          name: "AI Offer Builder Scripts",
+          tooltip:
+            "AI-generated prompts and templates for offer creation, positioning, and go-to-market strategy",
+          free: false,
+          premium: true,
+          annual: true,
         },
-        { 
-          name: 'Automated Compliance Checks', 
-          tooltip: 'Automatic monitoring of BACB ethics code changes and compliance updates',
-          free: false, 
-          premium: false, 
-          annual: true 
-        }
-      ]
+        {
+          name: "Automated Compliance Checks",
+          tooltip:
+            "Automatic monitoring of BACB ethics code changes and compliance updates",
+          free: false,
+          premium: false,
+          annual: true,
+        },
+      ],
     },
     {
-      name: 'Access & Support',
+      name: "Access & Support",
       features: [
-        { 
-          name: 'BCBA Community Access', 
-          tooltip: 'Private network of 1,200+ independent BCBAs',
-          free: false, 
-          premium: true, 
-          annual: true 
+        {
+          name: "BCBA Community Access",
+          tooltip: "Private network of 1,200+ independent BCBAs",
+          free: false,
+          premium: true,
+          annual: true,
         },
-        { 
-          name: 'Support Response Time', 
-          tooltip: 'How quickly our team responds to your questions and support tickets',
-          free: '48 hours', 
-          premium: '24 hours', 
-          annual: '12 hours' 
+        {
+          name: "Support Response Time",
+          tooltip:
+            "How quickly our team responds to your questions and support tickets",
+          free: "48 hours",
+          premium: "24 hours",
+          annual: "12 hours",
         },
-        { 
-          name: 'Trusted Vendor Negotiated Rates', 
-          tooltip: 'Exclusive discounts with ZenBusiness (LLC), Novo (banking), Hiscox (insurance), SimplePractice (EMR)',
-          free: false, 
-          premium: true, 
-          annual: true 
+        {
+          name: "Trusted Vendor Negotiated Rates",
+          tooltip:
+            "Exclusive discounts with ZenBusiness (LLC), Novo (banking), Hiscox (insurance), SimplePractice (EMR)",
+          free: false,
+          premium: true,
+          annual: true,
         },
-        { 
-          name: 'Dedicated Account Manager', 
-          tooltip: 'Personal point of contact for strategic guidance and platform support',
-          free: false, 
-          premium: false, 
-          annual: true 
+        {
+          name: "Dedicated Account Manager",
+          tooltip:
+            "Personal point of contact for strategic guidance and platform support",
+          free: false,
+          premium: false,
+          annual: true,
         },
-        { 
-          name: 'Annual Strategy Session', 
-          tooltip: 'One-on-one call with practice advisor to review goals and growth plans',
-          free: false, 
-          premium: false, 
-          annual: true 
-        }
-      ]
-    }
-  ]
+        {
+          name: "Annual Strategy Session",
+          tooltip:
+            "One-on-one call with practice advisor to review goals and growth plans",
+          free: false,
+          premium: false,
+          annual: true,
+        },
+      ],
+    },
+  ];
 
   const getPrice = (plan) => {
-    if (plan.id === 'free') return 0
-    if (plan.id === 'annual') {
-      return billingCycle === 'monthly' ? plan.monthlyPrice : plan.annualPrice
+    if (plan.id === "free") return 0;
+    if (plan.id === "annual") {
+      return billingCycle === "monthly" ? plan.monthlyPrice : plan.annualPrice;
     }
-    return billingCycle === 'monthly' ? plan.monthlyPrice : plan.annualPrice
-  }
+    return billingCycle === "monthly" ? plan.monthlyPrice : plan.annualPrice;
+  };
 
   const getPriceDisplay = (plan) => {
-    if (plan.id === 'free') {
-      return { price: '$0', period: '/month' }
+    if (plan.id === "free") {
+      return { price: "$0", period: "/month" };
     }
-    if (plan.id === 'annual') {
-      return { price: '$777', period: '/year' }
+    if (plan.id === "annual") {
+      return { price: "$777", period: "/year" };
     }
-    if (billingCycle === 'annual') {
-      return { price: '$' + plan.annualPrice, period: '/year' }
+    if (billingCycle === "annual") {
+      return { price: "$" + plan.annualPrice, period: "/year" };
     }
-    return { price: '$' + plan.monthlyPrice, period: '/month' }
-  }
+    return { price: "$" + plan.monthlyPrice, period: "/month" };
+  };
 
   const handleCTAClick = (plan) => {
-    if (plan.ctaAction === 'signup') {
-      window.location.href = '/quiz'
+    if (plan.ctaAction === "signup") {
+      window.location.href = "/quiz";
     } else {
-      window.open('https://skool.com/aba/plans', '_blank', 'noopener,noreferrer')
+      window.open(
+        "https://skool.com/aba/plans",
+        "_blank",
+        "noopener,noreferrer",
+      );
     }
-  }
+  };
 
   const renderCellValue = (value) => {
-    if (typeof value === 'boolean') {
+    if (typeof value === "boolean") {
       return value ? (
         <Check className="w-5 h-5 text-green-600 mx-auto" />
       ) : (
         <X className="w-5 h-5 text-gray-300 mx-auto" />
-      )
+      );
     }
-    return <span className="text-sm text-gray-700">{value}</span>
-  }
+    return <span className="text-sm text-gray-700">{value}</span>;
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <div className="bg-white border-b border-gray-200 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2 text-center">Select your plan</h1>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2 text-center">
+            Select your plan
+          </h1>
           <p className="text-lg text-gray-600 text-center">
             Choose the plan that fits your practice goals
           </p>
@@ -403,21 +440,21 @@ export default function PricingPage() {
         <div className="flex justify-center mb-12">
           <div className="inline-flex items-center bg-white border border-gray-200 rounded-lg p-1">
             <button
-              onClick={() => setBillingCycle('monthly')}
+              onClick={() => setBillingCycle("monthly")}
               className={`px-6 py-2 rounded-md text-sm font-semibold transition ${
-                billingCycle === 'monthly'
-                  ? 'bg-gray-900 text-white'
-                  : 'text-gray-700 hover:text-gray-900'
+                billingCycle === "monthly"
+                  ? "bg-gray-900 text-white"
+                  : "text-gray-700 hover:text-gray-900"
               }`}
             >
               Monthly
             </button>
             <button
-              onClick={() => setBillingCycle('annual')}
+              onClick={() => setBillingCycle("annual")}
               className={`px-6 py-2 rounded-md text-sm font-semibold transition flex items-center gap-2 ${
-                billingCycle === 'annual'
-                  ? 'bg-gray-900 text-white'
-                  : 'text-gray-700 hover:text-gray-900'
+                billingCycle === "annual"
+                  ? "bg-gray-900 text-white"
+                  : "text-gray-700 hover:text-gray-900"
               }`}
             >
               Yearly
@@ -431,16 +468,16 @@ export default function PricingPage() {
         {/* Pricing Cards */}
         <div className="grid md:grid-cols-3 gap-8 mb-16">
           {plans.map((plan) => {
-            const { price, period } = getPriceDisplay(plan)
-            const isCurrentPlan = user && plan.id === userTier
+            const { price, period } = getPriceDisplay(plan);
+            const isCurrentPlan = user && plan.id === userTier;
 
             return (
               <div
                 key={plan.id}
                 className={`bg-white rounded-xl border-2 p-8 transition-all hover:shadow-xl hover:border-[#f8d481] relative ${
-                  plan.badge === 'Most Popular'
-                    ? 'border-[#f8d481] shadow-md'
-                    : 'border-gray-200'
+                  plan.badge === "Most Popular"
+                    ? "border-[#f8d481] shadow-md"
+                    : "border-gray-200"
                 }`}
               >
                 {/* Badge */}
@@ -454,18 +491,24 @@ export default function PricingPage() {
 
                 {/* Plan Name */}
                 <div className="text-center mb-6">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">{plan.name}</h3>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                    {plan.name}
+                  </h3>
                   <p className="text-sm text-gray-600">{plan.description}</p>
                 </div>
 
                 {/* Price */}
                 <div className="text-center mb-8">
                   <div className="flex items-baseline justify-center mb-1">
-                    <span className="text-5xl font-bold text-gray-900">{price}</span>
+                    <span className="text-5xl font-bold text-gray-900">
+                      {price}
+                    </span>
                     <span className="text-gray-600 text-lg ml-1">{period}</span>
                   </div>
-                  {plan.id === 'annual' && billingCycle === 'annual' && (
-                    <p className="text-sm text-gray-500">~$65/month billed annually</p>
+                  {plan.id === "annual" && billingCycle === "annual" && (
+                    <p className="text-sm text-gray-500">
+                      ~$65/month billed annually
+                    </p>
                   )}
                 </div>
 
@@ -491,16 +534,16 @@ export default function PricingPage() {
                   <button
                     onClick={() => handleCTAClick(plan)}
                     className={`w-full py-3 rounded-lg font-semibold transition ${
-                      plan.badge === 'Most Popular'
-                        ? 'bg-[#f8d481] text-gray-900 hover:bg-[#f5c961]'
-                        : 'bg-gray-900 text-white hover:bg-gray-800'
+                      plan.badge === "Most Popular"
+                        ? "bg-[#f8d481] text-gray-900 hover:bg-[#f5c961]"
+                        : "bg-gray-900 text-white hover:bg-gray-800"
                     }`}
                   >
                     {plan.cta}
                   </button>
                 )}
               </div>
-            )
+            );
           })}
         </div>
 
@@ -509,8 +552,10 @@ export default function PricingPage() {
           <a
             href="#faq"
             onClick={(e) => {
-              e.preventDefault()
-              document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              e.preventDefault();
+              document
+                .getElementById("faq")
+                ?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
             className="text-gray-600 hover:text-gray-900 transition text-sm font-medium inline-flex items-center gap-1"
           >
@@ -519,9 +564,14 @@ export default function PricingPage() {
         </div>
 
         {/* Comparison Table */}
-        <div id="comparison" className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div
+          id="comparison"
+          className="bg-white rounded-xl border border-gray-200 overflow-hidden"
+        >
           <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
-            <h2 className="text-xl font-bold text-gray-900">Compare our plans</h2>
+            <h2 className="text-xl font-bold text-gray-900">
+              Compare our plans
+            </h2>
             <p className="text-sm text-gray-600 mt-1">
               Detailed feature breakdown across all tiers
             </p>
@@ -575,7 +625,9 @@ export default function PricingPage() {
                                 </div>
                               </div>
                             ) : (
-                              <span className="text-sm text-gray-900">{feature.name}</span>
+                              <span className="text-sm text-gray-900">
+                                {feature.name}
+                              </span>
                             )}
                           </div>
                         </td>
@@ -608,40 +660,104 @@ export default function PricingPage() {
         </div>
 
         {/* FAQ Section */}
-        <div id="faq" className="mt-16 bg-white rounded-xl border border-gray-200 p-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">Frequently Asked Questions</h2>
+        <div
+          id="faq"
+          className="mt-16 bg-white rounded-xl border border-gray-200 p-8"
+        >
+          <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">
+            Frequently Asked Questions
+          </h2>
           <div className="space-y-6 max-w-3xl mx-auto">
             <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">What's included in the free tier?</h3>
-              <p className="text-gray-600">You get complete access to the Parent Coaching dashboard with revenue calculators, client capacity planning tools, and the full Practice Launch Toolkit (22 actionable setup steps). This gives you everything needed to launch one specific practice model.</p>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                What's included in the free tier?
+              </h3>
+              <p className="text-gray-600">
+                You get complete access to the Parent Coaching dashboard with
+                revenue calculators, client capacity planning tools, and the
+                full Practice Launch Toolkit (22 actionable setup steps). This
+                gives you everything needed to launch one specific practice
+                model.
+              </p>
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Can I upgrade or downgrade anytime?</h3>
-              <p className="text-gray-600">Yes! You can upgrade to Premium or Annual plans at any time. If you downgrade, you'll retain access to premium features until the end of your billing period, then automatically switch to the free tier.</p>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                Can I upgrade or downgrade anytime?
+              </h3>
+              <p className="text-gray-600">
+                Yes! You can upgrade to Premium or Annual plans at any time. If
+                you downgrade, you'll retain access to premium features until
+                the end of your billing period, then automatically switch to the
+                free tier.
+              </p>
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">What's the difference between Premium and Annual plans?</h3>
-              <p className="text-gray-600">Both plans include all 6 practice model dashboards, 100+ templates, CEU Tracker, and compliance tools. Annual adds faster support (12-hour response), a dedicated account manager, priority feature requests, and an annual strategy session—all while saving 25% compared to monthly billing.</p>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                What's the difference between Premium and Annual plans?
+              </h3>
+              <p className="text-gray-600">
+                Both plans include all 6 practice model dashboards, 100+
+                templates, CEU Tracker, and compliance tools. Annual adds faster
+                support (12-hour response), a dedicated account manager,
+                priority feature requests, and an annual strategy session—all
+                while saving 25% compared to monthly billing.
+              </p>
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Do you offer refunds?</h3>
-              <p className="text-gray-600">We offer a 14-day money-back guarantee on all paid plans. If you're not satisfied, contact support within 14 days of purchase for a full refund, no questions asked.</p>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                Do you offer refunds?
+              </h3>
+              <p className="text-gray-600">
+                We offer a 14-day money-back guarantee on all paid plans. If
+                you're not satisfied, contact support within 14 days of purchase
+                for a full refund, no questions asked.
+              </p>
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">How does the Practice Launch Toolkit work?</h3>
-              <p className="text-gray-600">The toolkit breaks down practice setup into 5 essential categories: LLC formation, business banking, insurance, BCBA licensing, and telehealth setup. Each category includes state-specific checklists, vendor recommendations, and step-by-step guides. It's available to all users, free and paid.</p>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                How does the Practice Launch Toolkit work?
+              </h3>
+              <p className="text-gray-600">
+                The toolkit breaks down practice setup into 5 essential
+                categories: LLC formation, business banking, insurance, BCBA
+                licensing, and telehealth setup. Each category includes
+                state-specific checklists, vendor recommendations, and
+                step-by-step guides. It's available to all users, free and paid.
+              </p>
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Can I access templates without upgrading?</h3>
-              <p className="text-gray-600">Templates (contracts, emails, SOPs, forms) are premium-only. The free tier focuses on decision-making tools and the launch toolkit, while premium unlocks operational resources to run your practice.</p>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                Can I access templates without upgrading?
+              </h3>
+              <p className="text-gray-600">
+                Templates (contracts, emails, SOPs, forms) are premium-only. The
+                free tier focuses on decision-making tools and the launch
+                toolkit, while premium unlocks operational resources to run your
+                practice.
+              </p>
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Is the BCBA Community included in all plans?</h3>
-              <p className="text-gray-600">Yes! All paid plans (Premium and Annual) include access to our private community of 1,200+ independent BCBAs. Free tier users can upgrade anytime to join.</p>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                Is the BCBA Community included in all plans?
+              </h3>
+              <p className="text-gray-600">
+                Yes! All paid plans (Premium and Annual) include access to our
+                private community of 1,200+ independent BCBAs. Free tier users
+                can upgrade anytime to join.
+              </p>
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">What if I want to explore multiple practice models?</h3>
-              <p className="text-gray-600">The free tier gives you full depth on Parent Coaching so you can see how our dashboards work. If you want to compare all 6 practice models (Consulting, Clinical Supervision, Product Development, Training & Workshops, Research), you'll need Premium or Annual to access their complete dashboards and widgets.</p>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                What if I want to explore multiple practice models?
+              </h3>
+              <p className="text-gray-600">
+                The free tier gives you full depth on Parent Coaching so you can
+                see how our dashboards work. If you want to compare all 6
+                practice models (Consulting, Clinical Supervision, Product
+                Development, Training & Workshops, Research), you'll need
+                Premium or Annual to access their complete dashboards and
+                widgets.
+              </p>
             </div>
           </div>
         </div>
@@ -652,11 +768,12 @@ export default function PricingPage() {
             Ready to Build Your Independent Practice?
           </h3>
           <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-            Join BCBAs launching successful practices. Start free or unlock everything.
+            Join BCBAs launching successful practices. Start free or unlock
+            everything.
           </p>
           <button
             onClick={() => {
-              window.scrollTo({ top: 0, behavior: 'smooth' })
+              window.scrollTo({ top: 0, behavior: "smooth" });
             }}
             className="inline-block px-8 py-3 bg-[#f8d481] text-gray-900 font-semibold rounded-lg hover:bg-[#f5c961] transition"
           >
@@ -665,5 +782,5 @@ export default function PricingPage() {
         </div>
       </div>
     </div>
-  )
+  );
 }

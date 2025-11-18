@@ -1,4 +1,5 @@
 # BUILD ABA COMMUNITY SIGNALS SYSTEM
+
 ## IdeaBrowser-Style Intelligence for BCBA Revenue Tracks
 
 ---
@@ -8,6 +9,7 @@
 This document provides the complete structure, design, copy, and implementation guide for Community Signals widgets across Build ABA's 6 revenue tracks. Modeled after IdeaBrowser's community analysis approach, this system helps BCBAs discover where their ideal clients congregate online and how to engage ethically and compliantly.
 
 **What you're getting:**
+
 1. Dashboard widget design (overview card)
 2. Individual track page community signals sections
 3. Platform-specific engagement strategies
@@ -19,16 +21,19 @@ This document provides the complete structure, design, copy, and implementation 
 ## ðŸŽ¯ WIDGET ARCHITECTURE
 
 ### Level 1: Dashboard Overview Widget (All Tracks)
+
 **Location:** `/dashboard` or track comparison page  
 **Purpose:** Quick snapshot of community presence across all 6 tracks  
 **Format:** Scorecard with platform counts
 
 ### Level 2: Track Dashboard Widget (Per Track)
+
 **Location:** `/track/[track-name]/` (e.g., `/track/parent-coaching/`)  
 **Purpose:** High-level community engagement overview for this specific track  
 **Format:** 4-platform summary card (Reddit, Facebook, YouTube, Other)
 
 ### Level 3: Full Community Signals Page (Per Track)
+
 **Location:** `/track/[track-name]/community-signals`  
 **Purpose:** Deep-dive analysis mirroring IdeaBrowser's structure  
 **Format:** Multi-section analysis page with actionable strategies
@@ -92,6 +97,7 @@ This document provides the complete structure, design, copy, and implementation 
 ```
 
 **Implementation Notes:**
+
 - Each track links to `/track/[track-name]/community-signals`
 - Score (X/10) represents overall community signal strength
 - Member counts aggregated from Perplexity research
@@ -133,6 +139,7 @@ This document provides the complete structure, design, copy, and implementation 
 ```
 
 **Copy Specifications:**
+
 - **Headline:** "Community Signals" + Score (X/10)
 - **Subhead:** "Analysis of community engagement across platforms"
 - **Platform Cards:** Icon + Score + Member count + Top 2 communities
@@ -143,9 +150,11 @@ This document provides the complete structure, design, copy, and implementation 
 ## ðŸ“– FULL COMMUNITY SIGNALS PAGE (LEVEL 3)
 
 ### URL Structure
+
 `/track/[track-name]/community-signals`
 
 Examples:
+
 - `/track/parent-coaching/community-signals`
 - `/track/educator-pd/community-signals`
 - `/track/obm-consulting/community-signals`
@@ -178,7 +187,7 @@ strong demand for BCBA-led parent coaching. Key findings:
 â€¢ Reddit communities show high engagement around feeding,
   sleep, toilet training, and aggression management
 â€¢ Facebook groups demonstrate acute pain points with 1M+
-  members seeking daily support and strategies  
+  members seeking daily support and strategies
 â€¢ YouTube reveals content gap in personalized, evidence-based
   parent training vs. generic advice
 â€¢ Parents frustrated with therapy waitlists and insurance
@@ -1235,6 +1244,7 @@ Immediate referral source for complementary services
 ### Phase 1: Data Collection & Validation (Week 1-2)
 
 **Tasks:**
+
 1. âœ… Review Perplexity research (COMPLETED - provided)
 2. â¬œ Manual validation of top 10 communities per track
 3. â¬œ Update member counts and engagement metrics
@@ -1242,6 +1252,7 @@ Immediate referral source for complementary services
 5. â¬œ Document compliance rules for each platform
 
 **Deliverables:**
+
 - Validated community data spreadsheet
 - Compliance guidelines per platform
 - Example pain point library
@@ -1254,6 +1265,7 @@ Immediate referral source for complementary services
 **Build CMS Collection: `CommunitySignals`**
 
 **Fields:**
+
 1. `trackCode` (text) - Links to parent track (PC, EDU, OBM, etc.)
 2. `platform` (option set) - Reddit, Facebook, YouTube, LinkedIn, Other
 3. `communityName` (text) - Specific community name
@@ -1272,6 +1284,7 @@ Immediate referral source for complementary services
 **Additional CMS Collection: `CommunitySegments`**
 
 **Fields:**
+
 1. `trackCode` (text)
 2. `segmentName` (text) - e.g., "Overwhelmed Autism Parents"
 3. `painPoints` (long text)
@@ -1284,12 +1297,14 @@ Immediate referral source for complementary services
 ### Phase 3: Dashboard Widget Build (Week 3-4)
 
 **Create Components:**
+
 1. Level 1 widget: All-tracks overview (dashboard homepage)
 2. Level 2 widget: Per-track summary cards
 3. Platform score badges (Reddit 8/10, Facebook 7/10, etc.)
 4. "View detailed breakdown" CTA buttons
 
 **Design Requirements:**
+
 - Match IdeaBrowser's clean, scannable card layout
 - Use platform icons (Reddit logo, FB logo, YouTube logo)
 - Score visualization (X/10 with color coding)
@@ -1301,6 +1316,7 @@ Immediate referral source for complementary services
 ### Phase 4: Full Analysis Pages (Week 4-6)
 
 **Build Pages:**
+
 1. `/track/[track-name]/community-signals` (main page)
 2. Expandable sections for each platform
 3. Individual community cards with all metadata
@@ -1310,6 +1326,7 @@ Immediate referral source for complementary services
 7. Citations and sources footer
 
 **Copy Requirements:**
+
 - All 6 tracks need full pages (PC, EDU, OBM, TH, SUP, AS)
 - Each platform needs detailed analysis
 - 3-5 community segments per track
@@ -1321,6 +1338,7 @@ Immediate referral source for complementary services
 ### Phase 5: Compliance Review (Week 6)
 
 **Tasks:**
+
 1. â¬œ BACB ethics review of all engagement tactics
 2. â¬œ Legal review of community participation guidelines
 3. â¬œ Create decline scripts for boundary scenarios
@@ -1328,6 +1346,7 @@ Immediate referral source for complementary services
 5. â¬œ Add compliance disclaimers to all pages
 
 **Deliverables:**
+
 - Ethical Community Engagement Guide (PDF)
 - Platform-specific decline scripts
 - Compliance checklist for Build ABA members
@@ -1338,6 +1357,7 @@ Immediate referral source for complementary services
 ### Phase 6: Testing & Launch (Week 7-8)
 
 **Tasks:**
+
 1. â¬œ User testing with 5-10 BCBAs
 2. â¬œ A/B test different CTA copy
 3. â¬œ Mobile responsiveness check
@@ -1345,6 +1365,7 @@ Immediate referral source for complementary services
 5. â¬œ Analytics tracking setup
 
 **Launch Checklist:**
+
 - [ ] All 6 track pages complete
 - [ ] CMS fully populated
 - [ ] Compliance reviewed and approved
@@ -1359,6 +1380,7 @@ Immediate referral source for complementary services
 ### âœ… COMPLETE (From Perplexity Research)
 
 **Parent Coaching (PC):**
+
 - Reddit communities identified (5 communities, 2.6M+ members)
 - Facebook groups documented (7 groups, 1M+ members)
 - YouTube channels analyzed (8 channels, engagement data)
@@ -1366,17 +1388,20 @@ Immediate referral source for complementary services
 - Engagement opportunities outlined
 
 **Educator PD (EDU):**
+
 - Reddit communities identified
 - Facebook groups documented
 - YouTube channels analyzed
 - Professional associations listed
 
 **OBM Consulting (OBM):**
+
 - Reddit communities identified
 - LinkedIn groups documented
 - Professional networks outlined
 
 **Clinical tracks (TH, SUP, AS):**
+
 - Reddit communities identified
 - Facebook groups documented
 - YouTube channels analyzed
@@ -1387,15 +1412,19 @@ Immediate referral source for complementary services
 ### âš ï¸ NEEDS VALIDATION
 
 **All Tracks:**
+
 1. **Current member counts** - Many counts are estimates or outdated
+
    - ACTION: Manual verification needed for top 10 communities per track
    - TIME: 2-3 hours per track
 
 2. **Engagement metrics** - Need post frequency, comment rates, daily active users
+
    - ACTION: Monitor communities for 7 days to establish baselines
    - TIME: 1 week observation period
 
 3. **Moderator rules** - Detailed posting guidelines and restrictions
+
    - ACTION: Screenshot community rules for each top community
    - TIME: 1-2 hours per track
 
@@ -1408,9 +1437,10 @@ Immediate referral source for complementary services
 ### âŒ MISSING DATA (Critical Gaps)
 
 **1. LinkedIn Groups Specifics**
+
 - **What's Missing:** Exact group names, member counts, activity levels
 - **Why It Matters:** LinkedIn is primary B2B channel for EDU and OBM tracks
-- **ACTION NEEDED:** 
+- **ACTION NEEDED:**
   - Search LinkedIn for: "special education teachers," "school administrators," "autism workplace," "BCBA networking"
   - Document top 10 groups with metadata
   - Analyze posting rules and engagement opportunities
@@ -1418,6 +1448,7 @@ Immediate referral source for complementary services
 - **PRIORITY:** HIGH for EDU and OBM tracks
 
 **2. Therapy Provider Networks**
+
 - **What's Missing:** Formal referral networks, professional associations, conferences
 - **Why It Matters:** Critical partnership opportunities for all tracks
 - **ACTION NEEDED:**
@@ -1428,6 +1459,7 @@ Immediate referral source for complementary services
 - **PRIORITY:** MEDIUM (helpful but not critical for MVP)
 
 **3. Local/Regional Data**
+
 - **What's Missing:** City-specific groups, regional support organizations
 - **Why It Matters:** BCBAs need local market intelligence
 - **ACTION NEEDED:**
@@ -1438,6 +1470,7 @@ Immediate referral source for complementary services
 - **PRIORITY:** MEDIUM (nice-to-have for V2)
 
 **4. Competitor Analysis**
+
 - **What's Missing:** How other BCBAs are engaging in these communities
 - **Why It Matters:** Learn from what works, avoid saturated spaces
 - **ACTION NEEDED:**
@@ -1448,6 +1481,7 @@ Immediate referral source for complementary services
 - **PRIORITY:** MEDIUM (valuable for strategy but not blocking)
 
 **5. Content Performance Data**
+
 - **What's Missing:** What types of posts get most engagement
 - **Why It Matters:** Optimize content strategy for each platform
 - **ACTION NEEDED:**
@@ -1458,6 +1492,7 @@ Immediate referral source for complementary services
 - **PRIORITY:** MEDIUM (V2 optimization)
 
 **6. Community Sentiment Analysis**
+
 - **What's Missing:** How communities feel about ABA, BCBAs, paid services
 - **Why It Matters:** Tailor messaging and approach per community
 - **ACTION NEEDED:**
@@ -1474,6 +1509,7 @@ Immediate referral source for complementary services
 ### IMMEDIATE (Do Before Launch)
 
 **1. Validate Top Communities (Priority: CRITICAL)**
+
 - Visit top 3 communities per platform per track
 - Screenshot rules and moderator guidelines
 - Verify current member counts
@@ -1482,6 +1518,7 @@ Immediate referral source for complementary services
 - **ASSIGNEE:** You or VA
 
 **2. LinkedIn Group Research (Priority: HIGH)**
+
 - Search and document top 10 LinkedIn groups per track
 - Join groups and observe for 1 week
 - Document posting rules and activity levels
@@ -1489,6 +1526,7 @@ Immediate referral source for complementary services
 - **ASSIGNEE:** You
 
 **3. ABA Sentiment Analysis (Priority: HIGH)**
+
 - Search each community for "ABA" mentions
 - Document positive/negative sentiment ratio
 - Create messaging guidelines per community
@@ -1500,6 +1538,7 @@ Immediate referral source for complementary services
 ### SHORT-TERM (Within 30 Days)
 
 **4. Competitor BCBA Analysis**
+
 - Identify 10 BCBAs active in target communities
 - Analyze their content and engagement
 - Document what works and what doesn't
@@ -1507,6 +1546,7 @@ Immediate referral source for complementary services
 - **ASSIGNEE:** You or marketing specialist
 
 **5. Content Performance Research**
+
 - Analyze top 50 posts per platform
 - Create content performance matrix
 - Build content calendar templates
@@ -1518,6 +1558,7 @@ Immediate referral source for complementary services
 ### LONG-TERM (V2 Features)
 
 **6. Local Market Intelligence**
+
 - Build Chicago market example
 - Create replicable research template
 - Offer as premium Build ABA feature
@@ -1525,6 +1566,7 @@ Immediate referral source for complementary services
 - **ASSIGNEE:** Future hire or consultant
 
 **7. Partnership Opportunity Research**
+
 - Map therapy provider networks
 - Research professional associations
 - Document collaboration models
@@ -1538,6 +1580,7 @@ Immediate referral source for complementary services
 If you want to fill gaps using Perplexity, use these prompts:
 
 ### LinkedIn Groups Research
+
 ```
 Find the top 10 most active LinkedIn groups for:
 1. Special education teachers and administrators
@@ -1555,6 +1598,7 @@ For each group, provide:
 ```
 
 ### ABA Sentiment Analysis
+
 ```
 Analyze sentiment toward ABA therapy and BCBAs in:
 - r/Autism_Parenting
@@ -1570,6 +1614,7 @@ For each community, provide:
 ```
 
 ### Content Performance Research
+
 ```
 What types of posts get the most engagement in autism
 parent communities on Reddit and Facebook?
@@ -1589,6 +1634,7 @@ Provide top 10 highest-performing post patterns.
 ## âœ… FINAL DELIVERABLES CHECKLIST
 
 ### Design & Structure
+
 - [ ] Dashboard overview widget (all tracks)
 - [ ] 6 track-specific summary widgets
 - [ ] 6 full community signals pages
@@ -1598,6 +1644,7 @@ Provide top 10 highest-performing post patterns.
 - [ ] Partnership opportunity briefs
 
 ### Content & Copy
+
 - [ ] 100+ community profiles (across all platforms and tracks)
 - [ ] 18+ community segments (3 per track)
 - [ ] 24+ content strategies (4 per track)
@@ -1606,6 +1653,7 @@ Provide top 10 highest-performing post patterns.
 - [ ] Compliance notes for each community
 
 ### CMS & Technical
+
 - [ ] CMS collection: CommunitySignals (14 fields)
 - [ ] CMS collection: CommunitySegments (6 fields)
 - [ ] CSV imports for initial data population
@@ -1614,6 +1662,7 @@ Provide top 10 highest-performing post patterns.
 - [ ] Analytics tracking setup
 
 ### Compliance & Ethics
+
 - [ ] BACB ethics review completed
 - [ ] Community engagement guidelines
 - [ ] Platform-specific decline scripts
@@ -1621,6 +1670,7 @@ Provide top 10 highest-performing post patterns.
 - [ ] Compliance training module for Build ABA members
 
 ### Research & Validation
+
 - [ ] Top 10 communities validated per track
 - [ ] Member counts verified (Q4 2025)
 - [ ] Moderator rules documented
@@ -1632,18 +1682,22 @@ Provide top 10 highest-performing post patterns.
 ## ðŸŽ¯ SUCCESS METRICS
 
 ### User Engagement
+
 - **Goal:** 60%+ of track dashboard visitors click Community Signals widget
 - **Measure:** Track click-through rate via analytics
 
 ### Time on Page
+
 - **Goal:** Average 4+ minutes on community signals pages
 - **Measure:** Google Analytics time-on-page metric
 
 ### Lead Generation
+
 - **Goal:** 20%+ of community signals visitors opt into Build ABA Skool
 - **Measure:** Conversion rate from page to email capture
 
 ### Member Utilization
+
 - **Goal:** 40%+ of Build ABA members report using community engagement tactics
 - **Measure:** Member survey quarterly
 
@@ -1651,14 +1705,14 @@ Provide top 10 highest-performing post patterns.
 
 ## ðŸ“… TIMELINE SUMMARY
 
-| Phase | Duration | Key Deliverable |
-|-------|----------|----------------|
-| Data Collection & Validation | Week 1-2 | Validated community database |
-| CMS Structure Setup | Week 2-3 | CMS collections configured |
-| Dashboard Widget Build | Week 3-4 | Level 1 & 2 widgets live |
-| Full Analysis Pages | Week 4-6 | All 6 track pages complete |
-| Compliance Review | Week 6 | Ethics guide + decline scripts |
-| Testing & Launch | Week 7-8 | Public launch |
+| Phase                        | Duration | Key Deliverable                |
+| ---------------------------- | -------- | ------------------------------ |
+| Data Collection & Validation | Week 1-2 | Validated community database   |
+| CMS Structure Setup          | Week 2-3 | CMS collections configured     |
+| Dashboard Widget Build       | Week 3-4 | Level 1 & 2 widgets live       |
+| Full Analysis Pages          | Week 4-6 | All 6 track pages complete     |
+| Compliance Review            | Week 6   | Ethics guide + decline scripts |
+| Testing & Launch             | Week 7-8 | Public launch                  |
 
 **TOTAL:** 6-8 weeks to full implementation
 

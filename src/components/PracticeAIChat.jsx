@@ -1,84 +1,85 @@
-import { useState, useEffect } from 'react'
-import { Lock, Send, Sparkles } from 'lucide-react'
-import { useAuth } from '../contexts/AuthContext'
-import { sendChatMessage, getChatHistory } from '../lib/db/practiceAIChat'
+import { useState, useEffect } from "react";
+import { Lock, Send, Sparkles } from "lucide-react";
+import { useAuth } from "../contexts/AuthContext";
+import { sendChatMessage, getChatHistory } from "../lib/db/practiceAIChat";
 
 const POPULAR_QUESTIONS = [
-  'What are the LLC formation requirements in my state?',
-  'How do I get business insurance as a BCBA?',
-  'What banking setup do I need for my practice?',
-  'Which licenses do I need to start?',
-]
+  "What are the LLC formation requirements in my state?",
+  "How do I get business insurance as a BCBA?",
+  "What banking setup do I need for my practice?",
+  "Which licenses do I need to start?",
+];
 
 export default function PracticeAIChat() {
-  const { user, userTier } = useAuth()
-  const [messages, setMessages] = useState([])
-  const [inputValue, setInputValue] = useState('')
-  const [isLoading, setIsLoading] = useState(false)
-  const [chatId, setChatId] = useState(null)
-  const isPremium = userTier === 'paid'
+  const { user, userTier } = useAuth();
+  const [messages, setMessages] = useState([]);
+  const [inputValue, setInputValue] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [chatId, setChatId] = useState(null);
+  const isPremium = userTier === "paid";
 
   useEffect(() => {
     if (isPremium && user) {
-      loadChatHistory()
+      loadChatHistory();
     }
-  }, [isPremium, user])
+  }, [isPremium, user]);
 
   const loadChatHistory = async () => {
     try {
-      const history = await getChatHistory(user.id)
+      const history = await getChatHistory(user.id);
       if (history && history.messages) {
-        setMessages(history.messages)
-        setChatId(history.id)
+        setMessages(history.messages);
+        setChatId(history.id);
       }
     } catch (error) {
-      console.error('Failed to load chat history:', error)
+      console.error("Failed to load chat history:", error);
     }
-  }
+  };
 
   const handleSendMessage = async (messageText = inputValue) => {
-    if (!messageText.trim() || isLoading) return
+    if (!messageText.trim() || isLoading) return;
 
-    const userMessage = { role: 'user', content: messageText }
-    setMessages(prev => [...prev, userMessage])
-    setInputValue('')
-    setIsLoading(true)
+    const userMessage = { role: "user", content: messageText };
+    setMessages((prev) => [...prev, userMessage]);
+    setInputValue("");
+    setIsLoading(true);
 
     try {
-      const response = await sendChatMessage(messageText, chatId)
-      
-      const assistantMessage = { role: 'assistant', content: response.message }
-      setMessages(prev => [...prev, assistantMessage])
-      
+      const response = await sendChatMessage(messageText, chatId);
+
+      const assistantMessage = { role: "assistant", content: response.message };
+      setMessages((prev) => [...prev, assistantMessage]);
+
       if (!chatId) {
-        setChatId(response.chatId)
+        setChatId(response.chatId);
       }
     } catch (error) {
-      console.error('Error sending message:', error)
-      
-      if (error.message === 'PREMIUM_REQUIRED') {
+      console.error("Error sending message:", error);
+
+      if (error.message === "PREMIUM_REQUIRED") {
         const errorMessage = {
-          role: 'assistant',
-          content: 'This feature requires a premium membership. Please upgrade to continue.',
-        }
-        setMessages(prev => [...prev, errorMessage])
+          role: "assistant",
+          content:
+            "This feature requires a premium membership. Please upgrade to continue.",
+        };
+        setMessages((prev) => [...prev, errorMessage]);
       } else {
         const errorMessage = {
-          role: 'assistant',
-          content: 'Sorry, I encountered an error. Please try again.',
-        }
-        setMessages(prev => [...prev, errorMessage])
+          role: "assistant",
+          content: "Sorry, I encountered an error. Please try again.",
+        };
+        setMessages((prev) => [...prev, errorMessage]);
       }
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
-  }
+  };
 
   const handleQuestionClick = (question) => {
     if (isPremium) {
-      handleSendMessage(question)
+      handleSendMessage(question);
     }
-  }
+  };
 
   // FREE USER VIEW - Locked State (matches template card design)
   if (!isPremium) {
@@ -97,12 +98,15 @@ export default function PracticeAIChat() {
         </h3>
 
         <p className="text-sm text-gray-600 mb-4">
-          Get instant answers about LLC formation, compliance, insurance, banking, and licensing
+          Get instant answers about LLC formation, compliance, insurance,
+          banking, and licensing
         </p>
 
         {/* Popular Questions */}
         <div className="mb-4">
-          <p className="text-xs font-medium text-gray-500 mb-2">POPULAR QUESTIONS</p>
+          <p className="text-xs font-medium text-gray-500 mb-2">
+            POPULAR QUESTIONS
+          </p>
           <div className="space-y-2">
             {POPULAR_QUESTIONS.map((question, index) => (
               <div
@@ -132,7 +136,7 @@ export default function PracticeAIChat() {
           </a>
         </div>
       </div>
-    )
+    );
   }
 
   // PREMIUM USER VIEW - Clean chat interface
@@ -160,13 +164,13 @@ export default function PracticeAIChat() {
           {messages.map((msg, index) => (
             <div
               key={index}
-              className={`mb-3 last:mb-0 ${msg.role === 'user' ? 'text-right' : 'text-left'}`}
+              className={`mb-3 last:mb-0 ${msg.role === "user" ? "text-right" : "text-left"}`}
             >
               <div
                 className={`inline-block max-w-[85%] p-2.5 rounded text-sm ${
-                  msg.role === 'user'
-                    ? 'bg-gray-900 text-white'
-                    : 'bg-white border border-gray-200 text-gray-900'
+                  msg.role === "user"
+                    ? "bg-gray-900 text-white"
+                    : "bg-white border border-gray-200 text-gray-900"
                 }`}
               >
                 {msg.content}
@@ -193,7 +197,7 @@ export default function PracticeAIChat() {
           type="text"
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
-          onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+          onKeyPress={(e) => e.key === "Enter" && handleSendMessage()}
           placeholder="Ask a question..."
           className="flex-1 px-3 py-2 text-sm border border-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
           disabled={isLoading}
@@ -210,7 +214,9 @@ export default function PracticeAIChat() {
       {/* Popular Questions (show when no messages) */}
       {messages.length === 0 && (
         <div>
-          <p className="text-xs font-medium text-gray-500 mb-2">POPULAR QUESTIONS</p>
+          <p className="text-xs font-medium text-gray-500 mb-2">
+            POPULAR QUESTIONS
+          </p>
           <div className="space-y-2">
             {POPULAR_QUESTIONS.map((question, index) => (
               <button
@@ -226,9 +232,7 @@ export default function PracticeAIChat() {
       )}
 
       {/* Footer */}
-      <p className="text-xs text-gray-400 text-center mt-4">
-        Powered by AI
-      </p>
+      <p className="text-xs text-gray-400 text-center mt-4">Powered by AI</p>
     </div>
-  )
+  );
 }
