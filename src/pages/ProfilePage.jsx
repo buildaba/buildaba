@@ -4,6 +4,7 @@ import { useAuth } from '../contexts/AuthContext'
 import { useQuizResponses, useSaveQuizData } from '../hooks/useUserData'
 import { calculateStrategicTrackScores, mapProfileToStrategicAnswers } from '../utils/strategicScoring'
 import { ChevronLeft, Save, Check } from 'lucide-react'
+import { SkeletonDashboard } from '../components/SkeletonLoader'
 
 const hoursPerWeekOptions = [
   { text: 'Less than 5 hours/week (side project)', value: '<5' },
@@ -204,11 +205,7 @@ export default function ProfilePage() {
   }
 
   if (loading) {
-    return (
-      <div className="flex items-center justify-center py-12">
-        <div className="w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin"></div>
-      </div>
-    )
+    return <SkeletonDashboard />
   }
 
   return (
