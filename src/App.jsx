@@ -26,6 +26,9 @@ import CommunityPage from "./pages/CommunityPage";
 import SettingsPage from "./pages/SettingsPage";
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
+import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
+import TermsOfServicePage from "./pages/TermsOfServicePage";
+import BACBEthicsPage from "./pages/BACBEthicsPage";
 
 function App() {
   return (
@@ -64,6 +67,9 @@ function App() {
         <Route path="features" element={<FeaturesPage />} />
         <Route path="community" element={<CommunityPage />} />
         <Route path="settings" element={<SettingsPage />} />
+        <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="terms-of-service" element={<TermsOfServicePage />} />
+        <Route path="bacb-ethics" element={<BACBEthicsPage />} />
       </Route>
     </Routes>
   );
