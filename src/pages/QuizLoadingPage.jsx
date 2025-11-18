@@ -1,8 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
-import { saveQuizResponses, saveTrackScores, saveProgress } from '../lib/db/quiz'
-import { calculateTrackScores, getQuizSummary } from '../utils/trackScoring'
 import { BarChart3, Target, Map, Sparkles } from 'lucide-react'
 
 const steps = [
@@ -32,98 +30,28 @@ export default function QuizLoadingPage() {
   const { user } = useAuth()
   const navigate = useNavigate()
   const [currentStep, setCurrentStep] = useState(0)
-  const [dataSaved, setDataSaved] = useState(false)
 
   useEffect(() => {
-    if (user) {
-      const quizDataJson = localStorage.getItem('quizAnswers')
-      if (quizDataJson) {
-        try {
-          const quizData = JSON.parse(quizDataJson)
-          if (!quizData.userId) {
-            quizData.userId = user.id
-            localStorage.setItem('quizAnswers', JSON.stringify(quizData))
-          }
-        } catch (error) {
-          console.error('Error updating quiz data with user ID:', error)
-        }
-      }
-    }
-  }, [user])
-
-  useEffect(() => {
-    async function saveQuizData() {
-      if (currentStep === steps.length - 1 && !dataSaved && user) {
-        try {
-          const quizDataJson = localStorage.getItem('quizAnswers')
-          if (!quizDataJson) {
-            console.error('No quiz data found in localStorage')
-            navigate('/quiz', { replace: true })
-            return
-          }
-          
-          const quizData = JSON.parse(quizDataJson)
-          const quizAnswers = quizData.answers || quizData
-          const cachedUserId = quizData.userId
-          
-          if (cachedUserId && cachedUserId !== user.id) {
-            console.warn('Quiz data belongs to different user, clearing and redirecting...')
-            localStorage.removeItem('quizAnswers')
-            navigate('/quiz', { replace: true })
-            return
-          }
-          
-          if (!cachedUserId) {
-            quizData.userId = user.id
-            localStorage.setItem('quizAnswers', JSON.stringify(quizData))
-          }
-          
-          if (Object.keys(quizAnswers).length > 0) {
-            const summary = getQuizSummary(quizAnswers)
-            await saveQuizResponses(user.id, summary)
-            
-            const trackScores = calculateTrackScores(quizAnswers)
-            await saveTrackScores(user.id, {
-              topTrack: trackScores.topTrack,
-              secondTrack: trackScores.secondTrack,
-              thirdTrack: trackScores.thirdTrack,
-              allScores: {
-                allTracks: trackScores.allTracks,
-                scores: trackScores.scores
-              }
-            })
-            
-            await saveProgress(user.id, {
-              progressPercentage: 10,
-              completedMilestones: ['quiz_completed']
-            })
-
-            localStorage.removeItem('quizAnswers')
-            setDataSaved(true)
-          }
-        } catch (error) {
-          console.error('Error saving quiz data:', error)
-          navigate('/dashboard', { replace: true })
-        }
-      }
-    }
-
-    saveQuizData()
-
     const timer = setTimeout(() => {
       if (currentStep < steps.length - 1) {
         setCurrentStep(currentStep + 1)
       } else {
-        if (user) {
-          navigate('/dashboard')
+        // Quiz data is already saved by SignupModal
+        // Just check for pendingQuizResultId to navigate to results
+        const pendingQuizResultId = localStorage.getItem('pendingQuizResultId')
+        
+        if (user && pendingQuizResultId) {
+          navigate(`/quiz/results/${pendingQuizResultId}`, { replace: true })
+        } else if (user) {
+          navigate('/dashboard', { replace: true })
         } else {
-          navigate('/quiz/signup')
+          navigate('/quiz/signup', { replace: true })
         }
       }
     }, steps[currentStep].duration)
 
     return () => clearTimeout(timer)
-  }, [currentStep, user, navigate, dataSaved])
+  }, [currentStep, user, navigate])
 
   const progress = ((currentStep + 1) / steps.length) * 100
 
