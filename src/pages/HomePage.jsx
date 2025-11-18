@@ -175,31 +175,31 @@ export default function HomePage() {
                 fits your goals, timeline, and budget.
               </p>
 
-              <div className="space-y-2 mb-8 text-base text-gray-700">
-                <p className="flex items-start gap-2">
+              <div className="space-y-1.5 mb-8 text-sm md:text-base text-gray-700">
+                <p className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2">
                   <span className="font-medium text-gray-900">
                     Unsure if private practice is right for you?
                   </span>
-                  <span className="text-gray-400">→</span>
-                  <span>
+                  <span className="hidden sm:inline text-gray-400">→</span>
+                  <span className="sm:ml-0">
                     This helps you <strong>decide</strong>.
                   </span>
                 </p>
-                <p className="flex items-start gap-2">
+                <p className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2">
                   <span className="font-medium text-gray-900">
                     Have a practice model in mind?
                   </span>
-                  <span className="text-gray-400">→</span>
-                  <span>
+                  <span className="hidden sm:inline text-gray-400">→</span>
+                  <span className="sm:ml-0">
                     This helps you <strong>launch</strong>.
                   </span>
                 </p>
-                <p className="flex items-start gap-2">
+                <p className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2">
                   <span className="font-medium text-gray-900">
                     Already running a business?
                   </span>
-                  <span className="text-gray-400">→</span>
-                  <span>
+                  <span className="hidden sm:inline text-gray-400">→</span>
+                  <span className="sm:ml-0">
                     This helps you <strong>scale</strong>.
                   </span>
                 </p>
