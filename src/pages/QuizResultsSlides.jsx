@@ -394,6 +394,36 @@ export default function QuizResultsSlides() {
             )}
           </div>
 
+          {/* Persistent Conversion CTA - appears on every slide */}
+          {currentSlide < TOTAL_SLIDES - 1 && (
+            <div className="border-t border-gray-200 p-6 md:p-8 bg-gradient-to-br from-yellow-50 to-white">
+              <div className="text-center mb-4">
+                <Rocket className="w-8 h-8 text-[#f8d481] mx-auto mb-3" />
+                <h3 className="text-xl font-bold text-gray-900 mb-2">
+                  Ready to Launch Your Practice Faster?
+                </h3>
+                <p className="text-sm text-gray-600 max-w-2xl mx-auto">
+                  Skip months of trial-and-error. Build ABA Premium gives you everything you need to launch ethically and profitably—without the costly compliance mistakes that derail most BCBAs.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
+                <button
+                  onClick={() => navigate("/pricing")}
+                  className="px-6 py-3 bg-[#f8d481] hover:bg-[#f5c961] text-gray-900 font-semibold rounded-lg transition-all shadow-sm hover:shadow-md flex items-center gap-2"
+                >
+                  Upgrade to Premium
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={handleDashboardClick}
+                  className="text-sm text-gray-600 hover:text-gray-900 font-medium transition"
+                >
+                  Start with free tools →
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* Navigation */}
           <div className="border-t border-gray-200 p-4 bg-gray-50">
             <div className="flex items-center justify-between">
