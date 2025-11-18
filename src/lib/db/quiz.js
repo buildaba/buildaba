@@ -82,13 +82,33 @@ export async function getQuizResponses(userId) {
       throw new Error(`Failed to fetch quiz responses: ${error.message}`)
     }
 
+    // Auto-create empty record if none exists
+    if (!data) {
+      const { data: newData, error: createError } = await supabase
+        .from('quiz_responses')
+        .insert({
+          user_id: userId,
+          constraints: [],
+          challenges: []
+        })
+        .select()
+        .single()
+      
+      if (createError) {
+        console.error('Error creating quiz responses:', createError)
+        return null
+      }
+      
+      return newData
+    }
+
     return data
   } catch (error) {
     if (error.message?.includes('Failed to fetch')) {
       throw error
     }
     console.error('Unexpected error fetching quiz responses:', error)
-    throw new Error('An unexpected error occurred while fetching quiz responses')
+    return null
   }
 }
 
@@ -164,6 +184,25 @@ export async function getTrackScores(userId) {
       throw new Error(`Failed to fetch track scores: ${error.message}`)
     }
 
+    // Auto-create empty record if none exists
+    if (!data) {
+      const { data: newData, error: createError } = await supabase
+        .from('track_scores')
+        .insert({
+          user_id: userId,
+          scores: { allTracks: [] }
+        })
+        .select()
+        .single()
+      
+      if (createError) {
+        console.error('Error creating track scores:', createError)
+        return null
+      }
+      
+      return newData
+    }
+
     // Compatibility layer: transform legacy data format to new format
     if (data && data.scores) {
       // Check if this is legacy format (has allScores object instead of allTracks array)
@@ -193,7 +232,7 @@ export async function getTrackScores(userId) {
       throw error
     }
     console.error('Unexpected error fetching track scores:', error)
-    throw new Error('An unexpected error occurred while fetching track scores')
+    return null
   }
 }
 
@@ -302,13 +341,33 @@ export async function getProgress(userId) {
       throw new Error(`Failed to fetch progress: ${error.message}`)
     }
 
+    // Auto-create empty record if none exists
+    if (!data) {
+      const { data: newData, error: createError } = await supabase
+        .from('progress_states')
+        .insert({
+          user_id: userId,
+          completed_milestones: [],
+          progress_percentage: 0
+        })
+        .select()
+        .single()
+      
+      if (createError) {
+        console.error('Error creating progress state:', createError)
+        return null
+      }
+      
+      return newData
+    }
+
     return data
   } catch (error) {
     if (error.message?.includes('Failed to fetch')) {
       throw error
     }
     console.error('Unexpected error fetching progress:', error)
-    throw new Error('An unexpected error occurred while fetching progress')
+    return null
   }
 }
 

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { ChevronRight } from 'lucide-react'
-import { getPracticeSetupProfile } from '../lib/db/launchAssistant'
+import { getPracticeSetupProfile, savePracticeSetupProfile } from '../lib/db/launchAssistant'
 import { TOOLKIT_CATEGORIES } from '../data/practiceToolkitData'
 
 export default function ToolkitPreviewCard() {
@@ -24,10 +24,20 @@ export default function ToolkitPreviewCard() {
 
     setLoading(true)
     try {
-      const profileData = await getPracticeSetupProfile(user.id)
+      let profileData = await getPracticeSetupProfile(user.id)
+      
+      // Auto-create profile if it doesn't exist
+      if (!profileData) {
+        profileData = await savePracticeSetupProfile(user.id, {
+          completed_steps: []
+        })
+      }
+      
       setSetupProfile(profileData)
     } catch (error) {
       console.error('Error loading user progress:', error)
+      // Set empty profile on error to prevent perpetual loading
+      setSetupProfile({ completed_steps: [] })
     } finally {
       setLoading(false)
     }
@@ -67,7 +77,7 @@ export default function ToolkitPreviewCard() {
 
   if (loading) {
     return (
-      <div className="bg-white border border-gray-200 rounded-lg p-6 h-full flex items-center justify-center">
+      <div className="bg-white border border-gray-200 rounded-lg p-6 min-h-[300px] flex items-center justify-center">
         <div className="w-8 h-8 border-4 border-gray-300 border-t-transparent rounded-full animate-spin"></div>
       </div>
     )
