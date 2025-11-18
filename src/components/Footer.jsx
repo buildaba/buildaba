@@ -6,12 +6,13 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8 py-8 sm:py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8">
           <div>
-            <div className="flex items-center space-x-2 mb-4">
-              <div className="w-8 h-8 bg-accent rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold">BA</span>
-              </div>
-              <span className="font-bold text-lg">Build ABA</span>
-            </div>
+            <Link to="/" className="flex items-center space-x-2 mb-4">
+              <img
+                src="/assets/build-aba-logo.png"
+                alt="Build ABA"
+                className="h-8 w-auto"
+              />
+            </Link>
             <p className="text-gray-400 text-sm">
               Helping BCBAs transition from employment to independent practice
               with BACB ethics-aligned guidance.
@@ -81,28 +82,28 @@ export default function Footer() {
             <h3 className="font-semibold mb-4 text-base">Legal</h3>
             <ul className="space-y-3 text-sm">
               <li>
-                <a
-                  href="#"
+                <Link
+                  to="/privacy-policy"
                   className="text-gray-400 hover:text-white transition"
                 >
                   Privacy Policy
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#"
+                <Link
+                  to="/terms-of-service"
                   className="text-gray-400 hover:text-white transition"
                 >
                   Terms of Service
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#"
+                <Link
+                  to="/bacb-ethics"
                   className="text-gray-400 hover:text-white transition"
                 >
                   BACB Ethics Compliance
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
