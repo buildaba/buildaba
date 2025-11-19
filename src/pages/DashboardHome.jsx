@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
-import { useTrackScores, useQuizResultId } from "../hooks/useUserData";
+import { useQuizResultId } from "../hooks/useUserData";
 import {
   Target,
   Shield,
@@ -28,20 +28,16 @@ export default function DashboardHome() {
   const { userTier } = useAuth();
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   
-  const { data: trackScores, isLoading: trackScoresLoading, isError: trackScoresError } = useTrackScores();
   const { data: quizResult, isLoading: quizResultLoading, isError: quizResultError } = useQuizResultId();
 
-  // trackScores is the source of truth for quiz completion
-  const hasCompletedQuiz = trackScores && trackScores.top_track;
-  const isLoadingQuizData = trackScoresLoading || quizResultLoading;
-  const hasDataError = trackScoresError || (hasCompletedQuiz && quizResultError);
+  const hasCompletedQuiz = !!quizResult?.id;
   const isPaid = userTier === "paid";
 
   return (
     <div>
       <SEO />
       {/* Quiz CTA Card - Conditional based on completion */}
-      {hasDataError ? (
+      {quizResultError ? (
         // Error state - show error message with retry option
         <div className="bg-white border border-red-200 rounded-lg p-5 md:p-6 mb-6 md:mb-8">
           <div className="flex items-center gap-3 mb-3">
@@ -53,10 +49,10 @@ export default function DashboardHome() {
             </span>
           </div>
           <h2 className="text-lg font-bold text-gray-900 mb-2">
-            Unable to Load Quiz Data
+            Unable to Load Assessment Data
           </h2>
           <p className="text-sm text-gray-600 mb-4">
-            We're having trouble loading your assessment data. Please refresh the page or try again later.
+            We're having trouble loading your assessment status. Please refresh the page or try again later.
           </p>
           <button
             onClick={() => window.location.reload()}
@@ -65,7 +61,7 @@ export default function DashboardHome() {
             Refresh Page
           </button>
         </div>
-      ) : isLoadingQuizData ? (
+      ) : quizResultLoading ? (
         // Loading state - show skeleton
         <div className="bg-white border border-gray-200 rounded-lg p-5 md:p-6 mb-6 md:mb-8 animate-pulse">
           <div className="flex items-center gap-3 mb-3">
@@ -77,7 +73,7 @@ export default function DashboardHome() {
           <div className="h-12 w-40 bg-gray-200 rounded"></div>
         </div>
       ) : hasCompletedQuiz ? (
-        // User has completed quiz - show results card
+        // User has completed quiz - show simple results card
         <div className="bg-white border border-gray-200 rounded-lg p-5 md:p-6 mb-6 md:mb-8 hover:shadow-md transition">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-3">
@@ -90,31 +86,18 @@ export default function DashboardHome() {
             </div>
           </div>
           <h2 className="text-lg font-bold text-gray-900 mb-2">
-            Your Practice Model Results
+            Assessment Complete
           </h2>
-          <p className="text-sm text-gray-600 mb-1">
-            Your top recommended practice model:
+          <p className="text-sm text-gray-600 mb-4">
+            Your personalized practice model recommendations are ready. View your detailed results, strategic insights, and implementation roadmap.
           </p>
-          <p className="text-sm font-semibold text-gray-900 mb-4">
-            {trackScores.top_track}
-          </p>
-          {quizResult?.id ? (
-            <Link
-              to={`/quiz/results/${quizResult.id}`}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-accent text-gray-900 text-sm font-semibold rounded hover:bg-yellow-400 active:bg-yellow-500 transition w-full sm:w-auto"
-            >
-              View Your Roadmap
-              <ChevronRight className="w-4 h-4" />
-            </Link>
-          ) : (
-            <Link
-              to="/tracks"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-accent text-gray-900 text-sm font-semibold rounded hover:bg-yellow-400 active:bg-yellow-500 transition w-full sm:w-auto"
-            >
-              Explore Practice Models
-              <ChevronRight className="w-4 h-4" />
-            </Link>
-          )}
+          <Link
+            to={`/quiz/results/${quizResult.id}`}
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-accent text-gray-900 text-sm font-semibold rounded hover:bg-yellow-400 active:bg-yellow-500 transition w-full sm:w-auto"
+          >
+            View Your Results
+            <ChevronRight className="w-4 h-4" />
+          </Link>
         </div>
       ) : (
         // User hasn't completed quiz - show assessment CTA
