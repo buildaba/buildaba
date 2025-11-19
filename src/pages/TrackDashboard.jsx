@@ -23,6 +23,7 @@ import WhyNowSection from "../components/WhyNowSection";
 import ProofSignalsSection from "../components/ProofSignalsSection";
 import MarketGapSection from "../components/MarketGapSection";
 import ExecutionPlanSection from "../components/ExecutionPlanSection";
+import SEO from "../components/SEO";
 
 export default function TrackDashboard() {
   const { trackSlug } = useParams();
@@ -34,6 +35,9 @@ export default function TrackDashboard() {
 
   // Parent Coaching is free tier (requires signup), others are premium tier
   const isFreeTrack = trackSlug === "parent-coaching";
+
+  // Add SEO to all render paths
+  const seoComponent = <SEO />;
 
   const coreWidgets = useMemo(
     () => (track ? getCoreWidgets(track.code) : []),
@@ -120,6 +124,7 @@ export default function TrackDashboard() {
   if (!isFreeTrack && userTier === "free") {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        {seoComponent}
         <div className="bg-white border border-gray-200 rounded-lg p-8 max-w-md mx-4 text-center shadow-sm">
           <span className="text-4xl mb-4 block">{track.iconEmoji}</span>
           <h1 className="text-2xl font-bold text-gray-900 mb-3">
@@ -174,6 +179,7 @@ export default function TrackDashboard() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      {seoComponent}
       <div className="bg-white border-b border-gray-200 py-8">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, X, Info } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
+import SEO from "../components/SEO";
 
 export default function PricingPage() {
   const { user, userTier } = useAuth();
@@ -423,6 +424,7 @@ export default function PricingPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <SEO />
       {/* Header */}
       <div className="bg-white border-b border-gray-200 py-6 md:py-8">
         <div className="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8">

@@ -7,6 +7,7 @@ import { TOOLKIT_CATEGORIES } from "../data/practiceToolkitData";
 import { CheckCircle2, Clock, Zap, Lock, ChevronRight } from "lucide-react";
 import ExitIntentPopup from "../components/ExitIntentPopup";
 import SignupModal from "../components/SignupModal";
+import SEO from "../components/SEO";
 import heroImage from "@assets/images/hero-roadmap.png";
 
 export default function HomePage() {
@@ -159,6 +160,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen">
+      <SEO />
       <ExitIntentPopup />
 
       {/* Hero Section */}

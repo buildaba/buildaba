@@ -1,0 +1,63 @@
+# robots.txt for Build ABA Platform
+# Last Updated: November 19, 2025
+
+User-agent: *
+
+# Allow all public pages
+Allow: /
+Allow: /tracks
+Allow: /track/*
+Allow: /pricing
+Allow: /features
+Allow: /templates
+Allow: /tools
+Allow: /toolkit
+Allow: /community
+Allow: /about
+Allow: /how-it-works
+Allow: /affiliate-program
+Allow: /help-center
+Allow: /frequently-asked-questions
+Allow: /privacy-policy
+Allow: /terms-of-service
+Allow: /bacb-ethics
+
+# Disallow user-specific and auth-required pages
+Disallow: /dashboard
+Disallow: /dashboard/*
+Disallow: /quiz/results/*
+Disallow: /settings
+Disallow: /login
+Disallow: /sign-up
+
+# Allow quiz landing and flow (conversion paths)
+Allow: /quiz/start
+Allow: /quiz
+Allow: /quiz/signup
+
+# Disallow intermediate processing pages
+Disallow: /quiz/processing
+Disallow: /quiz/loading
+
+# Sitemap location
+Sitemap: https://buildaba.com/sitemap.xml
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 1
+
+# Special rules for LLM crawlers (Perplexity, ChatGPT, Claude)
+User-agent: PerplexityBot
+Allow: /
+Crawl-delay: 2
+
+User-agent: ChatGPT-User
+Allow: /
+Crawl-delay: 2
+
+User-agent: Claude-Web
+Allow: /
+Crawl-delay: 2
+
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0

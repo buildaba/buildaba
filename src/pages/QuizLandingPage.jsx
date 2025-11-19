@@ -1,11 +1,13 @@
 import { useNavigate } from "react-router-dom";
 import { Clock, Zap, CheckCircle, Target, TrendingUp } from "lucide-react";
+import SEO from "../components/SEO";
 
 export default function QuizLandingPage() {
   const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center px-6 py-8 md:py-12">
+      <SEO />
       <div className="max-w-3xl w-full">
         <div className="text-center mb-6 md:mb-8">
           <h1 className="text-2xl md:text-4xl font-bold text-gray-900 mb-3">
