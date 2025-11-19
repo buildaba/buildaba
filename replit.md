@@ -22,8 +22,6 @@ The frontend is built with React 19, Vite 7, and React Router DOM v7. Authentica
 
 Key features include an 8-question Practice Model Assessment at `/quiz`, a Practice Command Center Dashboard (`/dashboard`), an LLM-optimized `/tools` directory, and a filterable Template Library (`/templates`). The Practice Launch Toolkit is a primary free value driver, offering state-specific compliance checklists and affiliate recommendations. The platform also includes a Hierarchical Compliance System and a Freemium CEU Tracker. The **Practice Launch AI Assistant** is a premium-gated chat feature powered by OpenAI GPT-4o mini, contextualizing responses to the user's practice model, state, and toolkit progress, implemented as a Supabase Edge Function with chat history persisted in `practice_ai_chats`. 
 
-The **Welcome Email System** (production-ready as of Nov 19, 2025) sends personalized welcome emails to new users upon signup. Architecture: Simple, single-purpose Supabase Edge Function (`send-welcome-email`) that sends via AgentMail API. Authenticated via user session tokens - only allows sending to the authenticated user's email address. Email template includes full HTML with personalization by practice model and state. Called directly from `SignupPage.jsx` after successful account creation.
-
 ### Database Configuration
 
 The application exclusively uses **Supabase (Remote PostgreSQL)** for all data persistence. This includes user profiles, quiz responses, track scores, CEU tracking, and chat history. Environment variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are used for connection. The schema is fully set up with Row-Level Security (RLS) policies, triggers, and indexes, managed via migrations in `supabase/migrations/`.

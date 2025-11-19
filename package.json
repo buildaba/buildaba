@@ -15,7 +15,6 @@
     "@supabase/supabase-js": "^2.81.1",
     "@tanstack/react-query": "^5.90.10",
     "@vitejs/plugin-react": "^5.1.0",
-    "agentmail": "^0.1.6",
     "autoprefixer": "^10.4.22",
     "lucide-react": "^0.553.0",
     "postcss": "^8.5.6",

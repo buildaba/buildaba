@@ -173,33 +173,7 @@ export default function SignupPage() {
         { onConflict: "user_id" },
       );
 
-      // IMPORTANT: Get quiz data BEFORE saveQuizData() clears localStorage
-      const quizDataRaw = localStorage.getItem("quizAnswers");
-      const quizData = quizDataRaw ? JSON.parse(quizDataRaw) : null;
-      const scoreData = calculateScores(quizData);
-
       await saveQuizData(userId);
-
-      // Send welcome email with personalized data
-      try {
-        const emailData = {
-          practiceModel: scoreData?.topTrack || null,
-          state: quizData?.answers?.["4"]?.value || null,
-          dashboardUrl: `${window.location.origin}/dashboard`,
-        };
-
-        const { data: { session } } = await supabase.auth.getSession();
-        
-        await supabase.functions.invoke("send-welcome-email", {
-          body: emailData,
-          headers: {
-            Authorization: `Bearer ${session?.access_token}`,
-          },
-        });
-      } catch (emailError) {
-        console.error("Failed to send welcome email:", emailError);
-        // Don't block signup if email fails
-      }
 
       const pendingResultId = localStorage.getItem("pendingQuizResultId");
       const signupIntent = localStorage.getItem("signup_intent");
