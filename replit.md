@@ -4,6 +4,10 @@
 
 Build ABA is a business education platform designed to support Board Certified Behavior Analysts (BCBAs) in their transition to independent practice. It provides comprehensive tools, including dashboards for six practice models, a business fit analysis, scoring, and strategic guidance tailored to a user's experience and objectives. The platform aims to facilitate a seamless conversion funnel from initial assessment to signup, featuring robust authentication, a consistent design, and optimized content for discoverability and personalized recommendations. Its core ambition is to provide BCBAs with the resources to build, plan, and scale their independent practices, addressing key pain points such as compliance, financial instability, operational overload, market uncertainty, and professional isolation.
 
+## Recent Changes
+
+- **November 19, 2025:** Removed archetype system from quiz flow. The `archetype_id` column in `quiz_results` table is now nullable and always saves as `null`. Fixed signup modal rendering bug where empty user object prevented modal display - authentication check now explicitly requires `user && user.id`.
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
