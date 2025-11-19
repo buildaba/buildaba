@@ -168,43 +168,41 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
             <div>
+              {/* Guarantee Badge */}
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-green-50 border border-green-200 rounded-full mb-4">
+                <CheckCircle2 className="w-4 h-4 text-green-600" />
+                <span className="text-sm font-semibold text-green-800">90-Day Client Guarantee</span>
+              </div>
+
               <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">
-                Find Your Path to Independent BCBA Practice
+                Get Your First Client in 90 Days — Guaranteed
               </h1>
 
               <p className="text-base md:text-lg text-gray-600 mb-6">
-                Take our 3-minute assessment to discover which practice model
-                fits your goals, timeline, and budget.
+                A day-by-day accountability program that guides you from employed BCBA to independent practice owner — with peer support, live implementation calls, and a guarantee you'll land your first client in 90 days or get your money back.
               </p>
 
-              <div className="space-y-1 mb-8 text-base md:text-sm text-gray-700 leading-relaxed md:leading-tight">
-                <p className="flex items-start gap-2">
-                  <span className="font-medium text-gray-900">
-                    Unsure if private practice is right for you?
-                  </span>
-                  <span className="text-gray-400">→</span>
-                  <span>
-                    This helps you <strong>decide</strong>.
-                  </span>
-                </p>
-                <p className="flex items-start gap-2">
-                  <span className="font-medium text-gray-900">
-                    Have a practice model in mind?
-                  </span>
-                  <span className="text-gray-400">→</span>
-                  <span>
-                    This helps you <strong>launch</strong>.
-                  </span>
-                </p>
-                <p className="flex items-start gap-2">
-                  <span className="font-medium text-gray-900">
-                    Already running a business?
-                  </span>
-                  <span className="text-gray-400">→</span>
-                  <span>
-                    This helps you <strong>scale</strong>.
-                  </span>
-                </p>
+              {/* Program Structure Preview */}
+              <div className="bg-gray-50 border border-gray-200 rounded-lg p-5 mb-6">
+                <h3 className="font-semibold text-gray-900 mb-3">How the 90-Day Program Works:</h3>
+                <div className="space-y-2 text-sm text-gray-700">
+                  <p className="flex items-start gap-2">
+                    <span className="font-medium text-gray-900 min-w-[90px]">Weeks 1-4:</span>
+                    <span>Foundation setup (LLC, insurance, compliance, first offers)</span>
+                  </p>
+                  <p className="flex items-start gap-2">
+                    <span className="font-medium text-gray-900 min-w-[90px]">Weeks 5-8:</span>
+                    <span>Client acquisition (outreach strategies, sales conversations)</span>
+                  </p>
+                  <p className="flex items-start gap-2">
+                    <span className="font-medium text-gray-900 min-w-[90px]">Weeks 9-12:</span>
+                    <span>First client delivery and revenue optimization</span>
+                  </p>
+                </div>
+                <div className="mt-3 pt-3 border-t border-gray-300 flex items-center gap-2 text-sm text-gray-600">
+                  <Clock className="w-4 h-4" />
+                  <span className="font-medium">Time Commitment: 1-2 hours/day</span>
+                </div>
               </div>
 
               <div className="mb-6">
@@ -217,22 +215,22 @@ export default function HomePage() {
                   onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 10px 24px rgba(0, 0, 0, 0.22)'}
                   onMouseLeave={(e) => e.currentTarget.style.boxShadow = '0 6px 18px rgba(0, 0, 0, 0.18)'}
                 >
-                  Get My Personalized Practice Roadmap
+                  Start Step 1: Take the Practice Model Assessment
                 </Link>
               </div>
 
               <div className="flex flex-wrap gap-4">
                 <div className="flex items-center gap-2 text-sm text-gray-600">
                   <CheckCircle2 className="w-4 h-4 text-green-600" />
-                  <span className="font-medium">Free</span>
+                  <span className="font-medium">Free to Start</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm text-gray-600">
                   <Zap className="w-4 h-4 text-yellow-600" />
-                  <span className="font-medium">Instant Results</span>
+                  <span className="font-medium">Daily Guidance</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm text-gray-600">
                   <Clock className="w-4 h-4 text-purple-600" />
-                  <span className="font-medium">Takes 3 Minutes</span>
+                  <span className="font-medium">Peer Support Included</span>
                 </div>
               </div>
             </div>
@@ -246,6 +244,83 @@ export default function HomePage() {
                 />
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Limiting Beliefs Section */}
+      <section className="py-12 md:py-16 bg-gray-50 border-b border-gray-200">
+        <div className="max-w-5xl mx-auto px-6 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+              What Holds BCBAs Back from Independent Practice?
+            </h2>
+            <p className="text-base md:text-lg text-gray-600">
+              You're not alone in these concerns. Here's how our community addresses them:
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-white border border-gray-200 rounded-lg p-6">
+              <h3 className="font-semibold text-gray-900 mb-2">
+                "I'm trained as a clinician, not an entrepreneur"
+              </h3>
+              <p className="text-sm text-gray-600 mb-3">
+                Most BCBAs feel this way — that's exactly why we built a day-by-day program that teaches you the business skills you need, when you need them.
+              </p>
+              <p className="text-sm text-gray-700 font-medium">
+                → The program handles the business training so you can focus on what you do best: helping clients.
+              </p>
+            </div>
+
+            <div className="bg-white border border-gray-200 rounded-lg p-6">
+              <h3 className="font-semibold text-gray-900 mb-2">
+                "I need the stability of a salary"
+              </h3>
+              <p className="text-sm text-gray-600 mb-3">
+                This fear keeps talented BCBAs stuck in underpaid positions. The truth? Your first client often replaces a significant portion of your agency income.
+              </p>
+              <p className="text-sm text-gray-700 font-medium">
+                → We help you land that first client in 90 days while you're still employed, reducing risk.
+              </p>
+            </div>
+
+            <div className="bg-white border border-gray-200 rounded-lg p-6">
+              <h3 className="font-semibold text-gray-900 mb-2">
+                "The BACB ethics code makes private practice too risky"
+              </h3>
+              <p className="text-sm text-gray-600 mb-3">
+                Ethics compliance is built into every step of the program. We show you exactly how to stay compliant while building your practice.
+              </p>
+              <p className="text-sm text-gray-700 font-medium">
+                → Our compliance system and audit defense toolkit keep you protected from day one.
+              </p>
+            </div>
+
+            <div className="bg-white border border-gray-200 rounded-lg p-6">
+              <h3 className="font-semibold text-gray-900 mb-2">
+                "Everyone around me works a 9-5 — this feels impossible"
+              </h3>
+              <p className="text-sm text-gray-600 mb-3">
+                When your network is all agency employees, it's hard to believe independent practice is possible. That's the power of community.
+              </p>
+              <p className="text-sm text-gray-700 font-medium">
+                → Join a peer cohort of BCBAs doing exactly what you want to do — proof that it's achievable.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 text-center">
+            <p className="text-gray-700 mb-4">
+              The reality? You're surrounded by people who believe limitations are normal. Join a community where launching your practice is the expectation.
+            </p>
+            <Link
+              to="/community"
+              className="inline-flex items-center gap-2 text-accent font-semibold hover:underline"
+            >
+              See How Our Community Works
+              <ChevronRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
