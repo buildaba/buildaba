@@ -1,0 +1,275 @@
+-- WARNING: This schema is for context only and is not meant to be run.
+-- Table order and constraints may not be valid for execution.
+
+CREATE TABLE public.affiliate_tracking (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  user_id uuid,
+  affiliate_type character varying NOT NULL,
+  provider character varying NOT NULL,
+  clicked_at timestamp with time zone DEFAULT now(),
+  converted boolean DEFAULT false,
+  conversion_date timestamp with time zone,
+  commission_value numeric,
+  notes text,
+  CONSTRAINT affiliate_tracking_pkey PRIMARY KEY (id),
+  CONSTRAINT affiliate_tracking_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id)
+);
+CREATE TABLE public.certification_cycles (
+  id uuid NOT NULL DEFAULT uuid_generate_v4(),
+  user_id uuid NOT NULL,
+  credential_type text NOT NULL CHECK (credential_type = ANY (ARRAY['BACB_BCBA'::text, 'BACB_BCaBA'::text, 'state_license'::text, 'other'::text])),
+  credential_name text,
+  start_date date NOT NULL,
+  end_date date NOT NULL,
+  required_total_hours numeric DEFAULT 32.0,
+  required_ethics_hours numeric DEFAULT 4.0,
+  required_supervision_hours numeric DEFAULT 3.0,
+  required_cultural_responsiveness_hours numeric DEFAULT 2.0,
+  is_current boolean DEFAULT true,
+  created_at timestamp with time zone DEFAULT now(),
+  updated_at timestamp with time zone DEFAULT now(),
+  CONSTRAINT certification_cycles_pkey PRIMARY KEY (id),
+  CONSTRAINT certification_cycles_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id)
+);
+CREATE TABLE public.ceu_entries (
+  id uuid NOT NULL DEFAULT uuid_generate_v4(),
+  user_id uuid NOT NULL,
+  cycle_id uuid NOT NULL,
+  course_name text NOT NULL,
+  provider_name text NOT NULL,
+  ace_provider_number text,
+  instructor_name text,
+  date_completed date NOT NULL,
+  hours numeric NOT NULL CHECK (hours > 0::numeric),
+  category text NOT NULL CHECK (category = ANY (ARRAY['ethics'::text, 'supervision'::text, 'cultural_responsiveness'::text, 'general'::text])),
+  learning_objectives text,
+  notes text,
+  created_at timestamp with time zone DEFAULT now(),
+  updated_at timestamp with time zone DEFAULT now(),
+  CONSTRAINT ceu_entries_pkey PRIMARY KEY (id),
+  CONSTRAINT ceu_entries_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id),
+  CONSTRAINT ceu_entries_cycle_id_fkey FOREIGN KEY (cycle_id) REFERENCES public.certification_cycles(id)
+);
+CREATE TABLE public.compliance_content (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  state character varying NOT NULL,
+  category character varying NOT NULL,
+  title text NOT NULL,
+  content_json jsonb NOT NULL,
+  affiliate_links jsonb,
+  content_version integer DEFAULT 1,
+  status character varying DEFAULT 'active'::character varying,
+  last_verified_date date,
+  created_at timestamp with time zone DEFAULT now(),
+  updated_at timestamp with time zone DEFAULT now(),
+  system character varying DEFAULT 'compliance_operating_system'::character varying,
+  section character varying,
+  tier_requirement character varying DEFAULT 'free'::character varying,
+  display_order integer DEFAULT 0,
+  CONSTRAINT compliance_content_pkey PRIMARY KEY (id)
+);
+CREATE TABLE public.email_campaigns (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  name text NOT NULL UNIQUE,
+  description text,
+  trigger_type text NOT NULL CHECK (trigger_type = ANY (ARRAY['signup'::text, 'premium_click'::text, 'inactivity'::text, 'manual'::text])),
+  status text NOT NULL DEFAULT 'active'::text CHECK (status = ANY (ARRAY['active'::text, 'paused'::text, 'archived'::text])),
+  created_at timestamp with time zone DEFAULT now(),
+  updated_at timestamp with time zone DEFAULT now(),
+  CONSTRAINT email_campaigns_pkey PRIMARY KEY (id)
+);
+CREATE TABLE public.email_enrollments (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL,
+  campaign_id uuid NOT NULL,
+  status text NOT NULL DEFAULT 'active'::text CHECK (status = ANY (ARRAY['active'::text, 'completed'::text, 'paused'::text, 'unsubscribed'::text])),
+  enrolled_at timestamp with time zone DEFAULT now(),
+  completed_at timestamp with time zone,
+  last_sent_sequence_id uuid,
+  metadata jsonb DEFAULT '{}'::jsonb,
+  CONSTRAINT email_enrollments_pkey PRIMARY KEY (id),
+  CONSTRAINT email_enrollments_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id),
+  CONSTRAINT email_enrollments_campaign_id_fkey FOREIGN KEY (campaign_id) REFERENCES public.email_campaigns(id),
+  CONSTRAINT email_enrollments_last_sent_sequence_id_fkey FOREIGN KEY (last_sent_sequence_id) REFERENCES public.email_sequences(id)
+);
+CREATE TABLE public.email_logs (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  queue_id uuid,
+  user_id uuid NOT NULL,
+  campaign_id uuid NOT NULL,
+  sequence_id uuid NOT NULL,
+  email_address text NOT NULL,
+  subject text NOT NULL,
+  body text NOT NULL,
+  sent_at timestamp with time zone NOT NULL DEFAULT now(),
+  opened_at timestamp with time zone,
+  clicked_at timestamp with time zone,
+  converted_at timestamp with time zone,
+  unsubscribed_at timestamp with time zone,
+  agentmail_message_id text,
+  metadata jsonb DEFAULT '{}'::jsonb,
+  CONSTRAINT email_logs_pkey PRIMARY KEY (id),
+  CONSTRAINT email_logs_queue_id_fkey FOREIGN KEY (queue_id) REFERENCES public.email_queue(id),
+  CONSTRAINT email_logs_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id),
+  CONSTRAINT email_logs_campaign_id_fkey FOREIGN KEY (campaign_id) REFERENCES public.email_campaigns(id),
+  CONSTRAINT email_logs_sequence_id_fkey FOREIGN KEY (sequence_id) REFERENCES public.email_sequences(id)
+);
+CREATE TABLE public.email_preferences (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL UNIQUE,
+  unsubscribed_all boolean DEFAULT false,
+  unsubscribed_marketing boolean DEFAULT false,
+  unsubscribed_product boolean DEFAULT false,
+  unsubscribed_transactional boolean DEFAULT false,
+  unsubscribe_token text DEFAULT encode(gen_random_bytes(32), 'hex'::text) UNIQUE,
+  created_at timestamp with time zone DEFAULT now(),
+  updated_at timestamp with time zone DEFAULT now(),
+  CONSTRAINT email_preferences_pkey PRIMARY KEY (id),
+  CONSTRAINT email_preferences_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id)
+);
+CREATE TABLE public.email_queue (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  enrollment_id uuid NOT NULL,
+  sequence_id uuid NOT NULL,
+  user_id uuid NOT NULL,
+  scheduled_for timestamp with time zone NOT NULL,
+  status text NOT NULL DEFAULT 'pending'::text CHECK (status = ANY (ARRAY['pending'::text, 'sending'::text, 'sent'::text, 'failed'::text, 'cancelled'::text])),
+  retry_count integer DEFAULT 0,
+  error_message text,
+  created_at timestamp with time zone DEFAULT now(),
+  sent_at timestamp with time zone,
+  CONSTRAINT email_queue_pkey PRIMARY KEY (id),
+  CONSTRAINT email_queue_enrollment_id_fkey FOREIGN KEY (enrollment_id) REFERENCES public.email_enrollments(id),
+  CONSTRAINT email_queue_sequence_id_fkey FOREIGN KEY (sequence_id) REFERENCES public.email_sequences(id),
+  CONSTRAINT email_queue_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id)
+);
+CREATE TABLE public.email_sequences (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  campaign_id uuid NOT NULL,
+  sequence_order integer NOT NULL,
+  delay_hours integer NOT NULL DEFAULT 0,
+  subject_template text NOT NULL,
+  body_template text NOT NULL,
+  personalization_fields jsonb DEFAULT '[]'::jsonb,
+  status text NOT NULL DEFAULT 'active'::text CHECK (status = ANY (ARRAY['active'::text, 'paused'::text])),
+  created_at timestamp with time zone DEFAULT now(),
+  updated_at timestamp with time zone DEFAULT now(),
+  CONSTRAINT email_sequences_pkey PRIMARY KEY (id),
+  CONSTRAINT email_sequences_campaign_id_fkey FOREIGN KEY (campaign_id) REFERENCES public.email_campaigns(id)
+);
+CREATE TABLE public.memberships (
+  id uuid NOT NULL DEFAULT uuid_generate_v4(),
+  user_id uuid NOT NULL UNIQUE,
+  tier text NOT NULL CHECK (tier = ANY (ARRAY['free'::text, 'paid'::text])),
+  status text NOT NULL DEFAULT 'active'::text CHECK (status = ANY (ARRAY['active'::text, 'cancelled'::text, 'expired'::text])),
+  started_at timestamp with time zone DEFAULT now(),
+  ends_at timestamp with time zone,
+  stripe_customer_id text,
+  stripe_subscription_id text,
+  created_at timestamp with time zone DEFAULT now(),
+  updated_at timestamp with time zone DEFAULT now(),
+  CONSTRAINT memberships_pkey PRIMARY KEY (id),
+  CONSTRAINT memberships_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id)
+);
+CREATE TABLE public.practice_ai_chats (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL,
+  messages jsonb NOT NULL DEFAULT '[]'::jsonb,
+  practice_model text,
+  state text,
+  created_at timestamp with time zone DEFAULT now(),
+  updated_at timestamp with time zone DEFAULT now(),
+  CONSTRAINT practice_ai_chats_pkey PRIMARY KEY (id),
+  CONSTRAINT practice_ai_chats_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id)
+);
+CREATE TABLE public.practice_setup_profile (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL UNIQUE,
+  state character varying,
+  has_legal_entity boolean DEFAULT false,
+  entity_type character varying,
+  accepts_insurance boolean DEFAULT false,
+  offers_telehealth boolean DEFAULT false,
+  multistate_practice boolean DEFAULT false,
+  completed_steps ARRAY DEFAULT '{}'::text[],
+  created_at timestamp with time zone DEFAULT now(),
+  updated_at timestamp with time zone DEFAULT now(),
+  CONSTRAINT practice_setup_profile_pkey PRIMARY KEY (id),
+  CONSTRAINT practice_setup_profile_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id)
+);
+CREATE TABLE public.profiles (
+  id uuid NOT NULL,
+  email text NOT NULL UNIQUE,
+  full_name text,
+  bcba_cert_number text,
+  employment_status text CHECK (employment_status = ANY (ARRAY['employed'::text, 'independent'::text, 'transitioning'::text, 'other'::text])),
+  years_in_aba integer CHECK (years_in_aba >= 0),
+  created_at timestamp with time zone DEFAULT now(),
+  updated_at timestamp with time zone DEFAULT now(),
+  CONSTRAINT profiles_pkey PRIMARY KEY (id),
+  CONSTRAINT profiles_id_fkey FOREIGN KEY (id) REFERENCES auth.users(id)
+);
+CREATE TABLE public.progress_states (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL UNIQUE,
+  completed_milestones jsonb DEFAULT '[]'::jsonb,
+  progress_percentage integer DEFAULT 0,
+  created_at timestamp with time zone DEFAULT now(),
+  updated_at timestamp with time zone DEFAULT now(),
+  CONSTRAINT progress_states_pkey PRIMARY KEY (id),
+  CONSTRAINT progress_states_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id)
+);
+CREATE TABLE public.quiz_responses (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL UNIQUE,
+  business_stage text,
+  hours_per_week text,
+  budget text,
+  income_goal text,
+  experience_level text,
+  constraints jsonb DEFAULT '[]'::jsonb,
+  challenges jsonb DEFAULT '[]'::jsonb,
+  created_at timestamp with time zone DEFAULT now(),
+  updated_at timestamp with time zone DEFAULT now(),
+  state character varying,
+  buyer_preference text,
+  delivery_style text,
+  hipaa_comfort text,
+  speed_to_revenue text,
+  credentialing_willing text,
+  CONSTRAINT quiz_responses_pkey PRIMARY KEY (id),
+  CONSTRAINT quiz_responses_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id)
+);
+CREATE TABLE public.quiz_results (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  user_id uuid,
+  answers jsonb NOT NULL,
+  archetype_id text NOT NULL,
+  practice_model_scores jsonb NOT NULL,
+  created_at timestamp with time zone DEFAULT now(),
+  CONSTRAINT quiz_results_pkey PRIMARY KEY (id),
+  CONSTRAINT quiz_results_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id)
+);
+CREATE TABLE public.track_scores (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL UNIQUE,
+  top_track text,
+  second_track text,
+  third_track text,
+  scores jsonb DEFAULT '{}'::jsonb,
+  created_at timestamp with time zone DEFAULT now(),
+  updated_at timestamp with time zone DEFAULT now(),
+  CONSTRAINT track_scores_pkey PRIMARY KEY (id),
+  CONSTRAINT track_scores_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id)
+);
+CREATE TABLE public.user_activity (
+  id uuid NOT NULL DEFAULT uuid_generate_v4(),
+  user_id uuid NOT NULL,
+  activity_type text NOT NULL CHECK (activity_type = ANY (ARRAY['bookmark_track'::text, 'unbookmark_track'::text, 'quiz_completed'::text, 'template_downloaded'::text])),
+  resource_type text,
+  resource_id text,
+  metadata jsonb,
+  created_at timestamp with time zone DEFAULT now(),
+  CONSTRAINT user_activity_pkey PRIMARY KEY (id),
+  CONSTRAINT user_activity_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id)
+);
