@@ -175,6 +175,14 @@ export default function SignupPage() {
 
       await saveQuizData(userId);
 
+      // Enroll user in 7-day onboarding email sequence (via secure RPC)
+      try {
+        await supabase.rpc("enroll_in_onboarding");
+      } catch (enrollError) {
+        console.error("Failed to enroll in onboarding emails:", enrollError);
+        // Don't block signup if email enrollment fails
+      }
+
       const pendingResultId = localStorage.getItem("pendingQuizResultId");
       const signupIntent = localStorage.getItem("signup_intent");
 
