@@ -10,6 +10,7 @@ import {
   getRecommendedTools,
   searchTools,
 } from "../data/toolsData";
+import SEO from "../components/SEO";
 
 export default function ToolsPage() {
   const [selectedStack, setSelectedStack] = useState("all");
@@ -17,11 +18,6 @@ export default function ToolsPage() {
   const [selectedPricing, setSelectedPricing] = useState("all");
   const [showRecommendedOnly, setShowRecommendedOnly] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-
-  useEffect(() => {
-    document.title =
-      "BCBA Practice Tools: 8+ Essential Tools for Independent BCBAs | Build ABA";
-  }, []);
 
   const handleAffiliateClick = (toolId, url) => {
     console.log(`Affiliate click tracked: ${toolId} -> ${url}`);
@@ -160,6 +156,7 @@ export default function ToolsPage() {
 
   return (
     <div className="min-h-screen bg-white">
+      <SEO />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

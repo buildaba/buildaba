@@ -22,6 +22,7 @@ import {
 import SignupModal from "../components/SignupModal";
 import ShareButtons from "../components/ShareButtons";
 import StrategicFitBadge from "../components/StrategicFitBadge";
+import SEO from "../components/SEO";
 
 export default function QuizResultsSlides() {
   const { user } = useAuth();
@@ -306,6 +307,7 @@ export default function QuizResultsSlides() {
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <SEO />
         <div className="text-center">
           <div className="w-12 h-12 border-4 border-[#f8d481] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
           <p className="text-sm text-gray-600">Loading your results...</p>
@@ -317,6 +319,7 @@ export default function QuizResultsSlides() {
   if (error || !summary) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+        <SEO />
         <div className="max-w-md w-full bg-white rounded-lg shadow-md border border-gray-200 p-6 text-center">
           <div className="text-5xl mb-3">❌</div>
           <h1 className="text-2xl font-bold text-gray-900 mb-2">
@@ -339,6 +342,7 @@ export default function QuizResultsSlides() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <SEO />
       {/* Sticky Header with Logo and Progress */}
       <div className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
         <div className="max-w-4xl mx-auto px-6 py-3">

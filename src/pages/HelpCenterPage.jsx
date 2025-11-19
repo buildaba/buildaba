@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Search, ChevronDown, ChevronUp } from "lucide-react";
+import SEO from "../components/SEO";
 
 const faqCategories = [
   {
@@ -152,6 +153,7 @@ export default function HelpCenterPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <SEO />
       <div className="bg-white border-b border-gray-200 py-12 md:py-16">
         <div className="max-w-4xl mx-auto px-6 sm:px-6 lg:px-8 text-center">
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">

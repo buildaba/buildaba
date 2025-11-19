@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { BarChart3, Target, Map, Sparkles } from "lucide-react";
+import SEO from "../components/SEO";
 
 const steps = [
   {
@@ -57,6 +58,7 @@ export default function QuizLoadingPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-8">
+      <SEO />
       <div className="max-w-lg w-full">
         {/* Main Card */}
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 sm:p-8">

@@ -5,6 +5,7 @@ import { saveQuizDataToDatabase } from "../lib/db/quiz";
 import SignupModal from "../components/SignupModal";
 import StateSelector from "../components/StateSelector";
 import { quizQuestions } from "../data/quizQuestions";
+import SEO from "../components/SEO";
 
 const questions = quizQuestions;
 
@@ -117,6 +118,7 @@ export default function NewQuizPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <SEO />
       {/* Header with branding and progress */}
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-4xl mx-auto px-6 sm:px-6 lg:px-8 py-4">

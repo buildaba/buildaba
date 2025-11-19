@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { supabase } from "../lib/supabase";
+import SEO from "../components/SEO";
 
 export default function ProfileOnboarding() {
   const navigate = useNavigate();
@@ -59,6 +60,7 @@ export default function ProfileOnboarding() {
   if (authLoading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <SEO />
         <div className="text-center">
           <div className="w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-4" />
           <p className="text-gray-600">Loading...</p>
@@ -70,6 +72,7 @@ export default function ProfileOnboarding() {
   if (!user) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+        <SEO />
         <div className="max-w-md mx-auto px-4 text-center">
           <div className="bg-white border border-gray-200 rounded-lg p-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-3">
@@ -92,6 +95,7 @@ export default function ProfileOnboarding() {
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+      <SEO />
       <div className="max-w-lg w-full">
         <div className="bg-white rounded-lg border border-gray-200 shadow-md p-8">
           <div className="mb-6 text-center">

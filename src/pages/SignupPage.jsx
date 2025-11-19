@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { supabase } from "../lib/supabase";
 import { calculatePracticeModelRecommendations } from "../utils/simpleScoring";
+import SEO from "../components/SEO";
 
 export default function SignupPage() {
   const { signUpWithEmail, signInWithGoogle } = useAuth();
@@ -208,6 +209,7 @@ export default function SignupPage() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
+      <SEO />
       {/* Header */}
       <header className="border-b border-gray-200">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -5,6 +5,7 @@ import { intentManager } from "../utils/intentManager";
 import { supabase } from "../lib/supabase";
 import { calculateQuizResults, mapQuizToProfile } from "../utils/quizMapping";
 import SignupModal from "../components/SignupModal";
+import SEO from "../components/SEO";
 
 export default function QuizResults() {
   const { user } = useAuth();
@@ -123,6 +124,7 @@ export default function QuizResults() {
   if (showSignupModal) {
     return (
       <>
+        <SEO />
         <div className="min-h-screen bg-gray-50 flex items-center justify-center">
           <div className="text-center">
             <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
@@ -164,6 +166,7 @@ export default function QuizResults() {
   if (saving && user) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <SEO />
         <div className="text-center">
           <div className="w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-4" />
           <p className="text-gray-600">Saving your results...</p>
@@ -174,6 +177,7 @@ export default function QuizResults() {
 
   return (
     <div className="min-h-screen bg-gray-50 py-12">
+      <SEO />
       <div className="max-w-2xl mx-auto px-4">
         <div className="bg-white border border-gray-200 rounded-lg p-8">
           <div className="text-center mb-8">

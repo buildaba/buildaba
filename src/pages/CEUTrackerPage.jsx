@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import UpgradeModal from "../components/UpgradeModal";
 import { SkeletonDashboard } from "../components/SkeletonLoader";
+import SEO from "../components/SEO";
 
 export default function CEUTrackerPage() {
   const { user, userTier } = useAuth();
@@ -93,6 +94,7 @@ export default function CEUTrackerPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50">
+        <SEO />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <SkeletonDashboard />
         </div>
@@ -103,6 +105,7 @@ export default function CEUTrackerPage() {
   if (!user) {
     return (
       <div className="min-h-screen bg-gray-50">
+        <SEO />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="bg-white border border-gray-200 rounded-lg p-8 md:p-12 text-center">
             <div className="w-16 h-16 rounded-lg bg-purple-100 flex items-center justify-center mx-auto mb-6">

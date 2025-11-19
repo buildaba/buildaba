@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { tracks } from "../data/tracks";
+import SEO from "../components/SEO";
 
 export default function TracksPage() {
   const [filter, setFilter] = useState("all");
@@ -23,6 +24,7 @@ export default function TracksPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <SEO />
       <div className="bg-white border-b border-gray-200 py-8">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">

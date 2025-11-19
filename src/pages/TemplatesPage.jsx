@@ -11,6 +11,7 @@ import { tracks } from "../data/tracks";
 import TemplateCard from "../components/TemplateCard";
 import TemplatePreviewModal from "../components/TemplatePreviewModal";
 import { Search } from "lucide-react";
+import SEO from "../components/SEO";
 
 export default function TemplatesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -93,6 +94,7 @@ export default function TemplatesPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <SEO />
       <div className="bg-white border-b border-gray-200 py-6 md:py-8">
         <div className="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8">
           <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">

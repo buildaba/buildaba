@@ -20,6 +20,7 @@ import UpgradeModal from "../components/UpgradeModal";
 import LockedFeatureCard from "../components/LockedFeatureCard";
 import FoundationsCourseCard from "../components/FoundationsCourseCard";
 import PracticeAIChat from "../components/PracticeAIChat";
+import SEO from "../components/SEO";
 
 export default function DashboardHome() {
   const { userTier } = useAuth();
@@ -29,6 +30,7 @@ export default function DashboardHome() {
 
   return (
     <div>
+      <SEO />
       {/* Header */}
       <div className="mb-6 md:mb-8">
         <h1 className="text-xl md:text-2xl font-bold text-gray-900 mb-2">

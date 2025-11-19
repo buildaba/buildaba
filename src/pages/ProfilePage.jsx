@@ -8,6 +8,7 @@ import {
 } from "../utils/strategicScoring";
 import { ChevronLeft, Save, Check } from "lucide-react";
 import { SkeletonDashboard } from "../components/SkeletonLoader";
+import SEO from "../components/SEO";
 
 const hoursPerWeekOptions = [
   { text: "Less than 5 hours/week (side project)", value: "<5" },
@@ -273,11 +274,17 @@ export default function ProfilePage() {
   };
 
   if (loading) {
-    return <SkeletonDashboard />;
+    return (
+      <>
+        <SEO />
+        <SkeletonDashboard />
+      </>
+    );
   }
 
   return (
     <div>
+      <SEO />
       {/* Header */}
       <div className="mb-8">
         <Link
