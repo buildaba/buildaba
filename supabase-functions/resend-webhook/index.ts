@@ -24,6 +24,17 @@ interface ResendWebhookEvent {
   };
 }
 
+// Convert base64url to base64
+function base64urlToBase64(base64url: string): string {
+  // Replace URL-safe characters with standard base64 characters
+  let base64 = base64url.replace(/-/g, "+").replace(/_/g, "/");
+  // Add padding if necessary
+  while (base64.length % 4 !== 0) {
+    base64 += "=";
+  }
+  return base64;
+}
+
 // Verify Svix webhook signature
 async function verifySvixSignature(
   payload: string,
@@ -39,46 +50,53 @@ async function verifySvixSignature(
     return false;
   }
 
-  // Svix webhook secret format: "whsec_" followed by base64-encoded key
-  // We need to base64 decode the key before using it
-  const secretKey = webhookSecret.startsWith("whsec_") 
-    ? webhookSecret.slice(6)  // Remove "whsec_" prefix
-    : webhookSecret;
+  try {
+    // Svix webhook secret format: "whsec_" followed by base64url-encoded key
+    const secretKey = webhookSecret.startsWith("whsec_") 
+      ? webhookSecret.slice(6)  // Remove "whsec_" prefix
+      : webhookSecret;
 
-  // Base64 decode the secret key
-  const decodedSecret = Uint8Array.from(atob(secretKey), c => c.charCodeAt(0));
+    // Convert base64url to base64, then decode
+    const base64Key = base64urlToBase64(secretKey);
+    const decodedSecret = Uint8Array.from(atob(base64Key), c => c.charCodeAt(0));
 
-  // Svix signature format: svix-id.svix-timestamp.payload
-  const signedContent = `${svixId}.${svixTimestamp}.${payload}`;
-  
-  const encoder = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    "raw",
-    decodedSecret,
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"]
-  );
+    // Svix signature format: svix-id.svix-timestamp.payload
+    const signedContent = `${svixId}.${svixTimestamp}.${payload}`;
+    
+    const encoder = new TextEncoder();
+    const key = await crypto.subtle.importKey(
+      "raw",
+      decodedSecret,
+      { name: "HMAC", hash: "SHA-256" },
+      false,
+      ["sign"]
+    );
 
-  const signature = await crypto.subtle.sign(
-    "HMAC",
-    key,
-    encoder.encode(signedContent)
-  );
+    const signature = await crypto.subtle.sign(
+      "HMAC",
+      key,
+      encoder.encode(signedContent)
+    );
 
-  const signatureBase64 = btoa(String.fromCharCode(...new Uint8Array(signature)));
-  
-  // Svix sends multiple signatures separated by spaces
-  // Format: "v1,<signature> v1,<signature2>"
-  const signatures = svixSignature.split(" ");
-  for (const sig of signatures) {
-    const parts = sig.split(",");
-    if (parts.length === 2 && parts[1] === signatureBase64) {
-      return true;
+    const signatureBase64 = btoa(String.fromCharCode(...new Uint8Array(signature)));
+    
+    // Svix sends multiple signatures separated by spaces
+    // Format: "v1,<signature> v1,<signature2>"
+    const signatures = svixSignature.split(" ");
+    for (const sig of signatures) {
+      const parts = sig.split(",");
+      if (parts.length === 2 && parts[1] === signatureBase64) {
+        console.log("Svix signature verified successfully");
+        return true;
+      }
     }
-  }
 
-  return false;
+    console.error("Svix signature verification failed: no matching signature");
+    return false;
+  } catch (error) {
+    console.error("Error during Svix signature verification:", error);
+    return false;
+  }
 }
 
 serve(async (req) => {
