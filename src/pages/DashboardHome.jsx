@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
-import { useQuizResultId } from "../hooks/useUserData";
 import {
   Target,
   Shield,
@@ -12,7 +11,6 @@ import {
   Users,
   ChevronRight,
   Lock,
-  CheckCircle2,
 } from "lucide-react";
 import CEUProgressWidget from "../components/CEUProgressWidget";
 import ComplianceSystem from "../components/ComplianceSystem";
@@ -27,107 +25,39 @@ import SEO from "../components/SEO";
 export default function DashboardHome() {
   const { userTier } = useAuth();
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
-  
-  const { data: quizResult, isLoading: quizResultLoading, isError: quizResultError } = useQuizResultId();
 
-  const hasCompletedQuiz = !!quizResult?.id;
   const isPaid = userTier === "paid";
 
   return (
     <div>
       <SEO />
-      {/* Quiz CTA Card - Conditional based on completion */}
-      {quizResultError ? (
-        // Error state - show error message with retry option
-        <div className="bg-white border border-red-200 rounded-lg p-5 md:p-6 mb-6 md:mb-8">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
-              <Target className="w-5 h-5 text-red-600" />
+      {/* Quiz CTA Card */}
+      <div className="bg-white border border-gray-200 rounded-lg p-5 md:p-6 mb-6 md:mb-8 hover:shadow-md transition">
+        <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-accent flex items-center justify-center">
+              <Target className="w-5 h-5 text-gray-900" />
             </div>
-            <span className="text-xs font-semibold bg-red-50 text-red-700 px-2.5 py-1 rounded">
-              ERROR
+            <span className="text-xs font-semibold bg-gray-100 text-gray-700 px-2.5 py-1 rounded">
+              STANDARD
             </span>
           </div>
-          <h2 className="text-lg font-bold text-gray-900 mb-2">
-            Unable to Load Assessment Data
-          </h2>
-          <p className="text-sm text-gray-600 mb-4">
-            We're having trouble loading your assessment status. Please refresh the page or try again later.
-          </p>
-          <button
-            onClick={() => window.location.reload()}
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-gray-100 text-gray-700 text-sm font-medium rounded hover:bg-gray-200 active:bg-gray-300 transition"
-          >
-            Refresh Page
-          </button>
         </div>
-      ) : quizResultLoading ? (
-        // Loading state - show skeleton
-        <div className="bg-white border border-gray-200 rounded-lg p-5 md:p-6 mb-6 md:mb-8 animate-pulse">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 rounded-full bg-gray-200"></div>
-            <div className="h-6 w-24 bg-gray-200 rounded"></div>
-          </div>
-          <div className="h-6 w-3/4 bg-gray-200 rounded mb-2"></div>
-          <div className="h-4 w-full bg-gray-200 rounded mb-4"></div>
-          <div className="h-12 w-40 bg-gray-200 rounded"></div>
-        </div>
-      ) : hasCompletedQuiz ? (
-        // User has completed quiz - show simple results card
-        <div className="bg-white border border-gray-200 rounded-lg p-5 md:p-6 mb-6 md:mb-8 hover:shadow-md transition">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
-                <CheckCircle2 className="w-5 h-5 text-green-600" />
-              </div>
-              <span className="text-xs font-semibold bg-green-50 text-green-700 px-2.5 py-1 rounded">
-                COMPLETED
-              </span>
-            </div>
-          </div>
-          <h2 className="text-lg font-bold text-gray-900 mb-2">
-            Assessment Complete
-          </h2>
-          <p className="text-sm text-gray-600 mb-4">
-            Your personalized practice model recommendations are ready. View your detailed results, strategic insights, and implementation roadmap.
-          </p>
-          <Link
-            to={`/quiz/results/${quizResult.id}`}
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-accent text-gray-900 text-sm font-semibold rounded hover:bg-yellow-400 active:bg-yellow-500 transition w-full sm:w-auto"
-          >
-            View Your Results
-            <ChevronRight className="w-4 h-4" />
-          </Link>
-        </div>
-      ) : (
-        // User hasn't completed quiz - show assessment CTA
-        <div className="bg-white border border-gray-200 rounded-lg p-5 md:p-6 mb-6 md:mb-8 hover:shadow-md transition">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-accent flex items-center justify-center">
-                <Target className="w-5 h-5 text-gray-900" />
-              </div>
-              <span className="text-xs font-semibold bg-gray-100 text-gray-700 px-2.5 py-1 rounded">
-                STANDARD
-              </span>
-            </div>
-          </div>
-          <h2 className="text-lg font-bold text-gray-900 mb-2">
-            Complete Your 3-Minute Practice Model Assessment
-          </h2>
-          <p className="text-sm text-gray-600 mb-4">
-            Get personalized recommendations for your top 3 practice models based
-            on your goals, experience, and constraints.
-          </p>
-          <Link
-            to="/quiz/start"
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition w-full sm:w-auto"
-          >
-            Take Assessment Now
-            <ChevronRight className="w-4 h-4" />
-          </Link>
-        </div>
-      )}
+        <h2 className="text-lg font-bold text-gray-900 mb-2">
+          Complete Your 3-Minute Practice Model Assessment
+        </h2>
+        <p className="text-sm text-gray-600 mb-4">
+          Get personalized recommendations for your top 3 practice models based
+          on your goals, experience, and constraints.
+        </p>
+        <Link
+          to="/quiz/start"
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-50 active:bg-gray-100 transition w-full sm:w-auto"
+        >
+          Take Assessment Now
+          <ChevronRight className="w-4 h-4" />
+        </Link>
+      </div>
 
       {/* Main Section: Toolkit + Learning Path on Left, Premium Cards on Right */}
       <section className="mb-8 md:mb-12">
