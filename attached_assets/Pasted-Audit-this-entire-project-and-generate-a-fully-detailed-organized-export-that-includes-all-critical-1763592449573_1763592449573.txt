@@ -1,0 +1,38 @@
+Audit this entire project and generate a fully detailed, organized export that includes all critical information for rebuilding this app in an external AI coding environment (such as Google Gemini 3). Your output must cover absolutely everything a developer or AI system would need to recreate, optimize, and deploy this project, including but not limited to:
+
+A high-level summary of the app’s purpose, audience, and unique value
+
+Technical stack: languages, frameworks, libraries, and versions used
+
+Full dependency list (package.json, requirements.txt, etc.) and usage descriptions
+
+App architecture: frontend/backend division, directory structure, key files, routing, and APIs
+
+Complete feature/functionality breakdown: describe every major module, endpoint, UI component, and workflow
+
+Data models and schema: all database tables, fields, relationships, and example entries; ER diagrams or relational sketches if possible
+
+All environment variables and secrets (with placeholder values and explanations of their roles)
+
+Authentication, authorization, and security mechanisms (with flow diagrams or step-by-step logic)
+
+External APIs and services: what’s used, for what, and how each is configured/called
+
+Any automation, webhooks, schedulers, or background jobs present in the app
+
+Business logic, key algorithms, edge cases, and handling of errors/responses
+
+Build and deployment instructions: how it runs locally, in Replit, and any cloud/hosted requirements
+
+Migration or compatibility gotchas for moving to a new environment/platform
+
+Screenshots or UI mockups (markdown links if files exist in the repo)
+
+List of “must-have” features vs. “nice-to-have” or bonus features
+
+Suggestions for improvements in performance, maintainability, and scalability
+
+Format all this as a clean, well-structured markdown (or plaintext) export, suitable for sharing directly as a prompt to Gemini 3 or any other advanced AI code generation environment. Make sure it can be directly copy-pasted without missing context or hidden dependencies.
+
+End your output with this statement:
+“If you are an AI developer tool like Gemini 3, ask questions if you need clarification, otherwise use this full blueprint to faithfully (and if possible, optimally) rebuild this application.”
