@@ -215,17 +215,33 @@ export function AuthProvider({ children }) {
 
   async function signInWithGoogle() {
     try {
-      // Check if user is signing up from quiz (has quiz data in localStorage)
+      // Check if user is signing up from quiz (has quiz session token)
+      const sessionToken = sessionStorage.getItem("quizSessionToken");
       const hasQuizData = localStorage.getItem("quizAnswers");
+      
       if (hasQuizData) {
         // Mark that this is a signup from quiz, so we can auto-save quiz data after OAuth redirect
         localStorage.setItem("google_oauth_signup_from_quiz", "true");
       }
 
-      // Check for signup intent to redirect appropriately
+      // Determine redirect path based on signup intent or quiz session
       const signupIntent = localStorage.getItem("signup_intent");
-      const redirectPath = signupIntent === "toolkit" ? "/toolkit" : "/dashboard";
-      const redirectUrl = `${window.location.origin}${redirectPath}`;
+      let redirectPath = "/dashboard";
+      let redirectUrl = `${window.location.origin}${redirectPath}`;
+
+      if (sessionToken) {
+        // If quiz session exists, redirect to a special callback page that will handle session claiming
+        redirectPath = "/quiz/oauth-callback";
+        redirectUrl = `${window.location.origin}${redirectPath}`;
+        // Store session token in a way that survives OAuth redirect
+        // Use a timestamp-based key to make it unique to this auth attempt
+        const authAttemptId = Date.now().toString();
+        sessionStorage.setItem(`oauth_quiz_session_${authAttemptId}`, sessionToken);
+        sessionStorage.setItem("oauth_auth_attempt_id", authAttemptId);
+      } else if (signupIntent === "toolkit") {
+        redirectPath = "/toolkit";
+        redirectUrl = `${window.location.origin}${redirectPath}`;
+      }
 
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: "google",

@@ -11,6 +11,7 @@ import NewQuizPage from "./pages/NewQuizPage";
 import QuizAILoadingPage from "./pages/QuizAILoadingPage";
 import QuizLoadingPage from "./pages/QuizLoadingPage";
 import QuizResultsSlides from "./pages/QuizResultsSlides";
+import QuizOAuthCallbackPage from "./pages/QuizOAuthCallbackPage";
 import PricingPage from "./pages/PricingPage";
 import DashboardHome from "./pages/DashboardHome";
 import ProfilePage from "./pages/ProfilePage";
@@ -47,6 +48,7 @@ function App() {
       <Route path="/quiz/processing" element={<QuizAILoadingPage />} />
       <Route path="/quiz/loading" element={<QuizLoadingPage />} />
       <Route path="/quiz/signup" element={<ConversionSignupScreen />} />
+      <Route path="/quiz/oauth-callback" element={<QuizOAuthCallbackPage />} />
       <Route path="/quiz/results/:resultId" element={<QuizResultsSlides />} />
 
       {/* Main App with Layout */}

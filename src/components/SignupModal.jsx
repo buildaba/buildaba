@@ -145,16 +145,67 @@ export default function SignupModal({
       // Save quiz data to database
       await saveQuizDataToDatabase(userId);
 
-      // Check if there's a pending quiz result to redirect to
-      const pendingResultId = localStorage.getItem("pendingQuizResultId");
+      // Check for quiz session token (new robust approach)
+      const sessionToken = sessionStorage.getItem("quizSessionToken");
+      let pendingResultId = null;
+
+      if (sessionToken) {
+        // Claim the quiz session using Edge Function
+        console.log("Claiming quiz session with token:", sessionToken);
+        try {
+          const response = await fetch(
+            `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/claim-quiz-session`,
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+              },
+              body: JSON.stringify({
+                sessionToken,
+                userId,
+              }),
+            },
+          );
+
+          const result = await response.json();
+
+          if (response.ok && result.success) {
+            console.log("Quiz session claimed successfully:", result);
+            pendingResultId = result.quizResultId;
+            // Clean up session storage
+            sessionStorage.removeItem("quizSessionToken");
+            sessionStorage.removeItem("pendingQuizResultId");
+          } else {
+            console.error("Failed to claim quiz session:", result);
+            // Fallback to old localStorage approach
+            pendingResultId =
+              sessionStorage.getItem("pendingQuizResultId") ||
+              localStorage.getItem("pendingQuizResultId");
+          }
+        } catch (claimError) {
+          console.error("Error claiming quiz session:", claimError);
+          // Fallback to old localStorage approach
+          pendingResultId =
+            sessionStorage.getItem("pendingQuizResultId") ||
+            localStorage.getItem("pendingQuizResultId");
+        }
+      } else {
+        // No session token, fall back to old localStorage pendingQuizResultId
+        pendingResultId =
+          sessionStorage.getItem("pendingQuizResultId") ||
+          localStorage.getItem("pendingQuizResultId");
+      }
+
       const signupIntent = localStorage.getItem("signup_intent");
 
       // Success! Redirect appropriately
       setLoading(false);
 
       if (pendingResultId) {
+        // Store the result ID for CompletionModal
+        sessionStorage.setItem("pendingQuizResultId", pendingResultId);
         // Show completion modal instead of auto-redirecting
-        // This gives user control and prevents the modal from disappearing too fast
         setShowCompletionModal(true);
       } else if (signupIntent === "toolkit") {
         // Toolkit signup - go straight to toolkit page to deliver on the promise

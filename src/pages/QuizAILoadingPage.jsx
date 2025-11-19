@@ -99,6 +99,8 @@ export default function QuizAILoadingPage() {
         return;
       }
 
+      console.log("Quiz result saved with ID:", quizResult.id);
+
       // Wait for animation to complete (3 seconds)
       await new Promise((resolve) => setTimeout(resolve, 3000));
 
@@ -107,13 +109,54 @@ export default function QuizAILoadingPage() {
 
       // Check if user is authenticated
       if (!user) {
-        // Store result ID in localStorage for post-signup redirect
-        localStorage.setItem("pendingQuizResultId", quizResult.id);
-        // Show signup modal
-        setShowSignupModal(true);
+        // Create quiz session via Edge Function (secure, server-side)
+        console.log("Creating quiz session for anonymous user...");
+        
+        let sessionToken = null;
+        
+        try {
+          const response = await fetch(
+            `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/create-quiz-session`,
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+              },
+              body: JSON.stringify({
+                quizResultId: quizResult.id,
+              }),
+            },
+          );
+
+          const result = await response.json();
+
+          if (response.ok && result.success) {
+            console.log("Quiz session created successfully:", result.sessionId);
+            sessionToken = result.sessionToken;
+          } else {
+            console.error("Failed to create quiz session:", result);
+            // Fallback to old localStorage approach
+            localStorage.setItem("pendingQuizResultId", quizResult.id);
+          }
+        } catch (createError) {
+          console.error("Error calling create-quiz-session Edge Function:", createError);
+          // Fallback to old localStorage approach
+          localStorage.setItem("pendingQuizResultId", quizResult.id);
+        }
+
+        // Navigate to signup page with session token in URL
+        if (sessionToken) {
+          navigate(`/quiz/signup?session=${sessionToken}`, { replace: true });
+        } else {
+          // Fallback: Show modal without session token (old flow)
+          setShowSignupModal(true);
+        }
       } else {
-        // User is authenticated, clear any stale pending IDs and show completion modal
+        // User is authenticated, show completion modal directly
         localStorage.removeItem("pendingQuizResultId");
+        sessionStorage.removeItem("quizSessionToken");
+        sessionStorage.removeItem("pendingQuizResultId");
         setShowCompletionModal(true);
       }
     } catch (error) {
