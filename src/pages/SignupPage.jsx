@@ -175,12 +175,30 @@ export default function SignupPage() {
 
       await saveQuizData(userId);
 
-      // Enroll user in 7-day onboarding email sequence (via secure RPC)
+      // Send welcome email
       try {
-        await supabase.rpc("enroll_in_onboarding");
-      } catch (enrollError) {
-        console.error("Failed to enroll in onboarding emails:", enrollError);
-        // Don't block signup if email enrollment fails
+        const quizDataRaw = localStorage.getItem("quizAnswers");
+        const quizData = quizDataRaw ? JSON.parse(quizDataRaw) : null;
+        const scoreData = calculateScores(quizData);
+        
+        const emailData = {
+          email: email,
+          practiceModel: scoreData?.topTrack || null,
+          state: quizData?.answers?.["4"]?.value || null,
+          dashboardUrl: `${window.location.origin}/dashboard`,
+        };
+
+        const { data: { session } } = await supabase.auth.getSession();
+        
+        await supabase.functions.invoke("send-welcome-email", {
+          body: emailData,
+          headers: {
+            Authorization: `Bearer ${session?.access_token}`,
+          },
+        });
+      } catch (emailError) {
+        console.error("Failed to send welcome email:", emailError);
+        // Don't block signup if email fails
       }
 
       const pendingResultId = localStorage.getItem("pendingQuizResultId");
