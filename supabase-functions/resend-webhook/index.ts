@@ -1,6 +1,7 @@
 // Supabase Edge Function: resend-webhook
 // Purpose: Handle Resend webhook events (unsubscribes, bounces, etc.)
 // Syncs unsubscribes from Resend back to database
+// SECURITY: Verifies Svix/Resend webhook signatures
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -23,6 +24,63 @@ interface ResendWebhookEvent {
   };
 }
 
+// Verify Svix webhook signature
+async function verifySvixSignature(
+  payload: string,
+  headers: Headers
+): Promise<boolean> {
+  const svixId = headers.get("svix-id");
+  const svixTimestamp = headers.get("svix-timestamp");
+  const svixSignature = headers.get("svix-signature");
+  const webhookSecret = Deno.env.get("RESEND_WEBHOOK_SECRET");
+
+  if (!svixId || !svixTimestamp || !svixSignature || !webhookSecret) {
+    console.error("Missing Svix headers or webhook secret");
+    return false;
+  }
+
+  // Svix webhook secret format: "whsec_" followed by base64-encoded key
+  // We need to base64 decode the key before using it
+  const secretKey = webhookSecret.startsWith("whsec_") 
+    ? webhookSecret.slice(6)  // Remove "whsec_" prefix
+    : webhookSecret;
+
+  // Base64 decode the secret key
+  const decodedSecret = Uint8Array.from(atob(secretKey), c => c.charCodeAt(0));
+
+  // Svix signature format: svix-id.svix-timestamp.payload
+  const signedContent = `${svixId}.${svixTimestamp}.${payload}`;
+  
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw",
+    decodedSecret,
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+
+  const signature = await crypto.subtle.sign(
+    "HMAC",
+    key,
+    encoder.encode(signedContent)
+  );
+
+  const signatureBase64 = btoa(String.fromCharCode(...new Uint8Array(signature)));
+  
+  // Svix sends multiple signatures separated by spaces
+  // Format: "v1,<signature> v1,<signature2>"
+  const signatures = svixSignature.split(" ");
+  for (const sig of signatures) {
+    const parts = sig.split(",");
+    if (parts.length === 2 && parts[1] === signatureBase64) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -36,10 +94,26 @@ serve(async (req) => {
       throw new Error("Missing required environment variables");
     }
 
+    // Read raw body for signature verification
+    const rawBody = await req.text();
+
+    // SECURITY: Verify webhook signature
+    const isValid = await verifySvixSignature(rawBody, req.headers);
+    if (!isValid) {
+      console.error("Invalid webhook signature");
+      return new Response(
+        JSON.stringify({ error: "Invalid signature" }),
+        {
+          status: 401,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
+      );
+    }
+
     const supabase = createClient(supabaseUrl, serviceRoleKey);
 
     // Parse webhook payload
-    const event: ResendWebhookEvent = await req.json();
+    const event: ResendWebhookEvent = JSON.parse(rawBody);
 
     console.log("Received Resend webhook event:", event.type);
 

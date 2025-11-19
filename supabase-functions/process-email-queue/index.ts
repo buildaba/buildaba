@@ -175,7 +175,7 @@ serve(async (req) => {
           .replace(/\{\{state\}\}/g, state)
           .replace(/\{\{practiceModel\}\}/g, practiceModel);
 
-        // Add unsubscribe link
+        // Ensure unsubscribe token exists in preferences (for manual unsubscribe endpoint if needed)
         const unsubscribeToken =
           preferences?.unsubscribe_token ||
           crypto.randomUUID().replace(/-/g, "");
@@ -189,10 +189,8 @@ serve(async (req) => {
             });
         }
 
-        // Fix unsubscribe URL to use functions domain (not database URL)
-        const supabaseProjectRef = Deno.env.get("SUPABASE_URL")?.match(/https:\/\/([^.]+)\.supabase\.co/)?.[1];
-        const unsubscribeUrl = `https://${supabaseProjectRef}.functions.supabase.co/unsubscribe?token=${unsubscribeToken}`;
-        body += `\n\n<p style="color: #666; font-size: 12px; margin-top: 40px;"><a href="${unsubscribeUrl}" style="color: #666;">Unsubscribe</a> from these emails</p>`;
+        // Note: Resend automatically adds List-Unsubscribe headers
+        // No manual unsubscribe link needed - users can unsubscribe via email client or Resend's hosted page
 
         // Send email via Resend
         console.log(`Sending email to ${userEmail}: ${subject}`);
@@ -213,6 +211,8 @@ serve(async (req) => {
               { name: "campaign_id", value: campaign.id },
               { name: "campaign_name", value: campaign.name },
             ],
+            // Resend automatically adds List-Unsubscribe headers
+            // Users can unsubscribe via email client or Resend's hosted unsubscribe page
           }),
         });
 

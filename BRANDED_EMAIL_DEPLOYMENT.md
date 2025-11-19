@@ -4,8 +4,9 @@
 
 Your email system now includes:
 1. **Build ABA branding** - Logo, colors (#f8d481 buttons, black headings)
-2. **Resend unsubscribe integration** - Uses Resend's built-in unsubscribe system
+2. **Resend unsubscribe integration** - Uses Resend's List-Unsubscribe headers + webhook sync
 3. **Better tracking** - Tags for user_id, campaign_id, campaign_name in Resend
+4. **Webhook security** - Svix signature verification protects against unauthorized requests
 
 ## Step-by-Step Deployment
 
@@ -87,7 +88,7 @@ supabase functions deploy resend-webhook
 
 This syncs unsubscribes from Resend back to your database.
 
-1. Go to [Resend Dashboard](https://resend.com/webhooks)
+1. Go to [Resend Dashboard → Webhooks](https://resend.com/webhooks)
 2. Click **Add Webhook**
 3. **Endpoint URL**: 
    ```
@@ -98,21 +99,39 @@ This syncs unsubscribes from Resend back to your database.
    - ✅ `email.complained`
    - ✅ `email.bounced` (optional but recommended)
 5. Click **Create webhook**
+6. **IMPORTANT**: Copy the **Signing Secret** (starts with `whsec_...`)
+
+### Step 5: Add Webhook Secret to Supabase
+
+The webhook handler requires the Resend signing secret for security:
+
+```bash
+# Set the webhook secret in Supabase
+supabase secrets set RESEND_WEBHOOK_SECRET="whsec_..."
+```
+
+Or in Supabase Dashboard:
+1. Go to **Project Settings** → **Edge Functions**
+2. Add secret: `RESEND_WEBHOOK_SECRET` with value from Resend (the `whsec_...` key)
 
 ---
 
-### Step 5: Enable Resend's List-Unsubscribe Header
+### Step 6: Enable Resend's List-Unsubscribe Header
 
-Resend automatically includes `List-Unsubscribe` headers which let email clients show an "Unsubscribe" button. This is already working!
+Resend automatically includes `List-Unsubscribe` headers which let email clients show an "Unsubscribe" button.
 
 To verify in Resend:
-1. Go to [Resend Dashboard → Settings](https://resend.com/settings)
-2. Under **Unsubscribe Page**, make sure it's enabled
-3. Your custom unsubscribe page (the one you customized) will be shown when users click unsubscribe
+1. Go to [Resend Dashboard → Settings → Unsubscribe Page](https://resend.com/settings)
+2. Make sure **Unsubscribe Page** is **enabled** ✅
+3. Customize the unsubscribe page (optional) - this is what users see when they click unsubscribe
+4. Users can unsubscribe via:
+   - Email client's "Unsubscribe" button (List-Unsubscribe header)
+   - Resend's hosted unsubscribe page
+   - Both trigger the webhook → sync back to your database
 
 ---
 
-### Step 6: Test Everything
+### Step 7: Test Everything
 
 #### Test 1: Send a Branded Email
 
@@ -137,7 +156,7 @@ SELECT net.http_post(
 - ✅ Build ABA logo at top
 - ✅ Black headings (not green)
 - ✅ Yellow buttons (#f8d481, not green)
-- ✅ Unsubscribe link at bottom
+- ✅ Email client shows "Unsubscribe" option (via List-Unsubscribe header)
 
 #### Test 2: Verify Resend Tracking
 
@@ -153,9 +172,13 @@ SELECT net.http_post(
 #### Test 3: Verify Webhook Works
 
 1. Send yourself an email (Test 1)
-2. Click the unsubscribe link
-3. Complete the unsubscribe in Resend's page
-4. Check your database:
+2. Click **Unsubscribe** in your email client OR visit the Resend unsubscribe page link
+3. Complete the unsubscribe
+4. Check Resend webhook logs:
+   - Go to [Resend → Webhooks](https://resend.com/webhooks)
+   - Click on your webhook
+   - Check **Recent Deliveries** - should show `email.unsubscribed` event sent successfully
+5. Check your Supabase database:
 
 ```sql
 -- Check if unsubscribe was synced
@@ -186,13 +209,18 @@ SELECT * FROM email_enrollments WHERE user_id = 'USER_ID_HERE';
 - ✅ `resend-webhook`: NEW - Handles unsubscribes from Resend
 
 ### Unsubscribe Flow
-**Old way**: Custom Supabase Edge Function endpoint
-**New way**: Resend's built-in unsubscribe page → Webhook syncs back to database
+**New architecture**: 
+1. Emails include List-Unsubscribe headers (automatic via Resend)
+2. User clicks "Unsubscribe" in email client OR visits Resend's unsubscribe page
+3. Resend processes unsubscribe
+4. Resend sends webhook event (`email.unsubscribed`) to your Edge Function
+5. Edge Function verifies signature, updates database, cancels pending emails
 
 Benefits:
 - ✅ Better deliverability (email clients recognize Resend's List-Unsubscribe header)
 - ✅ Centralized subscriber management in Resend
 - ✅ Professional unsubscribe experience for users
+- ✅ Secure webhook with Svix signature verification
 - ✅ Automatic sync back to your database
 
 ---
@@ -270,6 +298,8 @@ You'll need to update your signup form to ask for first name and store it in `pr
 - [ ] Re-run `supabase-seed-campaigns.sql` to update templates
 - [ ] Deploy updated Edge Functions (send-email, process-email-queue, resend-webhook)
 - [ ] Configure Resend webhook endpoint
+- [ ] **Add webhook secret to Supabase**: `RESEND_WEBHOOK_SECRET`
+- [ ] Enable Resend's List-Unsubscribe feature
 - [ ] Test: Send branded email to yourself
 - [ ] Test: Click unsubscribe and verify database updates
 - [ ] Update Google Workspace avatar (optional)
