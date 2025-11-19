@@ -416,7 +416,7 @@ export default function QuizResultsSlides() {
                   onClick={() => navigate("/pricing")}
                   className="w-full sm:w-auto px-6 py-3.5 bg-[#f8d481] hover:bg-[#f5c961] active:bg-[#f5c961] text-gray-900 font-semibold rounded-lg transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2"
                 >
-                  Join 90-Day Program
+                  Upgrade to Premium
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button
@@ -933,7 +933,7 @@ function Slide5NextSteps({ handleDashboardClick, user }) {
           onClick={() => navigate("/pricing")}
           className="w-full bg-[#f8d481] hover:bg-[#f0c860] text-gray-900 text-base font-bold py-3.5 px-6 rounded-lg transition-all hover:shadow-lg flex items-center justify-center gap-2"
         >
-          Join 90-Day Program
+          {user ? "Upgrade to Premium" : "Join Build ABA Premium"}
           <ArrowRight className="w-5 h-5" />
         </button>
       </div>

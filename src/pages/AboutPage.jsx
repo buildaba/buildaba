@@ -22,33 +22,6 @@ export default function AboutPage() {
             </p>
           </section>
 
-          <section className="mb-8 bg-green-50 border-l-4 border-green-600 p-6 rounded-r-lg">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-              The Founder's Commitment: You're Not Alone in This
-            </h2>
-            <p className="text-gray-700 mb-4 leading-relaxed">
-              I built Build ABA because I saw too many talented BCBAs stuck in traditional employment—not because they lacked clinical skills, but because they lacked the business infrastructure, compliance knowledge, and peer support to make the leap to independence.
-            </p>
-            <p className="text-gray-700 mb-4 leading-relaxed">
-              This isn't a typical course where you sign up and get handed off to someone else. I'm personally committed to showing up every day, answering questions in the community, running live Q&A sessions, and helping you stay accountable throughout your 90-day launch journey.
-            </p>
-            <p className="text-gray-700 mb-4 leading-relaxed">
-              My goal is to prove through daily action what consistent, revenue-generating work looks like for BCBAs building practices—and to create a community where launching your practice is the expectation, not the exception.
-            </p>
-            <div className="bg-white border border-green-200 rounded-lg p-5 mt-5">
-              <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                <span className="text-green-600">✓</span>
-                The 90-Day Client Guarantee
-              </h3>
-              <p className="text-gray-700 mb-3">
-                If you complete the 90-day program, follow the daily action steps, participate in the community, and don't land your first (or next) client by day 90, I will personally refund your entire membership fee.
-              </p>
-              <p className="text-sm text-gray-600 italic">
-                This guarantee reflects my confidence in the program structure and my commitment to your success. I'm not here to collect membership fees and disappear—I'm here to help you build a practice that changes your life.
-              </p>
-            </div>
-          </section>
-
           <section className="mb-8">
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">
               Why We Built This

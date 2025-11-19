@@ -558,7 +558,7 @@ export default function CEUTrackerPage() {
                     onClick={() => setShowUpgradeModal(true)}
                     className="w-full px-4 py-2 bg-[#f8d481] text-gray-900 font-medium rounded-lg hover:bg-[#f5c961] transition"
                   >
-                    Join 90-Day Program
+                    Upgrade to Premium
                   </button>
                 </div>
               )}

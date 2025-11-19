@@ -132,7 +132,7 @@ export default function PracticeAIChat() {
             rel="noopener noreferrer"
             className="px-4 py-2 bg-accent hover:bg-accent-dark text-gray-900 text-sm font-medium rounded transition"
           >
-            Join Program
+            Upgrade Now
           </a>
         </div>
       </div>

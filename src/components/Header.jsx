@@ -129,7 +129,7 @@ export default function Header() {
                     className="flex items-center gap-2 px-4 py-2 text-[15px] font-semibold bg-accent text-gray-900 rounded-lg hover:bg-yellow-500 transition"
                   >
                     <Sparkles className="w-4 h-4" />
-                    Join Program
+                    Upgrade
                   </Link>
                 )}
 
@@ -297,7 +297,7 @@ export default function Header() {
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     <Sparkles className="w-5 h-5" />
-                    Join 90-Day Program
+                    Upgrade to Premium
                   </Link>
                 )}
 

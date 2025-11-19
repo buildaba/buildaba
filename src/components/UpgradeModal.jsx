@@ -107,7 +107,7 @@ export default function UpgradeModal({ isOpen, onClose, featureName }) {
                   }
                 `}
               >
-                Join Program
+                Upgrade Now
               </button>
             </div>
           ))}

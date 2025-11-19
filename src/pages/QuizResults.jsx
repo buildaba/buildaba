@@ -4,9 +4,7 @@ import { useAuth } from "../contexts/AuthContext";
 import { intentManager } from "../utils/intentManager";
 import { supabase } from "../lib/supabase";
 import { calculateQuizResults, mapQuizToProfile } from "../utils/quizMapping";
-import { CheckCircle2 } from "lucide-react";
 import SignupModal from "../components/SignupModal";
-import CommunitySignals from "../components/CommunitySignals";
 import SEO from "../components/SEO";
 
 export default function QuizResults() {
@@ -246,35 +244,12 @@ export default function QuizResults() {
             </div>
           )}
 
-          {/* 90-Day Program Section */}
-          <div className="bg-green-50 border border-green-200 rounded-lg p-6 mb-6">
-            <div className="flex items-center gap-2 mb-3">
-              <CheckCircle2 className="w-5 h-5 text-green-600" />
-              <h3 className="font-bold text-gray-900">
-                Ready to Launch? Join the 90-Day Program
-              </h3>
-            </div>
-            <p className="text-sm text-gray-700 mb-4">
-              Get your first client in 90 days with daily accountability, live support calls, and a cohort of fellow BCBAs—or get your money back.
-            </p>
-            <CommunitySignals variant="compact" className="mb-3" />
-            <p className="text-xs text-gray-600 italic">
-              Your quiz results are already saved—upgrade anytime to access the full 90-day roadmap for your recommended track.
-            </p>
-          </div>
-
           <div className="space-y-3">
             <Link
-              to="/pricing"
+              to="/tracks"
               className="block w-full bg-accent text-gray-900 text-center font-semibold py-3 rounded-lg hover:bg-accent-dark transition shadow-sm hover:shadow-md"
             >
-              Join Current Cohort
-            </Link>
-            <Link
-              to="/tracks"
-              className="block w-full bg-white border border-gray-200 text-gray-900 text-center font-semibold py-3 rounded-lg hover:bg-gray-50 transition"
-            >
-              Explore All Tracks First
+              Explore All Tracks
             </Link>
             {user && (
               <Link

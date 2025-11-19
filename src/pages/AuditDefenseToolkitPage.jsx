@@ -246,7 +246,7 @@ export default function AuditDefenseToolkitPage() {
                 onClick={() => setShowUpgradeModal(true)}
                 className="px-6 py-3 bg-yellow-500 text-gray-900 rounded-lg font-semibold hover:bg-yellow-400 transition-colors"
               >
-                Join 90-Day Program
+                Upgrade to Premium
               </button>
             </div>
 

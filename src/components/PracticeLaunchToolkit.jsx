@@ -84,14 +84,14 @@ export default function PracticeLaunchToolkit() {
       <div className="p-6 border-b border-gray-100">
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-lg font-bold text-gray-900">
-            Your Daily Action Steps
+            Practice Launch Toolkit
           </h3>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded">
-            AUTO-TRACKED
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gray-100 text-gray-700 text-xs font-semibold rounded">
+            STANDARD
           </span>
         </div>
         <p className="text-sm text-gray-600 mb-4">
-          Check off each step as you complete it—this tracker documents your work for the 90-day guarantee
+          5 essential setup categories for launching your independent practice
         </p>
 
         {/* Progress Bar */}

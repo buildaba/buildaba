@@ -8,19 +8,11 @@ export default function HowItWorksPage() {
       <SEO />
       <div className="bg-white border-b border-gray-200 py-12 md:py-16">
         <div className="max-w-4xl mx-auto px-6 sm:px-6 lg:px-8 text-center">
-          {/* Guarantee Badge */}
-          <div className="flex justify-center mb-4">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-50 border border-green-200 rounded-full">
-              <CheckCircle className="w-5 h-5 text-green-600" />
-              <span className="text-sm font-semibold text-green-800">90-Day Client Guarantee</span>
-            </div>
-          </div>
-
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-            The 90-Day Accountability Program
+            How Build ABA Works
           </h1>
           <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
-            A day-by-day program with peer support, live implementation calls, and founder-led guidance to land your first client in 90 days—guaranteed.
+            Your complete roadmap from BCBA employment to independent practice success in three strategic phases.
           </p>
         </div>
       </div>
@@ -79,11 +71,11 @@ export default function HowItWorksPage() {
               <div className="flex items-center gap-3 mb-3">
                 <span className="text-3xl font-bold text-gray-900">2</span>
                 <h2 className="text-2xl md:text-3xl font-bold text-gray-900">
-                  Build (90 Days of Daily Actions)
+                  Launch Your Practice
                 </h2>
               </div>
               <p className="text-lg text-gray-700 mb-6">
-                Follow the day-by-day program structure with peer accountability through weekly implementation calls. Get unstuck on specific challenges, share progress with your cohort, and receive founder-led guidance as you complete the 90-day roadmap to your first client.
+                Access your Practice Launch Toolkit with state-specific compliance checklists, business formation guidance, and vetted service provider recommendations. Get your practice off the ground with confidence and BACB compliance.
               </p>
               <div className="bg-white border border-gray-200 rounded-lg p-6">
                 <h3 className="font-semibold text-gray-900 mb-3">What You'll Get:</h3>

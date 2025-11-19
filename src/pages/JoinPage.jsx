@@ -463,7 +463,7 @@ export default function JoinPage() {
                 onClick={handleUpgradeClick}
                 className="block w-full text-center px-6 py-3 bg-gray-900 text-white font-bold rounded-lg hover:bg-gray-800 transition shadow-lg hover:shadow-xl"
               >
-                Join 90-Day Program
+                Upgrade Now
               </button>
               <p className="text-xs text-center text-gray-700 mt-3">
                 Cancel anytime • 30-day satisfaction guarantee

@@ -11,59 +11,60 @@ export default function PricingPage() {
   const plans = [
     {
       id: "free",
-      name: "Practice Explorer (Free)",
+      name: "Parent Coaching Starter",
       monthlyPrice: 0,
       annualPrice: 0,
       description:
-        "Test-drive the program structure and see if private practice is right for you",
+        "Perfect for BCBAs exploring parent coaching as their first revenue stream",
       features: [
-        "Practice Model Assessment to find your best-fit revenue stream",
-        "Access to Parent Coaching practice dashboard and revenue projections",
-        "Launch toolkit: 22 foundational steps for business setup",
-        "State-specific compliance guidance and vendor recommendations",
-        "Community access to see weekly peer discussion topics",
-        "Preview of live event calendar and accountability structure",
+        "Discover your best-fit practice model with our 8-question assessment",
+        "Full access to Parent Coaching dashboard with revenue roadmap",
+        "Launch toolkit: 22 steps to get from idea to first client",
+        "State-specific compliance checklists and vendor recommendations",
+        "Preview of Practice Launch AI Assistant (popular questions only)",
+        "Personalized practice model recommendations based on your quiz",
       ],
-      cta: "Start Free Assessment",
+      cta: "Start Free",
       ctaAction: "signup",
     },
     {
       id: "premium",
-      name: "90-Day Launch Program",
+      name: "Full Practice Suite",
       monthlyPrice: 87,
       annualPrice: 777,
       description:
-        "Join the cohort launching this quarter — land your first client in 90 days or get your money back",
+        "For BCBAs ready to launch and scale across multiple revenue streams",
       badge: "Most Popular",
       features: [
-        "Daily accountability program: 1-2 hours/day for 90 days",
-        "3x weekly live support: peer implementation calls + founder Q&A",
-        "Full cohort access: launch alongside other BCBAs this quarter",
-        "Complete 90-day roadmap: weeks 1-12 broken down day-by-day",
-        "All 6 practice model dashboards + AI assistant for personalized guidance",
-        "100+ templates, compliance OS, audit defense toolkit",
-        "90-Day Client Guarantee: first client or full refund",
+        "Everything in Free",
+        "Unlock all 6 practice model dashboards (Coaching, Consulting, Clinical, Product, Training, Research)",
+        "Practice Launch AI Assistant: instant answers about LLC, insurance, compliance personalized to your state",
+        "100+ done-for-you templates: contracts, emails, SOPs, workflows",
+        "Compliance OS: HIPAA, ethics, and scope guidance",
+        "Audit Defense Toolkit: prepare for BACB investigations",
+        "Full CEU Tracker with certificate vault and audit packet generator",
+        "Private BCBA Community: network with 1,200+ independent practitioners",
       ],
-      cta: "Join Current Cohort",
+      cta: "Start Premium",
       ctaAction: "upgrade",
     },
     {
       id: "annual",
-      name: "Annual Program (Best Value)",
+      name: "Annual Suite",
       monthlyPrice: 65,
       annualPrice: 777,
       description:
-        "Full year of support for BCBAs scaling beyond their first client — save $174",
+        "Full access with 2 months free - best value for committed builders",
       badge: "Best Value",
       features: [
-        "Everything in 90-Day Program",
-        "12 months of ongoing community access and live support calls",
-        "Priority founder office hours (12-hour response time)",
-        "Quarterly 1-on-1 strategy sessions with practice advisor",
-        "Early access to new features and exclusive workshops",
-        "Save $174 compared to monthly (2 months free)",
+        "Everything in Premium",
+        "Save $174 with annual billing (2 months free)",
+        "Priority support: 12-hour response time",
+        "Early access to new features before general release",
+        "1-on-1 annual strategy session with practice advisor",
+        "Exclusive quarterly workshops and member resources",
       ],
-      cta: "Join Annual Cohort + 12 Months Support",
+      cta: "Go Annual",
       ctaAction: "upgrade",
     },
   ];
@@ -425,38 +426,14 @@ export default function PricingPage() {
     <div className="min-h-screen bg-gray-50">
       <SEO />
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 py-8 md:py-12">
-        <div className="max-w-5xl mx-auto px-6 sm:px-6 lg:px-8">
-          {/* Guarantee Badge */}
-          <div className="flex justify-center mb-4">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-50 border border-green-200 rounded-full">
-              <Check className="w-5 h-5 text-green-600" />
-              <span className="text-sm font-semibold text-green-800">90-Day Client Guarantee or Money Back</span>
-            </div>
-          </div>
-
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3 text-center">
-            Join the 90-Day Launch Program
+      <div className="bg-white border-b border-gray-200 py-6 md:py-8">
+        <div className="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8">
+          <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2 text-center">
+            Select your plan
           </h1>
-          <p className="text-base md:text-lg text-gray-600 text-center max-w-3xl mx-auto mb-6">
-            Daily accountability, weekly peer implementation calls, and founder-led Q&A sessions to help you land your first client in 90 days—guaranteed.
+          <p className="text-base md:text-lg text-gray-600 text-center">
+            Choose the plan that fits your practice goals
           </p>
-
-          {/* Program Highlights */}
-          <div className="grid md:grid-cols-3 gap-4 max-w-3xl mx-auto">
-            <div className="text-center px-4 py-3 bg-gray-50 rounded-lg border border-gray-200">
-              <div className="font-semibold text-gray-900 mb-1">1-2 hrs/day</div>
-              <div className="text-sm text-gray-600">Time Commitment</div>
-            </div>
-            <div className="text-center px-4 py-3 bg-gray-50 rounded-lg border border-gray-200">
-              <div className="font-semibold text-gray-900 mb-1">3x Weekly</div>
-              <div className="text-sm text-gray-600">Live Support Calls</div>
-            </div>
-            <div className="text-center px-4 py-3 bg-gray-50 rounded-lg border border-gray-200">
-              <div className="font-semibold text-gray-900 mb-1">Peer Cohort</div>
-              <div className="text-sm text-gray-600">Launch Together</div>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -572,78 +549,8 @@ export default function PricingPage() {
           })}
         </div>
 
-        {/* Guarantee Explainer */}
-        <div className="bg-green-50 border border-green-200 rounded-xl p-8 mb-12">
-          <div className="max-w-3xl mx-auto">
-            <div className="flex items-center justify-center gap-2 mb-4">
-              <Check className="w-6 h-6 text-green-600" />
-              <h2 className="text-2xl font-bold text-gray-900">
-                The 90-Day Client Guarantee
-              </h2>
-            </div>
-            <p className="text-gray-700 text-center mb-6">
-              We're so confident in the program structure that we guarantee results. Here's exactly how it works:
-            </p>
-            
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-white rounded-lg p-5 border border-green-200">
-                <h3 className="font-semibold text-gray-900 mb-3">What You Must Do:</h3>
-                <ul className="space-y-2 text-sm text-gray-700">
-                  <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Complete all 90 days of program actions (documented in the toolkit)</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Attend at least 2 live support calls per week</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Post progress check-ins in the community at least 3x/week</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Implement the outreach strategies provided in weeks 5-12</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="bg-white rounded-lg p-5 border border-green-200">
-                <h3 className="font-semibold text-gray-900 mb-3">What You Get:</h3>
-                <ul className="space-y-2 text-sm text-gray-700">
-                  <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Your first paying client within 90 days</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>Full refund if you complete the program and don't land a client</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>No questions asked—just show your completion documentation</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span>You keep all the resources and templates either way</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="mt-6 pt-6 border-t border-green-200">
-              <p className="text-sm text-gray-700 text-center mb-3">
-                <strong>How to Document & Request Refund:</strong> The toolkit auto-tracks your completed steps. Community participation is visible in your profile. At day 90, if you haven't landed a client, email us your completion report—we'll process your refund within 5 business days.
-              </p>
-              <p className="text-sm text-gray-600 text-center italic">
-                This guarantee reflects our commitment to your success. We're not here to collect membership fees and disappear—we're here to help you build a practice that changes your life.
-              </p>
-            </div>
-          </div>
-        </div>
-
         {/* FAQ Link */}
-        <div className="text-center mb-8">
+        <div className="text-center mt-8">
           <a
             href="#faq"
             onClick={(e) => {
