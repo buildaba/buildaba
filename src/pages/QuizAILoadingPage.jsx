@@ -19,18 +19,29 @@ export default function QuizAILoadingPage() {
   const [quizResultId, setQuizResultId] = useState(null);
 
   useEffect(() => {
-    if (!quizResultId) {
-      // Initial run - save quiz results
-      saveQuizResultsAndRedirect();
-    } else if (user && quizResultId) {
-      // User just authenticated, show completion modal
-      const pendingResultId = localStorage.getItem("pendingQuizResultId");
-      if (pendingResultId) {
-        // Don't remove pendingQuizResultId here - let CompletionModal handlers do it when user clicks a button
-        setShowCompletionModal(true);
+    let isMounted = true;
+    
+    async function runSaveFlow() {
+      if (!quizResultId && isMounted) {
+        // Initial run - save quiz results
+        console.log("🚀 Starting quiz save flow...");
+        await saveQuizResultsAndRedirect();
+      } else if (user && quizResultId && isMounted) {
+        // User just authenticated, show completion modal
+        const pendingResultId = localStorage.getItem("pendingQuizResultId");
+        if (pendingResultId) {
+          // Don't remove pendingQuizResultId here - let CompletionModal handlers do it when user clicks a button
+          setShowCompletionModal(true);
+        }
       }
     }
-  }, [navigate, user, quizResultId]);
+    
+    runSaveFlow();
+    
+    return () => {
+      isMounted = false;
+    };
+  }, [quizResultId, user]);
 
   const saveQuizResultsAndRedirect = async () => {
     try {
