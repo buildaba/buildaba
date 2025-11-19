@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "../lib/supabase";
 import { logger } from "../utils/logger";
+import { authLogger } from "../utils/authLogger";
 import { intentManager } from "../utils/intentManager";
 
 const AuthContext = createContext(null);
@@ -45,6 +46,11 @@ export function AuthProvider({ children }) {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(async (event, session) => {
       if (!mounted) return;
+
+      // Log session events
+      if (event === "TOKEN_REFRESHED" && session?.user) {
+        authLogger.logSessionRefresh(session.user.email, true);
+      }
 
       if (session?.user) {
         setUser(session.user);
@@ -174,7 +180,12 @@ export function AuthProvider({ children }) {
         options,
       });
 
-      if (error) throw error;
+      if (error) {
+        authLogger.logSignupAttempt("email", email, false, error);
+        throw error;
+      }
+
+      authLogger.logSignupAttempt("email", email, true);
       return { data, error: null };
     } catch (error) {
       logger.error("Error signing up:", error);
@@ -189,7 +200,12 @@ export function AuthProvider({ children }) {
         password,
       });
 
-      if (error) throw error;
+      if (error) {
+        authLogger.logAuthAttempt("email", email, false, error);
+        throw error;
+      }
+
+      authLogger.logAuthAttempt("email", email, true);
       return { data, error: null };
     } catch (error) {
       logger.error("Error signing in:", error);
@@ -222,7 +238,12 @@ export function AuthProvider({ children }) {
         },
       });
 
-      if (error) throw error;
+      if (error) {
+        authLogger.logOAuthCallback("google", false, error);
+        throw error;
+      }
+
+      authLogger.logOAuthCallback("google", true);
       return { data, error: null };
     } catch (error) {
       logger.error("Error signing in with Google:", error);
@@ -231,9 +252,16 @@ export function AuthProvider({ children }) {
   }
 
   async function signOut() {
+    const userEmail = user?.email || "unknown";
+
     try {
       const { error } = await supabase.auth.signOut();
-      if (error) throw error;
+      if (error) {
+        authLogger.logLogout(userEmail, false);
+        throw error;
+      }
+
+      authLogger.logLogout(userEmail, true);
 
       setUser(null);
       setProfile(null);
