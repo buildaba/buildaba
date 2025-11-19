@@ -199,7 +199,7 @@ async function sendViaAgentMail({
   body: string;
 }): Promise<string> {
   const inboxId = "onboarding@buildaba.com";
-  const endpoint = `https://api.agentmail.to/v1/inboxes/${encodeURIComponent(inboxId)}/messages/send`;
+  const endpoint = `https://api.agentmail.to/v0/inboxes/${encodeURIComponent(inboxId)}/messages/send`;
   
   const response = await fetch(endpoint, {
     method: "POST",
