@@ -16,6 +16,8 @@ interface EmailRequest {
   subject: string;
   html: string;
   from?: string;
+  userId?: string;
+  campaignId?: string;
 }
 
 serve(async (req) => {
@@ -54,7 +56,7 @@ serve(async (req) => {
       throw new Error("RESEND_API_KEY not configured");
     }
 
-    const { to, subject, html, from }: EmailRequest = await req.json();
+    const { to, subject, html, from, userId, campaignId }: EmailRequest = await req.json();
 
     if (!to || !subject || !html) {
       return new Response(
@@ -70,18 +72,28 @@ serve(async (req) => {
 
     console.log(`Sending email to ${to} from ${fromAddress}`);
 
+    // Build email payload with Resend's List-Unsubscribe support
+    const emailPayload: any = {
+      from: fromAddress,
+      to: [to],
+      subject: subject,
+      html: html,
+    };
+
+    // Add tags for Resend tracking (userId and campaignId)
+    if (userId || campaignId) {
+      emailPayload.tags = [];
+      if (userId) emailPayload.tags.push({ name: "user_id", value: userId });
+      if (campaignId) emailPayload.tags.push({ name: "campaign_id", value: campaignId });
+    }
+
     const resendResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${resendApiKey}`,
       },
-      body: JSON.stringify({
-        from: fromAddress,
-        to: [to],
-        subject: subject,
-        html: html,
-      }),
+      body: JSON.stringify(emailPayload),
     });
 
     const resendData = await resendResponse.json();

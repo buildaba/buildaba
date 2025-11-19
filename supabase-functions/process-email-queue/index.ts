@@ -208,6 +208,11 @@ serve(async (req) => {
             to: [userEmail],
             subject: subject,
             html: body,
+            tags: [
+              { name: "user_id", value: userId },
+              { name: "campaign_id", value: campaign.id },
+              { name: "campaign_name", value: campaign.name },
+            ],
           }),
         });
 
