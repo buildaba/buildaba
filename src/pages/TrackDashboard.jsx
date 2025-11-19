@@ -90,7 +90,7 @@ export default function TrackDashboard() {
           <p className="text-gray-600 mb-6">
             {isFreeTrack
               ? "Sign up free to explore this practice model, including revenue projections, market analysis, and implementation roadmaps."
-              : "Upgrade to premium to access this practice model dashboard with detailed revenue projections, market analysis, and implementation roadmaps."}
+              : "Join the 90-Day Launch Program to access this practice model dashboard with detailed revenue projections, market analysis, and implementation roadmaps."}
           </p>
           {isFreeTrack ? (
             <button
@@ -104,7 +104,7 @@ export default function TrackDashboard() {
               to="/pricing"
               className="block w-full bg-accent text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition mb-3"
             >
-              Upgrade to Premium
+              Join 90-Day Program
             </Link>
           )}
           <Link to="/" className="text-sm text-gray-500 hover:underline">
@@ -131,7 +131,7 @@ export default function TrackDashboard() {
             {track.name}
           </h1>
           <p className="text-gray-600 mb-6">
-            Upgrade to premium to unlock this practice model dashboard with
+            Join the 90-Day Launch Program to unlock this practice model dashboard with
             detailed revenue projections, market analysis, and implementation
             roadmaps.
           </p>
@@ -139,7 +139,7 @@ export default function TrackDashboard() {
             to="/pricing"
             className="block w-full bg-accent text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition mb-3"
           >
-            Upgrade to Premium
+            Join 90-Day Program
           </Link>
           <Link to="/" className="text-sm text-gray-500 hover:underline">
             ← Back to homepage

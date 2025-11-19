@@ -128,7 +128,7 @@ export default function HomePage() {
       return "View Dashboard";
     }
     
-    return "Upgrade to Premium";
+    return "Join 90-Day Program";
   };
 
   const getToolkitButtonText = () => {
@@ -139,7 +139,7 @@ export default function HomePage() {
   const getAIButtonText = () => {
     if (!user) return "Sign Up to View";
     if (userTier === "premium") return "Launch AI Assistant";
-    return "Upgrade to Premium";
+    return "Join 90-Day Program";
   };
 
   const getTemplateButtonText = () => {
@@ -155,7 +155,7 @@ export default function HomePage() {
       if (featureName === "audit") return "Open Audit Toolkit";
       if (featureName === "ceu") return "Open CEU Tracker";
     }
-    return "Upgrade to Premium";
+    return "Join 90-Day Program";
   };
 
   return (
