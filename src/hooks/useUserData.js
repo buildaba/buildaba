@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "../contexts/AuthContext";
+import { supabase } from "../lib/supabase";
 import {
   getQuizResponses,
   getTrackScores,
@@ -233,6 +234,31 @@ export function useSaveQuizData() {
       queryClient.invalidateQueries({ queryKey: ["quizResponses", user.id] });
       queryClient.invalidateQueries({ queryKey: ["trackScores", user.id] });
     },
+  });
+}
+
+export function useQuizResultId() {
+  const { user } = useAuth();
+
+  return useQuery({
+    queryKey: ["quizResultId", user?.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("quiz_results")
+        .select("id")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      
+      if (error) {
+        throw error;
+      }
+      
+      return data;
+    },
+    enabled: !!user?.id,
+    staleTime: 10 * 60 * 1000,
   });
 }
 
