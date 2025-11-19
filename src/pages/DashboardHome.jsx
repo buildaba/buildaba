@@ -31,17 +31,6 @@ export default function DashboardHome() {
   return (
     <div>
       <SEO />
-      {/* Header */}
-      <div className="mb-6 md:mb-8">
-        <h1 className="text-xl md:text-2xl font-bold text-gray-900 mb-2">
-          Your Practice Launch Toolkit
-        </h1>
-        <p className="text-sm text-gray-600">
-          Fast-track your independent practice launch with essential guides and
-          calculators — no guesswork
-        </p>
-      </div>
-
       {/* Quiz CTA Card */}
       <div className="bg-white border border-gray-200 rounded-lg p-5 md:p-6 mb-6 md:mb-8 hover:shadow-md transition">
         <div className="flex items-center justify-between mb-3">
@@ -72,23 +61,6 @@ export default function DashboardHome() {
 
       {/* Main Section: Toolkit + Learning Path on Left, Premium Cards on Right */}
       <section className="mb-8 md:mb-12">
-        {!isPaid && (
-          <div className="mb-6">
-            <div className="flex items-center gap-3 mb-2">
-              <h2 className="text-base font-semibold text-gray-900">
-                Skip the Line
-              </h2>
-              <span className="text-sm text-gray-600">
-                → Fast-track with expert guidance
-              </span>
-            </div>
-            <p className="text-sm text-gray-600">
-              Join 200+ BCBAs who are building independent practices with
-              complete systems
-            </p>
-          </div>
-        )}
-
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Left Column: Toolkit + Learning Path (spans 2 columns) */}
           <div className="lg:col-span-2 space-y-8">
