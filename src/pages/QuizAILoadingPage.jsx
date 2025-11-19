@@ -99,21 +99,28 @@ export default function QuizAILoadingPage() {
         return;
       }
 
+      console.log("✅ Quiz results saved successfully:", quizResult);
+
       // Wait for animation to complete (3 seconds)
+      console.log("Waiting 3 seconds for animation...");
       await new Promise((resolve) => setTimeout(resolve, 3000));
 
       // Store result ID
+      console.log("Setting quiz result ID:", quizResult.id);
       setQuizResultId(quizResult.id);
 
       // Check if user is authenticated
+      console.log("Checking user authentication status:", { user: user?.id });
       if (!user) {
         // Store result ID in localStorage for post-signup redirect
         localStorage.setItem("pendingQuizResultId", quizResult.id);
+        console.log("📝 User not authenticated - showing signup modal");
         // Show signup modal
         setShowSignupModal(true);
       } else {
         // User is authenticated, clear any stale pending IDs and show completion modal
         localStorage.removeItem("pendingQuizResultId");
+        console.log("✅ User authenticated - showing completion modal");
         setShowCompletionModal(true);
       }
     } catch (error) {
