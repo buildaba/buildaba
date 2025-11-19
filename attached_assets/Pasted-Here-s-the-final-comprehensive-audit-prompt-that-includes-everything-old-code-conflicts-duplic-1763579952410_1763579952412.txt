@@ -1,0 +1,399 @@
+Here's the **final, comprehensive audit prompt** that includes everything—old code conflicts, duplicate tables, performance warnings, and all the nuances of your auth flows:
+
+***
+
+## **Replit Agent Task: Complete Auth, Data Flow & Database Audit**
+
+You are tasked with conducting a **comprehensive, forensic-level audit** of all authentication flows, user signup paths, data persistence, onboarding logic, and database architecture for the Build ABA platform. This audit must account for:
+
+- Multiple entry points and authentication methods
+- Anonymous user scenarios and quiz flow nuances
+- **Legacy code, duplicate tables, and conflicting logic**
+- **Supabase Performance Advisor warnings** (RLS policy optimization, duplicate indexes, multiple permissive policies)
+- **Data consistency issues** between `quiz_responses` and `quiz_results` tables
+- All edge cases, race conditions, and broken connections
+
+***
+
+### **Phase 1: Database Schema & Architecture Review**
+
+#### **1.1 Identify Duplicate, Redundant, or Conflicting Tables**
+
+**Key Issue: `quiz_responses` vs `quiz_results`**
+- **Audit questions:**
+  - What is the intended purpose of `quiz_responses` vs `quiz_results`?
+  - Are they both actively used, or is one legacy/deprecated?
+  - Do they store overlapping data? (both have `user_id`, quiz-related fields)
+  - Where in the codebase does each table get written to?
+  - Are there any queries that join or reference both tables?
+  - Could data get out of sync between the two?
+  - **Recommendation:** Should these be merged into a single table?
+
+**Other Potential Redundancies:**
+- Check for any other tables that might overlap in purpose
+- Look for unused tables with 0 rows (e.g., `practice_ai_chats`, `progress_states`, `track_scores` all show 0 rows in screenshot)
+- Document which tables are actively used vs deprecated
+
+***
+
+#### **1.2 Review Foreign Key Relationships & Data Integrity**
+
+- Verify all foreign key constraints are correct
+- Check for orphaned records:
+  - `quiz_results` with no matching `user_id` in `profiles`
+  - `quiz_responses` with no matching `user_id`
+  - `memberships` without matching `profiles`
+  - Any records pointing to deleted users
+- Document the complete data flow for a new user:
+  1. `auth.users` created
+  2. `profiles` created (how? trigger? manual?)
+  3. `memberships` created (how? when?)
+  4. Quiz data stored (where? `quiz_responses` or `quiz_results`?)
+
+***
+
+#### **1.3 Supabase Performance Advisor Warnings (see attached markdown)**
+
+**Address ALL warnings from Performance Advisor:**
+
+**A. Auth RLS Initialization Plan (59 warnings!)**
+- **Issue:** RLS policies re-evaluate `auth.uid()` for every row, causing performance issues at scale
+- **Tables affected:** Nearly every table (profiles, memberships, quiz_responses, quiz_results, track_scores, progress_states, practice_setup_profile, certification_cycles, ceu_entries, practice_ai_chats, affiliate_tracking, compliance_content, email_*, user_activity)
+- **Remediation:** Replace `auth.uid()` with `(select auth.uid())` in ALL RLS policy definitions
+- **Action:** Generate SQL scripts to update all affected policies
+
+**B. Duplicate Index**
+- **Issue:** `quiz_responses` has duplicate indexes: `quiz_responses_user_id_key` and `quiz_responses_user_id_unique`
+- **Remediation:** Drop one of the duplicate indexes
+- **Action:** Provide SQL to safely remove redundant index
+
+**C. Multiple Permissive Policies**
+- **Issue:** `quiz_results` has multiple permissive policies for the same role/action
+  - For `authenticated` + `SELECT`: "Anyone can view quiz results" + "Users can view their own quiz results"
+  - For `authenticated` + `INSERT`: "Anyone can insert quiz results" + "Users can insert their own quiz results"  
+  - For `anon` + `SELECT`: "Anonymous users can view unattached quiz results" + "Anyone can view quiz results"
+- **Problem:** Multiple policies = performance hit, every policy evaluated for every query
+- **Remediation:** Consolidate overlapping policies into single, optimized policies
+- **Action:** Rewrite and simplify RLS policies for `quiz_results`
+
+***
+
+### **Phase 2: Authentication Flow Audit**
+
+#### **2.1 Document ALL Auth Entry Points**
+
+Identify and test every way a user can create an account or sign in:
+
+1. **Email/password signup** (direct, no quiz)
+2. **Email/password signup** (after completing quiz)
+3. **Google OAuth signup** (direct, no quiz)
+4. **Google OAuth signup** (after completing quiz)
+5. **Email/password login** (existing users)
+6. **Google OAuth login** (existing users)
+7. **Password reset flow**
+8. **Magic link flow** (if implemented)
+
+For each method, document:
+- Exact user flow (step-by-step)
+- Frontend components/pages involved
+- API calls and Supabase client methods used
+- Data passed between steps (quiz answers, intent flags, etc.)
+- Session creation and persistence logic
+- Redirect URLs and routing after auth
+- Profile creation mechanism (trigger? manual insert?)
+- Membership tier assignment
+
+***
+
+#### **2.2 Quiz Flow Deep Dive**
+
+**Scenario A: Anonymous User Takes Quiz BEFORE Signup**
+
+**Questions to answer:**
+1. Where are quiz answers stored initially? (localStorage? sessionStorage? state only? database?)
+2. If stored in browser: What key name? How long do they persist?
+3. If stored in database: Which table? (`quiz_responses` or `quiz_results`?)
+4. How is anonymous user identified before signup? (session ID? IP? nothing?)
+5. What happens if user:
+   - Closes browser mid-quiz?
+   - Completes quiz but doesn't sign up immediately?
+   - Returns later and signs up (different session)?
+   - Completes quiz, signs up with **email/password**?
+   - Completes quiz, signs up with **Google OAuth**?
+6. **Data transfer mechanism:** How are quiz answers linked to the new user after signup?
+   - Is there a function that runs on signup to transfer localStorage data to database?
+   - Where is this code? (in signup component? in auth context? in a hook?)
+7. **Race conditions:** Could quiz data be lost during:
+   - OAuth redirect?
+   - Page refresh?
+   - Browser back button?
+8. **Validation:** After signup, verify:
+   - Quiz data appears in user's profile
+   - No duplicate records created
+   - No orphaned anonymous quiz data
+
+**Scenario B: User Signs Up FIRST, Takes Quiz LATER**
+
+1. How is quiz-taking different for authenticated users?
+2. Where are answers stored? (directly to `quiz_responses`? or `quiz_results`?)
+3. Does user need to "complete" quiz to see results?
+4. **Conflict check:** If user has old anonymous quiz data in localStorage when they take quiz as authenticated user, what happens?
+   - Does it overwrite?
+   - Does it create duplicate?
+   - Does it cause an error?
+
+**Scenario C: User Takes Quiz Multiple Times**
+
+1. Can users retake the quiz?
+2. What happens to old quiz data?
+3. Which table stores historical quiz attempts vs current quiz state?
+
+***
+
+#### **2.3 Quiz Data Storage Architecture**
+
+**Critical analysis needed:**
+
+**`quiz_responses` table:**
+- Schema: `user_id UNIQUE`, `business_stage`, `hours_per_week`, `budget`, etc.
+- **Question:** Is this the "current/active" quiz state?
+- **Question:** Does `UNIQUE` constraint on `user_id` mean only ONE quiz response per user ever?
+- **Question:** Where is this table written to in the codebase?
+
+**`quiz_results` table:**
+- Schema: `user_id` (nullable, NOT unique), `answers jsonb`, `archetype_id`, `practice_model_scores jsonb`
+- **Question:** Is this for storing historical quiz results?
+- **Question:** Why is `user_id` nullable? (for anonymous users?)
+- **Question:** Why is `user_id` NOT unique? (multiple results per user?)
+- **Question:** Where is this table written to in the codebase?
+
+**Analysis tasks:**
+1. Search codebase for all references to `quiz_responses`
+2. Search codebase for all references to `quiz_results`
+3. Document what gets written where and when
+4. Identify any logic that reads from both tables
+5. Check for inconsistencies or race conditions
+6. **Recommendation:** Should these tables be merged? Or is the separation intentional?
+
+***
+
+#### **2.4 Google OAuth Specific Issues**
+
+**Test and document:**
+
+1. **OAuth redirect URLs:**
+   - What URLs are configured in code?
+   - What URLs are configured in Supabase dashboard?
+   - Do they match for dev and production?
+
+2. **Callback handling:**
+   - Is `detectSessionInUrl: true` working?
+   - Is session created after OAuth callback?
+   - Is profile created after OAuth?
+
+3. **Quiz data preservation during OAuth:**
+   - Trace the exact flow of quiz data through OAuth redirect
+   - Does localStorage persist through redirect?
+   - Is there code to restore quiz data after OAuth callback?
+   - Are there any timing issues or race conditions?
+
+4. **Common OAuth failure points:**
+   - Session not detected after callback
+   - Quiz data lost during redirect
+   - User created in `auth.users` but profile not created
+   - RLS policies blocking profile creation
+   - Race conditions in profile creation triggers
+
+5. **Profile creation mechanism:**
+   - Is there a database trigger on `auth.users` insert?
+   - Or is profile creation manual in application code?
+   - **Critical:** Does this work for BOTH email/password AND OAuth signups?
+
+***
+
+### **Phase 3: Session & State Management**
+
+#### **3.1 Authentication State Management**
+
+**Audit:**
+1. How is auth state managed? (Context API? Zustand? Redux? other?)
+2. Where is the `onAuthStateChange` listener set up?
+3. What happens when auth state changes?
+4. Is state properly cleaned up on logout?
+5. Are there multiple sources of truth for auth state?
+
+**Edge cases:**
+1. User starts quiz in one browser, continues in another
+2. User starts quiz, signs up, then refreshes page
+3. User completes quiz, closes browser, returns later, then signs up
+4. User has old quiz data in localStorage from previous session
+5. User opens multiple tabs
+
+#### **3.2 Quiz State Management**
+
+**Audit:**
+1. Where is quiz state stored? (React state? Context? localStorage? database?)
+2. How is quiz state synced between browser and database?
+3. Are there conflicts between:
+   - localStorage quiz data
+   - Database quiz data (`quiz_responses`?)
+   - Database quiz results (`quiz_results`?)
+   - In-memory React state
+
+**Validation:**
+- What happens on page refresh?
+- What happens on browser back button?
+- What happens on logout?
+
+***
+
+### **Phase 4: Code Review & Legacy Code Detection**
+
+#### **4.1 Identify Dead Code**
+
+Search for:
+1. Unused imports
+2. Commented-out code (especially auth-related)
+3. TODOs or FIXMEs related to auth or quiz
+4. Functions that are defined but never called
+5. Components that are imported but never rendered
+
+#### **4.2 Identify Conflicting Logic**
+
+Look for:
+1. Multiple different functions that handle signup
+2. Different code paths for email vs OAuth signup
+3. Conditional logic that might be outdated
+4. Hard-coded values that should be dynamic
+5. Inconsistent error handling patterns
+
+#### **4.3 Review All Auth-Related Files**
+
+**Files to audit:**
+- `src/lib/supabase.js` (client initialization)
+- `src/contexts/AuthContext.jsx` (or similar)
+- `src/components/auth/*` (all auth components)
+- `src/pages/quiz/*` (quiz flow components)
+- `src/pages/signup/*`, `src/pages/login/*`
+- `src/utils/authLogger.js`
+- Any hooks related to auth (`useAuth`, `useUser`, etc.)
+
+**Check for:**
+- Race conditions in async operations
+- Missing error handling
+- Inconsistent state management
+- Hard-coded values
+- Commented-out code
+- TODO/FIXME comments
+
+***
+
+### **Phase 5: Data Consistency Check**
+
+#### **5.1 Database Queries**
+
+Run these queries and report results:
+
+```sql
+-- Check for users without profiles
+SELECT au.id, au.email 
+FROM auth.users au
+LEFT JOIN public.profiles p ON au.id = p.id
+WHERE p.id IS NULL;
+
+-- Check for profiles without memberships
+SELECT p.id, p.email
+FROM public.profiles p
+LEFT JOIN public.memberships m ON p.id = m.user_id
+WHERE m.id IS NULL;
+
+-- Check for orphaned quiz_results (user_id not in profiles)
+SELECT qr.id, qr.user_id
+FROM public.quiz_results qr
+LEFT JOIN public.profiles p ON qr.user_id = p.id
+WHERE qr.user_id IS NOT NULL AND p.id IS NULL;
+
+-- Check for orphaned quiz_responses
+SELECT qr.id, qr.user_id
+FROM public.quiz_responses qr
+LEFT JOIN auth.users au ON qr.user_id = au.id
+WHERE au.id IS NULL;
+
+-- Check for users with BOTH quiz_responses and quiz_results
+SELECT 
+  p.email,
+  qresp.id as response_id,
+  qres.id as result_id
+FROM public.profiles p
+LEFT JOIN public.quiz_responses qresp ON p.id = qresp.user_id
+LEFT JOIN public.quiz_results qres ON p.id = qres.user_id
+WHERE qresp.id IS NOT NULL AND qres.id IS NOT NULL;
+
+-- Check for quiz_results with null user_id (anonymous)
+SELECT COUNT(*) as anonymous_quiz_results
+FROM public.quiz_results
+WHERE user_id IS NULL;
+
+-- Check for duplicate indexes on quiz_responses
+SELECT indexname, indexdef
+FROM pg_indexes
+WHERE tablename = 'quiz_responses' AND schemaname = 'public';
+```
+
+***
+
+### **Phase 6: Testing & Validation**
+
+#### **6.1 Test All Signup/Login Flows**
+
+Run these tests and document results:
+
+**Test 1: Anonymous Quiz → Email/Password Signup**
+1. Open app in incognito browser
+2. Take quiz as anonymous user
+3. Complete quiz, click "Sign up for results"
+4. Sign up with email/password
+5. ✅ Verify: Quiz results appear immediately
+6. ✅ Verify: Quiz data saved to correct table in database
+7. ✅ Verify: Profile created with correct data
+8. ✅ Verify: Membership created with 'free' tier
+9. ✅ Verify: No orphaned or duplicate records
+
+**Test 2: Anonymous Quiz → Google OAuth Signup**
+1. Open app in incognito browser
+2. Take quiz as anonymous user
+3. Complete quiz, click "Sign up with Google"
+4. Complete OAuth flow
+5. ✅ Verify: Quiz results appear after redirect
+6. ✅ Verify: Quiz data saved to correct table
+7. ✅ Verify: Profile created
+8. ✅ Verify: Membership created
+9. ✅ Verify: No data lost during OAuth redirect
+
+**Test 3: Direct Signup (No Quiz) → Take Quiz Later**
+1. Sign up directly (email or Google) without taking quiz
+2. Navigate to quiz page
+3. Take quiz as authenticated user
+4. ✅ Verify: Results saved correctly
+5. ✅ Verify: No conflicts with old localStorage data
+6. ✅ Verify: Correct table updated (`quiz_responses` or `quiz_results`?)
+
+**Test 4: Existing User Login**
+1. Login with email/password
+2. ✅ Verify: Session created
+3. ✅ Verify: Profile data loaded
+4. ✅ Verify: Correct redirect
+5. Login with Google OAuth
+6. ✅ Verify: Same validations
+
+**Test 5: Edge Cases**
+- Browser back button during signup
+- Page refresh during signup flow
+- Network interruption during signup
+- Multiple signup attempts with same email
+- OAuth popup closed prematurely
+- Quiz data from old session in localStorage
+
+***
+
+###
