@@ -347,9 +347,9 @@ export default function QuizResultsSlides() {
       <div className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
         <div className="max-w-4xl mx-auto px-6 py-3">
           <div className="flex items-center justify-between mb-3">
-            <img 
-              src="/assets/build-aba-logo.png" 
-              alt="Build ABA" 
+            <img
+              src="/assets/build-aba-logo.png"
+              alt="Build ABA"
               className="h-7 md:h-8"
             />
             <div className="hidden md:block">
@@ -384,11 +384,11 @@ export default function QuizResultsSlides() {
           {/* Slide Content */}
           <div className="p-6 md:p-8 min-h-[350px] md:min-h-[400px]">
             {currentSlide === 0 && (
-              <Slide1PracticeModels
-                practiceModels={practiceModels}
-              />
+              <Slide1PracticeModels practiceModels={practiceModels} />
             )}
-            {currentSlide === 1 && <Slide2Objections practiceModels={practiceModels} />}
+            {currentSlide === 1 && (
+              <Slide2Objections practiceModels={practiceModels} />
+            )}
             {currentSlide === 2 && <Slide3Timeline />}
             {currentSlide === 3 && <Slide4Community />}
             {currentSlide === 4 && (
@@ -408,7 +408,9 @@ export default function QuizResultsSlides() {
                   Ready to Launch Your Practice Faster?
                 </h3>
                 <p className="text-sm text-gray-600 max-w-2xl mx-auto">
-                  Skip months of trial-and-error. Build ABA Premium gives you everything you need to launch ethically and profitably—without the costly compliance mistakes that derail most BCBAs.
+                  Skip months of trial-and-error. Build ABA Premium gives you
+                  everything you need to launch ethically and profitably—without
+                  the costly compliance mistakes that derail most BCBAs.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
@@ -496,38 +498,52 @@ function Slide1PracticeModels({ practiceModels }) {
   }
 
   const topModel = practiceModels[0];
-  
+
   // Define advantages and limitations by practice model
   const modelInsights = {
     "Parent Coaching": {
-      advantage: "You can start taking clients immediately without credentialing delays. Parents pay out-of-pocket, so you get paid faster and avoid insurance headaches.",
-      limitation: "Finding clients who can afford $100-150/hour out-of-pocket requires targeted marketing to higher-income families."
+      advantage:
+        "You can start taking clients immediately without credentialing delays. Parents pay out-of-pocket, so you get paid faster and avoid insurance headaches.",
+      limitation:
+        "Finding clients who can afford $100-150/hour out-of-pocket requires targeted marketing to higher-income families.",
     },
     "Direct Therapy": {
-      advantage: "Highest market demand with steady client pipeline. Insurance reimbursement provides predictable revenue once credentialed.",
-      limitation: "Credentialing takes 3-6 months and requires significant administrative setup for billing and compliance."
+      advantage:
+        "Highest market demand with steady client pipeline. Insurance reimbursement provides predictable revenue once credentialed.",
+      limitation:
+        "Credentialing takes 3-6 months and requires significant administrative setup for billing and compliance.",
     },
     "School Consultation": {
-      advantage: "School contracts provide stable, predictable income with built-in client pipeline and professional credibility.",
-      limitation: "Contract cycles are slow (6-12 months to secure), and you'll navigate school bureaucracy and IEP processes."
+      advantage:
+        "School contracts provide stable, predictable income with built-in client pipeline and professional credibility.",
+      limitation:
+        "Contract cycles are slow (6-12 months to secure), and you'll navigate school bureaucracy and IEP processes.",
     },
-    "Supervision": {
-      advantage: "Leverage your BCBA credential for high hourly rates ($75-125/hr) with flexible scheduling and remote options.",
-      limitation: "Limited client pool (RBTs seeking supervision) and income caps since you can only supervise 10-15 people simultaneously."
+    Supervision: {
+      advantage:
+        "Leverage your BCBA credential for high hourly rates ($75-125/hr) with flexible scheduling and remote options.",
+      limitation:
+        "Limited client pool (RBTs seeking supervision) and income caps since you can only supervise 10-15 people simultaneously.",
     },
     "OBM Consulting": {
-      advantage: "Premium pricing ($150-300/hr) with corporate clients who have larger budgets and value business outcomes.",
-      limitation: "Requires proven business consulting skills beyond clinical ABA. Sales cycles are longer with corporate decision-making."
+      advantage:
+        "Premium pricing ($150-300/hr) with corporate clients who have larger budgets and value business outcomes.",
+      limitation:
+        "Requires proven business consulting skills beyond clinical ABA. Sales cycles are longer with corporate decision-making.",
     },
     "Assessment Services": {
-      advantage: "High-value deliverables ($1,500-3,500 per assessment) with clear scope and timeline. No ongoing therapy commitment.",
-      limitation: "Income is project-based rather than recurring. You'll need a steady referral pipeline to maintain consistent revenue."
-    }
+      advantage:
+        "High-value deliverables ($1,500-3,500 per assessment) with clear scope and timeline. No ongoing therapy commitment.",
+      limitation:
+        "Income is project-based rather than recurring. You'll need a steady referral pipeline to maintain consistent revenue.",
+    },
   };
 
   const insights = modelInsights[topModel.name] || {
-    advantage: "This model aligns well with your goals, resources, and constraints based on your quiz responses.",
-    limitation: "Every practice model has trade-offs. Review your dashboard for detailed guidance on navigating challenges."
+    advantage:
+      "This model aligns well with your goals, resources, and constraints based on your quiz responses.",
+    limitation:
+      "Every practice model has trade-offs. Review your dashboard for detailed guidance on navigating challenges.",
   };
 
   return (
@@ -555,7 +571,9 @@ function Slide1PracticeModels({ practiceModels }) {
         <div className="mb-4">
           <div className="flex items-start gap-2 mb-2">
             <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-            <h4 className="text-sm font-bold text-gray-900">Your biggest advantage:</h4>
+            <h4 className="text-sm font-bold text-gray-900">
+              Your biggest advantage:
+            </h4>
           </div>
           <p className="text-sm text-gray-700 pl-7">{insights.advantage}</p>
         </div>
@@ -564,7 +582,9 @@ function Slide1PracticeModels({ practiceModels }) {
         <div>
           <div className="flex items-start gap-2 mb-2">
             <XCircle className="w-5 h-5 text-orange-600 flex-shrink-0 mt-0.5" />
-            <h4 className="text-sm font-bold text-gray-900">Your primary limitation:</h4>
+            <h4 className="text-sm font-bold text-gray-900">
+              Your primary limitation:
+            </h4>
           </div>
           <p className="text-sm text-gray-700 pl-7">{insights.limitation}</p>
         </div>
@@ -573,7 +593,7 @@ function Slide1PracticeModels({ practiceModels }) {
       {/* Other Top Models */}
       <div className="space-y-3">
         {practiceModels.slice(1, 3).map((model, index) => (
-          <div 
+          <div
             key={model.code}
             className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
           >
@@ -582,9 +602,12 @@ function Slide1PracticeModels({ practiceModels }) {
                 #{index + 2}
               </div>
               <div className="flex-1">
-                <h4 className="text-base font-semibold text-gray-900">{model.name}</h4>
+                <h4 className="text-base font-semibold text-gray-900">
+                  {model.name}
+                </h4>
                 <p className="text-xs text-gray-600">
-                  {model.percentage}% match • {model.justification?.substring(0, 60)}...
+                  {model.percentage}% match •{" "}
+                  {model.justification?.substring(0, 60)}...
                 </p>
               </div>
             </div>
@@ -598,82 +621,92 @@ function Slide1PracticeModels({ practiceModels }) {
 // Slide 2: What You Need to Launch
 function Slide2Objections({ practiceModels }) {
   const topModel = practiceModels?.[0];
-  
+
   // Define next move and benefits by practice model
   const launchGuidance = {
     "Parent Coaching": {
-      nextMove: "Create your signature parent training offer and set up a simple booking system",
+      nextMove:
+        "Create your signature parent training offer and set up a simple booking system",
       benefits: [
         "No insurance credentialing means you can start taking clients this month",
         "Parents value convenience and expertise - your BCBA credential is your biggest selling point",
         "Small group coaching (3-5 families) lets you earn $300-500/hour while helping more people",
-        "Remote delivery means no overhead costs for office space"
-      ]
+        "Remote delivery means no overhead costs for office space",
+      ],
     },
     "Direct Therapy": {
-      nextMove: "Begin insurance credentialing while building your HIPAA-compliant documentation system",
+      nextMove:
+        "Begin insurance credentialing while building your HIPAA-compliant documentation system",
       benefits: [
         "Insurance panels provide steady client referrals once you're credentialed",
         "Predictable reimbursement rates (typically $60-85/hour) create reliable cash flow",
         "High market demand means you can build a full caseload within 6 months",
-        "Established workflows make it easier to hire and scale with RBTs"
-      ]
+        "Established workflows make it easier to hire and scale with RBTs",
+      ],
     },
     "School Consultation": {
-      nextMove: "Reach out to 10 local school districts with your IEP consultation package",
+      nextMove:
+        "Reach out to 10 local school districts with your IEP consultation package",
       benefits: [
         "Schools have budget allocated for these services - you're not creating demand",
         "Contract terms provide income stability (typically $5K-15K per school per year)",
         "Work schedule aligns with school calendar, giving you predictable time off",
-        "One contract can lead to district-wide expansion opportunities"
-      ]
+        "One contract can lead to district-wide expansion opportunities",
+      ],
     },
-    "Supervision": {
-      nextMove: "Set up your supervision tracking system and create your onboarding packet for supervisees",
+    Supervision: {
+      nextMove:
+        "Set up your supervision tracking system and create your onboarding packet for supervisees",
       benefits: [
         "Flexible scheduling lets you supervise around your existing clinical work",
         "Remote supervision options mean you can work with supervisees anywhere in your state",
         "Predictable income since supervisees need consistent monthly hours",
-        "Low overhead - all you need is video conferencing and documentation tools"
-      ]
+        "Low overhead - all you need is video conferencing and documentation tools",
+      ],
     },
     "OBM Consulting": {
-      nextMove: "Develop your signature OBM assessment package and identify 5 target organizations",
+      nextMove:
+        "Develop your signature OBM assessment package and identify 5 target organizations",
       benefits: [
         "Premium pricing reflects business value, not just hourly clinical work",
         "Corporate clients have larger budgets and value measurable ROI",
         "Project-based work often leads to ongoing retainer relationships",
-        "Your ABA background gives you unique insights other business consultants lack"
-      ]
+        "Your ABA background gives you unique insights other business consultants lack",
+      ],
     },
     "Assessment Services": {
-      nextMove: "Create your standardized assessment package and build relationships with 3-5 referral sources",
+      nextMove:
+        "Create your standardized assessment package and build relationships with 3-5 referral sources",
       benefits: [
         "High-value deliverables ($1,500-3,500 per assessment) mean fewer clients needed",
         "Clear scope and timeline make it easy to manage around other commitments",
         "Referral sources (pediatricians, schools, therapists) actively seek qualified assessors",
-        "Assessment reports demonstrate your expertise and often lead to ongoing therapy contracts"
-      ]
-    }
+        "Assessment reports demonstrate your expertise and often lead to ongoing therapy contracts",
+      ],
+    },
   };
 
-  const guidance = topModel ? (launchGuidance[topModel.name] || {
-    nextMove: "Set up your compliance framework and create your first service offering",
-    benefits: [
-      "Focus on your strengths and existing clinical expertise",
-      "Start small with 1-2 clients to test your systems",
-      "Build sustainable processes before scaling",
-      "Your BCBA credential opens doors - leverage it strategically"
-    ]
-  }) : {
-    nextMove: "Set up your compliance framework and create your first service offering",
-    benefits: [
-      "Focus on your strengths and existing clinical expertise",
-      "Start small with 1-2 clients to test your systems",
-      "Build sustainable processes before scaling",
-      "Your BCBA credential opens doors - leverage it strategically"
-    ]
-  };
+  const guidance = topModel
+    ? launchGuidance[topModel.name] || {
+        nextMove:
+          "Set up your compliance framework and create your first service offering",
+        benefits: [
+          "Focus on your strengths and existing clinical expertise",
+          "Start small with 1-2 clients to test your systems",
+          "Build sustainable processes before scaling",
+          "Your BCBA credential opens doors - leverage it strategically",
+        ],
+      }
+    : {
+        nextMove:
+          "Set up your compliance framework and create your first service offering",
+        benefits: [
+          "Focus on your strengths and existing clinical expertise",
+          "Start small with 1-2 clients to test your systems",
+          "Build sustainable processes before scaling",
+          "Your BCBA credential opens doors - leverage it strategically",
+        ],
+      };
 
   return (
     <div>
@@ -681,7 +714,8 @@ function Slide2Objections({ practiceModels }) {
         What You Need to Launch
       </h2>
       <p className="text-sm text-gray-600 mb-6">
-        Based on your {topModel?.name || "practice model"}, here's your most effective next step:
+        Based on your {topModel?.name || "practice model"}, here's your most
+        effective next step:
       </p>
 
       {/* Your Next Move */}
@@ -691,7 +725,9 @@ function Slide2Objections({ practiceModels }) {
             <Zap className="w-5 h-5 text-gray-900" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-gray-900 mb-1">Your next move:</h3>
+            <h3 className="text-sm font-bold text-gray-900 mb-1">
+              Your next move:
+            </h3>
             <p className="text-sm text-gray-800">{guidance.nextMove}</p>
           </div>
         </div>
@@ -699,7 +735,9 @@ function Slide2Objections({ practiceModels }) {
 
       {/* Why This Works */}
       <div className="bg-white border border-gray-200 rounded-lg p-5">
-        <h3 className="text-sm font-bold text-gray-900 mb-4">Why this works for you:</h3>
+        <h3 className="text-sm font-bold text-gray-900 mb-4">
+          Why this works for you:
+        </h3>
         <div className="space-y-3">
           {guidance.benefits.map((benefit, idx) => (
             <div key={idx} className="flex gap-3">
@@ -721,7 +759,8 @@ function Slide3Timeline() {
         Want to Skip the Line?
       </h2>
       <p className="text-sm text-gray-600 mb-6">
-        Premium gives you the shortcuts, systems, and support that take BCBAs from stuck to launched in weeks, not months.
+        Premium gives you the shortcuts, systems, and support that take BCBAs
+        from stuck to launched in weeks, not months.
       </p>
 
       {/* What You'll Get */}
@@ -734,29 +773,45 @@ function Slide3Timeline() {
           <div className="flex gap-3">
             <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-semibold text-gray-900">State-specific compliance guides</p>
-              <p className="text-xs text-gray-600">Step-by-step checklists for your exact state requirements</p>
+              <p className="text-sm font-semibold text-gray-900">
+                State-specific compliance guides
+              </p>
+              <p className="text-xs text-gray-600">
+                Step-by-step checklists for your exact state requirements
+              </p>
             </div>
           </div>
           <div className="flex gap-3">
             <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-semibold text-gray-900">Ready-to-use templates</p>
-              <p className="text-xs text-gray-600">Client agreements, consent forms, and documentation systems</p>
+              <p className="text-sm font-semibold text-gray-900">
+                Ready-to-use templates
+              </p>
+              <p className="text-xs text-gray-600">
+                Client agreements, consent forms, and documentation systems
+              </p>
             </div>
           </div>
           <div className="flex gap-3">
             <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-semibold text-gray-900">AI Practice Assistant</p>
-              <p className="text-xs text-gray-600">Get instant answers to your compliance and business questions</p>
+              <p className="text-sm font-semibold text-gray-900">
+                AI Practice Assistant
+              </p>
+              <p className="text-xs text-gray-600">
+                Get instant answers to your compliance and business questions
+              </p>
             </div>
           </div>
           <div className="flex gap-3">
             <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-semibold text-gray-900">Audit Defense Toolkit</p>
-              <p className="text-xs text-gray-600">Documentation frameworks that protect you from compliance issues</p>
+              <p className="text-sm font-semibold text-gray-900">
+                Audit Defense Toolkit
+              </p>
+              <p className="text-xs text-gray-600">
+                Documentation frameworks that protect you from compliance issues
+              </p>
             </div>
           </div>
         </div>
@@ -772,22 +827,36 @@ function Slide3Timeline() {
           <div className="flex gap-3">
             <div className="text-red-600 flex-shrink-0 mt-0.5">✗</div>
             <div>
-              <p className="text-sm font-semibold text-gray-900">$5K-15K in compliance errors</p>
-              <p className="text-xs text-gray-600">Fines from missing HIPAA requirements or improper documentation</p>
+              <p className="text-sm font-semibold text-gray-900">
+                $5K-15K in compliance errors
+              </p>
+              <p className="text-xs text-gray-600">
+                Fines from missing HIPAA requirements or improper documentation
+              </p>
             </div>
           </div>
           <div className="flex gap-3">
             <div className="text-red-600 flex-shrink-0 mt-0.5">✗</div>
             <div>
-              <p className="text-sm font-semibold text-gray-900">Months of trial-and-error</p>
-              <p className="text-xs text-gray-600">Figuring out systems from scratch while juggling your clinical work</p>
+              <p className="text-sm font-semibold text-gray-900">
+                Months of trial-and-error
+              </p>
+              <p className="text-xs text-gray-600">
+                Figuring out systems from scratch while juggling your clinical
+                work
+              </p>
             </div>
           </div>
           <div className="flex gap-3">
             <div className="text-red-600 flex-shrink-0 mt-0.5">✗</div>
             <div>
-              <p className="text-sm font-semibold text-gray-900">Wasted setup time</p>
-              <p className="text-xs text-gray-600">Researching requirements instead of seeing clients and earning revenue</p>
+              <p className="text-sm font-semibold text-gray-900">
+                Wasted setup time
+              </p>
+              <p className="text-xs text-gray-600">
+                Researching requirements instead of seeing clients and earning
+                revenue
+              </p>
             </div>
           </div>
         </div>
@@ -802,7 +871,9 @@ function Slide3Timeline() {
               The transformation:
             </p>
             <p className="text-sm text-gray-700">
-              Instead of spending 6+ months piecing together systems and second-guessing every decision, you get battle-tested frameworks that let you focus on serving clients and building your practice.
+              Instead of spending 6+ months piecing together systems and
+              second-guessing every decision, you get battle-tested frameworks
+              that let you focus on serving clients and building your practice.
             </p>
           </div>
         </div>
@@ -894,7 +965,8 @@ function Slide4Community() {
           </p>
         </div>
         <p className="text-xs text-gray-600">
-          If you start today, you could have a cash-flowing practice by {getTargetDate()}
+          If you start today, you could have a cash-flowing practice by{" "}
+          {getTargetDate()}
         </p>
       </div>
     </div>
@@ -904,12 +976,10 @@ function Slide4Community() {
 // Slide 5: What To Do Next
 function Slide5NextSteps({ handleDashboardClick, user }) {
   const navigate = useNavigate();
-  
+
   return (
     <div>
-      <h2 className="text-2xl font-bold text-gray-900 mb-2">
-        What To Do Next
-      </h2>
+      <h2 className="text-2xl font-bold text-gray-900 mb-2">What To Do Next</h2>
       <p className="text-sm text-gray-600 mb-6">
         Your roadmap is ready. Here's how to take action:
       </p>
@@ -924,7 +994,7 @@ function Slide5NextSteps({ handleDashboardClick, user }) {
             {user ? "Access Your Premium Tools" : "Join Build ABA Premium"}
           </h3>
           <p className="text-sm text-gray-600 mb-4">
-            {user 
+            {user
               ? "Get instant access to compliance guides, templates, and the AI assistant built specifically for BCBA practice owners."
               : "Get instant access to everything you need to launch ethically and efficiently - compliance guides, templates, and AI-powered support."}
           </p>
@@ -951,10 +1021,11 @@ function Slide5NextSteps({ handleDashboardClick, user }) {
       {/* Report Date */}
       <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 text-center">
         <p className="text-xs text-gray-500">
-          This report was generated on {new Date().toLocaleDateString("en-US", {
+          This report was generated on{" "}
+          {new Date().toLocaleDateString("en-US", {
             month: "long",
             day: "numeric",
-            year: "numeric"
+            year: "numeric",
           })}
         </p>
       </div>

@@ -23,10 +23,29 @@ Deno.serve(async (req) => {
     return new Response("ok", { headers: corsHeaders });
   }
 
+  // SECURITY: Verify authorization  
+  const authHeader = req.headers.get("Authorization");
+  const expectedKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return new Response(
+      JSON.stringify({ error: "Missing authorization header" }),
+      { headers: corsHeaders, status: 401 }
+    );
+  }
+
+  const providedKey = authHeader.replace("Bearer ", "");
+  if (providedKey !== expectedKey) {
+    return new Response(
+      JSON.stringify({ error: "Invalid authorization" }),
+      { headers: corsHeaders, status: 403 }
+    );
+  }
+
   // Parse request body once and store it
   let requestData: SendEmailRequest;
   let supabase;
-  
+
   try {
     requestData = (await req.json()) as SendEmailRequest;
     const { queueId, to, subject, body, metadata = {} } = requestData;
@@ -97,7 +116,7 @@ Deno.serve(async (req) => {
       {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 200,
-      }
+      },
     );
   } catch (error) {
     console.error("Error sending email:", error);
@@ -140,7 +159,7 @@ Deno.serve(async (req) => {
             .eq("id", requestData.queueId);
 
           console.log(
-            `Email ${requestData.queueId} failed, retry ${currentRetries + 1}/${maxRetries} scheduled for ${delayHours}h from now`
+            `Email ${requestData.queueId} failed, retry ${currentRetries + 1}/${maxRetries} scheduled for ${delayHours}h from now`,
           );
         } else {
           // Max retries reached, mark as permanently failed
@@ -154,7 +173,7 @@ Deno.serve(async (req) => {
             .eq("id", requestData.queueId);
 
           console.log(
-            `Email ${requestData.queueId} permanently failed after ${maxRetries} retries`
+            `Email ${requestData.queueId} permanently failed after ${maxRetries} retries`,
           );
         }
       } catch (updateError) {
@@ -170,7 +189,7 @@ Deno.serve(async (req) => {
       {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 500,
-      }
+      },
     );
   }
 });
@@ -200,7 +219,7 @@ async function sendViaAgentMail({
 }): Promise<string> {
   const inboxId = "onboarding@buildaba.com";
   const endpoint = `https://api.agentmail.to/v0/inboxes/${encodeURIComponent(inboxId)}/messages/send`;
-  
+
   const response = await fetch(endpoint, {
     method: "POST",
     headers: {

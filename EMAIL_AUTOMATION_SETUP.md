@@ -71,7 +71,7 @@ Test the system with a new signup:
 // New users are automatically enrolled in "7-Day Onboarding" campaign
 
 // Manually process the email queue (for testing)
-import { processPendingEmails } from './src/lib/email/emailService';
+import { processPendingEmails } from "./src/lib/email/emailService";
 await processPendingEmails();
 ```
 
@@ -85,28 +85,32 @@ Create a new Edge Function `process-email-queue`:
 
 ```typescript
 // supabase/functions/process-email-queue/index.ts
-import { createClient } from 'jsr:@supabase/supabase-js@2'
+import { createClient } from "jsr:@supabase/supabase-js@2";
 
 Deno.serve(async () => {
-  const supabaseUrl = Deno.env.get('SUPABASE_URL')!
-  const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
-  const supabase = createClient(supabaseUrl, supabaseKey)
+  const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+  const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  const supabase = createClient(supabaseUrl, supabaseKey);
 
   // Get pending emails
   const { data: pendingEmails } = await supabase
-    .from('email_queue')
-    .select('*, sequence:email_sequences(*), enrollment:email_enrollments(user:profiles(*))')
-    .eq('status', 'pending')
-    .lte('scheduled_for', new Date().toISOString())
-    .limit(50)
+    .from("email_queue")
+    .select(
+      "*, sequence:email_sequences(*), enrollment:email_enrollments(user:profiles(*))",
+    )
+    .eq("status", "pending")
+    .lte("scheduled_for", new Date().toISOString())
+    .limit(50);
 
   // Process each email by calling send-email function
   for (const email of pendingEmails || []) {
     // Render template, personalize, and send via send-email function
   }
 
-  return new Response(JSON.stringify({ processed: pendingEmails?.length || 0 }))
-})
+  return new Response(
+    JSON.stringify({ processed: pendingEmails?.length || 0 }),
+  );
+});
 ```
 
 Then set up a Supabase cron job to run every 15 minutes:
@@ -133,9 +137,7 @@ For MVP, manually trigger processing via a dashboard button:
 
 ```javascript
 // In admin dashboard
-<button onClick={() => processPendingEmails()}>
-  Process Pending Emails
-</button>
+<button onClick={() => processPendingEmails()}>Process Pending Emails</button>
 ```
 
 ## Email Campaigns
@@ -175,7 +177,7 @@ Track email performance via database queries:
 
 ```sql
 -- Campaign performance
-SELECT 
+SELECT
   c.name,
   COUNT(DISTINCT e.user_id) as enrolled_users,
   COUNT(l.id) as emails_sent,
@@ -189,7 +191,7 @@ LEFT JOIN email_logs l ON l.campaign_id = c.id
 GROUP BY c.id, c.name;
 
 -- User engagement
-SELECT 
+SELECT
   u.email,
   COUNT(l.id) as emails_received,
   MAX(l.sent_at) as last_email_sent,
@@ -215,15 +217,15 @@ ORDER BY last_email_sent DESC;
 Check `email_queue` for failed emails:
 
 ```sql
-SELECT * FROM email_queue 
-WHERE status = 'failed' 
+SELECT * FROM email_queue
+WHERE status = 'failed'
 ORDER BY created_at DESC;
 ```
 
 Retry failed emails:
 
 ```sql
-UPDATE email_queue 
+UPDATE email_queue
 SET status = 'pending', retry_count = 0, error_message = NULL
 WHERE status = 'failed';
 ```
@@ -238,15 +240,15 @@ const { token } = useParams();
 
 const handleUnsubscribe = async () => {
   await supabase
-    .from('email_preferences')
+    .from("email_preferences")
     .update({ unsubscribed_all: true })
-    .eq('unsubscribe_token', token);
-  
+    .eq("unsubscribe_token", token);
+
   // Also pause all active enrollments
   await supabase
-    .from('email_enrollments')
-    .update({ status: 'unsubscribed' })
-    .eq('user_id', userId);
+    .from("email_enrollments")
+    .update({ status: "unsubscribed" })
+    .eq("user_id", userId);
 };
 ```
 

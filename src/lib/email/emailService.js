@@ -62,7 +62,7 @@ export async function enrollUserInCampaign(userId, campaignId, metadata = {}) {
         },
         {
           onConflict: "user_id,campaign_id",
-        }
+        },
       )
       .select()
       .single();
@@ -125,7 +125,7 @@ export async function processPendingEmails() {
           user:profiles(*),
           campaign:email_campaigns(*)
         )
-      `
+      `,
       )
       .eq("status", "pending")
       .lte("scheduled_for", new Date().toISOString())
@@ -150,7 +150,10 @@ export async function processPendingEmails() {
         const sequence = queueItem.sequence;
 
         if (!user || !sequence) {
-          logger.error("Missing user or sequence data for queue item:", queueItem.id);
+          logger.error(
+            "Missing user or sequence data for queue item:",
+            queueItem.id,
+          );
           continue;
         }
 
@@ -185,7 +188,10 @@ export async function processPendingEmails() {
           .single();
 
         const unsubscribeLink = `https://buildaba.com/unsubscribe?token=${preferences?.unsubscribe_token || ""}`;
-        const finalBody = body.replace(/\{\{unsubscribe_link\}\}/g, unsubscribeLink);
+        const finalBody = body.replace(
+          /\{\{unsubscribe_link\}\}/g,
+          unsubscribeLink,
+        );
 
         // Send via Edge Function (secure, server-side)
         const messageId = await sendEmailViaEdgeFunction({
@@ -195,7 +201,9 @@ export async function processPendingEmails() {
           queueId: queueItem.id,
         });
 
-        logger.log(`Email sent successfully: ${queueItem.id} - Message ID: ${messageId}`);
+        logger.log(
+          `Email sent successfully: ${queueItem.id} - Message ID: ${messageId}`,
+        );
       } catch (emailError) {
         logger.error(`Failed to send email ${queueItem.id}:`, emailError);
         // Edge Function handles queue status updates and retries

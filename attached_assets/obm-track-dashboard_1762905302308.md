@@ -1425,7 +1425,7 @@ Interested? I have 2 spots left in [Month].
 - Outreach completed: \_\_\_ / 25 (target)
 - Content published: \_\_\_ / 3 (target)
 - Client results documented: Yes / No
-- Next week's priority: ******\_\_\_******
+- Next week's priority: **\*\***\_\_\_**\*\***
 
 **Monthly Review:**
 
@@ -1434,9 +1434,9 @@ Interested? I have 2 spots left in [Month].
 - New clients acquired: \_\_\_
 - Referral partnerships: \_\_\_
 - Case studies completed: \_\_\_
-- Biggest win: ******\_\_\_******
-- Biggest challenge: ******\_\_\_******
-- Next month's focus: ******\_\_\_******
+- Biggest win: **\*\***\_\_\_**\*\***
+- Biggest challenge: **\*\***\_\_\_**\*\***
+- Next month's focus: **\*\***\_\_\_**\*\***
 
 **URL:** `/tracks/obm/launch-roadmap`
 

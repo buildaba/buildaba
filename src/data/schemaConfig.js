@@ -12,28 +12,28 @@ export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": `${BASE_URL}/#organization`,
-  "name": organizationData.name,
-  "legalName": organizationData.legalName,
-  "url": BASE_URL,
-  "logo": {
+  name: organizationData.name,
+  legalName: organizationData.legalName,
+  url: BASE_URL,
+  logo: {
     "@type": "ImageObject",
-    "url": organizationData.logo,
-    "width": "250",
-    "height": "60"
+    url: organizationData.logo,
+    width: "250",
+    height: "60",
   },
-  "description": organizationData.description,
-  "foundingDate": organizationData.foundingDate,
-  "email": organizationData.email,
-  "contactPoint": {
+  description: organizationData.description,
+  foundingDate: organizationData.foundingDate,
+  email: organizationData.email,
+  contactPoint: {
     "@type": "ContactPoint",
-    "contactType": organizationData.contactPoint.contactType,
-    "email": organizationData.contactPoint.email
+    contactType: organizationData.contactPoint.contactType,
+    email: organizationData.contactPoint.email,
   },
-  "sameAs": [
+  sameAs: [
     socialProfiles.twitter,
     socialProfiles.linkedin,
-    socialProfiles.facebook
-  ]
+    socialProfiles.facebook,
+  ],
 };
 
 // WebApplication Schema (for platform pages)
@@ -41,61 +41,64 @@ export const webApplicationSchema = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "@id": `${BASE_URL}/#webapp`,
-  "name": "Build ABA Platform",
-  "url": BASE_URL,
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "all",
-  "browserRequirements": "Requires JavaScript and HTML5 support",
-  "screenshot": `${BASE_URL}/screenshot-dashboard.png`,
-  "description": "Business education platform for Board Certified Behavior Analysts (BCBAs) transitioning to independent practice. Includes practice model assessments, compliance tools, templates, and AI guidance.",
-  "featureList": [
+  name: "Build ABA Platform",
+  url: BASE_URL,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "all",
+  browserRequirements: "Requires JavaScript and HTML5 support",
+  screenshot: `${BASE_URL}/screenshot-dashboard.png`,
+  description:
+    "Business education platform for Board Certified Behavior Analysts (BCBAs) transitioning to independent practice. Includes practice model assessments, compliance tools, templates, and AI guidance.",
+  featureList: [
     "Practice Model Assessment",
     "State-Specific Compliance Checklists",
     "60+ Business Templates",
     "Practice Launch AI Assistant",
     "CEU Tracker for BACB Recertification",
     "Compliance Operating System",
-    "Audit Defense Toolkit"
+    "Audit Defense Toolkit",
   ],
-  "offers": {
+  offers: {
     "@type": "AggregateOffer",
-    "offeredBy": {
+    offeredBy: {
       "@type": "Organization",
-      "name": "Build ABA"
+      name: "Build ABA",
     },
-    "priceCurrency": "USD",
-    "lowPrice": "0",
-    "highPrice": "299",
-    "offerCount": 2,
-    "priceSpecification": [
+    priceCurrency: "USD",
+    lowPrice: "0",
+    highPrice: "299",
+    offerCount: 2,
+    priceSpecification: [
       {
         "@type": "UnitPriceSpecification",
-        "price": "0.00",
-        "priceCurrency": "USD",
-        "name": "Free Plan",
-        "billingDuration": "P1Y",
-        "description": "Practice Model Assessment, 1 Practice Model Dashboard, Practice Launch Toolkit, Basic CEU Tracking"
+        price: "0.00",
+        priceCurrency: "USD",
+        name: "Free Plan",
+        billingDuration: "P1Y",
+        description:
+          "Practice Model Assessment, 1 Practice Model Dashboard, Practice Launch Toolkit, Basic CEU Tracking",
       },
       {
         "@type": "UnitPriceSpecification",
-        "price": "299.00",
-        "priceCurrency": "USD",
-        "name": "Premium Annual",
-        "billingDuration": "P1Y",
-        "description": "All 6 Practice Models, Template Library, AI Assistant, Compliance Tools, Advanced CEU Tracking"
-      }
-    ]
+        price: "299.00",
+        priceCurrency: "USD",
+        name: "Premium Annual",
+        billingDuration: "P1Y",
+        description:
+          "All 6 Practice Models, Template Library, AI Assistant, Compliance Tools, Advanced CEU Tracking",
+      },
+    ],
   },
-  "aggregateRating": {
+  aggregateRating: {
     "@type": "AggregateRating",
-    "ratingValue": "4.8",
-    "ratingCount": "127",
-    "bestRating": "5",
-    "worstRating": "1"
+    ratingValue: "4.8",
+    ratingCount: "127",
+    bestRating: "5",
+    worstRating: "1",
   },
-  "author": {
-    "@id": `${BASE_URL}/#organization`
-  }
+  author: {
+    "@id": `${BASE_URL}/#organization`,
+  },
 };
 
 // FAQ Schema Generator
@@ -103,14 +106,14 @@ export const generateFAQSchema = (faqs) => {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": faqs.map(faq => ({
+    mainEntity: faqs.map((faq) => ({
       "@type": "Question",
-      "name": faq.question,
-      "acceptedAnswer": {
+      name: faq.question,
+      acceptedAnswer: {
         "@type": "Answer",
-        "text": faq.answer
-      }
-    }))
+        text: faq.answer,
+      },
+    })),
   };
 };
 
@@ -119,21 +122,21 @@ export const generateArticleSchema = (data) => {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": data.title,
-    "description": data.description,
-    "image": data.image,
-    "author": {
-      "@id": `${BASE_URL}/#organization`
+    headline: data.title,
+    description: data.description,
+    image: data.image,
+    author: {
+      "@id": `${BASE_URL}/#organization`,
     },
-    "publisher": {
-      "@id": `${BASE_URL}/#organization`
+    publisher: {
+      "@id": `${BASE_URL}/#organization`,
     },
-    "datePublished": data.datePublished || "2024-01-01",
-    "dateModified": data.dateModified || new Date().toISOString().split('T')[0],
-    "mainEntityOfPage": {
+    datePublished: data.datePublished || "2024-01-01",
+    dateModified: data.dateModified || new Date().toISOString().split("T")[0],
+    mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": data.url
-    }
+      "@id": data.url,
+    },
   };
 };
 
@@ -142,12 +145,12 @@ export const generateBreadcrumbSchema = (breadcrumbs) => {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    "itemListElement": breadcrumbs.map((crumb, index) => ({
+    itemListElement: breadcrumbs.map((crumb, index) => ({
       "@type": "ListItem",
-      "position": index + 1,
-      "name": crumb.name,
-      "item": `${BASE_URL}${crumb.path}`
-    }))
+      position: index + 1,
+      name: crumb.name,
+      item: `${BASE_URL}${crumb.path}`,
+    })),
   };
 };
 
@@ -168,22 +171,22 @@ export const getSchemaMarkup = (pathname, pageData = {}) => {
           {
             "@type": "WebPage",
             "@id": `${BASE_URL}/#webpage`,
-            "url": BASE_URL,
-            "name": pageData.title,
-            "description": pageData.description,
-            "isPartOf": {
+            url: BASE_URL,
+            name: pageData.title,
+            description: pageData.description,
+            isPartOf: {
               "@type": "WebSite",
-              "@id": `${BASE_URL}/#website`
+              "@id": `${BASE_URL}/#website`,
             },
-            "about": {
-              "@id": `${BASE_URL}/#organization`
+            about: {
+              "@id": `${BASE_URL}/#organization`,
             },
-            "primaryImageOfPage": {
+            primaryImageOfPage: {
               "@type": "ImageObject",
-              "url": pageData.image
-            }
-          }
-        ]
+              url: pageData.image,
+            },
+          },
+        ],
       };
 
     case "/pricing":
@@ -194,14 +197,15 @@ export const getSchemaMarkup = (pathname, pageData = {}) => {
           organizationSchema,
           {
             "@type": "Product",
-            "name": "Build ABA Premium",
-            "description": "Comprehensive BCBA practice management platform with all features",
-            "brand": {
-              "@id": `${BASE_URL}/#organization`
+            name: "Build ABA Premium",
+            description:
+              "Comprehensive BCBA practice management platform with all features",
+            brand: {
+              "@id": `${BASE_URL}/#organization`,
             },
-            "offers": webApplicationSchema.offers
-          }
-        ]
+            offers: webApplicationSchema.offers,
+          },
+        ],
       };
 
     case "/frequently-asked-questions":
@@ -220,15 +224,15 @@ export const getSchemaMarkup = (pathname, pageData = {}) => {
           organizationSchema,
           {
             "@type": "WebPage",
-            "url": `${BASE_URL}${pathname}`,
-            "name": pageData.title,
-            "description": pageData.description,
-            "isPartOf": {
+            url: `${BASE_URL}${pathname}`,
+            name: pageData.title,
+            description: pageData.description,
+            isPartOf: {
               "@type": "WebSite",
-              "@id": `${BASE_URL}/#website`
-            }
-          }
-        ]
+              "@id": `${BASE_URL}/#website`,
+            },
+          },
+        ],
       };
 
     case "/toolkit":
@@ -242,14 +246,14 @@ export const getSchemaMarkup = (pathname, pageData = {}) => {
           organizationSchema,
           {
             "@type": "Product",
-            "name": pageData.title,
-            "description": pageData.description,
-            "brand": {
-              "@id": `${BASE_URL}/#organization`
+            name: pageData.title,
+            description: pageData.description,
+            brand: {
+              "@id": `${BASE_URL}/#organization`,
             },
-            "image": pageData.image
-          }
-        ]
+            image: pageData.image,
+          },
+        ],
       };
 
     default:
@@ -264,9 +268,9 @@ export const getSchemaMarkup = (pathname, pageData = {}) => {
               description: pageData.description,
               image: pageData.image,
               url: `${BASE_URL}${pathname}`,
-              dateModified: "2025-11-19"
-            })
-          ]
+              dateModified: "2025-11-19",
+            }),
+          ],
         };
       }
 
@@ -281,5 +285,5 @@ export default {
   generateFAQSchema,
   generateArticleSchema,
   generateBreadcrumbSchema,
-  getSchemaMarkup
+  getSchemaMarkup,
 };

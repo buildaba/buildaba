@@ -23,16 +23,19 @@ echo "REPL_IDENTITY: $REPL_IDENTITY"
 ### Step 2: Deploy the Edge Function to Supabase
 
 1. **Install Supabase CLI** (if not already installed):
+
    ```bash
    npm install -g supabase
    ```
 
 2. **Login to Supabase**:
+
    ```bash
    supabase login
    ```
 
 3. **Link your project**:
+
    ```bash
    supabase link --project-ref zunkcnvoalnibzeiogiw
    ```
@@ -118,9 +121,11 @@ Use this JSON body (replace `QUEUE_ID` with the id from 4b):
 
 1. **Check your email inbox** - you should receive the test email within 1-2 minutes
 2. **Check the queue status** in Supabase:
+
    ```sql
    SELECT * FROM email_queue ORDER BY created_at DESC LIMIT 5;
    ```
+
    Status should be `sent` with a `sent_at` timestamp
 
 3. **Check the email logs**:
@@ -139,10 +144,11 @@ Once the manual test works, test the full signup flow:
 2. Complete the quiz
 3. Sign up with a test email
 4. Check the database:
+
    ```sql
    -- Verify enrollment was created
    SELECT * FROM email_enrollments ORDER BY created_at DESC LIMIT 1;
-   
+
    -- Verify queue items were created
    SELECT * FROM email_queue WHERE user_id = (
      SELECT user_id FROM email_enrollments ORDER BY created_at DESC LIMIT 1
@@ -150,6 +156,7 @@ Once the manual test works, test the full signup flow:
    ```
 
 You should see:
+
 - 1 enrollment in the "7-Day Onboarding" campaign
 - 7 email queue items (one for each day)
 - The Day 0 email scheduled for `NOW()`
@@ -171,15 +178,18 @@ After testing the manual flow above, you'll need to:
 ## 🆘 Troubleshooting
 
 **Edge Function fails with "AgentMail not connected":**
+
 - Double-check the Supabase secrets are set correctly (Step 3)
 - Verify the values match exactly from Step 1
 
 **Email doesn't arrive:**
+
 - Check Supabase Edge Function logs for errors
 - Verify your AgentMail inbox domain is verified
 - Check spam folder
 
 **Database errors:**
+
 - Make sure all 3 migrations ran successfully
 - Check for RLS policy issues (should allow authenticated users)
 

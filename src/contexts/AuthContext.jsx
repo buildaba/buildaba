@@ -208,7 +208,8 @@ export function AuthProvider({ children }) {
 
       // Check for signup intent to redirect appropriately
       const signupIntent = localStorage.getItem("signup_intent");
-      const redirectPath = signupIntent === "toolkit" ? "/toolkit" : "/dashboard";
+      const redirectPath =
+        signupIntent === "toolkit" ? "/toolkit" : "/dashboard";
       const redirectUrl = `${window.location.origin}${redirectPath}`;
 
       const { data, error } = await supabase.auth.signInWithOAuth({
