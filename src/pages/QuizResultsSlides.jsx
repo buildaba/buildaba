@@ -169,7 +169,7 @@ export default function QuizResultsSlides() {
       // Clear pending quiz result ID now that we've successfully loaded
       localStorage.removeItem("pendingQuizResultId");
 
-      // If user is logged in and this result was anonymous (user_id is null), claim it and save to profile
+      // If user is logged in and this result was anonymous (user_id is null), claim it
       if (user && !result.user_id) {
         // Update quiz_results to associate with this user
         await supabase
@@ -177,19 +177,39 @@ export default function QuizResultsSlides() {
           .update({ user_id: user.id })
           .eq("id", resultId);
 
-        // Save to user profile with recommendations
-        await saveToUserProfile(
-          answersObj,
-          scoringResults,
-          result.archetype_id,
-        );
+        // Log quiz completion activity (quiz_responses and track_scores already saved by SignupModal)
+        // Check if activity already exists to prevent duplicates
+        const { data: existingActivity, error: activityError } = await supabase
+          .from("user_activity")
+          .select("id")
+          .eq("user_id", user.id)
+          .eq("activity_type", "quiz_completed")
+          .limit(1)
+          .maybeSingle();
+
+        // Only log activity if it doesn't exist and no error occurred
+        if (!existingActivity && !activityError) {
+          try {
+            await supabase.from("user_activity").insert({
+              user_id: user.id,
+              activity_type: "quiz_completed",
+              metadata: { quiz_type: "track_finder", archetype: result.archetype_id },
+            });
+          } catch (insertError) {
+            // Gracefully handle any insert errors (e.g., 409 duplicates)
+            console.warn("User activity already logged or insert failed:", insertError);
+          }
+        }
+
+        // Clear quiz answers from localStorage
+        localStorage.removeItem("quizAnswers");
       } else if (user && result.user_id === user.id) {
-        // Result already belongs to this user, save to profile
-        await saveToUserProfile(
-          answersObj,
-          scoringResults,
-          result.archetype_id,
-        );
+        // Result already belongs to this user (they were logged in when they took the quiz)
+        // Save quiz_responses and track_scores using upsert (idempotent)
+        await saveQuizDataToDatabase(answersObj, scoringResults, result.archetype_id);
+
+        // Clear quiz answers from localStorage
+        localStorage.removeItem("quizAnswers");
       }
     } catch (err) {
       console.error("Error loading quiz results:", err);
@@ -198,12 +218,26 @@ export default function QuizResultsSlides() {
     }
   };
 
-  const saveToUserProfile = async (answers, scoringResults, archetypeId) => {
+  const saveQuizDataToDatabase = async (answers, scoringResults, archetypeId) => {
     try {
       // Save to quiz_responses and track_scores for dashboard
-      const answersArray = Array.isArray(answers)
-        ? answers
-        : Object.values(answers);
+      // Convert answers object to array while preserving indices
+      let answersArray;
+      if (Array.isArray(answers)) {
+        answersArray = answers;
+      } else if (answers && typeof answers === "object") {
+        // Answers have string keys like "0", "1", "2" - convert to array preserving indices
+        const maxIndex = Math.max(...Object.keys(answers).map((k) => parseInt(k, 10)));
+        answersArray = new Array(maxIndex + 1);
+        Object.entries(answers).forEach(([key, value]) => {
+          const index = parseInt(key, 10);
+          if (!isNaN(index)) {
+            answersArray[index] = value;
+          }
+        });
+      } else {
+        answersArray = [];
+      }
 
       // Get values from answers array (adjust indices for quiz structure)
       const getValue = (idx) => {
@@ -222,55 +256,86 @@ export default function QuizResultsSlides() {
         return answer.value || answer.text || null;
       };
 
-      await supabase.from("quiz_responses").upsert({
-        user_id: user.id,
-        state: getValue(4),
-        business_stage: getValue(2),
-        hours_per_week: getValue(5),
-        budget: getValue(6),
-        income_goal: getValue(7),
-        constraints: getValue(8) || [],
-        challenges: getValue(9) || [],
-        experience_level: getValue(10),
-        buyer_preference: getValue(11),
-        delivery_style: getValue(12),
-        hipaa_comfort: getValue(13),
-        speed_to_revenue: getValue(14),
-        credentialing_willing: getValue(15),
-      });
+      // Use upsert to make this idempotent (prevents 409 conflicts)
+      const { error: quizError } = await supabase.from("quiz_responses").upsert(
+        {
+          user_id: user.id,
+          state: getValue(4),
+          business_stage: getValue(2),
+          hours_per_week: getValue(5),
+          budget: getValue(6),
+          income_goal: getValue(7),
+          constraints: getValue(8) || [],
+          challenges: getValue(9) || [],
+          experience_level: getValue(10),
+          buyer_preference: getValue(11),
+          delivery_style: getValue(12),
+          hipaa_comfort: getValue(13),
+          speed_to_revenue: getValue(14),
+          credentialing_willing: getValue(15),
+        },
+        { onConflict: "user_id" },
+      );
+
+      if (quizError) {
+        console.error("Error saving quiz responses:", quizError);
+      }
 
       // Use scoring results (allTracks has all 6 sorted by score)
       const allTracksArray = scoringResults.allTracks || [];
 
       // Only save if we have valid recommendations (prevent overwriting with nulls)
       if (allTracksArray.length >= 3) {
-        await supabase.from("track_scores").upsert({
-          user_id: user.id,
-          top_track: scoringResults.topTrack || allTracksArray[0]?.name || null,
-          second_track:
-            scoringResults.secondTrack || allTracksArray[1]?.name || null,
-          third_track:
-            scoringResults.thirdTrack || allTracksArray[2]?.name || null,
-          scores: {
-            ...(scoringResults.scores ?? {}),
-            allTracks: scoringResults.allTracks,
+        const { error: scoresError } = await supabase.from("track_scores").upsert(
+          {
+            user_id: user.id,
+            top_track: scoringResults.topTrack || allTracksArray[0]?.name || null,
+            second_track:
+              scoringResults.secondTrack || allTracksArray[1]?.name || null,
+            third_track:
+              scoringResults.thirdTrack || allTracksArray[2]?.name || null,
+            scores: {
+              ...(scoringResults.scores ?? {}),
+              allTracks: scoringResults.allTracks,
+            },
           },
-        });
+          { onConflict: "user_id" },
+        );
+
+        if (scoresError) {
+          console.error("Error saving track scores:", scoresError);
+        }
       } else {
         console.warn(
           "[Profile Save] Skipping track_scores save - insufficient recommendations",
         );
       }
 
-      await supabase.from("user_activity").insert({
-        user_id: user.id,
-        activity_type: "quiz_completed",
-        metadata: { quiz_type: "track_finder", archetype: archetypeId },
-      });
+      // Log user activity (with duplicate prevention)
+      const { data: existingActivity, error: activityError } = await supabase
+        .from("user_activity")
+        .select("id")
+        .eq("user_id", user.id)
+        .eq("activity_type", "quiz_completed")
+        .limit(1)
+        .maybeSingle();
+
+      if (!existingActivity && !activityError) {
+        try {
+          await supabase.from("user_activity").insert({
+            user_id: user.id,
+            activity_type: "quiz_completed",
+            metadata: { quiz_type: "track_finder", archetype: archetypeId },
+          });
+        } catch (insertError) {
+          console.warn("User activity already logged or insert failed:", insertError);
+        }
+      }
 
       localStorage.removeItem("quizAnswers");
     } catch (error) {
-      console.error("Error saving to user profile:", error);
+      console.error("Error saving quiz data to database:", error);
+      // Don't throw - let the results page load even if save fails
     }
   };
 

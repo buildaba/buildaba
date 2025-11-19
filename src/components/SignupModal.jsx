@@ -5,6 +5,7 @@ import { useAuth } from "../contexts/AuthContext";
 import { supabase } from "../lib/supabase";
 import { tracks } from "../data/tracks";
 import { calculatePracticeModelRecommendations } from "../utils/simpleScoring";
+import CompletionModal from "./CompletionModal";
 
 export default function SignupModal({
   isOpen,
@@ -20,6 +21,7 @@ export default function SignupModal({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [progress, setProgress] = useState(92);
+  const [showCompletionModal, setShowCompletionModal] = useState(false);
 
   // Check if this is a quiz signup (has pendingQuizResultId)
   const isQuizSignup = !!localStorage.getItem("pendingQuizResultId");
@@ -295,9 +297,9 @@ export default function SignupModal({
       setLoading(false);
 
       if (pendingResultId) {
-        // DON'T clear pending ID yet - let it persist until navigation completes
-        // DON'T call onClose() - it clears the modal state prematurely
-        navigate(`/quiz/results/${pendingResultId}`);
+        // Show completion modal instead of auto-redirecting
+        // This gives user control and prevents the modal from disappearing too fast
+        setShowCompletionModal(true);
       } else if (signupIntent === "toolkit") {
         // Toolkit signup - go straight to toolkit page to deliver on the promise
         localStorage.removeItem("signup_intent");
@@ -491,6 +493,31 @@ export default function SignupModal({
           </button>
         </p>
       </div>
+
+      {/* Completion Modal - shown after successful quiz signup */}
+      <CompletionModal
+        isOpen={showCompletionModal}
+        onViewResults={() => {
+          const pendingResultId = localStorage.getItem("pendingQuizResultId");
+          if (pendingResultId) {
+            localStorage.removeItem("pendingQuizResultId");
+            setShowCompletionModal(false);
+            onClose();
+            navigate(`/quiz/results/${pendingResultId}`);
+          }
+        }}
+        onShare={() => {
+          const pendingResultId = localStorage.getItem("pendingQuizResultId");
+          if (pendingResultId) {
+            const shareUrl = `${window.location.origin}/quiz/results/${pendingResultId}`;
+            navigator.clipboard.writeText(shareUrl);
+            localStorage.removeItem("pendingQuizResultId");
+            setShowCompletionModal(false);
+            onClose();
+            navigate(`/quiz/results/${pendingResultId}`);
+          }
+        }}
+      />
     </div>
   );
 }
