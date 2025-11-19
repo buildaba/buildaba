@@ -63,32 +63,24 @@ export default function ConversionSignupScreen() {
 
       const userId = data.user.id;
 
-      const { error: profileError } = await supabase.from("profiles").insert({
-        id: userId,
-        email: email,
-        full_name: fullName,
-      });
+      // Note: Profile and membership are created automatically by Supabase database triggers
+      // (see: supabase/migrations/003_fix_profile_creation.sql - handle_new_user function)
+      
+      // Verify profile was created by the trigger
+      const { data: profileData, error: profileCheckError } = await supabase
+        .from("profiles")
+        .select("id")
+        .eq("id", userId)
+        .single();
 
-      if (profileError) {
-        console.error("Error creating profile:", profileError);
-        setError(
-          "Account created but profile setup failed. Please contact support.",
-        );
+      if (profileCheckError || !profileData) {
+        console.error("Profile creation trigger failed:", profileCheckError);
+        setError("Account setup incomplete. Please try signing in or contact support.");
         setLoading(false);
         return;
       }
 
-      const { error: membershipError } = await supabase
-        .from("memberships")
-        .insert({
-          user_id: userId,
-          tier: "free",
-          status: "active",
-        });
-
-      if (membershipError) {
-        console.error("Error creating membership:", membershipError);
-      }
+      console.log("✓ Profile created successfully by trigger");
 
       // Check if this is a quiz signup with session token
       if (sessionToken) {
