@@ -173,16 +173,16 @@ export default function SignupPage() {
         { onConflict: "user_id" },
       );
 
+      // IMPORTANT: Get quiz data BEFORE saveQuizData() clears localStorage
+      const quizDataRaw = localStorage.getItem("quizAnswers");
+      const quizData = quizDataRaw ? JSON.parse(quizDataRaw) : null;
+      const scoreData = calculateScores(quizData);
+
       await saveQuizData(userId);
 
-      // Send welcome email
+      // Send welcome email with personalized data
       try {
-        const quizDataRaw = localStorage.getItem("quizAnswers");
-        const quizData = quizDataRaw ? JSON.parse(quizDataRaw) : null;
-        const scoreData = calculateScores(quizData);
-        
         const emailData = {
-          email: email,
           practiceModel: scoreData?.topTrack || null,
           state: quizData?.answers?.["4"]?.value || null,
           dashboardUrl: `${window.location.origin}/dashboard`,

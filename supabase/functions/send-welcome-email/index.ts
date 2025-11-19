@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -7,7 +8,6 @@ const corsHeaders = {
 };
 
 interface WelcomeEmailRequest {
-  email: string;
   practiceModel?: string;
   state?: string;
   dashboardUrl: string;
@@ -160,12 +160,44 @@ serve(async (req) => {
   }
 
   try {
-    const requestData: WelcomeEmailRequest = await req.json();
-    const { email, practiceModel, state, dashboardUrl } = requestData;
-
-    if (!email) {
-      throw new Error("Email is required");
+    // Get authorization token
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader) {
+      return new Response(
+        JSON.stringify({ success: false, error: "Missing authorization header" }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 401 }
+      );
     }
+
+    // Create Supabase client with user's auth token
+    const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
+    const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+    const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+      global: {
+        headers: {
+          Authorization: authHeader,
+        },
+      },
+    });
+
+    // Verify user is authenticated and get their email
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
+
+    if (authError || !user) {
+      return new Response(
+        JSON.stringify({ success: false, error: "Unauthorized" }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 401 }
+      );
+    }
+
+    const requestData: WelcomeEmailRequest = await req.json();
+    const { practiceModel, state, dashboardUrl } = requestData;
+
+    // Use the authenticated user's email (don't trust client input)
+    const email = user.email!;
 
     // Get AgentMail API key
     const apiKey = await getAgentMailApiKey();
