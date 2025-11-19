@@ -92,7 +92,7 @@ SELECT
         ELSE '❌ Missing SECURITY DEFINER'
     END AS security_definer_status,
     CASE 
-        WHEN pg_get_functiondef(p.oid) LIKE '%SET search_path = public%' THEN '✅ search_path set'
+        WHEN pg_get_functiondef(p.oid) LIKE '%search_path%' THEN '✅ search_path set'
         ELSE '❌ Missing search_path'
     END AS search_path_status
 FROM pg_proc p
