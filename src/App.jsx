@@ -10,7 +10,6 @@ import QuizLandingPage from "./pages/QuizLandingPage";
 import NewQuizPage from "./pages/NewQuizPage";
 import QuizAILoadingPage from "./pages/QuizAILoadingPage";
 import QuizLoadingPage from "./pages/QuizLoadingPage";
-import QuizResults from "./pages/QuizResults";
 import QuizResultsSlides from "./pages/QuizResultsSlides";
 import PricingPage from "./pages/PricingPage";
 import DashboardHome from "./pages/DashboardHome";
@@ -49,7 +48,6 @@ function App() {
       <Route path="/quiz/loading" element={<QuizLoadingPage />} />
       <Route path="/quiz/signup" element={<ConversionSignupScreen />} />
       <Route path="/quiz/results/:resultId" element={<QuizResultsSlides />} />
-      <Route path="/quiz/results-old" element={<QuizResults />} />
 
       {/* Main App with Layout */}
       <Route path="/" element={<Layout />}>
