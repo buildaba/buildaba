@@ -1,0 +1,181 @@
+[toolkit] 30 mini-guides for builders
+Oct 9
+Hey there,
+You've had some time to look through the Builder Toolkit.
+In my experience, people download stuff like this and rarely use it. I don't want that to happen to you.
+Over the next few days, I'll walk you through each piece of the Toolkit with specific instructions and recommendations.
+Today: the TTT Archive​
+30 mini-guides with trends, tools, and tactics for builders who don't have money to waste.
+How to use this:
+Read the TLDR first when you open the toggle
+Pick one tactic that works with tools you already use - easier to test, faster to implement
+Ignore the rest for now
+Start with these three:
+TTT18 - Find your audience: Pinpoint the communities, podcasts, and sites your people already trust.
+TTT24 - Find demand before you build: Use search data to find problems people want solved.
+TTT19 - Market research from YouTube: Mine search terms, comments, and watch data to see what your market cares about.
+Tomorrow: I'll share starting instructions and recommendations for the 21 automation templates.
+If you'd rather dive in today, click here to get the next email for the automations​.
+Reply if you have questions or run into trouble.
+I'm here to help.
+~ Max
+​SE team
+
+
+Today is a great day to build.
+​
+If you'd rather skip the Builder Toolkit emails, opt out here. You'll still get Trends, Tools, Tactics.
+​Not interested in anything from Startup Empire? Unsubscribe completely from our list.
+​
+113 Cherry St #92768, Seattle, WA 98104-2205
+© 2025 Late Checkout LLC – All rights reserved
+
+
+
+[toolkit] Automations to save 15 hrs/week
+Oct 10
+
+Hey there,
+​
+The second piece of your Toolkit is the Automation Library.
+7 categories that cover an entire business: Marketing, Sales, HR, Finance, Productivity, Support, AI Tools.
+21 total workflows that do your boring work for you.
+Each one comes with a setup video, the files you need, and how much time it saves.
+How to get started:
+​Watch the setup video
+Connect your tools (Gmail, Notion, Stripe, whatever you use)
+Pick one thing you do every week manually
+Takes 10 minutes to set up but required for everything to work. Skip this and nothing will connect.
+Once setup is complete, you're ready to automate.
+For you, I recommend trying these three automations:
+Lead Scraping Robot → Checks if people actually have the problems you want to solve
+Trend Monitor → Watches for new opportunities before everyone else sees them
+Content Generator → Auto-generates captions from Airtable images so you can test ideas fast
+Focus on research first. Build second.
+Once you see one robot working, you'll want to automate everything.
+
+
+Tomorrow: I'll share the one idea from the Startup Playbooks to get your creative juices flowing.
+If you want to find out today, click here for the next email​.
+Reply if you have questions or run into trouble.
+~ Max
+​SE team
+​
+​PS... If you're curious, learn more about the membership.
+
+
+Today is a great day to build.
+​
+If you'd rather skip the Builder Toolkit emails, opt out here. You'll still get Trends, Tools, Tactics.
+​Not interested in anything from Startup Empire? Unsubscribe completely from our list.
+​
+113 Cherry St #92768, Seattle, WA 98104-2205
+© 2025 Late Checkout LLC – All rights reserved
+
+
+
+[toolkit] 1 business idea (ready-to-launch)
+Oct 11
+
+Hey there,
+​
+Yesterday, I shared automations to save you time.
+Today, I'm highlighting one idea worth your time.
+1 of 10 ready-to-launch business ideas pulled from the Startup Ideas Podcast archive. Some are traditional service businesses, others capitalize on AI trends.
+For you, I recommend the Minimum Viable Directory as your starting point.
+Directories are the lowest-risk way to start making money online. Validate in days, launch fast, Google loves them.
+These playbooks are from seasoned entrepreneurs who've already built successful businesses. Empire members are launching left and right: directories, AI tools, newsletters, consulting services.
+Some fail fast and pivot.
+Others hit their first $1K in month one.
+They all start by picking a strategy and seeing if it works.
+
+Get started today. Try the annual membership risk-free for 14 days.
+
+Tomorrow: I have more information for you on the marketing assets, which include landing page templates and guides for Figma/Framer/v0.
+If you're ready for the rec's now, click here to get the next email.​
+~ Max
+​SE team
+​
+
+
+Today is a great day to build.
+​
+If you'd rather skip the Builder Toolkit emails, opt out here. You'll still get Trends, Tools, Tactics.
+​Not interested in anything from Startup Empire? Unsubscribe completely from our list.
+​
+113 Cherry St #92768, Seattle, WA 98104-2205
+© 2025 Late Checkout LLC – All rights reserved
+
+
+
+[toolkit] Builder Marketing Assets
+Oct 12
+
+Hey there,
+The final piece of your Builder Toolkit is the Marketing Assets.
+Entrepreneur’s Funnel Bundle
+Landing Page Templates
+AI-Powered Landing Pages
+Sales Proposal Template
+VSL Template
+Many builders stall when they need design.
+They have an idea, maybe a product, but nothing live to test.
+These templates provide pro-level polish without paying a designer + developer.
+How to use the Marketing Assets Bundle:
+Each template has setup guides
+Framer templates are easiest - web-based, just customize
+Figma templates need the app but give you full control
+v0 is AI-powered - just tell it what you want
+They can go live in under an hour.
+I recommend starting with AI-Powered Landing Pages (v0).
+Generate pages with prompts. Perfect for testing concepts fast without learning design tools. Three examples plus prompt templates.
+Tomorrow: I have one more special bonus for you - a 10-question quiz that generates a personalized business action plan using AI.
+​Click here and I'll send it now.
+~ Max
+​SE team
+​
+
+
+Today is a great day to build.
+​
+If you'd rather skip the Builder Toolkit emails, opt out here. You'll still get Trends, Tools, Tactics.
+​Not interested in anything from Startup Empire? Unsubscribe completely from our list.
+​
+113 Cherry St #92768, Seattle, WA 98104-2205
+© 2025 Late Checkout LLC – All rights reserved
+
+
+
+[toolkit] Empire Business Roadmap
+Oct 13
+
+Hey there,
+You've completed the Builder Toolkit journey.
+Ideas from the TTT Archive. Time back from automations. Blueprints from startup playbooks. Execution tools from marketing templates.
+Now the cherry on top: Empire Business Roadmap - your personalized plan that pulls everything together.
+AI analyzes your goals, skills, and current stage to create a custom action plan. You'll get 5 priority actions with timelines, success metrics, and clear implementation steps based on where you are and where you want to go.
+How to use it
+Take the 10-question quiz
+Review your roadmap
+Pick your first priority action
+Your next move might be to build a quick demo, validate with 5 users, or publish your first funnel. The roadmap shows you which move makes sense for your situation.
+That’s when you go back to the toolkit. Use one of the templates you got yesterday or grab one of the automation robots and get moving.
+Six months from now, you could still be collecting resources and planning. Or you could be building a profitable business because you had a clear strategy and took action on it.
+The difference is knowing which strategies to prioritize, and in what order.
+​Get Your Personalized Roadmap​
+Takes 3 minutes. Results are immediate.
+This is where the real building begins.
+~ Max
+​SE team
+​
+
+
+Today is a great day to build.
+​
+If you'd rather skip the Builder Toolkit emails, opt out here. You'll still get Trends, Tools, Tactics.
+​Not interested in anything from Startup Empire? Unsubscribe completely from our list.
+​
+113 Cherry St #92768, Seattle, WA 98104-2205
+© 2025 Late Checkout LLC – All rights reserved
+
+
