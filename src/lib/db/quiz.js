@@ -501,9 +501,12 @@ export async function saveQuizDataToDatabase(userId) {
     }
 
     // Auto-create practice_setup_profile to ensure it always exists
+    // Extract state from quiz data (question 4)
+    const stateValue = quizData.answers?.["4"]?.value || null;
+    
     const practiceSetupProfile = {
       user_id: userId,
-      state: quizResponses.state || null,
+      state: stateValue,
       completed_steps: [],
       updated_at: new Date().toISOString(),
     };
@@ -516,6 +519,23 @@ export async function saveQuizDataToDatabase(userId) {
       logger.error("Error creating practice setup profile:", profileError);
     } else {
       logger.log("Practice setup profile created successfully");
+    }
+
+    // Update pending quiz_results record to link it to the authenticated user
+    const pendingResultId = localStorage.getItem("pendingQuizResultId");
+    if (pendingResultId) {
+      logger.log("Linking quiz result to authenticated user:", pendingResultId);
+      const { error: resultError } = await supabase
+        .from("quiz_results")
+        .update({ user_id: userId })
+        .eq("id", pendingResultId)
+        .is("user_id", null); // Only update if currently anonymous
+      
+      if (resultError) {
+        logger.error("Error linking quiz result to user:", resultError);
+      } else {
+        logger.log("Quiz result successfully linked to user");
+      }
     }
 
     localStorage.removeItem("quizAnswers");
