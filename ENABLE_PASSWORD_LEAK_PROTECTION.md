@@ -18,17 +18,20 @@ The **"Leaked Password Protection Disabled"** warning means Supabase's password 
 ## How to Enable (Pro Plan Users Only)
 
 ### Step 1: Open Supabase Dashboard
+
 1. Go to [app.supabase.com](https://app.supabase.com/)
 2. Select your **Build ABA** project
 3. Click **Authentication** in the left sidebar
 
 ### Step 2: Navigate to Password Settings
+
 1. Click **Settings** (NOT Policies - that's the wrong section!)
 2. Scroll down to the **Password Security** section
 
 **Quick Link:** `https://supabase.com/dashboard/project/YOUR_PROJECT_ID/auth/providers?provider=Email`
 
 ### Step 3: Enable Breach Detection
+
 1. Find the toggle for **"Leaked Password Protection"**
 2. Turn it **ON** (should turn green/blue)
 3. Settings auto-save (no save button needed)
@@ -40,6 +43,7 @@ The **"Leaked Password Protection Disabled"** warning means Supabase's password 
 ## What This Does
 
 When enabled, Supabase will:
+
 - ✅ Check new passwords against HaveIBeenPwned database during signup
 - ✅ Reject passwords that appear in known breaches
 - ✅ Force users to choose more secure passwords
@@ -52,6 +56,7 @@ When enabled, Supabase will:
 ## For Free Tier Users
 
 If you're on Supabase's free tier:
+
 - ✅ **You can ignore this warning** - it's cosmetic
 - ✅ Your app will work perfectly without this feature
 - ✅ You can still implement strong password requirements in your app code
@@ -64,6 +69,7 @@ If you're on Supabase's free tier:
 ## Verification
 
 After enabling (Pro Plan users):
+
 1. Go back to **Advisors** → **Performance** in Supabase
 2. Click **Refresh**
 3. The "Leaked Password Protection Disabled" warning should be **gone**
@@ -74,11 +80,13 @@ After enabling (Pro Plan users):
 
 Once you run `FIX_FUNCTION_SEARCH_PATH_WARNINGS.sql`, your Performance Advisor warnings will be significantly reduced:
 
-**Free Tier:**  
+**Free Tier:**
+
 - Function warnings: Fixed ✅
 - Password leak warning: Expected (requires Pro Plan)
 
-**Pro Plan:**  
+**Pro Plan:**
+
 - Function warnings: Fixed ✅
 - Password leak warning: Fixed ✅ (after enabling toggle)
 - **Total: 0 warnings** 🎉

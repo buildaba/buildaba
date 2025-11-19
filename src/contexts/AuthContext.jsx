@@ -218,7 +218,7 @@ export function AuthProvider({ children }) {
       // Check if user is signing up from quiz (has quiz session token)
       const sessionToken = sessionStorage.getItem("quizSessionToken");
       const hasQuizData = localStorage.getItem("quizAnswers");
-      
+
       if (hasQuizData) {
         // Mark that this is a signup from quiz, so we can auto-save quiz data after OAuth redirect
         localStorage.setItem("google_oauth_signup_from_quiz", "true");
@@ -236,7 +236,10 @@ export function AuthProvider({ children }) {
         // Store session token in a way that survives OAuth redirect
         // Use a timestamp-based key to make it unique to this auth attempt
         const authAttemptId = Date.now().toString();
-        sessionStorage.setItem(`oauth_quiz_session_${authAttemptId}`, sessionToken);
+        sessionStorage.setItem(
+          `oauth_quiz_session_${authAttemptId}`,
+          sessionToken,
+        );
         sessionStorage.setItem("oauth_auth_attempt_id", authAttemptId);
       } else if (signupIntent === "toolkit") {
         redirectPath = "/toolkit";

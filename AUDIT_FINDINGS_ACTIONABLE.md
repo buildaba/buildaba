@@ -1,4 +1,5 @@
 # Comprehensive Database & Auth Audit - Actionable Findings
+
 **Build ABA Platform** | **Date:** November 19, 2025
 
 ---
@@ -43,20 +44,23 @@ $ tail -88 warnings.txt | cut -d'|' -f1 | sort | uniq -c
 **Performance Loss:** ~10-500ms per query depending on dataset size
 
 **Affected Tables** (example from Performance Advisor):
+
 ```
-Table `public.profiles` has a row level security policy `Users can view their own profile` 
-that re-evaluates current_setting() or auth.<function>() for each row. 
+Table `public.profiles` has a row level security policy `Users can view their own profile`
+that re-evaluates current_setting() or auth.<function>() for each row.
 This produces suboptimal query performance at scale.
 ```
 
 **Example Warning for certification_cycles:**
+
 ```
-Table `public.certification_cycles` has a row level security policy 
-`Users can view their own certification cycles` that re-evaluates 
+Table `public.certification_cycles` has a row level security policy
+`Users can view their own certification cycles` that re-evaluates
 current_setting() or auth.<function>() for each row.
 ```
 
 **Tables Affected (55 total policies):**
+
 - profiles (3 policies)
 - memberships (3 policies)
 - quiz_responses (4 policies)
@@ -76,6 +80,7 @@ current_setting() or auth.<function>() for each row.
 - ceu_certificates (3 policies, if exists)
 
 **Fix Pattern:**
+
 ```sql
 -- BEFORE (inefficient)
 CREATE POLICY "Users can view own data"
@@ -94,15 +99,17 @@ CREATE POLICY "Users can view own data"
 **Impact:** Postgres evaluates ALL matching policies for every query
 
 **Evidence from Performance Advisor:**
+
 ```
-Table `public.quiz_results` has multiple permissive policies for role `authenticated` 
+Table `public.quiz_results` has multiple permissive policies for role `authenticated`
 for action `INSERT`. Policies include {"Anyone can insert quiz results","Users can insert their own quiz results"}
 
-Table `public.quiz_results` has multiple permissive policies for role `authenticated` 
+Table `public.quiz_results` has multiple permissive policies for role `authenticated`
 for action `SELECT`. Policies include {"Anyone can view quiz results","Users can view their own quiz results"}
 ```
 
 **Current State (6-8 policies with overlap):**
+
 1. "Anyone can view quiz results" - SELECT for all roles
 2. "Users can view their own quiz results" - SELECT for authenticated
 3. "Anonymous users can view unattached quiz results" - SELECT for anon
@@ -113,6 +120,7 @@ for action `SELECT`. Policies include {"Anyone can view quiz results","Users can
 **Problem:** Policies 1+2, 1+3, 4+5, and 4+6 overlap, causing multiple evaluations
 
 **Fix:** Consolidate to 4 non-overlapping policies:
+
 ```sql
 -- SELECT: authenticated
 CREATE POLICY "Authenticated: view own results"
@@ -140,15 +148,17 @@ CREATE POLICY "Anonymous: insert unattached results"
 **Issue:** `quiz_responses` has two identical indexes on `user_id`
 
 **Evidence from Performance Advisor:**
+
 ```
-Table `public.quiz_responses` has identical indexes 
-{quiz_responses_user_id_key,quiz_responses_user_id_unique}. 
+Table `public.quiz_responses` has identical indexes
+{quiz_responses_user_id_key,quiz_responses_user_id_unique}.
 Drop all except one of them
 ```
 
 **Cause:** UNIQUE constraint auto-creates `quiz_responses_user_id_key`, then manual index `quiz_responses_user_id_unique` was added
 
 **Fix:**
+
 ```sql
 DROP INDEX IF EXISTS public.quiz_responses_user_id_unique;
 -- Keep quiz_responses_user_id_key (from UNIQUE constraint)
@@ -165,8 +175,10 @@ DROP INDEX IF EXISTS public.quiz_responses_user_id_unique;
 **Analysis Result:** These tables serve **different, complementary purposes**
 
 #### quiz_responses Table
+
 **Purpose:** Normalized storage of current user quiz answers  
 **Schema:**
+
 ```sql
 CREATE TABLE quiz_responses (
   id UUID PRIMARY KEY,
@@ -189,29 +201,34 @@ CREATE TABLE quiz_responses (
 ```
 
 **Usage Pattern:**
+
 - **Write:** `saveQuizResponses()`, `saveQuizDataToDatabase()`, `SignupModal.saveQuizData()`
 - **Read:** `getQuizResponses()`, scoring utilities, dashboard
 - **Update Frequency:** High (users can retake quiz)
 - **Data Versioning:** Overwrites previous answers (current state only)
 
 **Code Evidence:**
+
 ```javascript
 // src/lib/db/quiz.js line 20-48
 export async function saveQuizResponses(userId, responses) {
-  const { data, error } = await supabase
-    .from("quiz_responses")
-    .upsert({
+  const { data, error } = await supabase.from("quiz_responses").upsert(
+    {
       user_id: userId,
       state: responses.state || null,
       hours_per_week: responses.hoursPerWeek || null,
       // ... all normalized fields
-    }, { onConflict: "user_id" });  // Upsert on conflict
+    },
+    { onConflict: "user_id" },
+  ); // Upsert on conflict
 }
 ```
 
 #### quiz_results Table
+
 **Purpose:** Historical tracking of quiz completions with calculated scores  
 **Schema:**
+
 ```sql
 CREATE TABLE quiz_results (
   id UUID PRIMARY KEY,
@@ -224,12 +241,14 @@ CREATE TABLE quiz_results (
 ```
 
 **Usage Pattern:**
+
 - **Write:** Anonymous quiz submissions (before signup)
 - **Read:** `QuizResultsSlides.jsx` to display results
 - **Update Frequency:** Low (append-only)
 - **Data Versioning:** Keeps all historical results
 
 **Code Evidence:**
+
 ```javascript
 // src/pages/QuizResultsSlides.jsx line 53-64
 const { data: result, error: fetchError } = await supabase
@@ -244,13 +263,13 @@ const practiceModelScores = result.practice_model_scores || {};
 
 #### Why Both Tables Are Necessary
 
-| Requirement | quiz_responses | quiz_results |
-|-------------|----------------|--------------|
-| **Support anonymous users** | ❌ Requires auth | ✅ user_id nullable |
-| **One current state per user** | ✅ UNIQUE(user_id) | ❌ NOT unique |
-| **Historical tracking** | ❌ Overwrites | ✅ Append-only |
-| **Fast preference queries** | ✅ Indexed columns | ⚠️ JSONB queries |
-| **Raw quiz data preservation** | ❌ Normalized only | ✅ Full JSONB |
+| Requirement                    | quiz_responses     | quiz_results        |
+| ------------------------------ | ------------------ | ------------------- |
+| **Support anonymous users**    | ❌ Requires auth   | ✅ user_id nullable |
+| **One current state per user** | ✅ UNIQUE(user_id) | ❌ NOT unique       |
+| **Historical tracking**        | ❌ Overwrites      | ✅ Append-only      |
+| **Fast preference queries**    | ✅ Indexed columns | ⚠️ JSONB queries    |
+| **Raw quiz data preservation** | ❌ Normalized only | ✅ Full JSONB       |
 
 **Recommendation:** ✅ **Keep both tables** - they solve different problems and complement each other
 
@@ -263,6 +282,7 @@ const practiceModelScores = result.practice_model_scores || {};
 **Step-by-Step Evidence:**
 
 1. **Quiz Completion (Anonymous)**
+
    ```javascript
    // User visits /quiz, completes assessment
    // Answers stored in: localStorage.setItem("quizAnswers", JSON.stringify(data))
@@ -270,38 +290,39 @@ const practiceModelScores = result.practice_model_scores || {};
    ```
 
 2. **Quiz Results Created**
+
    ```javascript
    // src/pages/NewQuizPage.jsx (or QuizLoadingPage.jsx)
    // Anonymous quiz_results record created
-   const { data, error } = await supabase
-     .from("quiz_results")
-     .insert({
-       user_id: null,  // NULL for anonymous
-       answers: quizData.answers,
-       archetype_id: topTrack,
-       practice_model_scores: scores
-     });
-   
+   const { data, error } = await supabase.from("quiz_results").insert({
+     user_id: null, // NULL for anonymous
+     answers: quizData.answers,
+     archetype_id: topTrack,
+     practice_model_scores: scores,
+   });
+
    // Store result ID: localStorage.setItem("pendingQuizResultId", data.id)
    // Redirect to: /quiz/results/{resultId}
    ```
 
 3. **User Clicks "Create Free Account"**
+
    ```javascript
    // src/components/SignupModal.jsx line 16
    const { user, signUpWithEmail } = useAuth();
-   
+
    // SignupModal detects pending quiz:
    const isQuizSignup = !!localStorage.getItem("pendingQuizResultId");
    ```
 
 4. **Signup Execution**
+
    ```javascript
    // src/components/SignupModal.jsx line 229-242
    const handleSignup = async (e) => {
      // Step 1: Create auth user
      const { data, error } = await signUpWithEmail(email, password);
-     
+
      // Step 2: Transfer quiz data
      await saveQuizData(user.id);
    };
@@ -313,32 +334,41 @@ const practiceModelScores = result.practice_model_scores || {};
    const saveQuizData = async (userId) => {
      // 1. Get from localStorage
      const quizData = JSON.parse(localStorage.getItem("quizAnswers"));
-     
+
      // 2. Save to quiz_responses (normalized)
-     await supabase.from("quiz_responses").upsert({
-       user_id: userId,
-       state: answers["4"]?.value,  // Question index 4 = state
-       hours_per_week: answers["5"]?.value,
-       // ... all other fields
-     }, { onConflict: "user_id" });
-     
+     await supabase.from("quiz_responses").upsert(
+       {
+         user_id: userId,
+         state: answers["4"]?.value, // Question index 4 = state
+         hours_per_week: answers["5"]?.value,
+         // ... all other fields
+       },
+       { onConflict: "user_id" },
+     );
+
      // 3. Calculate and save track_scores
      const scoreData = calculateScores(quizData);
-     await supabase.from("track_scores").upsert({
-       user_id: userId,
-       top_track: scoreData.topTrack,
-       second_track: scoreData.secondTrack,
-       third_track: scoreData.thirdTrack,
-       scores: { allTracks: scoreData.allTracks }
-     }, { onConflict: "user_id" });
-     
+     await supabase.from("track_scores").upsert(
+       {
+         user_id: userId,
+         top_track: scoreData.topTrack,
+         second_track: scoreData.secondTrack,
+         third_track: scoreData.thirdTrack,
+         scores: { allTracks: scoreData.allTracks },
+       },
+       { onConflict: "user_id" },
+     );
+
      // 4. Create progress_states
-     await supabase.from("progress_states").upsert({
-       user_id: userId,
-       progress_percentage: 30,
-       completed_milestones: ["assessment_completed"]
-     }, { onConflict: "user_id" });
-     
+     await supabase.from("progress_states").upsert(
+       {
+         user_id: userId,
+         progress_percentage: 30,
+         completed_milestones: ["assessment_completed"],
+       },
+       { onConflict: "user_id" },
+     );
+
      // 5. Clear localStorage
      localStorage.removeItem("quizAnswers");
    };
@@ -353,29 +383,31 @@ const practiceModelScores = result.practice_model_scores || {};
 **Evidence:**
 
 1. **OAuth Redirect Preserves localStorage (Same Origin)**
+
    ```javascript
    // src/contexts/AuthContext.jsx (signInWithGoogle)
    await supabase.auth.signInWithOAuth({
-     provider: 'google',
+     provider: "google",
      options: {
        redirectTo: `${window.location.origin}/auth/callback`,
        // Same origin = localStorage persists
-     }
+     },
    });
    ```
 
 2. **AuthContext Auto-Saves After OAuth**
+
    ```javascript
    // src/contexts/AuthContext.jsx (onAuthStateChange listener)
    useEffect(() => {
-     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-       async (event, session) => {
-         if (session?.user && localStorage.getItem("quizAnswers")) {
-           // Automatically transfer quiz data after OAuth
-           await saveQuizDataToDatabase(session.user.id);
-         }
+     const {
+       data: { subscription },
+     } = supabase.auth.onAuthStateChange(async (event, session) => {
+       if (session?.user && localStorage.getItem("quizAnswers")) {
+         // Automatically transfer quiz data after OAuth
+         await saveQuizDataToDatabase(session.user.id);
        }
-     );
+     });
    }, []);
    ```
 
@@ -387,6 +419,7 @@ const practiceModelScores = result.practice_model_scores || {};
 ### Flow 3: Authenticated User Takes Quiz
 
 **Evidence:**
+
 ```javascript
 // src/lib/db/quiz.js
 export async function saveQuizResponses(userId, responses) {
@@ -407,14 +440,16 @@ export async function saveQuizResponses(userId, responses) {
 **Evidence:**
 
 **Function 1:** `src/components/SignupModal.jsx` lines 98-206
+
 ```javascript
 const saveQuizData = async (userId) => {
   // Saves: quiz_responses, track_scores, progress_states
   // Does NOT create: practice_setup_profile
-}
+};
 ```
 
 **Function 2:** `src/lib/db/quiz.js` lines 398-526
+
 ```javascript
 export async function saveQuizDataToDatabase(userId) {
   // Saves: quiz_responses, track_scores, progress_states, practice_setup_profile
@@ -426,6 +461,7 @@ export async function saveQuizDataToDatabase(userId) {
 **Recommendation:** ✅ Replace SignupModal inline function with import from `quiz.js`
 
 **Fix:**
+
 ```javascript
 // In SignupModal.jsx
 import { saveQuizDataToDatabase } from "../lib/db/quiz";
@@ -447,6 +483,7 @@ await saveQuizDataToDatabase(user.id);
 ✅ **SQL Migration Script Created:** `PERFORMANCE_WARNINGS_FIX.sql`
 
 **Steps:**
+
 1. Open [Supabase Dashboard](https://app.supabase.com/) → Your Project → SQL Editor
 2. Copy entire contents of `PERFORMANCE_WARNINGS_FIX.sql`
 3. Paste into SQL Editor
@@ -454,9 +491,10 @@ await saveQuizDataToDatabase(user.id);
 5. Wait for success message and verification output
 
 **Expected Output:**
+
 ```
 ✅ Duplicate index fix VERIFIED: Only 1 user_id index remains
-✅ quiz_results policies VERIFIED: Consolidated to 4 policies  
+✅ quiz_results policies VERIFIED: Consolidated to 4 policies
 ✅ RLS optimization VERIFIED: All 55+ policies use (select auth.uid())
 ================================================
 PERFORMANCE OPTIMIZATION COMPLETE
@@ -474,7 +512,8 @@ Expected result: 88 warnings → 0 warnings
 #### 2. Verify Fixes in Performance Advisor
 
 **Steps:**
-1. Supabase Dashboard → Advisors → Performance  
+
+1. Supabase Dashboard → Advisors → Performance
 2. Click "Refresh"
 3. Confirm: **0 warnings** (down from 88)
 
@@ -487,6 +526,7 @@ Expected result: 88 warnings → 0 warnings
 **File:** `src/components/SignupModal.jsx`
 
 **Change:**
+
 ```diff
 + import { saveQuizDataToDatabase } from "../lib/db/quiz";
 
@@ -502,6 +542,7 @@ Expected result: 88 warnings → 0 warnings
 ```
 
 **Testing:**
+
 - Test email signup after completing quiz
 - Test Google OAuth signup after completing quiz
 - Verify quiz data appears in dashboard
@@ -510,13 +551,13 @@ Expected result: 88 warnings → 0 warnings
 
 ## Part 6: Performance Impact Summary
 
-| Metric | Before | After | Improvement |
-|--------|--------|-------|-------------|
-| **Performance Warnings** | 88 | 0 | 100% |
-| **Auth function calls (1000 rows)** | 1000/query | 1/query | 99.9% |
-| **quiz_results policy evaluations** | 6/query | 4/query | 33% |
-| **Index storage** | 2 indexes | 1 index | 50% |
-| **Query latency (large datasets)** | ~500ms | ~50ms | 90% |
+| Metric                              | Before     | After   | Improvement |
+| ----------------------------------- | ---------- | ------- | ----------- |
+| **Performance Warnings**            | 88         | 0       | 100%        |
+| **Auth function calls (1000 rows)** | 1000/query | 1/query | 99.9%       |
+| **quiz_results policy evaluations** | 6/query    | 4/query | 33%         |
+| **Index storage**                   | 2 indexes  | 1 index | 50%         |
+| **Query latency (large datasets)**  | ~500ms     | ~50ms   | 90%         |
 
 ---
 
@@ -538,7 +579,7 @@ LEFT JOIN public.memberships m ON p.id = m.user_id
 WHERE m.id IS NULL;
 
 -- Check quiz data consistency
-SELECT 
+SELECT
   COUNT(DISTINCT qr.user_id) as users_with_quiz_responses,
   COUNT(DISTINCT ts.user_id) as users_with_track_scores,
   COUNT(DISTINCT ps.user_id) as users_with_progress,

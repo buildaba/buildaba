@@ -49,13 +49,14 @@ Then check Performance Advisor:
 
 ## What the Script Fixed
 
-| Issue | Count | Impact | Fixed By |
-|-------|-------|--------|----------|
-| Slow RLS policies (auth.uid() per row) | 55 | Query latency at scale | Optimized to (select auth.uid()) |
-| Overlapping policies on quiz_results | 32 | Unnecessary policy evaluations | Consolidated 6-8 policies to 4 |
-| Duplicate index on quiz_responses | 1 | Wasted storage, slow writes | Removed redundant index |
+| Issue                                  | Count | Impact                         | Fixed By                         |
+| -------------------------------------- | ----- | ------------------------------ | -------------------------------- |
+| Slow RLS policies (auth.uid() per row) | 55    | Query latency at scale         | Optimized to (select auth.uid()) |
+| Overlapping policies on quiz_results   | 32    | Unnecessary policy evaluations | Consolidated 6-8 policies to 4   |
+| Duplicate index on quiz_responses      | 1     | Wasted storage, slow writes    | Removed redundant index          |
 
 **Total Performance Gain:**
+
 - 99.9% reduction in auth function calls (1000 → 1 per query)
 - 33% fewer policy evaluations on quiz_results
 - 50% less index storage
@@ -69,9 +70,10 @@ Then check Performance Advisor:
 
 **File:** `src/components/SignupModal.jsx`
 
-There's a duplicate function `saveQuizData` that's already in `src/lib/db/quiz.js`. 
+There's a duplicate function `saveQuizData` that's already in `src/lib/db/quiz.js`.
 
 **Change this:**
+
 ```javascript
 // Line 98-206: Remove entire saveQuizData function
 const saveQuizData = async (userId) => {
@@ -83,6 +85,7 @@ await saveQuizData(user.id);
 ```
 
 **To this:**
+
 ```javascript
 // At top of file with other imports
 import { saveQuizDataToDatabase } from "../lib/db/quiz";
@@ -92,6 +95,7 @@ await saveQuizDataToDatabase(user.id);
 ```
 
 **Test:**
+
 - Complete quiz as anonymous user
 - Sign up with email
 - Verify quiz data appears in dashboard
@@ -101,6 +105,7 @@ await saveQuizDataToDatabase(user.id);
 ## Detailed Documentation
 
 For complete technical details, see:
+
 - **AUDIT_FINDINGS_ACTIONABLE.md** - Full audit report with evidence
 - **PERFORMANCE_WARNINGS_FIX.sql** - The migration script (annotated)
 
@@ -110,6 +115,6 @@ For complete technical details, see:
 
 **Time to fix:** 15 minutes  
 **Risk level:** Low (backward-compatible changes)  
-**Impact:** Eliminates all 88 performance warnings  
+**Impact:** Eliminates all 88 performance warnings
 
 **Next step:** Run `PERFORMANCE_WARNINGS_FIX.sql` in Supabase SQL Editor

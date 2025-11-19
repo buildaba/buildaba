@@ -38,7 +38,7 @@ function base64urlToBase64(base64url: string): string {
 // Verify Svix webhook signature
 async function verifySvixSignature(
   payload: string,
-  headers: Headers
+  headers: Headers,
 ): Promise<boolean> {
   const svixId = headers.get("svix-id");
   const svixTimestamp = headers.get("svix-timestamp");
@@ -52,34 +52,38 @@ async function verifySvixSignature(
 
   try {
     // Svix webhook secret format: "whsec_" followed by base64url-encoded key
-    const secretKey = webhookSecret.startsWith("whsec_") 
-      ? webhookSecret.slice(6)  // Remove "whsec_" prefix
+    const secretKey = webhookSecret.startsWith("whsec_")
+      ? webhookSecret.slice(6) // Remove "whsec_" prefix
       : webhookSecret;
 
     // Convert base64url to base64, then decode
     const base64Key = base64urlToBase64(secretKey);
-    const decodedSecret = Uint8Array.from(atob(base64Key), c => c.charCodeAt(0));
+    const decodedSecret = Uint8Array.from(atob(base64Key), (c) =>
+      c.charCodeAt(0),
+    );
 
     // Svix signature format: svix-id.svix-timestamp.payload
     const signedContent = `${svixId}.${svixTimestamp}.${payload}`;
-    
+
     const encoder = new TextEncoder();
     const key = await crypto.subtle.importKey(
       "raw",
       decodedSecret,
       { name: "HMAC", hash: "SHA-256" },
       false,
-      ["sign"]
+      ["sign"],
     );
 
     const signature = await crypto.subtle.sign(
       "HMAC",
       key,
-      encoder.encode(signedContent)
+      encoder.encode(signedContent),
     );
 
-    const signatureBase64 = btoa(String.fromCharCode(...new Uint8Array(signature)));
-    
+    const signatureBase64 = btoa(
+      String.fromCharCode(...new Uint8Array(signature)),
+    );
+
     // Svix sends multiple signatures separated by spaces
     // Format: "v1,<signature> v1,<signature2>"
     const signatures = svixSignature.split(" ");
@@ -119,13 +123,10 @@ serve(async (req) => {
     const isValid = await verifySvixSignature(rawBody, req.headers);
     if (!isValid) {
       console.error("Invalid webhook signature");
-      return new Response(
-        JSON.stringify({ error: "Invalid signature" }),
-        {
-          status: 401,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
-      );
+      return new Response(JSON.stringify({ error: "Invalid signature" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
     const supabase = createClient(supabaseUrl, serviceRoleKey);
@@ -141,7 +142,7 @@ serve(async (req) => {
       case "email.unsubscribed": {
         // User clicked unsubscribe via Resend's interface
         const emailAddress = event.data.to;
-        
+
         if (!emailAddress) {
           console.log("No email address in event");
           break;
@@ -150,7 +151,8 @@ serve(async (req) => {
         console.log(`Processing unsubscribe for: ${emailAddress}`);
 
         // Find user by email
-        const { data: authUser, error: userError } = await supabase.auth.admin.listUsers();
+        const { data: authUser, error: userError } =
+          await supabase.auth.admin.listUsers();
         if (userError) throw userError;
 
         const user = authUser.users.find((u) => u.email === emailAddress);
@@ -160,14 +162,12 @@ serve(async (req) => {
         }
 
         // Update email preferences
-        await supabase
-          .from("email_preferences")
-          .upsert({
-            user_id: user.id,
-            unsubscribed_all: event.type === "email.complained",
-            unsubscribed_marketing: true,
-            updated_at: new Date().toISOString(),
-          });
+        await supabase.from("email_preferences").upsert({
+          user_id: user.id,
+          unsubscribed_all: event.type === "email.complained",
+          unsubscribed_marketing: true,
+          updated_at: new Date().toISOString(),
+        });
 
         // Cancel all pending emails for this user
         await supabase
@@ -191,7 +191,7 @@ serve(async (req) => {
         // Email bounced - log it
         const emailAddress = event.data.to;
         console.log(`Email bounced: ${emailAddress}`);
-        
+
         // You could add bounce handling logic here
         // For now, just log it
         break;
@@ -206,7 +206,7 @@ serve(async (req) => {
       {
         status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
-      }
+      },
     );
   } catch (error) {
     console.error("Error processing Resend webhook:", error);
@@ -218,7 +218,7 @@ serve(async (req) => {
       {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
-      }
+      },
     );
   }
 });

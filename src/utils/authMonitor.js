@@ -66,7 +66,8 @@ export const authMonitor = {
 
     const totalAttempts = stats.authAttempts + stats.signupAttempts;
     const totalFailures = stats.authFailures + stats.signupFailures;
-    const failureRate = totalAttempts > 0 ? (totalFailures / totalAttempts) * 100 : 0;
+    const failureRate =
+      totalAttempts > 0 ? (totalFailures / totalAttempts) * 100 : 0;
 
     let status = "healthy";
     let alerts = [];
@@ -124,13 +125,16 @@ export const authMonitor = {
 
     logger.info(`🔒 Starting auth monitoring (every ${intervalMinutes} min)`);
 
-    const interval = setInterval(() => {
-      const health = this.getHealthStatus();
+    const interval = setInterval(
+      () => {
+        const health = this.getHealthStatus();
 
-      if (health.status !== "healthy") {
-        logger.warn("⚠️ Auth health check failed", health);
-      }
-    }, intervalMinutes * 60 * 1000);
+        if (health.status !== "healthy") {
+          logger.warn("⚠️ Auth health check failed", health);
+        }
+      },
+      intervalMinutes * 60 * 1000,
+    );
 
     // Return cleanup function
     return () => clearInterval(interval);

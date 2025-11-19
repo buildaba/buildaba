@@ -65,7 +65,7 @@ export default function ConversionSignupScreen() {
 
       // Note: Profile and membership are created automatically by Supabase database triggers
       // (see: supabase/migrations/003_fix_profile_creation.sql - handle_new_user function)
-      
+
       // Verify profile was created by the trigger
       const { data: profileData, error: profileCheckError } = await supabase
         .from("profiles")
@@ -75,7 +75,9 @@ export default function ConversionSignupScreen() {
 
       if (profileCheckError || !profileData) {
         console.error("Profile creation trigger failed:", profileCheckError);
-        setError("Account setup incomplete. Please try signing in or contact support.");
+        setError(
+          "Account setup incomplete. Please try signing in or contact support.",
+        );
         setLoading(false);
         return;
       }
@@ -85,7 +87,7 @@ export default function ConversionSignupScreen() {
       // Check if this is a quiz signup with session token
       if (sessionToken) {
         console.log("Claiming quiz session after signup...");
-        
+
         try {
           const response = await fetch(
             `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/claim-quiz-session`,
@@ -110,20 +112,27 @@ export default function ConversionSignupScreen() {
             setLoading(false);
             setShowCompletionModal(true);
             return;
-          } else if (result.code === "SESSION_EXPIRED" || result.code === "SESSION_NOT_FOUND") {
+          } else if (
+            result.code === "SESSION_EXPIRED" ||
+            result.code === "SESSION_NOT_FOUND"
+          ) {
             // Show friendly error recovery UI
             setSessionExpired(true);
             setLoading(false);
             return;
           } else {
             console.error("Failed to claim quiz session:", result);
-            setError("Unable to retrieve your quiz results. Please try again or retake the quiz.");
+            setError(
+              "Unable to retrieve your quiz results. Please try again or retake the quiz.",
+            );
             setLoading(false);
             return;
           }
         } catch (claimError) {
           console.error("Error claiming quiz session:", claimError);
-          setError("A network error occurred. Please check your connection and try again.");
+          setError(
+            "A network error occurred. Please check your connection and try again.",
+          );
           setLoading(false);
           return;
         }
@@ -163,7 +172,10 @@ export default function ConversionSignupScreen() {
       if (sessionToken) {
         const authAttemptId = crypto.randomUUID();
         sessionStorage.setItem("oauth_auth_attempt_id", authAttemptId);
-        sessionStorage.setItem(`oauth_quiz_session_${authAttemptId}`, sessionToken);
+        sessionStorage.setItem(
+          `oauth_quiz_session_${authAttemptId}`,
+          sessionToken,
+        );
       }
 
       // Redirect to Google OAuth (will come back to /quiz/oauth-callback)
@@ -201,7 +213,8 @@ export default function ConversionSignupScreen() {
                 Session Expired
               </h1>
               <p className="text-sm text-gray-600 mb-6">
-                Your quiz session has expired. No worries—just retake the quick assessment to see your personalized results.
+                Your quiz session has expired. No worries—just retake the quick
+                assessment to see your personalized results.
               </p>
 
               <div className="space-y-3">

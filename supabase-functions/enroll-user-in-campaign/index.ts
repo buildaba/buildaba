@@ -25,26 +25,23 @@ serve(async (req) => {
     // SECURITY: Only allow requests with service role key
     const authHeader = req.headers.get("Authorization");
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    
+
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return new Response(
         JSON.stringify({ error: "Missing authorization header" }),
         {
           status: 401,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
+        },
       );
     }
 
     const providedKey = authHeader.replace("Bearer ", "");
     if (providedKey !== serviceRoleKey) {
-      return new Response(
-        JSON.stringify({ error: "Unauthorized" }),
-        {
-          status: 403,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
-      );
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 403,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
@@ -63,7 +60,7 @@ serve(async (req) => {
         {
           status: 400,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
+        },
       );
     }
 
@@ -87,7 +84,7 @@ serve(async (req) => {
           {
             status: 200,
             headers: { ...corsHeaders, "Content-Type": "application/json" },
-          }
+          },
         );
       } else {
         // Reactivate enrollment
@@ -141,7 +138,7 @@ serve(async (req) => {
         {
           status: 200,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
+        },
       );
     }
 
@@ -167,7 +164,7 @@ serve(async (req) => {
           {
             status: 200,
             headers: { ...corsHeaders, "Content-Type": "application/json" },
-          }
+          },
         );
       }
     }
@@ -194,7 +191,7 @@ serve(async (req) => {
     const now = new Date();
     const queueItems = sequences.map((sequence) => {
       const scheduledTime = new Date(
-        now.getTime() + sequence.delay_hours * 60 * 60 * 1000
+        now.getTime() + sequence.delay_hours * 60 * 60 * 1000,
       );
       return {
         enrollment_id: enrollmentId,
@@ -227,7 +224,7 @@ serve(async (req) => {
       {
         status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
-      }
+      },
     );
   } catch (error) {
     console.error("Error enrolling user:", error);
@@ -239,7 +236,7 @@ serve(async (req) => {
       {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
-      }
+      },
     );
   }
 });

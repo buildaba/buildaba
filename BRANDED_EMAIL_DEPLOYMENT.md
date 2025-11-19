@@ -3,6 +3,7 @@
 ## Updates Made ✅
 
 Your email system now includes:
+
 1. **Build ABA branding** - Logo, colors (#f8d481 buttons, black headings)
 2. **Resend unsubscribe integration** - Uses Resend's List-Unsubscribe headers + webhook sync
 3. **Better tracking** - Tags for user_id, campaign_id, campaign_name in Resend
@@ -26,9 +27,11 @@ Your email system now includes:
 9. Click **Upload**
 
 **Verify**: Visit this URL in your browser:
+
 ```
 https://zunkcnvoalnibzeiogiw.supabase.co/storage/v1/object/public/email-assets/build-aba-logo.png
 ```
+
 You should see your logo!
 
 ---
@@ -59,6 +62,7 @@ You have 5 Edge Functions total now:
 **Option A: In Supabase Dashboard (Manual)**
 
 For each function:
+
 1. Go to Supabase Dashboard → **Edge Functions**
 2. Click the function name (e.g., `send-email`)
 3. Click **Edit function**
@@ -90,7 +94,7 @@ This syncs unsubscribes from Resend back to your database.
 
 1. Go to [Resend Dashboard → Webhooks](https://resend.com/webhooks)
 2. Click **Add Webhook**
-3. **Endpoint URL**: 
+3. **Endpoint URL**:
    ```
    https://zunkcnvoalnibzeiogiw.functions.supabase.co/resend-webhook
    ```
@@ -111,6 +115,7 @@ supabase secrets set RESEND_WEBHOOK_SECRET="whsec_..."
 ```
 
 Or in Supabase Dashboard:
+
 1. Go to **Project Settings** → **Edge Functions**
 2. Add secret: `RESEND_WEBHOOK_SECRET` with value from Resend (the `whsec_...` key)
 
@@ -121,6 +126,7 @@ Or in Supabase Dashboard:
 Resend automatically includes `List-Unsubscribe` headers which let email clients show an "Unsubscribe" button.
 
 To verify in Resend:
+
 1. Go to [Resend Dashboard → Settings → Unsubscribe Page](https://resend.com/settings)
 2. Make sure **Unsubscribe Page** is **enabled** ✅
 3. Customize the unsubscribe page (optional) - this is what users see when they click unsubscribe
@@ -153,6 +159,7 @@ SELECT net.http_post(
 ```
 
 **Check your email:**
+
 - ✅ Build ABA logo at top
 - ✅ Black headings (not green)
 - ✅ Yellow buttons (#f8d481, not green)
@@ -198,18 +205,22 @@ SELECT * FROM email_enrollments WHERE user_id = 'USER_ID_HERE';
 ## What Changed?
 
 ### Email Templates
+
 - ✅ Logo added to all 6 emails
 - ✅ Green (#2e7d32) → Black (#000000) for headings
 - ✅ Green buttons → Yellow (#f8d481) buttons
 - ✅ Accent colors updated (yellow border on quotes)
 
 ### Edge Functions
+
 - ✅ `send-email`: Now accepts `userId` and `campaignId` for tagging
 - ✅ `process-email-queue`: Adds tags to all Resend emails
 - ✅ `resend-webhook`: NEW - Handles unsubscribes from Resend
 
 ### Unsubscribe Flow
-**New architecture**: 
+
+**New architecture**:
+
 1. Emails include List-Unsubscribe headers (automatic via Resend)
 2. User clicks "Unsubscribe" in email client OR visits Resend's unsubscribe page
 3. Resend processes unsubscribe
@@ -217,6 +228,7 @@ SELECT * FROM email_enrollments WHERE user_id = 'USER_ID_HERE';
 5. Edge Function verifies signature, updates database, cancels pending emails
 
 Benefits:
+
 - ✅ Better deliverability (email clients recognize Resend's List-Unsubscribe header)
 - ✅ Centralized subscriber management in Resend
 - ✅ Professional unsubscribe experience for users
@@ -239,9 +251,9 @@ Benefits:
 
 ```sql
 -- Active enrollments
-SELECT 
-  p.email, 
-  c.name AS campaign, 
+SELECT
+  p.email,
+  c.name AS campaign,
   e.status,
   e.enrolled_at
 FROM email_enrollments e
@@ -252,7 +264,7 @@ WHERE e.status = 'active'
 ORDER BY e.enrolled_at DESC;
 
 -- Upcoming emails
-SELECT 
+SELECT
   p.email,
   s.subject_template,
   q.scheduled_for,
@@ -273,6 +285,7 @@ ORDER BY q.scheduled_for ASC;
 The orange "h" icon you see in Gmail is controlled by **Google Workspace**, not Resend or Supabase.
 
 To change it:
+
 1. Go to [Google Workspace Admin](https://admin.google.com)
 2. Click your profile
 3. Upload a profile picture (use the Build ABA logo PNG)
@@ -282,7 +295,8 @@ To change it:
 
 ## First Name Personalization
 
-**Current status**: 
+**Current status**:
+
 - System uses `full_name` from `profiles` table
 - Splits on space to get first name
 - Defaults to "there" if no name available
@@ -320,6 +334,7 @@ You'll need to update your signup form to ask for first name and store it in `pr
 ## Need Help?
 
 All functionality is working and tested. The main steps are:
+
 1. Upload logo
 2. Re-run SQL seed file
 3. Deploy functions

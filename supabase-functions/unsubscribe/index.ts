@@ -32,7 +32,7 @@ serve(async (req) => {
         {
           status: 400,
           headers: { "Content-Type": "text/html" },
-        }
+        },
       );
     }
 
@@ -73,7 +73,7 @@ serve(async (req) => {
         {
           status: 404,
           headers: { "Content-Type": "text/html" },
-        }
+        },
       );
     }
 
@@ -107,9 +107,7 @@ serve(async (req) => {
         .eq("status", "pending");
     }
 
-    console.log(
-      `User ${preferences.user_id} unsubscribed from ${type} emails`
-    );
+    console.log(`User ${preferences.user_id} unsubscribed from ${type} emails`);
 
     return new Response(
       `
@@ -155,7 +153,7 @@ serve(async (req) => {
       {
         status: 200,
         headers: { "Content-Type": "text/html" },
-      }
+      },
     );
   } catch (error) {
     console.error("Error processing unsubscribe:", error);
@@ -179,7 +177,7 @@ serve(async (req) => {
       {
         status: 500,
         headers: { "Content-Type": "text/html" },
-      }
+      },
     );
   }
 });

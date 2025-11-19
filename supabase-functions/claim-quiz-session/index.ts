@@ -35,7 +35,7 @@ serve(async (req) => {
         {
           status: 400,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
+        },
       );
     }
 
@@ -58,14 +58,14 @@ serve(async (req) => {
         {
           status: 404,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
+        },
       );
     }
 
     // Step 2: Check if session is already claimed
     if (session.status === "claimed") {
       console.log("Session already claimed");
-      
+
       // If already claimed by this user, return the quiz result (idempotent)
       if (session.user_id === userId) {
         return new Response(
@@ -77,10 +77,10 @@ serve(async (req) => {
           {
             status: 200,
             headers: { ...corsHeaders, "Content-Type": "application/json" },
-          }
+          },
         );
       }
-      
+
       // Claimed by different user - this is an error
       return new Response(
         JSON.stringify({
@@ -90,17 +90,17 @@ serve(async (req) => {
         {
           status: 409,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
+        },
       );
     }
 
     // Step 3: Check if session is expired
     const now = new Date();
     const expiresAt = new Date(session.expires_at);
-    
+
     if (now > expiresAt || session.status === "expired") {
       console.log("Session expired");
-      
+
       // Mark as expired
       await supabase
         .from("quiz_sessions")
@@ -116,7 +116,7 @@ serve(async (req) => {
         {
           status: 410,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
+        },
       );
     }
 
@@ -152,12 +152,12 @@ serve(async (req) => {
           claimed_at: null,
         })
         .eq("id", session.id);
-      
+
       throw updateResultError;
     }
 
     console.log(
-      `Successfully claimed session. Quiz result ${session.quiz_result_id} now linked to user ${userId}`
+      `Successfully claimed session. Quiz result ${session.quiz_result_id} now linked to user ${userId}`,
     );
 
     // Step 6: Return success with quiz result ID
@@ -170,7 +170,7 @@ serve(async (req) => {
       {
         status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
-      }
+      },
     );
   } catch (error) {
     console.error("Error in claim-quiz-session:", error);
@@ -182,7 +182,7 @@ serve(async (req) => {
       {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
-      }
+      },
     );
   }
 });

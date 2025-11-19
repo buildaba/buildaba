@@ -111,9 +111,9 @@ export default function QuizAILoadingPage() {
       if (!user) {
         // Create quiz session via Edge Function (secure, server-side)
         console.log("Creating quiz session for anonymous user...");
-        
+
         let sessionToken = null;
-        
+
         try {
           const response = await fetch(
             `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/create-quiz-session`,
@@ -140,7 +140,10 @@ export default function QuizAILoadingPage() {
             localStorage.setItem("pendingQuizResultId", quizResult.id);
           }
         } catch (createError) {
-          console.error("Error calling create-quiz-session Edge Function:", createError);
+          console.error(
+            "Error calling create-quiz-session Edge Function:",
+            createError,
+          );
           // Fallback to old localStorage approach
           localStorage.setItem("pendingQuizResultId", quizResult.id);
         }

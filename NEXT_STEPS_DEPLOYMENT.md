@@ -5,6 +5,7 @@ Great news! Your complete email campaign infrastructure is built and ready to de
 ## 🎉 What's Been Built
 
 ### 1. **Edge Functions (4 Total)** ✅
+
 All functions include security authorization and are production-ready:
 
 - **send-email** - Secure email sender using Resend API
@@ -13,36 +14,42 @@ All functions include security authorization and are production-ready:
 - **unsubscribe** - Public endpoint for unsubscribe requests (CAN-SPAM compliant)
 
 ### 2. **Email Campaigns** ✅
+
 Two complete campaigns with professional templates:
 
 - **Welcome Series** (3 emails)
   - Day 0: Welcome + quick start guide
   - Day 1: Getting started in your state
   - Day 3: Success stories + Premium invitation
-  
 - **Premium Onboarding** (3 emails)
   - Day 0: Welcome to Premium + feature tour
   - Day 2: AI Assistant deep dive
   - Day 5: Essential templates for your practice model
 
 ### 3. **Personalization** ✅
+
 All emails support dynamic tokens:
+
 - `{{firstName}}` - User's first name
 - `{{state}}` - User's state
 - `{{practiceModel}}` - Top practice track (e.g., "Parent Coaching")
 
 ### 4. **Security** ✅
+
 - All Edge Functions require service role authorization
 - Unsubscribe tokens are unique and secure
 - No tracking pixels (better deliverability)
 - CAN-SPAM compliant with unsubscribe links
 
 ### 5. **Database Triggers** ✅
+
 Auto-enrollment ready:
+
 - New signups → Welcome Series
 - Upgrade to paid → Premium Onboarding
 
 ### 6. **Error Handling** ✅
+
 - Retry logic (3 attempts) for failed sends
 - Comprehensive error logging
 - Queue status tracking
@@ -52,20 +59,21 @@ Auto-enrollment ready:
 ### **Required Steps** (You need to do these in Supabase):
 
 1. **Deploy Edge Functions to Supabase** ⏳
+
    ```bash
    # Install Supabase CLI if needed
    npm install -g supabase
-   
+
    # Login and link to your project
    supabase login
    supabase link --project-ref <your-project-ref>
-   
+
    # Deploy functions
    supabase functions deploy send-email
    supabase functions deploy enroll-user-in-campaign
    supabase functions deploy process-email-queue
    supabase functions deploy unsubscribe
-   
+
    # Set secrets for Edge Functions
    supabase secrets set RESEND_API_KEY="<your-resend-api-key>"
    supabase secrets set SUPABASE_URL="<your-supabase-url>"
@@ -73,11 +81,13 @@ Auto-enrollment ready:
    ```
 
 2. **Seed Email Campaigns** ⏳
+
    - Open Supabase Dashboard → SQL Editor
    - Copy and run `supabase-seed-campaigns.sql`
    - This creates the Welcome and Premium campaigns with all sequences
 
 3. **Set Up Database Triggers** ⏳
+
    - Open Supabase Dashboard → SQL Editor
    - Copy and run `supabase-triggers.sql`
    - **Recommendation**: Use the "direct" triggers (uncomment at bottom of file)
@@ -121,21 +131,25 @@ See `RESEND_EMAIL_SETUP.md` for detailed testing steps:
 ## 🔑 Key Technical Details
 
 ### Email Addresses:
+
 - **Supabase SMTP**: `support@updates.buildaba.com` (auth emails only)
 - **Resend API**: `hello@updates.buildaba.com` (campaign emails)
 - Both use your verified domain: `updates.buildaba.com`
 
 ### Security:
+
 - All Edge Functions require service role key authorization
 - Prevents unauthorized API access
 - Secure token-based unsubscribe system
 
 ### Unsubscribe URLs:
+
 - Automatically uses correct Supabase functions domain
 - Format: `https://<project>.functions.supabase.co/unsubscribe?token=<token>`
 - CAN-SPAM compliant
 
 ### Queue Processing:
+
 - Runs every 5 minutes via cron
 - Processes up to 50 emails per run
 - Auto-retry failed sends (3 attempts)
@@ -147,7 +161,7 @@ Once deployed, you can monitor via SQL:
 
 ```sql
 -- View active enrollments
-SELECT p.email, c.name, e.status 
+SELECT p.email, c.name, e.status
 FROM email_enrollments e
 JOIN profiles p ON e.user_id = p.id
 JOIN email_campaigns c ON e.campaign_id = c.id;
@@ -172,12 +186,14 @@ SELECT * FROM email_queue WHERE status = 'failed';
 ## 🚀 What Happens After Deployment?
 
 1. **New User Signs Up**
+
    - Profile created in database
    - Trigger fires → enrolls in Welcome Series
    - 3 emails scheduled (Day 0, Day 1, Day 3)
    - Cron job processes queue every 5 minutes
 
 2. **User Upgrades to Premium**
+
    - Membership tier changed to 'paid'
    - Trigger fires → enrolls in Premium Onboarding
    - 3 more emails scheduled (Day 0, Day 2, Day 5)

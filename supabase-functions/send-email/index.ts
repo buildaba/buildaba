@@ -29,26 +29,23 @@ serve(async (req) => {
     // SECURITY: Only allow requests with service role key
     const authHeader = req.headers.get("Authorization");
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    
+
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return new Response(
         JSON.stringify({ error: "Missing authorization header" }),
         {
           status: 401,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
+        },
       );
     }
 
     const providedKey = authHeader.replace("Bearer ", "");
     if (providedKey !== serviceRoleKey) {
-      return new Response(
-        JSON.stringify({ error: "Unauthorized" }),
-        {
-          status: 403,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
-      );
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 403,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
     const resendApiKey = Deno.env.get("RESEND_API_KEY");
@@ -56,7 +53,8 @@ serve(async (req) => {
       throw new Error("RESEND_API_KEY not configured");
     }
 
-    const { to, subject, html, from, userId, campaignId }: EmailRequest = await req.json();
+    const { to, subject, html, from, userId, campaignId }: EmailRequest =
+      await req.json();
 
     if (!to || !subject || !html) {
       return new Response(
@@ -64,7 +62,7 @@ serve(async (req) => {
         {
           status: 400,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
+        },
       );
     }
 
@@ -84,7 +82,8 @@ serve(async (req) => {
     if (userId || campaignId) {
       emailPayload.tags = [];
       if (userId) emailPayload.tags.push({ name: "user_id", value: userId });
-      if (campaignId) emailPayload.tags.push({ name: "campaign_id", value: campaignId });
+      if (campaignId)
+        emailPayload.tags.push({ name: "campaign_id", value: campaignId });
     }
 
     const resendResponse = await fetch("https://api.resend.com/emails", {
@@ -101,7 +100,7 @@ serve(async (req) => {
     if (!resendResponse.ok) {
       console.error("Resend API error:", resendData);
       throw new Error(
-        `Resend API error: ${resendData.message || "Unknown error"}`
+        `Resend API error: ${resendData.message || "Unknown error"}`,
       );
     }
 
@@ -116,7 +115,7 @@ serve(async (req) => {
       {
         status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
-      }
+      },
     );
   } catch (error) {
     console.error("Error sending email:", error);
@@ -128,7 +127,7 @@ serve(async (req) => {
       {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
-      }
+      },
     );
   }
 });

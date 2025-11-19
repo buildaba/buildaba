@@ -1,5 +1,11 @@
 import { Link } from "react-router-dom";
-import { Share2, UserPlus, DollarSign, TrendingUp, BookOpen } from "lucide-react";
+import {
+  Share2,
+  UserPlus,
+  DollarSign,
+  TrendingUp,
+  BookOpen,
+} from "lucide-react";
 import SEO from "../components/SEO";
 
 export default function AffiliateProgramPage() {
@@ -12,10 +18,12 @@ export default function AffiliateProgramPage() {
             Earn 30% of recurring revenue
           </h1>
           <p className="text-lg md:text-xl text-gray-600 mb-6 max-w-2xl mx-auto">
-            Refer BCBAs to Build ABA and earn 30% of monthly recurring revenue for life.
+            Refer BCBAs to Build ABA and earn 30% of monthly recurring revenue
+            for life.
           </p>
           <p className="text-base text-gray-600 mb-8">
-            Help fellow behavior analysts build independent practices while earning passive income.
+            Help fellow behavior analysts build independent practices while
+            earning passive income.
           </p>
           <Link
             to="/sign-up"
@@ -38,7 +46,8 @@ export default function AffiliateProgramPage() {
               1. Share your link
             </h3>
             <p className="text-gray-600 text-center">
-              Share your referral link with BCBAs in your network, supervision groups, or professional communities.
+              Share your referral link with BCBAs in your network, supervision
+              groups, or professional communities.
             </p>
           </div>
 
@@ -52,7 +61,8 @@ export default function AffiliateProgramPage() {
               2. Somebody signs up
             </h3>
             <p className="text-gray-600 text-center">
-              When a BCBA signs up for Build ABA using your link, they will be attributed to your account automatically.
+              When a BCBA signs up for Build ABA using your link, they will be
+              attributed to your account automatically.
             </p>
           </div>
 
@@ -66,7 +76,8 @@ export default function AffiliateProgramPage() {
               3. Earn 30% commission
             </h3>
             <p className="text-gray-600 text-center">
-              You'll earn 30% of their monthly subscription fee for life. Recurring revenue with zero overhead.
+              You'll earn 30% of their monthly subscription fee for life.
+              Recurring revenue with zero overhead.
             </p>
           </div>
         </div>
@@ -80,10 +91,15 @@ export default function AffiliateProgramPage() {
                   Turn your expertise into passive income
                 </h3>
                 <p className="text-gray-600 mb-4">
-                  As a BCBA supervisor, consultant, or educator, you already guide behavior analysts through their career journey. Now you can earn recurring commissions by recommending the platform that helps them succeed in independent practice.
+                  As a BCBA supervisor, consultant, or educator, you already
+                  guide behavior analysts through their career journey. Now you
+                  can earn recurring commissions by recommending the platform
+                  that helps them succeed in independent practice.
                 </p>
                 <p className="text-gray-600">
-                  Perfect for supervision groups, CEU providers, practice consultants, and BCBA influencers who want to monetize their network while providing genuine value.
+                  Perfect for supervision groups, CEU providers, practice
+                  consultants, and BCBA influencers who want to monetize their
+                  network while providing genuine value.
                 </p>
               </div>
             </div>
@@ -97,10 +113,14 @@ export default function AffiliateProgramPage() {
                   Get free training on how to promote it
                 </h3>
                 <p className="text-gray-600 mb-4">
-                  Don't know where to begin? We provide you with proven promotional strategies, ready-to-use content, and marketing resources specifically designed for the ABA community.
+                  Don't know where to begin? We provide you with proven
+                  promotional strategies, ready-to-use content, and marketing
+                  resources specifically designed for the ABA community.
                 </p>
                 <p className="text-gray-600">
-                  Learn the best practices for sharing Build ABA in BACB-compliant ways that resonate with your audience and drive signups.
+                  Learn the best practices for sharing Build ABA in
+                  BACB-compliant ways that resonate with your audience and drive
+                  signups.
                 </p>
               </div>
             </div>
@@ -112,7 +132,8 @@ export default function AffiliateProgramPage() {
             Ready to start earning?
           </h2>
           <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-            Join our affiliate program and help BCBAs transition to independent practice while building your own recurring revenue stream.
+            Join our affiliate program and help BCBAs transition to independent
+            practice while building your own recurring revenue stream.
           </p>
           <Link
             to="/sign-up"
@@ -121,7 +142,11 @@ export default function AffiliateProgramPage() {
             BECOME AN AFFILIATE
           </Link>
           <p className="text-sm text-gray-500 mt-4">
-            Questions? <a href="#" className="text-accent hover:underline">Chat with us</a> or email affiliate@buildaba.com
+            Questions?{" "}
+            <a href="#" className="text-accent hover:underline">
+              Chat with us
+            </a>{" "}
+            or email affiliate@buildaba.com
           </p>
         </div>
       </div>

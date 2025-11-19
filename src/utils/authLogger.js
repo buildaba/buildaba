@@ -54,7 +54,10 @@ class AuthLogger {
     if (success) {
       logger.info(`✓ Signup success: ${method}`, { email });
     } else {
-      logger.warn(`✗ Signup failed: ${method}`, { email, error: error?.message });
+      logger.warn(`✗ Signup failed: ${method}`, {
+        email,
+        error: error?.message,
+      });
     }
   }
 
@@ -158,7 +161,9 @@ class AuthLogger {
     if (success) {
       logger.info(`✓ OAuth callback success: ${provider}`);
     } else {
-      logger.error(`✗ OAuth callback failed: ${provider}`, { error: error?.message });
+      logger.error(`✗ OAuth callback failed: ${provider}`, {
+        error: error?.message,
+      });
     }
   }
 
@@ -179,7 +184,10 @@ class AuthLogger {
     if (success) {
       logger.info(`✓ Profile created`, { userId });
     } else {
-      logger.error(`✗ Profile creation failed`, { userId, error: error?.message });
+      logger.error(`✗ Profile creation failed`, {
+        userId,
+        error: error?.message,
+      });
     }
   }
 

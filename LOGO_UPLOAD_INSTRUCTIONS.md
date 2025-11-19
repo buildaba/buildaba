@@ -21,6 +21,7 @@
 ## Step 3: Verify the URL
 
 The logo should now be accessible at:
+
 ```
 https://zunkcnvoalnibzeiogiw.supabase.co/storage/v1/object/public/email-assets/build-aba-logo.png
 ```

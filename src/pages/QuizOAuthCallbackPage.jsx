@@ -59,7 +59,7 @@ export default function QuizOAuthCallbackPage() {
 
       if (response.ok && result.success) {
         console.log("Quiz session claimed successfully:", result);
-        
+
         // Clean up session storage
         if (authAttemptId) {
           sessionStorage.removeItem(`oauth_quiz_session_${authAttemptId}`);
@@ -74,7 +74,7 @@ export default function QuizOAuthCallbackPage() {
         setShowCompletionModal(true);
       } else {
         console.error("Failed to claim quiz session:", result);
-        
+
         // Check if session expired
         if (result.code === "SESSION_EXPIRED") {
           setError(
@@ -82,7 +82,8 @@ export default function QuizOAuthCallbackPage() {
           );
         } else {
           setError(
-            result.error || "Unable to load your quiz results. Please try again.",
+            result.error ||
+              "Unable to load your quiz results. Please try again.",
           );
         }
         setLoading(false);

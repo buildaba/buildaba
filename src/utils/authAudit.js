@@ -28,7 +28,8 @@ export const authAudit = {
     });
 
     // Check 1.2: Credentials format validation
-    const urlValid = url?.startsWith("https://") && url?.includes("supabase.co");
+    const urlValid =
+      url?.startsWith("https://") && url?.includes("supabase.co");
     const keyValid = key?.startsWith("eyJ"); // JWT format
 
     results.checks.push({
@@ -44,7 +45,10 @@ export const authAudit = {
     results.checks.push({
       check: "No placeholder credentials",
       pass: !hasHardcodedUrl && !hasHardcodedKey,
-      details: !hasHardcodedUrl && !hasHardcodedKey ? "✓ Real credentials detected" : "✗ Placeholder values found",
+      details:
+        !hasHardcodedUrl && !hasHardcodedKey
+          ? "✓ Real credentials detected"
+          : "✗ Placeholder values found",
     });
 
     results.status = results.checks.every((c) => c.pass) ? "PASS" : "FAIL";
@@ -65,17 +69,23 @@ export const authAudit = {
     results.checks.push({
       check: "Supabase client initialized",
       pass: !!supabase,
-      details: supabase ? "✓ Client instance exists" : "✗ Client is null/undefined",
+      details: supabase
+        ? "✓ Client instance exists"
+        : "✗ Client is null/undefined",
     });
 
     // Check 2.2: Database connectivity test
     try {
-      const { error } = await supabase.from("profiles").select("count", { count: "exact", head: true });
+      const { error } = await supabase
+        .from("profiles")
+        .select("count", { count: "exact", head: true });
 
       results.checks.push({
         check: "Database connectivity",
         pass: !error,
-        details: error ? `✗ ${error.message}` : "✓ Successfully connected to database",
+        details: error
+          ? `✗ ${error.message}`
+          : "✓ Successfully connected to database",
       });
     } catch (error) {
       results.checks.push({
@@ -115,7 +125,9 @@ export const authAudit = {
       results.checks.push({
         check: "Session retrieval",
         pass: true,
-        details: session ? `✓ Active session for ${session.user.email}` : "○ No active session (user not logged in)",
+        details: session
+          ? `✓ Active session for ${session.user.email}`
+          : "○ No active session (user not logged in)",
       });
 
       // Check 3.2: Token expiry check
@@ -147,7 +159,11 @@ export const authAudit = {
       details: "✓ onAuthStateChange implemented in AuthContext",
     });
 
-    results.status = results.checks.every((c) => c.pass || c.details.startsWith("○")) ? "PASS" : "FAIL";
+    results.status = results.checks.every(
+      (c) => c.pass || c.details.startsWith("○"),
+    )
+      ? "PASS"
+      : "FAIL";
     return results;
   },
 
@@ -181,7 +197,10 @@ export const authAudit = {
 
       for (const table of tablesToTest) {
         try {
-          const { data, error } = await supabase.from(table).select("*").limit(1);
+          const { data, error } = await supabase
+            .from(table)
+            .select("*")
+            .limit(1);
 
           const hasAccess = data && data.length > 0;
           const isProtected = error || !hasAccess;
@@ -205,11 +224,16 @@ export const authAudit = {
       results.checks.push({
         check: "RLS enforcement test",
         pass: true,
-        details: "○ User is authenticated - run test while logged out for full RLS audit",
+        details:
+          "○ User is authenticated - run test while logged out for full RLS audit",
       });
     }
 
-    results.status = results.checks.every((c) => c.pass || c.details.startsWith("○")) ? "PASS" : "FAIL";
+    results.status = results.checks.every(
+      (c) => c.pass || c.details.startsWith("○"),
+    )
+      ? "PASS"
+      : "FAIL";
     return results;
   },
 
@@ -224,7 +248,10 @@ export const authAudit = {
     };
 
     // Check 5.1: Redirect URL configuration (safe for Node/SSR)
-    const origin = typeof window !== "undefined" ? window.location.origin : "https://example.com";
+    const origin =
+      typeof window !== "undefined"
+        ? window.location.origin
+        : "https://example.com";
     const expectedRedirects = [`${origin}/dashboard`, `${origin}/toolkit`];
 
     results.checks.push({
@@ -271,13 +298,17 @@ export const authAudit = {
     // Check 6.2: Environment variables not exposed (safe for Node/SSR)
     let envVarsInDOM = false;
     if (typeof document !== "undefined" && document.body) {
-      envVarsInDOM = document.body.innerText.includes("VITE_SUPABASE") || document.body.innerText.includes("eyJ");
+      envVarsInDOM =
+        document.body.innerText.includes("VITE_SUPABASE") ||
+        document.body.innerText.includes("eyJ");
     }
 
     results.checks.push({
       check: "No environment variables in DOM",
       pass: !envVarsInDOM,
-      details: envVarsInDOM ? "✗ SECURITY ISSUE: Credentials visible in page" : "✓ No credentials found in DOM",
+      details: envVarsInDOM
+        ? "✗ SECURITY ISSUE: Credentials visible in page"
+        : "✓ No credentials found in DOM",
     });
 
     // Check 6.3: .gitignore properly configured
@@ -352,7 +383,11 @@ Overall Status: ${auditResults.overallStatus}
       report += `${"─".repeat(60)}\n`;
 
       test.checks.forEach((check) => {
-        const icon = check.pass ? "✓" : check.details.startsWith("○") ? "○" : "✗";
+        const icon = check.pass
+          ? "✓"
+          : check.details.startsWith("○")
+            ? "○"
+            : "✗";
         report += `  ${icon} ${check.check}\n`;
         if (check.details) {
           report += `     ${check.details}\n`;
@@ -368,12 +403,15 @@ Overall Status: ${auditResults.overallStatus}
 
 `;
 
-    const failedChecks = auditResults.tests
-      .flatMap((t) => t.checks.filter((c) => !c.pass && !c.details.startsWith("○")));
+    const failedChecks = auditResults.tests.flatMap((t) =>
+      t.checks.filter((c) => !c.pass && !c.details.startsWith("○")),
+    );
 
     if (failedChecks.length === 0) {
-      report += "✓ All security checks passed! Your Supabase integration follows\n";
-      report += "  best practices for credentials, authentication, and RLS.\n\n";
+      report +=
+        "✓ All security checks passed! Your Supabase integration follows\n";
+      report +=
+        "  best practices for credentials, authentication, and RLS.\n\n";
     } else {
       report += "⚠ Address the following issues:\n\n";
       failedChecks.forEach((check, i) => {

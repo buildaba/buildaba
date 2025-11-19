@@ -47,15 +47,18 @@ The **Practice Launch AI Assistant** is a premium-gated chat feature positioned 
 This application uses **Supabase exclusively** for all data persistence. All user profiles, quiz responses, track scores, CEU tracking, and chat history are stored in the remote Supabase database.
 
 **Connection Details:**
+
 - Environment variables: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (stored in Replit Secrets)
 - Client initialization: `src/lib/supabase.js`
 - Project URL: `https://zunkcnvoalnibzeiogiw.supabase.co`
 
 **Important: Two Databases Exist, But Only One Is Used**
+
 1. **Supabase (Remote)** ✅ - Your production database. All app data is stored here.
 2. **Replit's Local Dev Database** ❌ - Unused. The `javascript_database` integration shows "NEEDS SETUP" but can be ignored - it's not connected to the app.
 
 **Active Supabase Tables:**
+
 - `profiles` - User accounts and basic information
 - `memberships` - Subscription tier tracking (free/paid)
 - `quiz_responses` - Practice model assessment answers
@@ -70,6 +73,7 @@ This application uses **Supabase exclusively** for all data persistence. All use
 - `user_activity` - User interaction events (bookmarks, downloads)
 
 **How to Check Data:**
+
 - ✅ Use Supabase Dashboard SQL Editor for queries
 - ✅ Check browser console logs for Supabase client messages
 - ✅ View data directly in Supabase Table Editor
@@ -83,6 +87,7 @@ Database migrations are located in `supabase/migrations/` and have already been 
 The platform now features an SEO-optimized site structure with strategic page architecture and footer design:
 
 **Core Pages:**
+
 - **Affiliate Program** (`/affiliate-program`) - 30% recurring commission program page following Skool's structure with minimalist Build ABA design, featuring 3-step process cards and benefit highlights
 - **About** (`/about`) - Platform mission, BACB independence statement, and core values
 - **How It Works** (`/how-it-works`) - 3-phase journey explanation from assessment to launch to scale
@@ -92,6 +97,7 @@ The platform now features an SEO-optimized site structure with strategic page ar
 
 **Footer Architecture (SEO-Optimized):**
 The footer follows 2025 SEO best practices with **13 total links + 1 CTA button** across 4 columns:
+
 - **Platform** (3 links): Practice Models, Templates, Tools
 - **Get Started** (4 links + CTA): Start Free Assessment (yellow CTA button), How It Works, Pricing, FAQ
 - **Company** (3 links): About, Affiliate Program, Chat with Us

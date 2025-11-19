@@ -503,7 +503,7 @@ export async function saveQuizDataToDatabase(userId) {
     // Auto-create practice_setup_profile to ensure it always exists
     // Extract state from quiz data (question 4)
     const stateValue = quizData.answers?.["4"]?.value || null;
-    
+
     const practiceSetupProfile = {
       user_id: userId,
       state: stateValue,
@@ -530,7 +530,7 @@ export async function saveQuizDataToDatabase(userId) {
         .update({ user_id: userId })
         .eq("id", pendingResultId)
         .is("user_id", null); // Only update if currently anonymous
-      
+
       if (resultError) {
         logger.error("Error linking quiz result to user:", resultError);
       } else {

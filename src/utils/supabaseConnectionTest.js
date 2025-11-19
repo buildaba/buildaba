@@ -107,7 +107,8 @@ export async function testSupabaseConnection() {
   // Test 5: Session Persistence Check
   try {
     const persistSession =
-      supabase.auth._storageKey && supabase.auth._storageKey.includes("supabase");
+      supabase.auth._storageKey &&
+      supabase.auth._storageKey.includes("supabase");
     results.tests.push({
       name: "Session Persistence",
       status: "PASS",
@@ -185,7 +186,9 @@ export async function testRLSEnforcement() {
   }
 
   results.overall =
-    results.tests.filter((t) => t.status === "FAIL").length > 0 ? "FAIL" : "PASS";
+    results.tests.filter((t) => t.status === "FAIL").length > 0
+      ? "FAIL"
+      : "PASS";
 
   logger.info("RLS Enforcement Test Results:", results);
 

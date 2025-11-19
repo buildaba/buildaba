@@ -44,6 +44,7 @@ This guide walks you through setting up the complete email campaign system for B
 ## Prerequisites
 
 ✅ **Completed:**
+
 - Resend account created and domain connected (updates.buildaba.com)
 - Resend SMTP connected to Supabase (for auth emails: support@updates.buildaba.com)
 - Resend API key connected to Replit (for campaign emails: hello@updates.buildaba.com)
@@ -98,6 +99,7 @@ Run the SQL script to create the Welcome and Premium Onboarding campaigns:
 3. Paste and run the query
 
 This creates:
+
 - **Welcome Series** campaign (3 emails: Day 0, Day 1, Day 3)
 - **Premium Onboarding** campaign (3 emails: Day 0, Day 2, Day 5)
 
@@ -228,6 +230,7 @@ Check your email - you should receive the Day 0 email immediately.
 ## Email Templates & Personalization
 
 Emails support these personalization tokens:
+
 - `{{firstName}}` - User's first name
 - `{{state}}` - User's state from quiz responses
 - `{{practiceModel}}` - User's top track (e.g., "Parent Coaching")
@@ -243,7 +246,7 @@ SELECT * FROM email_campaigns WHERE status = 'active';
 ### View Campaign Sequences
 
 ```sql
-SELECT 
+SELECT
   c.name as campaign,
   s.sequence_order,
   s.delay_hours,
@@ -257,7 +260,7 @@ ORDER BY c.name, s.sequence_order;
 ### View User Enrollments
 
 ```sql
-SELECT 
+SELECT
   p.email,
   c.name as campaign,
   e.status,
@@ -271,7 +274,7 @@ ORDER BY e.enrolled_at DESC;
 ### View Pending Emails
 
 ```sql
-SELECT 
+SELECT
   p.email,
   c.name as campaign,
   s.subject_template,
@@ -288,7 +291,7 @@ ORDER BY q.scheduled_for;
 ### View Sent Emails
 
 ```sql
-SELECT 
+SELECT
   email_address,
   subject,
   sent_at,
@@ -309,15 +312,15 @@ supabase functions logs process-email-queue
 ### Check Failed Emails
 
 ```sql
-SELECT * FROM email_queue 
-WHERE status = 'failed' 
+SELECT * FROM email_queue
+WHERE status = 'failed'
 ORDER BY created_at DESC;
 ```
 
 ### Retry Failed Emails
 
 ```sql
-UPDATE email_queue 
+UPDATE email_queue
 SET status = 'pending', retry_count = 0, error_message = NULL
 WHERE status = 'failed' AND id = '<email-queue-id>';
 ```
@@ -325,16 +328,16 @@ WHERE status = 'failed' AND id = '<email-queue-id>';
 ### Pause a Campaign
 
 ```sql
-UPDATE email_campaigns 
-SET status = 'paused' 
+UPDATE email_campaigns
+SET status = 'paused'
 WHERE name = 'Welcome Series';
 ```
 
 ### Cancel Pending Emails for a User
 
 ```sql
-UPDATE email_queue 
-SET status = 'cancelled' 
+UPDATE email_queue
+SET status = 'cancelled'
 WHERE user_id = '<user-id>' AND status = 'pending';
 ```
 
@@ -343,16 +346,18 @@ WHERE user_id = '<user-id>' AND status = 'pending';
 To create a new campaign:
 
 1. **Add campaign**:
+
 ```sql
 INSERT INTO email_campaigns (name, description, trigger_type, status)
 VALUES ('New Campaign', 'Description', 'manual', 'active');
 ```
 
 2. **Add sequences**:
+
 ```sql
-INSERT INTO email_sequences 
+INSERT INTO email_sequences
   (campaign_id, sequence_order, delay_hours, subject_template, body_template, status)
-VALUES 
+VALUES
   ('<campaign-id>', 1, 0, 'Subject', '<html>Body</html>', 'active');
 ```
 
@@ -361,11 +366,13 @@ VALUES
 ## Email Deliverability Best Practices
 
 ✅ **Already configured:**
+
 - No tracking pixels (improves deliverability)
 - Custom domain (updates.buildaba.com)
 - DMARC/SPF/DKIM via Resend
 
 🎯 **Additional recommendations:**
+
 - Keep email list clean (remove bounces)
 - Monitor unsubscribe rates
 - Use transactional email best practices
@@ -375,10 +382,12 @@ VALUES
 ## Unsubscribe Handling
 
 Users can unsubscribe via the link in email footers:
+
 - **Marketing only**: `?type=marketing`
 - **All emails**: `?type=all`
 
 The `unsubscribe` Edge Function handles this automatically and:
+
 1. Updates `email_preferences` table
 2. Cancels pending emails in queue
 3. Sets enrollments to `unsubscribed` status
@@ -403,6 +412,7 @@ The `unsubscribe` Edge Function handles this automatically and:
 ---
 
 **Important Notes:**
+
 - Supabase SMTP (support@) is for auth emails (signup, password reset)
 - Resend API (hello@) is for campaign emails (welcome, onboarding)
 - Both use the same domain (updates.buildaba.com) but different addresses

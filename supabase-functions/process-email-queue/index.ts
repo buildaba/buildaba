@@ -20,26 +20,23 @@ serve(async (req) => {
     // SECURITY: Only allow requests with service role key (for cron jobs)
     const authHeader = req.headers.get("Authorization");
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    
+
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return new Response(
         JSON.stringify({ error: "Missing authorization header" }),
         {
           status: 401,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
+        },
       );
     }
 
     const providedKey = authHeader.replace("Bearer ", "");
     if (providedKey !== serviceRoleKey) {
-      return new Response(
-        JSON.stringify({ error: "Unauthorized" }),
-        {
-          status: 403,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
-      );
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 403,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
@@ -66,7 +63,7 @@ serve(async (req) => {
           campaign_id,
           email_campaigns (*)
         )
-      `
+      `,
       )
       .eq("status", "pending")
       .lte("scheduled_for", now)
@@ -85,7 +82,7 @@ serve(async (req) => {
         {
           status: 200,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
+        },
       );
     }
 
@@ -112,8 +109,9 @@ serve(async (req) => {
         const campaign = enrollment.email_campaigns;
 
         // Get user details
-        const { data: user, error: userError } = await supabase.auth.admin.getUserById(userId);
-        
+        const { data: user, error: userError } =
+          await supabase.auth.admin.getUserById(userId);
+
         if (userError || !user) {
           throw new Error(`User ${userId} not found`);
         }
@@ -179,14 +177,12 @@ serve(async (req) => {
         const unsubscribeToken =
           preferences?.unsubscribe_token ||
           crypto.randomUUID().replace(/-/g, "");
-        
+
         if (!preferences?.unsubscribe_token) {
-          await supabase
-            .from("email_preferences")
-            .upsert({
-              user_id: userId,
-              unsubscribe_token: unsubscribeToken,
-            });
+          await supabase.from("email_preferences").upsert({
+            user_id: userId,
+            unsubscribe_token: unsubscribeToken,
+          });
         }
 
         // Note: Resend automatically adds List-Unsubscribe headers
@@ -220,7 +216,7 @@ serve(async (req) => {
 
         if (!resendResponse.ok) {
           throw new Error(
-            `Resend API error: ${resendData.message || "Unknown error"}`
+            `Resend API error: ${resendData.message || "Unknown error"}`,
           );
         }
 
@@ -290,7 +286,7 @@ serve(async (req) => {
     }
 
     console.log(
-      `Queue processing complete: ${results.sent} sent, ${results.failed} failed, ${results.skipped} skipped`
+      `Queue processing complete: ${results.sent} sent, ${results.failed} failed, ${results.skipped} skipped`,
     );
 
     return new Response(
@@ -302,7 +298,7 @@ serve(async (req) => {
       {
         status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
-      }
+      },
     );
   } catch (error) {
     console.error("Error processing queue:", error);
@@ -314,7 +310,7 @@ serve(async (req) => {
       {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
-      }
+      },
     );
   }
 });
