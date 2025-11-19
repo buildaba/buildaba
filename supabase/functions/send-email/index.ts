@@ -198,14 +198,17 @@ async function sendViaAgentMail({
   subject: string;
   body: string;
 }): Promise<string> {
-  const response = await fetch("https://api.agentmail.to/v1/messages", {
+  const inboxId = "onboarding@buildaba.com";
+  const endpoint = `https://api.agentmail.to/v1/inboxes/${encodeURIComponent(inboxId)}/messages/send`;
+  
+  const response = await fetch(endpoint, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      to: [to],
+      to,
       subject,
       html: body,
     }),
