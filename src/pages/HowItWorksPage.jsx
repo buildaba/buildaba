@@ -12,8 +12,7 @@ export default function HowItWorksPage() {
             How Build ABA Works
           </h1>
           <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
-            Your complete roadmap from BCBA employment to independent practice
-            success in three strategic phases.
+            Your complete roadmap from BCBA employment to independent practice success in three strategic phases.
           </p>
         </div>
       </div>
@@ -34,36 +33,22 @@ export default function HowItWorksPage() {
                 </h2>
               </div>
               <p className="text-lg text-gray-700 mb-6">
-                Take our 8-question Practice Model Assessment to identify which
-                practice structure aligns with your experience, goals, and
-                lifestyle. We analyze your responses and recommend your top 3
-                practice models with detailed justifications.
+                Take our 8-question Practice Model Assessment to identify which practice structure aligns with your experience, goals, and lifestyle. We analyze your responses and recommend your top 3 practice models with detailed justifications.
               </p>
               <div className="bg-white border border-gray-200 rounded-lg p-6">
-                <h3 className="font-semibold text-gray-900 mb-3">
-                  What You'll Get:
-                </h3>
+                <h3 className="font-semibold text-gray-900 mb-3">What You'll Get:</h3>
                 <ul className="space-y-2 text-gray-700">
                   <li className="flex items-start">
                     <CheckCircle className="w-5 h-5 text-accent mr-2 flex-shrink-0 mt-0.5" />
-                    <span>
-                      Personalized practice model recommendations based on your
-                      unique profile
-                    </span>
+                    <span>Personalized practice model recommendations based on your unique profile</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="w-5 h-5 text-accent mr-2 flex-shrink-0 mt-0.5" />
-                    <span>
-                      Detailed analysis of each recommended model's revenue
-                      potential and setup requirements
-                    </span>
+                    <span>Detailed analysis of each recommended model's revenue potential and setup requirements</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="w-5 h-5 text-accent mr-2 flex-shrink-0 mt-0.5" />
-                    <span>
-                      Access to your personalized dashboard with curated
-                      resources
-                    </span>
+                    <span>Access to your personalized dashboard with curated resources</span>
                   </li>
                 </ul>
               </div>
@@ -90,50 +75,31 @@ export default function HowItWorksPage() {
                 </h2>
               </div>
               <p className="text-lg text-gray-700 mb-6">
-                Access your Practice Launch Toolkit with state-specific
-                compliance checklists, business formation guidance, and vetted
-                service provider recommendations. Get your practice off the
-                ground with confidence and BACB compliance.
+                Access your Practice Launch Toolkit with state-specific compliance checklists, business formation guidance, and vetted service provider recommendations. Get your practice off the ground with confidence and BACB compliance.
               </p>
               <div className="bg-white border border-gray-200 rounded-lg p-6">
-                <h3 className="font-semibold text-gray-900 mb-3">
-                  What You'll Get:
-                </h3>
+                <h3 className="font-semibold text-gray-900 mb-3">What You'll Get:</h3>
                 <ul className="space-y-2 text-gray-700">
                   <li className="flex items-start">
                     <CheckCircle className="w-5 h-5 text-accent mr-2 flex-shrink-0 mt-0.5" />
-                    <span>
-                      State-specific compliance checklists for business
-                      formation and licensure
-                    </span>
+                    <span>State-specific compliance checklists for business formation and licensure</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="w-5 h-5 text-accent mr-2 flex-shrink-0 mt-0.5" />
-                    <span>
-                      Affiliate recommendations for legal, insurance, and
-                      financial services
-                    </span>
+                    <span>Affiliate recommendations for legal, insurance, and financial services</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="w-5 h-5 text-accent mr-2 flex-shrink-0 mt-0.5" />
-                    <span>
-                      Professional templates for contracts, intake forms, and
-                      client materials
-                    </span>
+                    <span>Professional templates for contracts, intake forms, and client materials</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="w-5 h-5 text-accent mr-2 flex-shrink-0 mt-0.5" />
-                    <span>
-                      AI-powered Practice Assistant for personalized guidance
-                      (Premium)
-                    </span>
+                    <span>AI-powered Practice Assistant for personalized guidance (Premium)</span>
                   </li>
                 </ul>
               </div>
               <div className="mt-6 text-sm text-gray-600 bg-gray-50 border border-gray-200 rounded-lg p-4">
-                <strong>Free Access:</strong> Practice Launch Toolkit is
-                completely free after completing the assessment. Premium
-                features unlock advanced resources and ongoing support.
+                <strong>Free Access:</strong> Practice Launch Toolkit is completely free after completing the assessment. Premium features unlock advanced resources and ongoing support.
               </div>
             </div>
           </div>
@@ -152,41 +118,26 @@ export default function HowItWorksPage() {
                 </h2>
               </div>
               <p className="text-lg text-gray-700 mb-6">
-                Unlock premium resources to grow your practice, ensure ongoing
-                BACB compliance, and avoid costly mistakes. Access advanced
-                tools, audit defense materials, and a community of fellow
-                independent BCBAs.
+                Unlock premium resources to grow your practice, ensure ongoing BACB compliance, and avoid costly mistakes. Access advanced tools, audit defense materials, and a community of fellow independent BCBAs.
               </p>
               <div className="bg-white border border-gray-200 rounded-lg p-6">
-                <h3 className="font-semibold text-gray-900 mb-3">
-                  What You'll Get:
-                </h3>
+                <h3 className="font-semibold text-gray-900 mb-3">What You'll Get:</h3>
                 <ul className="space-y-2 text-gray-700">
                   <li className="flex items-start">
                     <CheckCircle className="w-5 h-5 text-accent mr-2 flex-shrink-0 mt-0.5" />
-                    <span>
-                      Complete template library for all practice operations and
-                      client services
-                    </span>
+                    <span>Complete template library for all practice operations and client services</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="w-5 h-5 text-accent mr-2 flex-shrink-0 mt-0.5" />
-                    <span>
-                      Compliance Operating System and Audit Defense Toolkit
-                    </span>
+                    <span>Compliance Operating System and Audit Defense Toolkit</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="w-5 h-5 text-accent mr-2 flex-shrink-0 mt-0.5" />
-                    <span>
-                      Advanced CEU tracking with automatic BACB requirement
-                      monitoring
-                    </span>
+                    <span>Advanced CEU tracking with automatic BACB requirement monitoring</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="w-5 h-5 text-accent mr-2 flex-shrink-0 mt-0.5" />
-                    <span>
-                      Access to exclusive BCBA community and ongoing support
-                    </span>
+                    <span>Access to exclusive BCBA community and ongoing support</span>
                   </li>
                 </ul>
               </div>
@@ -205,8 +156,7 @@ export default function HowItWorksPage() {
             Ready to start your journey?
           </h2>
           <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-            Join hundreds of BCBAs who are building independent practices with
-            confidence, compliance, and support.
+            Join hundreds of BCBAs who are building independent practices with confidence, compliance, and support.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link

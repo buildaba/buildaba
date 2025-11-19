@@ -44,7 +44,7 @@ export default function HomePage() {
       setShowSignupModal(true);
       return;
     }
-
+    
     navigate("/toolkit");
   };
 
@@ -117,11 +117,9 @@ export default function HomePage() {
 
   const getModelCardButtonText = (trackSlug) => {
     if (!user) {
-      return trackSlug === "parent-coaching"
-        ? "Sign Up (Free Preview)"
-        : "Sign Up to View";
+      return trackSlug === "parent-coaching" ? "Sign Up (Free Preview)" : "Sign Up to View";
     }
-
+    
     if (trackSlug === "parent-coaching") {
       return userTier === "free" ? "Access Free Dashboard" : "View Dashboard";
     }
@@ -129,7 +127,7 @@ export default function HomePage() {
     if (userTier === "premium") {
       return "View Dashboard";
     }
-
+    
     return "Upgrade to Premium";
   };
 
@@ -214,16 +212,10 @@ export default function HomePage() {
                   to="/quiz/start"
                   className="inline-block w-full sm:w-auto text-center bg-[#f8d481] text-gray-900 px-5 sm:px-7 py-3.5 sm:py-4 rounded-lg text-sm md:text-base font-semibold hover:bg-[#f5c961] active:bg-[#f5c961] transition-all hover:-translate-y-0.5 duration-200"
                   style={{
-                    boxShadow: "0 6px 18px rgba(0, 0, 0, 0.18)",
+                    boxShadow: '0 6px 18px rgba(0, 0, 0, 0.18)',
                   }}
-                  onMouseEnter={(e) =>
-                    (e.currentTarget.style.boxShadow =
-                      "0 10px 24px rgba(0, 0, 0, 0.22)")
-                  }
-                  onMouseLeave={(e) =>
-                    (e.currentTarget.style.boxShadow =
-                      "0 6px 18px rgba(0, 0, 0, 0.18)")
-                  }
+                  onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 10px 24px rgba(0, 0, 0, 0.22)'}
+                  onMouseLeave={(e) => e.currentTarget.style.boxShadow = '0 6px 18px rgba(0, 0, 0, 0.18)'}
                 >
                   Get My Personalized Practice Roadmap
                 </Link>
@@ -275,8 +267,7 @@ export default function HomePage() {
             {tracks.map((track) => {
               const targetPath = (() => {
                 if (!user) return "/quiz/start";
-                if (track.slug === "parent-coaching")
-                  return `/track/${track.slug}`;
+                if (track.slug === "parent-coaching") return `/track/${track.slug}`;
                 if (userTier === "premium") return `/track/${track.slug}`;
                 return "/pricing";
               })();
@@ -287,79 +278,77 @@ export default function HomePage() {
                   to={targetPath}
                   className="block bg-white border border-gray-200 rounded-lg p-5 hover:shadow-lg transition-all hover:-translate-y-1 duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
                 >
-                  <div className="flex items-start justify-between mb-3">
-                    <div className="flex items-start gap-3">
-                      <span className="text-3xl">{track.iconEmoji}</span>
-                      <div className="flex-1">
-                        <h3 className="text-lg font-semibold text-gray-900 mb-1">
-                          {track.name}
-                        </h3>
-                        <span
-                          className={`inline-block px-2 py-0.5 rounded text-xs font-medium ${
-                            track.isClinical
-                              ? "bg-amber-100 text-amber-800"
-                              : "bg-green-100 text-green-800"
-                          }`}
-                        >
-                          {track.isClinical ? "Clinical" : "Non-Clinical"}
-                        </span>
-                      </div>
+                <div className="flex items-start justify-between mb-3">
+                  <div className="flex items-start gap-3">
+                    <span className="text-3xl">{track.iconEmoji}</span>
+                    <div className="flex-1">
+                      <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                        {track.name}
+                      </h3>
+                      <span
+                        className={`inline-block px-2 py-0.5 rounded text-xs font-medium ${
+                          track.isClinical
+                            ? "bg-amber-100 text-amber-800"
+                            : "bg-green-100 text-green-800"
+                        }`}
+                      >
+                        {track.isClinical ? "Clinical" : "Non-Clinical"}
+                      </span>
                     </div>
-                    <span
-                      className={`px-2 py-1 text-xs font-medium rounded ${
-                        track.slug === "parent-coaching"
-                          ? "bg-gray-100 text-gray-700"
-                          : "bg-green-50 text-green-700"
-                      }`}
-                    >
-                      {track.slug === "parent-coaching"
-                        ? "STANDARD"
-                        : "PREMIUM"}
+                  </div>
+                  <span
+                    className={`px-2 py-1 text-xs font-medium rounded ${
+                      track.slug === "parent-coaching"
+                        ? "bg-gray-100 text-gray-700"
+                        : "bg-green-50 text-green-700"
+                    }`}
+                  >
+                    {track.slug === "parent-coaching" ? "STANDARD" : "PREMIUM"}
+                  </span>
+                </div>
+
+                <p className="text-sm text-gray-600 mb-4 line-clamp-2">
+                  {track.description}
+                </p>
+
+                <div className="space-y-2 text-sm mb-4">
+                  <div className="flex justify-between">
+                    <span className="text-gray-500">Overall Fit</span>
+                    <span className="font-semibold text-gray-900">
+                      {track.overallFitScore}/100
                     </span>
                   </div>
-
-                  <p className="text-sm text-gray-600 mb-4 line-clamp-2">
-                    {track.description}
-                  </p>
-
-                  <div className="space-y-2 text-sm mb-4">
-                    <div className="flex justify-between">
-                      <span className="text-gray-500">Overall Fit</span>
-                      <span className="font-semibold text-gray-900">
-                        {track.overallFitScore}/100
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-500">Revenue Range</span>
-                      <span className="font-medium text-gray-900">
-                        {track.revenueRangeDisplay}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-500">Time to Revenue</span>
-                      <span className="font-medium text-gray-900">
-                        {track.timeToRevenue}
-                      </span>
-                    </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-500">Revenue Range</span>
+                    <span className="font-medium text-gray-900">
+                      {track.revenueRangeDisplay}
+                    </span>
                   </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-500">Time to Revenue</span>
+                    <span className="font-medium text-gray-900">
+                      {track.timeToRevenue}
+                    </span>
+                  </div>
+                </div>
 
-                  {track.slug === "parent-coaching" && (
-                    <button
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        navigate(targetPath);
-                      }}
-                      className={`w-full px-4 py-3 text-sm font-medium rounded transition ${
-                        !user || userTier === "free"
-                          ? "bg-[#f8d481] text-gray-900 hover:bg-[#f5c961] active:bg-[#f5c961]"
-                          : "border border-gray-200 text-gray-700 hover:bg-gray-50 active:bg-gray-100"
-                      }`}
-                    >
-                      Preview Model
-                    </button>
-                  )}
-                </Link>
+                {track.slug === "parent-coaching" && (
+                  <button
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      navigate(targetPath);
+                    }}
+                    className={`w-full px-4 py-3 text-sm font-medium rounded transition ${
+                      (!user || userTier === "free")
+                        ? "bg-[#f8d481] text-gray-900 hover:bg-[#f5c961] active:bg-[#f5c961]"
+                        : "border border-gray-200 text-gray-700 hover:bg-gray-50 active:bg-gray-100"
+                    }`}
+                  >
+                    Preview Model
+                  </button>
+                )}
+              </Link>
               );
             })}
           </div>
@@ -420,13 +409,7 @@ export default function HomePage() {
 
             {/* AI Assistant Card */}
             <Link
-              to={
-                !user
-                  ? "/quiz/start"
-                  : userTier === "premium"
-                    ? "/toolkit"
-                    : "/pricing"
-              }
+              to={!user ? "/quiz/start" : userTier === "premium" ? "/toolkit" : "/pricing"}
               className="block bg-white border border-gray-200 rounded-lg p-5 hover:shadow-lg transition-all hover:-translate-y-1 duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
             >
               <div className="flex items-start justify-between mb-3">
@@ -531,13 +514,7 @@ export default function HomePage() {
 
           <div className="grid md:grid-cols-3 gap-6 mb-6">
             <Link
-              to={
-                !user
-                  ? "/quiz/start"
-                  : userTier === "premium"
-                    ? "/compliance-system"
-                    : "/pricing"
-              }
+              to={!user ? "/quiz/start" : userTier === "premium" ? "/compliance-system" : "/pricing"}
               className="block bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all hover:-translate-y-1 duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
             >
               <div className="flex items-center justify-between mb-4">
@@ -556,13 +533,7 @@ export default function HomePage() {
             </Link>
 
             <Link
-              to={
-                !user
-                  ? "/quiz/start"
-                  : userTier === "premium"
-                    ? "/audit-defense"
-                    : "/pricing"
-              }
+              to={!user ? "/quiz/start" : userTier === "premium" ? "/audit-defense" : "/pricing"}
               className="block bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all hover:-translate-y-1 duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
             >
               <div className="flex items-center justify-between mb-4">

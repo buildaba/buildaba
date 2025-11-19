@@ -267,132 +267,130 @@ export default function CEUTrackerPage() {
                   </div>
                 ) : (
                   <>
-                    {/* Mobile Card View */}
-                    <div className="md:hidden divide-y divide-gray-200">
-                      {entries.map((entry) => (
-                        <div key={entry.id} className="p-4 hover:bg-gray-50">
-                          <div className="flex items-start justify-between mb-3">
-                            <div className="flex-1 min-w-0">
-                              <h3 className="text-sm font-medium text-gray-900 mb-1">
-                                {entry.course_name}
-                              </h3>
-                              {entry.instructor_name && (
-                                <p className="text-xs text-gray-500 mb-1">
-                                  {entry.instructor_name}
-                                </p>
-                              )}
-                              <p className="text-xs text-gray-600">
-                                {entry.provider_name}
+                  {/* Mobile Card View */}
+                  <div className="md:hidden divide-y divide-gray-200">
+                    {entries.map((entry) => (
+                      <div key={entry.id} className="p-4 hover:bg-gray-50">
+                        <div className="flex items-start justify-between mb-3">
+                          <div className="flex-1 min-w-0">
+                            <h3 className="text-sm font-medium text-gray-900 mb-1">
+                              {entry.course_name}
+                            </h3>
+                            {entry.instructor_name && (
+                              <p className="text-xs text-gray-500 mb-1">
+                                {entry.instructor_name}
                               </p>
-                            </div>
-                            <div className="flex items-center gap-2 ml-3">
-                              <button
-                                onClick={() => handleEditEntry(entry)}
-                                className="p-3 text-gray-600 hover:text-gray-900 active:bg-gray-100 rounded-lg"
-                              >
-                                <Edit2 className="w-5 h-5" />
-                              </button>
-                              <button
-                                onClick={() => handleDeleteEntry(entry.id)}
-                                className="p-3 text-red-600 hover:text-red-900 active:bg-red-50 rounded-lg"
-                              >
-                                <Trash2 className="w-5 h-5" />
-                              </button>
-                            </div>
+                            )}
+                            <p className="text-xs text-gray-600">
+                              {entry.provider_name}
+                            </p>
                           </div>
-                          <div className="flex items-center gap-4 flex-wrap">
-                            <div className="flex items-center gap-2">
-                              <Calendar className="w-3.5 h-3.5 text-gray-400" />
-                              <span className="text-xs text-gray-600">
-                                {new Date(
-                                  entry.date_completed,
-                                ).toLocaleDateString()}
-                              </span>
-                            </div>
-                            <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800">
-                              {entry.hours}h
-                            </span>
-                            <CategoryBadge category={entry.category} />
+                          <div className="flex items-center gap-2 ml-3">
+                            <button
+                              onClick={() => handleEditEntry(entry)}
+                              className="p-3 text-gray-600 hover:text-gray-900 active:bg-gray-100 rounded-lg"
+                            >
+                              <Edit2 className="w-5 h-5" />
+                            </button>
+                            <button
+                              onClick={() => handleDeleteEntry(entry.id)}
+                              className="p-3 text-red-600 hover:text-red-900 active:bg-red-50 rounded-lg"
+                            >
+                              <Trash2 className="w-5 h-5" />
+                            </button>
                           </div>
                         </div>
-                      ))}
-                    </div>
-
-                    {/* Desktop Table View */}
-                    <div className="hidden md:block overflow-x-auto">
-                      <table className="w-full">
-                        <thead className="bg-gray-50 border-b border-gray-200">
-                          <tr>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                              Course
-                            </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                              Provider
-                            </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                              Date
-                            </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                              Hours
-                            </th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                              Category
-                            </th>
-                            <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                              Actions
-                            </th>
+                        <div className="flex items-center gap-4 flex-wrap">
+                          <div className="flex items-center gap-2">
+                            <Calendar className="w-3.5 h-3.5 text-gray-400" />
+                            <span className="text-xs text-gray-600">
+                              {new Date(entry.date_completed).toLocaleDateString()}
+                            </span>
+                          </div>
+                          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800">
+                            {entry.hours}h
+                          </span>
+                          <CategoryBadge category={entry.category} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  {/* Desktop Table View */}
+                  <div className="hidden md:block overflow-x-auto">
+                    <table className="w-full">
+                      <thead className="bg-gray-50 border-b border-gray-200">
+                        <tr>
+                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Course
+                          </th>
+                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Provider
+                          </th>
+                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Date
+                          </th>
+                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Hours
+                          </th>
+                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Category
+                          </th>
+                          <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Actions
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="bg-white divide-y divide-gray-200">
+                        {entries.map((entry) => (
+                          <tr key={entry.id} className="hover:bg-gray-50">
+                            <td className="px-6 py-4">
+                              <div className="text-sm font-medium text-gray-900">
+                                {entry.course_name}
+                              </div>
+                              {entry.instructor_name && (
+                                <div className="text-xs text-gray-500">
+                                  {entry.instructor_name}
+                                </div>
+                              )}
+                            </td>
+                            <td className="px-6 py-4 text-sm text-gray-600">
+                              {entry.provider_name}
+                            </td>
+                            <td className="px-6 py-4 text-sm text-gray-600">
+                              {new Date(
+                                entry.date_completed,
+                              ).toLocaleDateString()}
+                            </td>
+                            <td className="px-6 py-4">
+                              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800">
+                                {entry.hours}h
+                              </span>
+                            </td>
+                            <td className="px-6 py-4">
+                              <CategoryBadge category={entry.category} />
+                            </td>
+                            <td className="px-6 py-4 text-right text-sm font-medium">
+                              <div className="flex items-center justify-end gap-2">
+                                <button
+                                  onClick={() => handleEditEntry(entry)}
+                                  className="text-gray-600 hover:text-gray-900"
+                                >
+                                  <Edit2 className="w-4 h-4" />
+                                </button>
+                                <button
+                                  onClick={() => handleDeleteEntry(entry.id)}
+                                  className="text-red-600 hover:text-red-900"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
+                              </div>
+                            </td>
                           </tr>
-                        </thead>
-                        <tbody className="bg-white divide-y divide-gray-200">
-                          {entries.map((entry) => (
-                            <tr key={entry.id} className="hover:bg-gray-50">
-                              <td className="px-6 py-4">
-                                <div className="text-sm font-medium text-gray-900">
-                                  {entry.course_name}
-                                </div>
-                                {entry.instructor_name && (
-                                  <div className="text-xs text-gray-500">
-                                    {entry.instructor_name}
-                                  </div>
-                                )}
-                              </td>
-                              <td className="px-6 py-4 text-sm text-gray-600">
-                                {entry.provider_name}
-                              </td>
-                              <td className="px-6 py-4 text-sm text-gray-600">
-                                {new Date(
-                                  entry.date_completed,
-                                ).toLocaleDateString()}
-                              </td>
-                              <td className="px-6 py-4">
-                                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800">
-                                  {entry.hours}h
-                                </span>
-                              </td>
-                              <td className="px-6 py-4">
-                                <CategoryBadge category={entry.category} />
-                              </td>
-                              <td className="px-6 py-4 text-right text-sm font-medium">
-                                <div className="flex items-center justify-end gap-2">
-                                  <button
-                                    onClick={() => handleEditEntry(entry)}
-                                    className="text-gray-600 hover:text-gray-900"
-                                  >
-                                    <Edit2 className="w-4 h-4" />
-                                  </button>
-                                  <button
-                                    onClick={() => handleDeleteEntry(entry.id)}
-                                    className="text-red-600 hover:text-red-900"
-                                  >
-                                    <Trash2 className="w-4 h-4" />
-                                  </button>
-                                </div>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                   </>
                 )}
               </div>

@@ -15,16 +15,10 @@ export default function AboutPage() {
               Our Mission
             </h2>
             <p className="text-gray-700 mb-4 leading-relaxed">
-              Build ABA exists to empower Board Certified Behavior Analysts
-              (BCBAs) to transition from traditional employment to independent
-              practice with confidence, competence, and unwavering ethical
-              integrity.
+              Build ABA exists to empower Board Certified Behavior Analysts (BCBAs) to transition from traditional employment to independent practice with confidence, competence, and unwavering ethical integrity.
             </p>
             <p className="text-gray-700 mb-4 leading-relaxed">
-              We provide the tools, resources, and guidance that BCBAs need to
-              build sustainable, profitable, and ethically-aligned
-              practices—without the overwhelm, guesswork, or isolation that
-              often comes with going independent.
+              We provide the tools, resources, and guidance that BCBAs need to build sustainable, profitable, and ethically-aligned practices—without the overwhelm, guesswork, or isolation that often comes with going independent.
             </p>
           </section>
 
@@ -33,23 +27,13 @@ export default function AboutPage() {
               Why We Built This
             </h2>
             <p className="text-gray-700 mb-4 leading-relaxed">
-              Too many talented BCBAs remain stuck in traditional employment
-              settings—not because they lack the skills to run their own
-              practices, but because they lack the business infrastructure,
-              compliance knowledge, and strategic guidance to make the
-              transition.
+              Too many talented BCBAs remain stuck in traditional employment settings—not because they lack the skills to run their own practices, but because they lack the business infrastructure, compliance knowledge, and strategic guidance to make the transition.
             </p>
             <p className="text-gray-700 mb-4 leading-relaxed">
-              The result? Brilliant clinicians stay trapped in roles that don't
-              fully utilize their expertise, while the families who need
-              specialized services never get access to the innovative practice
-              models that only independent BCBAs can provide.
+              The result? Brilliant clinicians stay trapped in roles that don't fully utilize their expertise, while the families who need specialized services never get access to the innovative practice models that only independent BCBAs can provide.
             </p>
             <p className="text-gray-700 mb-4 leading-relaxed">
-              Build ABA solves this by providing a clear path from assessment to
-              launch to growth—helping BCBAs identify their ideal practice
-              model, navigate compliance requirements, and access the templates
-              and tools they need to succeed.
+              Build ABA solves this by providing a clear path from assessment to launch to growth—helping BCBAs identify their ideal practice model, navigate compliance requirements, and access the templates and tools they need to succeed.
             </p>
           </section>
 
@@ -60,35 +44,19 @@ export default function AboutPage() {
             <ul className="space-y-3 text-gray-700">
               <li className="flex items-start">
                 <span className="text-accent mr-3 mt-1">✓</span>
-                <span>
-                  <strong>Practice Model Assessment:</strong> We help you
-                  identify the right practice structure for your skills, goals,
-                  and lifestyle—not just the most common model.
-                </span>
+                <span><strong>Practice Model Assessment:</strong> We help you identify the right practice structure for your skills, goals, and lifestyle—not just the most common model.</span>
               </li>
               <li className="flex items-start">
                 <span className="text-accent mr-3 mt-1">✓</span>
-                <span>
-                  <strong>BACB Ethics Alignment:</strong> Every resource,
-                  template, and piece of guidance is designed with BACB ethical
-                  standards at the forefront.
-                </span>
+                <span><strong>BACB Ethics Alignment:</strong> Every resource, template, and piece of guidance is designed with BACB ethical standards at the forefront.</span>
               </li>
               <li className="flex items-start">
                 <span className="text-accent mr-3 mt-1">✓</span>
-                <span>
-                  <strong>Actionable Resources:</strong> No fluff, no generic
-                  business advice. Just practical tools built specifically for
-                  BCBAs launching independent practices.
-                </span>
+                <span><strong>Actionable Resources:</strong> No fluff, no generic business advice. Just practical tools built specifically for BCBAs launching independent practices.</span>
               </li>
               <li className="flex items-start">
                 <span className="text-accent mr-3 mt-1">✓</span>
-                <span>
-                  <strong>State-Specific Compliance:</strong> Navigate the
-                  complex landscape of licensure, insurance, and regulatory
-                  requirements with confidence.
-                </span>
+                <span><strong>State-Specific Compliance:</strong> Navigate the complex landscape of licensure, insurance, and regulatory requirements with confidence.</span>
               </li>
             </ul>
           </section>
@@ -102,17 +70,7 @@ export default function AboutPage() {
                 Important Notice
               </p>
               <p className="text-gray-700 leading-relaxed">
-                Build ABA is an independent educational platform and is{" "}
-                <strong>
-                  NOT affiliated with, endorsed by, or officially connected to
-                  the Behavior Analyst Certification Board (BACB)
-                </strong>
-                . We provide resources and guidance to help BCBAs navigate
-                independent practice while maintaining ethical standards aligned
-                with BACB requirements. All references to the BACB, BCBA, BCaBA,
-                and related certifications are used solely to describe our
-                target audience and the professional context in which we
-                operate.
+                Build ABA is an independent educational platform and is <strong>NOT affiliated with, endorsed by, or officially connected to the Behavior Analyst Certification Board (BACB)</strong>. We provide resources and guidance to help BCBAs navigate independent practice while maintaining ethical standards aligned with BACB requirements. All references to the BACB, BCBA, BCaBA, and related certifications are used solely to describe our target audience and the professional context in which we operate.
               </p>
             </div>
           </section>
@@ -122,16 +80,10 @@ export default function AboutPage() {
               Our Commitment to You
             </h2>
             <p className="text-gray-700 mb-4 leading-relaxed">
-              We are committed to supporting BCBAs with the highest standards of
-              integrity, transparency, and professional excellence. Our platform
-              evolves based on your feedback, regulatory changes, and emerging
-              best practices in the field of applied behavior analysis.
+              We are committed to supporting BCBAs with the highest standards of integrity, transparency, and professional excellence. Our platform evolves based on your feedback, regulatory changes, and emerging best practices in the field of applied behavior analysis.
             </p>
             <p className="text-gray-700 leading-relaxed">
-              Whether you're exploring the possibility of independent practice,
-              actively building your business, or scaling an established
-              practice, Build ABA is here to provide the resources, community,
-              and support you need to succeed.
+              Whether you're exploring the possibility of independent practice, actively building your business, or scaling an established practice, Build ABA is here to provide the resources, community, and support you need to succeed.
             </p>
           </section>
 
@@ -140,8 +92,7 @@ export default function AboutPage() {
               Get in Touch
             </h2>
             <p className="text-gray-700 mb-4">
-              Have questions about Build ABA or want to learn more about how we
-              can support your practice journey?
+              Have questions about Build ABA or want to learn more about how we can support your practice journey?
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <a

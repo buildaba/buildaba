@@ -4,6 +4,7 @@ import { CheckCircle2 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../contexts/AuthContext";
 import { calculateQuizResults } from "../utils/quizMapping";
+import { assignArchetype } from "../utils/archetypeMapping";
 import SignupModal from "../components/SignupModal";
 import SignInModal from "../components/SignInModal";
 import CompletionModal from "../components/CompletionModal";
@@ -18,29 +19,18 @@ export default function QuizAILoadingPage() {
   const [quizResultId, setQuizResultId] = useState(null);
 
   useEffect(() => {
-    let isMounted = true;
-    
-    async function runSaveFlow() {
-      if (!quizResultId && isMounted) {
-        // Initial run - save quiz results
-        console.log("🚀 Starting quiz save flow...");
-        await saveQuizResultsAndRedirect();
-      } else if (user && quizResultId && isMounted) {
-        // User just authenticated, show completion modal
-        const pendingResultId = localStorage.getItem("pendingQuizResultId");
-        if (pendingResultId) {
-          // Don't remove pendingQuizResultId here - let CompletionModal handlers do it when user clicks a button
-          setShowCompletionModal(true);
-        }
+    if (!quizResultId) {
+      // Initial run - save quiz results
+      saveQuizResultsAndRedirect();
+    } else if (user && quizResultId) {
+      // User just authenticated, show completion modal
+      const pendingResultId = localStorage.getItem("pendingQuizResultId");
+      if (pendingResultId) {
+        // Don't remove pendingQuizResultId here - let CompletionModal handlers do it when user clicks a button
+        setShowCompletionModal(true);
       }
     }
-    
-    runSaveFlow();
-    
-    return () => {
-      isMounted = false;
-    };
-  }, [quizResultId, user]);
+  }, [navigate, user, quizResultId]);
 
   const saveQuizResultsAndRedirect = async () => {
     try {
@@ -85,13 +75,16 @@ export default function QuizAILoadingPage() {
       });
       console.log("Practice model scores object:", practiceModelScores);
 
+      const archetypeResult = assignArchetype(answersObj);
+      console.log("Archetype result:", archetypeResult);
+
       // Save to quiz_results table (shareable)
       const { data: quizResult, error } = await supabase
         .from("quiz_results")
         .insert({
           user_id: user?.id || null,
           answers: answersObj,
-          archetype_id: null,
+          archetype_id: archetypeResult?.archetypeId || null,
           practice_model_scores: practiceModelScores,
         })
         .select("id")
@@ -106,30 +99,21 @@ export default function QuizAILoadingPage() {
         return;
       }
 
-      console.log("✅ Quiz results saved successfully:", quizResult);
-
       // Wait for animation to complete (3 seconds)
-      console.log("Waiting 3 seconds for animation...");
       await new Promise((resolve) => setTimeout(resolve, 3000));
 
       // Store result ID
-      console.log("Setting quiz result ID:", quizResult.id);
       setQuizResultId(quizResult.id);
 
-      // Check if user is authenticated (check for actual user ID, not just truthy object)
-      const isAuthenticated = user && user.id;
-      console.log("Checking user authentication status:", { user, userId: user?.id, isAuthenticated });
-      
-      if (!isAuthenticated) {
+      // Check if user is authenticated
+      if (!user) {
         // Store result ID in localStorage for post-signup redirect
         localStorage.setItem("pendingQuizResultId", quizResult.id);
-        console.log("📝 User not authenticated - showing signup modal");
         // Show signup modal
         setShowSignupModal(true);
       } else {
         // User is authenticated, clear any stale pending IDs and show completion modal
         localStorage.removeItem("pendingQuizResultId");
-        console.log("✅ User authenticated - showing completion modal");
         setShowCompletionModal(true);
       }
     } catch (error) {

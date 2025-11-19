@@ -49,14 +49,7 @@ export default function QuizLandingPage() {
               />
 
               <g>
-                <circle
-                  cx="60"
-                  cy="60"
-                  r="12"
-                  fill="#e5e7eb"
-                  stroke="#d1d5db"
-                  strokeWidth="2"
-                />
+                <circle cx="60" cy="60" r="12" fill="#e5e7eb" stroke="#d1d5db" strokeWidth="2" />
                 <text
                   x="60"
                   y="90"
@@ -70,14 +63,7 @@ export default function QuizLandingPage() {
               </g>
 
               <g>
-                <circle
-                  cx="200"
-                  cy="60"
-                  r="12"
-                  fill="#f3f4f6"
-                  stroke="#d1d5db"
-                  strokeWidth="2"
-                />
+                <circle cx="200" cy="60" r="12" fill="#f3f4f6" stroke="#d1d5db" strokeWidth="2" />
                 <text
                   x="200"
                   y="90"
@@ -91,14 +77,7 @@ export default function QuizLandingPage() {
               </g>
 
               <g>
-                <circle
-                  cx="340"
-                  cy="60"
-                  r="12"
-                  fill="#fef3c7"
-                  stroke="#f8d481"
-                  strokeWidth="2"
-                />
+                <circle cx="340" cy="60" r="12" fill="#fef3c7" stroke="#f8d481" strokeWidth="2" />
                 <text
                   x="340"
                   y="90"
@@ -112,14 +91,7 @@ export default function QuizLandingPage() {
               </g>
 
               <g>
-                <circle
-                  cx="480"
-                  cy="60"
-                  r="12"
-                  fill="#fde68a"
-                  stroke="#f8d481"
-                  strokeWidth="2"
-                />
+                <circle cx="480" cy="60" r="12" fill="#fde68a" stroke="#f8d481" strokeWidth="2" />
                 <text
                   x="480"
                   y="90"
@@ -133,14 +105,7 @@ export default function QuizLandingPage() {
               </g>
 
               <g>
-                <circle
-                  cx="620"
-                  cy="60"
-                  r="12"
-                  fill="#fbbf24"
-                  stroke="#f59e0b"
-                  strokeWidth="2"
-                />
+                <circle cx="620" cy="60" r="12" fill="#fbbf24" stroke="#f59e0b" strokeWidth="2" />
                 <text
                   x="620"
                   y="90"
@@ -154,14 +119,7 @@ export default function QuizLandingPage() {
               </g>
 
               <g>
-                <circle
-                  cx="740"
-                  cy="60"
-                  r="16"
-                  fill="#f8d481"
-                  stroke="#f59e0b"
-                  strokeWidth="3"
-                />
+                <circle cx="740" cy="60" r="16" fill="#f8d481" stroke="#f59e0b" strokeWidth="3" />
                 <text
                   x="740"
                   y="66"

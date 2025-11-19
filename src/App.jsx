@@ -79,10 +79,7 @@ function App() {
         <Route path="about" element={<AboutPage />} />
         <Route path="how-it-works" element={<HowItWorksPage />} />
         <Route path="help-center" element={<HelpCenterPage />} />
-        <Route
-          path="frequently-asked-questions"
-          element={<FrequentlyAskedQuestionsPage />}
-        />
+        <Route path="frequently-asked-questions" element={<FrequentlyAskedQuestionsPage />} />
       </Route>
     </Routes>
   );

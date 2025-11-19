@@ -21,18 +21,7 @@ export function AuthProvider({ children }) {
       try {
         const {
           data: { session },
-          error,
         } = await supabase.auth.getSession();
-
-        // Handle refresh token errors gracefully
-        if (error) {
-          if (error.message?.includes("refresh_token_not_found")) {
-            logger.log("Session expired, clearing auth state");
-            await supabase.auth.signOut();
-          } else {
-            logger.error("Error getting session:", error);
-          }
-        }
 
         if (mounted) {
           if (session?.user) {
@@ -60,43 +49,6 @@ export function AuthProvider({ children }) {
       if (session?.user) {
         setUser(session.user);
         setIsAuthenticated(true);
-
-        // Check if this is a new Google OAuth user and create profile/membership if needed
-        if (event === "SIGNED_IN") {
-          try {
-            const { data: existingProfile } = await supabase
-              .from("profiles")
-              .select("id")
-              .eq("id", session.user.id)
-              .single();
-
-            if (!existingProfile) {
-              // New user - create profile and membership records
-              logger.log("Creating profile for new Google OAuth user");
-              
-              await supabase.from("profiles").upsert(
-                {
-                  id: session.user.id,
-                  email: session.user.email,
-                  full_name: session.user.user_metadata?.full_name || null,
-                },
-                { onConflict: "id" },
-              );
-
-              await supabase.from("memberships").upsert(
-                {
-                  user_id: session.user.id,
-                  tier: "free",
-                  status: "active",
-                },
-                { onConflict: "user_id" },
-              );
-            }
-          } catch (error) {
-            logger.error("Error creating profile for OAuth user:", error);
-          }
-        }
-
         await fetchUserProfile(session.user.id);
 
         // Invalidate only user-specific queries when user signs in
@@ -256,8 +208,7 @@ export function AuthProvider({ children }) {
 
       // Check for signup intent to redirect appropriately
       const signupIntent = localStorage.getItem("signup_intent");
-      const redirectPath =
-        signupIntent === "toolkit" ? "/toolkit" : "/dashboard";
+      const redirectPath = signupIntent === "toolkit" ? "/toolkit" : "/dashboard";
       const redirectUrl = `${window.location.origin}${redirectPath}`;
 
       const { data, error } = await supabase.auth.signInWithOAuth({

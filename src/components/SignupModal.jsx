@@ -57,11 +57,8 @@ export default function SignupModal({
 
   if (!isOpen) return null;
 
-  // Don't show signup modal if user is already authenticated (check for actual user ID)
-  if (user && user.id) {
-    console.log("SignupModal: User already authenticated, not rendering");
-    return null;
-  }
+  // Don't show signup modal if user is already authenticated
+  if (user) return null;
 
   // Calculate practice model scores using the same simple scorer as results page
   const calculateScores = (quizData) => {

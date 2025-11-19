@@ -7,9 +7,7 @@ import SEO from "../components/SEO";
 
 export default function FeaturesPage() {
   const [selectedFeature, setSelectedFeature] = useState(null);
-  const [selectedCategory, setSelectedCategory] = useState(
-    featureCategories[0]?.id || "",
-  );
+  const [selectedCategory, setSelectedCategory] = useState(featureCategories[0]?.id || "");
 
   const scrollToCategory = (categoryId) => {
     const element = document.getElementById(categoryId);
@@ -24,9 +22,7 @@ export default function FeaturesPage() {
       {/* Simplified Header */}
       <section className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6 py-8 md:py-12">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Features
-          </h1>
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Features</h1>
           <p className="text-base md:text-lg text-gray-600">
             Everything you need to launch and scale your independent BCBA
             practice
@@ -75,9 +71,7 @@ export default function FeaturesPage() {
                   <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
                     {category.name}
                   </h2>
-                  <p className="text-sm md:text-base text-gray-600 mb-4">
-                    {category.description}
-                  </p>
+                  <p className="text-sm md:text-base text-gray-600 mb-4">{category.description}</p>
                 </div>
 
                 {/* Features Grid - 3 columns */}
