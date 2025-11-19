@@ -40,6 +40,44 @@ Key features include an 8-question Practice Model Assessment at `/quiz` which ca
 
 The **Practice Launch AI Assistant** is a premium-gated chat feature positioned below the Practice Launch Toolkit on the dashboard. Free users see a locked state with popular questions and an upgrade CTA, creating a natural conversion flow (toolkit → questions → upgrade). Premium users receive personalized AI guidance powered by OpenAI GPT-4o mini, with responses contextualized to their practice model, state location, and toolkit progress. The AI is implemented as a Supabase Edge Function for secure API key management, with chat history persisted in the `practice_ai_chats` table protected by Row-Level Security policies. Cost-effective at approximately $3/month for 1,000 chats.
 
+### Database Configuration
+
+**Database Provider: Supabase (Remote PostgreSQL)**
+
+This application uses **Supabase exclusively** for all data persistence. All user profiles, quiz responses, track scores, CEU tracking, and chat history are stored in the remote Supabase database.
+
+**Connection Details:**
+- Environment variables: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (stored in Replit Secrets)
+- Client initialization: `src/lib/supabase.js`
+- Project URL: `https://zunkcnvoalnibzeiogiw.supabase.co`
+
+**Important: Two Databases Exist, But Only One Is Used**
+1. **Supabase (Remote)** ✅ - Your production database. All app data is stored here.
+2. **Replit's Local Dev Database** ❌ - Unused. The `javascript_database` integration shows "NEEDS SETUP" but can be ignored - it's not connected to the app.
+
+**Active Supabase Tables:**
+- `profiles` - User accounts and basic information
+- `memberships` - Subscription tier tracking (free/paid)
+- `quiz_responses` - Practice model assessment answers
+- `track_scores` - Calculated practice model recommendations
+- `progress_states` - User progress and milestone tracking
+- `certification_cycles` - BACB certification renewal periods
+- `ceu_entries` - Individual continuing education courses
+- `practice_ai_chats` - AI assistant conversation history
+- `practice_setup_profile` - Practice Launch Toolkit progress
+- `compliance_content` - State-specific compliance guides
+- `affiliate_tracking` - Affiliate link click/conversion tracking
+- `user_activity` - User interaction events (bookmarks, downloads)
+
+**How to Check Data:**
+- ✅ Use Supabase Dashboard SQL Editor for queries
+- ✅ Check browser console logs for Supabase client messages
+- ✅ View data directly in Supabase Table Editor
+- ❌ Do NOT use Replit's SQL tool - it connects to the wrong (empty) database
+
+**Schema Management:**
+Database migrations are located in `supabase/migrations/` and have already been applied to the remote Supabase database. The schema is fully set up with Row-Level Security (RLS) policies, triggers, and indexes.
+
 ### Site Structure & SEO Optimization
 
 The platform now features an SEO-optimized site structure with strategic page architecture and footer design:
