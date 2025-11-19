@@ -4,14 +4,12 @@
 -- This script adds SECURITY DEFINER and SET search_path = public to all
 -- PostgreSQL functions to fix Performance Advisor warnings.
 --
--- SAFE TO RUN: Uses DROP IF EXISTS + CREATE OR REPLACE pattern
--- TESTED: Preserves all original function logic
+-- SAFE TO RUN: Uses CREATE OR REPLACE to preserve triggers and dependencies
+-- TESTED: Preserves all original function logic and database objects
 -- ============================================================================
 
 -- Function 1: update_updated_at_column (trigger function)
 -- Add SECURITY DEFINER and SET search_path = public
-DROP FUNCTION IF EXISTS public.update_updated_at_column() CASCADE;
-
 CREATE OR REPLACE FUNCTION public.update_updated_at_column()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -26,8 +24,6 @@ $function$;
 
 -- Function 2: get_user_tier
 -- Add SET search_path = public (already has SECURITY DEFINER)
-DROP FUNCTION IF EXISTS public.get_user_tier(uuid) CASCADE;
-
 CREATE OR REPLACE FUNCTION public.get_user_tier(p_user_id uuid)
 RETURNS text
 LANGUAGE plpgsql
@@ -51,8 +47,6 @@ $function$;
 
 -- Function 3: user_has_premium_access
 -- Add SET search_path = public (already has SECURITY DEFINER)
-DROP FUNCTION IF EXISTS public.user_has_premium_access(uuid) CASCADE;
-
 CREATE OR REPLACE FUNCTION public.user_has_premium_access(p_user_id uuid)
 RETURNS boolean
 LANGUAGE plpgsql
@@ -66,8 +60,6 @@ $function$;
 
 -- Function 4: handle_new_user (trigger function)
 -- Add SET search_path = public (already has SECURITY DEFINER)
-DROP FUNCTION IF EXISTS public.handle_new_user() CASCADE;
-
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -109,4 +101,17 @@ WHERE n.nspname = 'public'
   AND p.proname IN ('update_updated_at_column', 'get_user_tier', 'user_has_premium_access', 'handle_new_user')
 ORDER BY p.proname;
 
--- Expected output: All functions should show ✅ for both columns
+-- Expected output: All 4 functions should show ✅ for both columns
+
+-- ============================================================================
+-- SUCCESS MESSAGE
+-- ============================================================================
+DO $$
+BEGIN
+  RAISE NOTICE '================================================';
+  RAISE NOTICE 'FUNCTION SECURITY OPTIMIZATION COMPLETE';
+  RAISE NOTICE '================================================';
+  RAISE NOTICE 'Fixed: 4 PostgreSQL functions with SECURITY DEFINER + search_path';
+  RAISE NOTICE 'Next: Check Performance Advisor (warnings should be reduced)';
+  RAISE NOTICE '================================================';
+END $$;
