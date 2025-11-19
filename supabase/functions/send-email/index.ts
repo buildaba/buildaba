@@ -175,41 +175,15 @@ Deno.serve(async (req) => {
   }
 });
 
-// Get AgentMail API key from Replit Connectors
+// Get AgentMail API key from Supabase environment variables
 async function getAgentMailApiKey(): Promise<string> {
-  const hostname = Deno.env.get("REPLIT_CONNECTORS_HOSTNAME");
-  const xReplitToken = Deno.env.get("REPL_IDENTITY")
-    ? "repl " + Deno.env.get("REPL_IDENTITY")
-    : Deno.env.get("WEB_REPL_RENEWAL")
-    ? "depl " + Deno.env.get("WEB_REPL_RENEWAL")
-    : null;
+  const apiKey = Deno.env.get("AGENTMAIL_API_KEY");
 
-  if (!xReplitToken || !hostname) {
-    throw new Error("Replit environment variables not found");
+  if (!apiKey) {
+    throw new Error("AGENTMAIL_API_KEY environment variable not set");
   }
 
-  const response = await fetch(
-    `https://${hostname}/api/v2/connection?include_secrets=true&connector_names=agentmail`,
-    {
-      headers: {
-        Accept: "application/json",
-        X_REPLIT_TOKEN: xReplitToken,
-      },
-    }
-  );
-
-  if (!response.ok) {
-    throw new Error(`Failed to fetch AgentMail credentials: ${response.statusText}`);
-  }
-
-  const data = await response.json();
-  const connectionSettings = data.items?.[0];
-
-  if (!connectionSettings || !connectionSettings.settings.api_key) {
-    throw new Error("AgentMail not connected or API key missing");
-  }
-
-  return connectionSettings.settings.api_key;
+  return apiKey;
 }
 
 // Send email via AgentMail API
