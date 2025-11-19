@@ -1,0 +1,43 @@
+Agent Task: Supabase & Replit Integration Checklist
+You are tasked with setting up a secure, reliable, and robust connection between this Replit app and its Supabase database backend, focusing on authentication. Follow best practices and systematically audit each step. Log results and flag any deviation or risk.
+Checklist:
+Environment & Credentials
+Ensure all Supabase credentials (project URL, anon/public key, service key if needed) are entered in Replit Secrets, not hardcoded.
+Validate that environment variables load automatically on Replit workspace start.
+SDK & Connection
+Install latest official Supabase JS client SDK.
+Test connection to Supabase (e.g., fetch a dummy record) and log any errors.
+Authentication Setup
+Implement Supabase Auth (email/password, magic link, optional OAuth).
+On login/signup, verify correct user creation and session token handling.
+Confirm multiple login flows (password, magic link, OAuth, logout) work and session refresh works after browser reload or app restart.
+Session Management
+Use onAuthStateChange or equivalent hooks to synchronize app state with Supabase’s session token.
+Automatically refresh session tokens, and handle expired or invalid tokens gracefully.
+Row Level Security (RLS)
+Enable Row Level Security on all user tables.
+Create and test policies that allow only authenticated users to insert, update, and select their own data.
+Test inserting a new user from the app to confirm proper policy enforcement.
+Callback & Redirect URLs
+Set correct callback/redirect URLs in Supabase for magic link and OAuth authentication (local and production).
+Confirm successful redirection post-auth and log any errors.
+Secrets & Deployment
+Ensure NO secrets are leaked in logs, client code, or version control.
+Validate keys and URLs for both development and production environments.
+Testing & Logging
+Provide logs for all connection attempts, authentication flows, and session changes.
+Run integration tests:
+New signup
+Repeat login across browsers/tabs
+Magic link and OAuth flow
+Token expiry and refresh
+Accessing protected routes
+Documentation
+Output summary report of settings, policies, and validated test results.
+Document troubleshooting steps for any failures in auth or database connection.
+Continuous Monitoring
+Enable error reporting for Supabase API calls.
+Log unauthorized or failed auth attempts.
+
+Outcome:
+Confirm via logs and summary that the Replit app follows best practices for Supabase integration—protecting credentials, syncing authentication, enforcing RLS, handling sessions reliably, and documenting flows for future maintenance and debugging.
