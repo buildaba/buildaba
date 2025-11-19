@@ -425,6 +425,7 @@ export async function saveQuizDataToDatabase(userId) {
       const quizResponses = {
         user_id: userId,
         state: answers["4"]?.value || null,
+        business_stage: answers["2"]?.value || null,
         hours_per_week: answers["5"]?.value || null,
         budget: answers["6"]?.value || null,
         income_goal: answers["7"]?.value || null,

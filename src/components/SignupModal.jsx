@@ -3,8 +3,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { supabase } from "../lib/supabase";
-import { tracks } from "../data/tracks";
-import { calculatePracticeModelRecommendations } from "../utils/simpleScoring";
+import { saveQuizDataToDatabase } from "../lib/db/quiz";
 import CompletionModal from "./CompletionModal";
 
 export default function SignupModal({
@@ -61,149 +60,6 @@ export default function SignupModal({
 
   // Don't show signup modal if user is already authenticated
   if (user) return null;
-
-  // Calculate practice model scores using the same simple scorer as results page
-  const calculateScores = (quizData) => {
-    if (!quizData || !quizData.answers) {
-      return {
-        topTrack: null,
-        secondTrack: null,
-        thirdTrack: null,
-        allTracks: [],
-      };
-    }
-
-    // Convert answers object to array format while preserving indices
-    // (Quiz answers are stored with string keys: '0', '1', '2', etc.)
-    const answers = quizData.answers;
-    const maxIndex = Math.max(...Object.keys(answers).map((k) => parseInt(k)));
-    const answersArray = new Array(maxIndex + 1);
-
-    Object.entries(answers).forEach(([key, value]) => {
-      answersArray[parseInt(key)] = value;
-    });
-
-    // Use the same scorer as QuizResultsSlides
-    const scoringResults = calculatePracticeModelRecommendations(answersArray);
-
-    return {
-      topTrack: scoringResults.topTrack,
-      secondTrack: scoringResults.secondTrack,
-      thirdTrack: scoringResults.thirdTrack,
-      allTracks: scoringResults.allTracks,
-    };
-  };
-
-  // Save quiz data to database after successful signup
-  const saveQuizData = async (userId) => {
-    try {
-      const quizDataRaw = localStorage.getItem("quizAnswers");
-      if (!quizDataRaw) {
-        console.log("No quiz data found in localStorage");
-        return;
-      }
-
-      const quizData = JSON.parse(quizDataRaw);
-      console.log("Quiz data from localStorage:", quizData);
-
-      // Quiz format: Answers are stored with string keys: '1', '2', '3', etc.
-      if (quizData.answers && typeof quizData.answers === "object") {
-        const answers = quizData.answers;
-
-        // Helper to normalize multi-select answers to match database schema (jsonb arrays)
-        const normalizeMultiSelect = (answer) => {
-          if (!answer) return [];
-          if (Array.isArray(answer)) {
-            // Return full option objects for jsonb storage
-            return answer;
-          }
-          // Handle object format
-          if (typeof answer === "object") {
-            return Object.values(answer);
-          }
-          return [];
-        };
-
-        // Map quiz answers to database fields (using string keys)
-        // Note: Quiz has 3 qualifier questions (0-2), then core questions start at 3
-        const quizResponses = {
-          user_id: userId,
-          state: answers["4"]?.value || null, // Shifted by 3 qualifier questions
-          business_stage: answers["2"]?.value || null, // Qualifier question
-          hours_per_week: answers["5"]?.value || null,
-          budget: answers["6"]?.value || null,
-          income_goal: answers["7"]?.value || null,
-          constraints: normalizeMultiSelect(answers["8"]),
-          challenges: normalizeMultiSelect(answers["9"]),
-          experience_level: answers["10"]?.value || null,
-          buyer_preference: answers["11"]?.value || null,
-          delivery_style: answers["12"]?.value || null,
-          hipaa_comfort: answers["13"]?.value || null,
-          speed_to_revenue: answers["14"]?.value || null,
-          credentialing_willing: answers["15"]?.value || null,
-          updated_at: new Date().toISOString(),
-        };
-
-        // Save quiz responses
-        const { error: quizError } = await supabase
-          .from("quiz_responses")
-          .upsert(quizResponses, { onConflict: "user_id" });
-
-        if (quizError) {
-          console.error("Error saving quiz responses:", quizError);
-        } else {
-          console.log("Quiz responses saved successfully");
-        }
-      }
-
-      // Calculate and save practice model scores
-      const scoreData = calculateScores(quizData);
-
-      const trackScores = {
-        user_id: userId,
-        top_track: scoreData.topTrack,
-        second_track: scoreData.secondTrack,
-        third_track: scoreData.thirdTrack,
-        scores: { allTracks: scoreData.allTracks },
-        updated_at: new Date().toISOString(),
-      };
-
-      const { error: scoresError } = await supabase
-        .from("track_scores")
-        .upsert(trackScores, { onConflict: "user_id" });
-
-      if (scoresError) {
-        console.error("Error saving track scores:", scoresError);
-      } else {
-        console.log("Track scores saved successfully");
-      }
-
-      // Create initial progress state (30% for completing assessment)
-      const { error: progressError } = await supabase
-        .from("progress_states")
-        .upsert(
-          {
-            user_id: userId,
-            progress_percentage: 30,
-            completed_milestones: ["assessment_completed"],
-            updated_at: new Date().toISOString(),
-          },
-          { onConflict: "user_id" },
-        );
-
-      if (progressError) {
-        console.error("Error creating progress state:", progressError);
-      } else {
-        console.log("Progress state created successfully");
-      }
-
-      // Clear localStorage after successful save
-      localStorage.removeItem("quizAnswers");
-      console.log("Quiz data cleared from localStorage");
-    } catch (err) {
-      console.error("Error in saveQuizData:", err);
-    }
-  };
 
   const handleSignup = async (e) => {
     e.preventDefault();
@@ -287,7 +143,7 @@ export default function SignupModal({
       }
 
       // Save quiz data to database
-      await saveQuizData(userId);
+      await saveQuizDataToDatabase(userId);
 
       // Check if there's a pending quiz result to redirect to
       const pendingResultId = localStorage.getItem("pendingQuizResultId");
